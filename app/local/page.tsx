@@ -26,7 +26,7 @@ export default async function LocalPage({ searchParams }: { searchParams: Promis
       <PageTitle title={t("title")} intro={t("intro")} />
       <nav className="-mx-4 mb-3 flex gap-2 overflow-x-auto px-4 pb-1" aria-label={t("title")}>
         {order.map((k) => (
-          <Link key={k} href={`/local?tab=${k}`} aria-current={k === tab ? "page" : undefined} className={`chip shrink-0 px-3 py-1.5 text-sm ${k === tab ? "border-orange-500 bg-orange-500 text-white" : ""}`}>
+          <Link key={k} href={`/local?tab=${k}`} aria-current={k === tab ? "page" : undefined} className={`chip shrink-0 px-3 py-1.5 text-sm ${k === tab ? "border-orange-500 bg-orange-600 text-white" : ""}`}>
             <Icon name={ICON[k]} className="h-4 w-4" /> {t(k)}
             {k === "skating" && winter ? " ❄" : ""}
           </Link>

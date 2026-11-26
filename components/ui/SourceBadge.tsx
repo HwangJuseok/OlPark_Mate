@@ -16,7 +16,7 @@ export function SourceBadge({ sources, className = "" }: { sources: SourceMeta[]
   const uniq = [...new Map(sources.filter(Boolean).map((s) => [s.key, s])).values()];
   if (!uniq.length) return null;
   return (
-    <div className={`mt-2 flex flex-wrap gap-1 ${className}`}>
+    <div className={`mt-2 flex min-w-0 flex-wrap gap-1 ${className}`}>
       {uniq.map((s) => {
         const kspo = s.provider.includes("한국체육산업개발");
         const name = locale === "ko" ? s.dataset : s.dataset;
@@ -29,7 +29,7 @@ export function SourceBadge({ sources, className = "" }: { sources: SourceMeta[]
             title={s.note ?? `${s.provider} · ${s.dataset}`}
             className={`chip border ${MODE_CLS[s.mode] ?? ""} max-w-full`}
           >
-            <span className="truncate">
+            <span className="min-w-0 truncate">
               {kspo ? t("sourcePrefix") : `${t("source")}: ${s.provider}`} · {name}
             </span>
             <span className="shrink-0 font-semibold">[{t(`status.${s.mode}`)}]</span>

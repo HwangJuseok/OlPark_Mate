@@ -1,6 +1,6 @@
 # DATA_STATUS — 활용 데이터 현황
 
-> 자동 생성: `npx tsx scripts/gen-docs.ts` (생성 시각 2026-11-26T22:42:01.020Z)
+> 자동 생성: `npx tsx scripts/gen-docs.ts` (생성 시각 2026-11-26T22:52:09.146Z)
 > 런타임 실제 상태(키 입력 여부·API 응답)는 앱의 **/developers** 와 **/admin → 데이터 품질 리포트**에서 실시간으로 확인할 수 있습니다.
 
 **한국체육산업개발 데이터 34종 연결** — live 1 · file 10 · fixture 23 · 미연결 0

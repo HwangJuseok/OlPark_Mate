@@ -106,7 +106,7 @@ export const getDataQualityReport = defineTool({
   input: z.object({ lang: LangSchema }),
   async run({ lang }) {
     const [statuses, model] = await Promise.all([datasetStatuses(), loadExitModel()]);
-    const fileQ = await readFile(path.join(process.cwd(), "data/processed/_quality-file.json"), "utf8").then((t) => JSON.parse(t).datasets as Record<string, { rows: number; kept: number; issues: string[] }>).catch(() => ({}) as Record<string, { rows: number; kept: number; issues: string[] }>);
+    const fileQ = await readFile(path.join(/* turbopackIgnore: true */ process.cwd(), "data/processed/_quality-file.json"), "utf8").then((t) => JSON.parse(t).datasets as Record<string, { rows: number; kept: number; issues: string[] }>).catch(() => ({}) as Record<string, { rows: number; kept: number; issues: string[] }>);
     const api = new Map(getStatuses().map((s) => [s.key, s]));
     const today = todayKST();
     const rows = statuses.map((s) => {

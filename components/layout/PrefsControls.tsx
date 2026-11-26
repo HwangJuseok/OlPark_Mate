@@ -32,7 +32,7 @@ export function PrefsControls({ initialLg, initialHc }: { initialLg: boolean; in
         onClick={() => toggle("lg", !lg)}
         aria-pressed={lg}
         title={t("textSize")}
-        className={`h-8 min-w-8 rounded-md px-1.5 text-sm font-bold ${lg ? "bg-orange-500" : "bg-navy-800"}`}
+        className={`h-8 min-w-8 rounded-md px-1.5 text-sm font-bold ${lg ? "bg-orange-600" : "bg-navy-800"}`}
       >
         가<span className="text-xs">+</span>
         <span className="sr-only">{t("textSize")}</span>
@@ -42,7 +42,7 @@ export function PrefsControls({ initialLg, initialHc }: { initialLg: boolean; in
         onClick={() => toggle("hc", !hc)}
         aria-pressed={hc}
         title={t("contrast")}
-        className={`h-8 w-8 rounded-md text-sm ${hc ? "bg-orange-500" : "bg-navy-800"}`}
+        className={`h-8 w-8 rounded-md text-sm ${hc ? "bg-orange-600" : "bg-navy-800"}`}
       >
         <span aria-hidden>◐</span>
         <span className="sr-only">{t("contrast")}</span>

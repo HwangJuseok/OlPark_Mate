@@ -52,7 +52,10 @@ export function ChatClient({ initialQuery }: { initialQuery?: string }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialQuery]);
 
-  useEffect(() => endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" }), [msgs, busy]);
+  // 블록으로 감싼다: 최신 Chromium 의 scrollIntoView 는 Promise 를 반환해 effect cleanup 으로 오인됨
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [msgs, busy]);
 
   const suggestions = t.raw("suggestions") as string[];
 
@@ -120,7 +123,7 @@ export function ChatClient({ initialQuery }: { initialQuery?: string }) {
           maxLength={500}
           className="min-w-0 flex-1 bg-transparent px-2 text-[15px] outline-none"
         />
-        <button type="submit" disabled={busy || !input.trim()} className="grid h-10 w-10 place-items-center rounded-xl bg-orange-500 text-white disabled:opacity-40" aria-label={t("send")}>
+        <button type="submit" disabled={busy || !input.trim()} className="grid h-10 w-10 place-items-center rounded-xl bg-orange-600 text-white disabled:opacity-40" aria-label={t("send")}>
           <Icon name="send" />
         </button>
       </form>

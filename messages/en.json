@@ -127,7 +127,8 @@
     "recent": "Recent & upcoming shows",
     "custom": "Choose manually",
     "total": "About {n} min total",
-    "rec": "Recommended"
+    "rec": "Recommended",
+    "clearAt": "To leave with almost no wait: {n} min after the end"
   },
   "calendar": {
     "title": "Crowd Calendar",

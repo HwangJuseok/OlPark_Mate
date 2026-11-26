@@ -32,11 +32,10 @@ type Envelope<T> = { items: T[]; fetchedAt?: string; note?: string };
 const memo = new Map<string, { at: number; data: Dataset<unknown> }>();
 const statuses = new Map<string, AdapterStatus>();
 
-const ROOT = process.cwd();
 
 async function readJson<T>(rel: string): Promise<Envelope<T> | null> {
   try {
-    const txt = await readFile(path.join(ROOT, rel), "utf8");
+    const txt = await readFile(path.join(/* turbopackIgnore: true */ process.cwd(), rel), "utf8");
     const j = JSON.parse(txt);
     return Array.isArray(j) ? { items: j } : j;
   } catch {

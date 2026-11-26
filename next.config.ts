@@ -15,6 +15,9 @@ const nextConfig: NextConfig = {
     },
   },
   // data/processed, data/fixtures JSON 을 서버리스 함수 번들에 포함
+  outputFileTracingExcludes: {
+    "/**": ["./screenshots/**", "./docs/**", "./data/raw/**", "./scripts/**", "./.github/**"],
+  },
   outputFileTracingIncludes: {
     "/**": ["./data/processed/**/*.json", "./data/fixtures/**/*.json"],
   },

@@ -10,7 +10,7 @@ let cache: ExitModel | null = null;
 export async function loadExitModel(): Promise<ExitModel | null> {
   if (cache) return cache;
   try {
-    cache = JSON.parse(await readFile(path.join(process.cwd(), "data/processed/exit-model.json"), "utf8")) as ExitModel;
+    cache = JSON.parse(await readFile(path.join(/* turbopackIgnore: true */ process.cwd(), "data/processed/exit-model.json"), "utf8")) as ExitModel;
     return cache;
   } catch {
     return null;

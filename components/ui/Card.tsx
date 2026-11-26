@@ -14,7 +14,7 @@ export function Card({
   action?: React.ReactNode;
 }) {
   return (
-    <section className={`card p-4 ${className}`}>
+    <section className={`card min-w-0 p-4 ${className}`}>
       {title && (
         <div className="mb-2 flex items-center justify-between gap-2">
           <h2 className="flex items-center gap-1.5 text-sm font-bold text-navy-800">

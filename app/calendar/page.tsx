@@ -9,7 +9,7 @@ import { monthDays, todayKST, weekday } from "@/lib/time";
 export const dynamic = "force-dynamic";
 
 /** 순차(단일 색상, 밝음→어두움) 5단계 — 네이비 램프. 값은 텍스트 라벨로도 제공 */
-const RAMP = ["#eef3fa", "#c9d8ee", "#8fb0dc", "#4f7fc0", "#1b4278"];
+const RAMP = ["#eef3fa", "#c9d8ee", "#8fb0dc", "#2f5d9e", "#12305a"];
 const step = (s: number) => (s < 30 ? 0 : s < 45 ? 1 : s < 60 ? 2 : s < 75 ? 3 : 4);
 
 const shift = (month: string, n: number) => {
@@ -37,7 +37,7 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
           <h2 className="font-bold">{month}</h2>
           <Link href={`/calendar?month=${shift(month, 1)}`} className="rounded-lg px-3 py-1 text-lg" aria-label="next">›</Link>
         </div>
-        <div className="grid grid-cols-7 gap-[2px] text-center text-[11px]" role="grid">
+        <div className="grid grid-cols-7 gap-[2px] text-center text-[11px]">
           {wd.map((w, i) => (
             <div key={w} className={`muted py-1 ${i === 0 ? "text-bad" : ""}`}>{w}</div>
           ))}
@@ -54,7 +54,7 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
                 style={{ background: RAMP[s], color: s >= 3 ? "#fff" : "#0b1f3a" }}
               >
                 <span className="font-semibold">{Number(c.date.slice(8))}</span>
-                <span className="text-[9px] opacity-80">{c.score}</span>
+                <span className="text-[9px]">{c.score}</span>
                 {c.events.length > 0 && <span className="text-[8px]">●{c.events.length > 1 ? c.events.length : ""}</span>}
               </Link>
             );

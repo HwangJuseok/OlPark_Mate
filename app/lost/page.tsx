@@ -25,7 +25,7 @@ export default async function LostPage({ searchParams }: { searchParams: Promise
           <input id="q" name="q" defaultValue={q} placeholder={t("placeholder")} className="min-w-0 flex-1 rounded-lg border border-[var(--line)] bg-[var(--card)] px-3 py-2" />
           <label htmlFor="from" className="sr-only">{t("from")}</label>
           <input id="from" name="from" type="date" defaultValue={sp.from} className="rounded-lg border border-[var(--line)] bg-[var(--card)] px-2 py-2 text-sm" title={t("from")} />
-          <button className="rounded-lg bg-orange-500 px-4 font-semibold text-white">🔍</button>
+          <button className="rounded-lg bg-orange-600 px-4 font-semibold text-white">🔍</button>
         </form>
         {q && d.keywords.length > 0 && <p className="muted mt-2 text-xs">{t("translated", { q: d.keywords.join(", ") })}</p>}
       </Card>

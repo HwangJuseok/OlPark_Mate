@@ -172,7 +172,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         <Card title={t("quality")} icon="database">
           <p className="mb-2 text-sm">{quality.summary}</p>
           {q.missingExit && <p className="mb-2 text-xs">{t("missingExit", { n: q.missingExit.excludedMissingExit.toLocaleString(), p: q.missingExit.share })}</p>}
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="table">
             <table className="w-full min-w-[560px] text-left text-xs">
               <thead className="muted">
                 <tr>

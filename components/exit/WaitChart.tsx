@@ -47,7 +47,7 @@ export function WaitChart({ minutes, p50, p90, highlight }: { minutes: number[];
       ) : (
         <div className="h-56 w-full" role="img" aria-label={t("chartTitle")}>
           <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={data} margin={{ top: 12, right: 44, bottom: 4, left: -16 }}>
+            <LineChart data={data} margin={{ top: 12, right: 12, bottom: 4, left: -16 }}>
               <CartesianGrid stroke="#e3ebf6" vertical={false} />
               <XAxis dataKey="m" tick={{ fontSize: 11, fill: "#5b6b82" }} tickLine={false} axisLine={{ stroke: "#dde4ee" }} unit="′" />
               <YAxis tick={{ fontSize: 11, fill: "#5b6b82" }} tickLine={false} axisLine={false} allowDecimals={false} />
@@ -57,10 +57,8 @@ export function WaitChart({ minutes, p50, p90, highlight }: { minutes: number[];
                 contentStyle={{ fontSize: 12, borderRadius: 8 }}
               />
               {highlight !== undefined && <ReferenceLine x={highlight} stroke="#5b6b82" strokeDasharray="3 3" />}
-              <Line type="monotone" dataKey="p90" stroke={SERIES.p90} strokeWidth={2} strokeDasharray="5 4" dot={false} activeDot={{ r: 4 }} isAnimationActive={false}
-                label={(p: { index?: number; x?: number | string; y?: number | string }) => (p.index === data.length - 1 ? <text x={Number(p.x) + 4} y={Number(p.y)} fontSize={10} fill="#5b6b82">p90</text> : <g />)} />
-              <Line type="monotone" dataKey="p50" stroke={SERIES.p50} strokeWidth={2} dot={false} activeDot={{ r: 4 }} isAnimationActive={false}
-                label={(p: { index?: number; x?: number | string; y?: number | string }) => (p.index === data.length - 1 ? <text x={Number(p.x) + 4} y={Number(p.y) + 10} fontSize={10} fill="#5b6b82">p50</text> : <g />)} />
+              <Line type="monotone" dataKey="p90" stroke={SERIES.p90} strokeWidth={2} strokeDasharray="5 4" dot={false} activeDot={{ r: 4 }} isAnimationActive={false} />
+              <Line type="monotone" dataKey="p50" stroke={SERIES.p50} strokeWidth={2} dot={false} activeDot={{ r: 4 }} isAnimationActive={false} />
             </LineChart>
           </ResponsiveContainer>
         </div>

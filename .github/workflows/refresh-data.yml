@@ -1,0 +1,44 @@
+name: refresh-data
+# 매월 2일 06:00 KST: data.go.kr 파일데이터 재다운로드 → 가공 → (키 있으면) 입출차 수집·모델 재생성 → 문서 갱신 → 변경 시 커밋
+# 커밋되면 Vercel 이 자동 재배포한다.
+on:
+  schedule:
+    - cron: "0 21 1 * *" # 매월 1일 21:00 UTC = 2일 06:00 KST
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      KCISA_API_KEY: ${{ secrets.KCISA_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Download file datasets (data.go.kr)
+        run: node scripts/fetch-filedata.mjs
+      - name: Normalize
+        run: npx tsx scripts/process-raw.ts
+      - name: Fetch KCISA bulk data (optional)
+        if: env.KCISA_API_KEY != ''
+        run: npx tsx scripts/fetch-kcisa.ts inout linked
+      - name: Build exit model
+        run: npx tsx scripts/build-exit-model.ts
+      - name: Fixtures & docs
+        run: npx tsx scripts/make-fixtures.ts && npx tsx scripts/gen-docs.ts
+      - name: Build check
+        run: npx next build
+      - name: Commit if changed
+        run: |
+          git config user.name "olpark-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data docs DATA_STATUS.md
+          git diff --cached --quiet || git commit -m "chore(data): monthly refresh $(date -u +%Y-%m-%d)"
+          git push

@@ -10,7 +10,7 @@ export async function AppHeader() {
     <header className="sticky top-0 z-30 bg-navy-900 text-white shadow">
       <div className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-4 py-2.5">
         <Link href="/" className="flex items-center gap-2 font-bold tracking-tight">
-          <span aria-hidden className="grid h-8 w-8 place-items-center rounded-full bg-orange-500 text-sm font-black">
+          <span aria-hidden className="grid h-8 w-8 place-items-center rounded-full bg-orange-600 text-sm font-black">
             OP
           </span>
           <span className="leading-tight">

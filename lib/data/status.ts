@@ -15,7 +15,7 @@ export interface DatasetStatus {
 }
 
 const exists = (p: string) =>
-  access(path.join(process.cwd(), p))
+  access(path.join(/* turbopackIgnore: true */ process.cwd(), p))
     .then(() => true)
     .catch(() => false);
 

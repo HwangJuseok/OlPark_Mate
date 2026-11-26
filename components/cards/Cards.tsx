@@ -12,13 +12,13 @@ import type { ParkingData } from "@/lib/tools/parking";
 export const LEVEL_COLOR = { smooth: "bg-ok", busy: "bg-warn", full: "bg-bad" } as const;
 export const CROWD_COLOR = { low: "text-ok", mid: "text-warn", high: "text-bad" } as const;
 
-export function EventList({ data, limit = 4, showRecent = true }: { data: EventsData; limit?: number; showRecent?: boolean }) {
+export function EventList({ data, limit = 4, showRecent = true, hideEmptyNote = false }: { data: EventsData; limit?: number; showRecent?: boolean; hideEmptyNote?: boolean }) {
   const t = useTranslations("home");
   const tc = useTranslations("common");
   const list = data.events.length ? data.events : showRecent ? data.recent : [];
   return (
     <div>
-      {!data.events.length && <p className="muted mb-2 text-sm">{t("noEventsToday")}</p>}
+      {!data.events.length && !hideEmptyNote && <p className="muted mb-2 text-sm">{t("noEventsToday")}</p>}
       {!data.events.length && showRecent && list.length > 0 && <p className="mb-1 text-xs font-semibold text-navy-700">Recent</p>}
       <ul className="space-y-2">
         {list.slice(0, limit).map((e) => (
@@ -86,7 +86,7 @@ export function ParkingView({ data }: { data: ParkingData }) {
   );
 }
 
-const SKY_ICON = { clear: "sun", cloudy: "sun", rain: "rain", snow: "rain" } as const;
+const SKY_ICON = { clear: "sun", cloudy: "cloud", rain: "rain", snow: "rain" } as const;
 
 export function WeatherView({ now, day, hours }: { now?: { temp?: number; sky: WeatherDay["sky"] }; day?: WeatherDay; hours?: WeatherHour[] }) {
   if (!day && !now) return <p className="muted text-sm">—</p>;
@@ -104,7 +104,7 @@ export function WeatherView({ now, day, hours }: { now?: { temp?: number; sky: W
         </div>
       </div>
       {hours && hours.length > 0 && (
-        <div className="mt-2 flex gap-2 overflow-x-auto pb-1 text-center text-[11px]">
+        <div className="mt-2 flex gap-2 overflow-x-auto pb-1 text-center text-[11px]" tabIndex={0} role="region" aria-label="hourly forecast">
           {hours.filter((_, i) => i % 3 === 0).map((h) => (
             <div key={h.time} className="min-w-10">
               <div className="muted">{h.time.slice(11, 13)}h</div>
@@ -126,7 +126,7 @@ export function CrowdGauge({ day }: { day: CrowdDay }) {
         <span className={`text-3xl font-bold ${CROWD_COLOR[day.level]}`}>{day.score}</span>
         <span className={`pb-1 text-sm font-semibold ${CROWD_COLOR[day.level]}`}>{t(`crowdLevel.${day.level}`)}</span>
       </div>
-      <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-navy-100" role="meter" aria-valuenow={day.score} aria-valuemin={0} aria-valuemax={100}>
+      <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-navy-100" role="meter" aria-label={t("crowdLevel." + day.level)} aria-valuenow={day.score} aria-valuemin={0} aria-valuemax={100}>
         <div className="h-full rounded-full bg-gradient-to-r from-ok via-warn to-bad" style={{ width: `${day.score}%` }} />
       </div>
       <p className="muted mt-1 text-[11px]">

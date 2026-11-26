@@ -14,7 +14,7 @@ export function CourseView({ data }: { data: CourseData }) {
       <ol className="relative ml-3 border-l-2 border-orange-100">
         {data.stops.map((s) => (
           <li key={s.order} className="mb-2 ml-3">
-            <span className="absolute -left-[7px] mt-1 h-3 w-3 rounded-full bg-orange-500" aria-hidden />
+            <span className="absolute -left-[7px] mt-1 h-3 w-3 rounded-full bg-orange-600" aria-hidden />
             <p className="text-sm font-semibold">
               {s.name}
               {s.walkToNext > 0 && <span className="muted ml-1 text-xs font-normal">→ 🚶{s.walkToNext}′</span>}

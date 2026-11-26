@@ -51,12 +51,12 @@ export default async function Home() {
           {t("home.briefing")} · {today}
         </p>
         <p className="mt-1 text-[15px] leading-relaxed font-medium">{briefing}</p>
-        <Link href="/chat" className="mt-3 inline-flex items-center gap-1 rounded-full bg-orange-500 px-3 py-1.5 text-sm font-semibold">
+        <Link href="/chat" className="mt-3 inline-flex items-center gap-1 rounded-full bg-orange-600 px-3 py-1.5 text-sm font-semibold">
           <Icon name="chat" className="h-4 w-4" /> {t("home.askAi")}
         </Link>
       </section>
 
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Card title={t("home.todayEvents")} icon="music" className="sm:col-span-2">
           <EventList data={ev.events.length ? ev : { ...ev, events: [], recent: [] }} showRecent={false} />
           {!ev.events.length && up.events.length > 0 && (
@@ -65,7 +65,7 @@ export default async function Home() {
               <EventList data={up} limit={3} />
             </>
           )}
-          {!ev.events.length && !up.events.length && <EventList data={{ ...up, events: [] }} limit={3} />}
+          {!ev.events.length && !up.events.length && <EventList data={{ ...up, events: [] }} limit={3} hideEmptyNote />}
           <SourceBadge sources={todayEv.sources} />
           <FixtureNotice sources={todayEv.sources} />
         </Card>
@@ -75,7 +75,7 @@ export default async function Home() {
           <SourceBadge sources={parking.sources} />
         </Card>
 
-        <div className="space-y-3">
+        <div className="min-w-0 space-y-3">
           <Card title={t("home.weather")} icon="sun">
             <WeatherView now={weather?.data.now} day={wday} hours={weather?.data.hours.filter((h) => h.time.startsWith(today))} />
             {weather && <SourceBadge sources={[weather.source]} />}

@@ -15,7 +15,7 @@ export function LocalView({ data, limit = 12 }: { data: LocalData; limit?: numbe
         </p>
       )}
       {data.tennis && data.tennis.length > 0 && (
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="table">
           <table className="w-full text-center text-xs">
             <thead className="muted">
               <tr>

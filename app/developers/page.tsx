@@ -15,7 +15,7 @@ const MODE_CLS: Record<string, string> = {
 };
 
 function Code({ children }: { children: string }) {
-  return <pre className="mt-1 overflow-x-auto rounded-lg bg-navy-950 p-3 text-[12px] leading-relaxed text-navy-50">{children}</pre>;
+  return <pre tabIndex={0} className="mt-1 overflow-x-auto rounded-lg bg-navy-950 p-3 text-[12px] leading-relaxed text-navy-50">{children}</pre>;
 }
 
 export default async function DevelopersPage() {
@@ -68,7 +68,7 @@ export default async function DevelopersPage() {
 
         <Card title={t("datasets")} icon="database">
           <p className="mb-2 text-sm font-semibold text-orange-600">{t("count", { n: connected })}</p>
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="table">
             <table className="w-full min-w-[520px] text-left text-xs">
               <thead className="muted">
                 <tr>

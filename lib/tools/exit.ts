@@ -45,6 +45,8 @@ export interface ExitPrediction {
   at: { minute: number; p50: number; p90: number };
   later: { minute: number; p50: number; p90: number };
   best: { minute: number; p50: number };
+  /** 대기 3분 이하로 나갈 수 있는 가장 이른 시점 */
+  clearAt: number | null;
   basis: "real" | "synthetic";
   capacityPerMin: number;
 }
@@ -99,6 +101,7 @@ export async function predictExit(args: { venue?: string; event_date?: string; m
     at: at(m0),
     later: at(m0 + 25),
     best: { minute: best.minute, p50: best.p50 },
+    clearAt: minutes.find((m, i) => m >= 10 && c.wait.p50[i] <= 3) ?? null,
     basis: model.basis,
     capacityPerMin: model.capacityPerMin,
   };
