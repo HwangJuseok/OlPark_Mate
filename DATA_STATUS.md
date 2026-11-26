@@ -1,6 +1,6 @@
 # DATA_STATUS — 활용 데이터 현황
 
-> 자동 생성: `npx tsx scripts/gen-docs.ts` (생성 시각 2026-11-26T22:38:03.219Z)
+> 자동 생성: `npx tsx scripts/gen-docs.ts` (생성 시각 2026-11-26T22:42:01.020Z)
 > 런타임 실제 상태(키 입력 여부·API 응답)는 앱의 **/developers** 와 **/admin → 데이터 품질 리포트**에서 실시간으로 확인할 수 있습니다.
 
 **한국체육산업개발 데이터 34종 연결** — live 1 · file 10 · fixture 23 · 미연결 0
@@ -49,8 +49,8 @@
 | B | `monthlyMembers` | 스포츠센터 월회원 이용현황 | link | **fixture** | KCISA_API_KEY 입력 시 live | [상세](docs/datasets/monthlyMembers.md) |
 | X | `kmaForecast` | 기상청 단기예보(동네예보) | api | **—** | KMA_KEY 또는 DATA_GO_KR_KEY 입력 시 live | [상세](docs/datasets/kmaForecast.md) |
 | X | `openMeteo` | Open-Meteo 예보(기상청 키 미설정 시 폴백) | api | **live** |  | [상세](docs/datasets/openMeteo.md) |
-| X | `seoulCity` | 서울시 실시간 도시데이터 | api | **—** | SEOUL_OPEN_API_KEY 입력 시 live | [상세](docs/datasets/seoulCity.md) |
-| X | `seoulSubway` | 서울 지하철 실시간 도착정보 | api | **—** | SEOUL_OPEN_API_KEY 입력 시 live | [상세](docs/datasets/seoulSubway.md) |
+| X | `seoulCity` | 서울시 실시간 도시데이터(올림픽공원 POI127) | api | **—** | SEOUL_OPEN_API_KEY 입력 시 live | [상세](docs/datasets/seoulCity.md) |
+| X | `seoulSubway` | 서울 지하철 실시간 도착정보 | api | **—** | SEOUL_SUBWAY_API_KEY 또는 SEOUL_OPEN_API_KEY 입력 시 live | [상세](docs/datasets/seoulSubway.md) |
 
 ## 키 승인 후 할 일
 1. `.env.local`(또는 Vercel 환경변수)에 `KCISA_API_KEY` 입력 → fixture 19종이 자동으로 live 전환

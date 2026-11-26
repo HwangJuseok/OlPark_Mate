@@ -68,6 +68,9 @@ export const getCrowdCalendar = defineTool({
   async run({ month, lang }) {
     const m = month ?? todayKST().slice(0, 7);
     const { days, sources } = await crowdForDates(monthDays(m));
+    const { loadCityCrowd } = await import("@/lib/data/seoul");
+    const city = m === todayKST().slice(0, 7) ? await loadCityCrowd() : null;
+    if (city) sources.push(city.source);
     const top = [...days].sort((a, b) => b.score - a.score).slice(0, 3);
     const summary = L(lang, {
       ko: `${m} 붐빔 예상 상위: ${top.map((d) => `${d.date}(${d.score})`).join(", ")}`,
@@ -75,6 +78,7 @@ export const getCrowdCalendar = defineTool({
       ja: `${m} 混雑予想上位: ${top.map((d) => `${d.date}(${d.score})`).join("、")}`,
       zh: `${m} 预计最拥挤: ${top.map((d) => `${d.date}(${d.score})`).join("，")}`,
     });
-    return { data: { month: m, days, weights: W }, sources, summary, card: "crowd" };
+    const live = city ? L(lang, { ko: ` 지금 올림픽공원 인구 혼잡: ${city.data.level}(${city.data.min.toLocaleString()}~${city.data.max.toLocaleString()}명, 서울시 실시간 도시데이터).`, en: ` Live crowd now: ${city.data.level} (${city.data.min}–${city.data.max} people, Seoul city data).`, ja: ` 現在の混雑: ${city.data.level}(ソウル市リアルタイム都市データ)。`, zh: ` 当前人流: ${city.data.level}(首尔市实时城市数据)。` }) : "";
+    return { data: { month: m, days, weights: W, live: city?.data ?? null }, sources, summary: summary + live, card: "crowd" };
   },
 });

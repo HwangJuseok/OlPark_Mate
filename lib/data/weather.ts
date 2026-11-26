@@ -74,6 +74,7 @@ export function registerKma(p: WeatherProvider) {
 
 export async function loadWeather(): Promise<{ data: WeatherData; source: SourceMeta } | null> {
   if (memo && Date.now() - memo.at < 30 * 60 * 1000) return memo;
+  await import("./kma"); // 기상청 공급자 등록 (키 있을 때만 사용)
   const now = new Date().toISOString();
   try {
     const k = kmaProvider ? await kmaProvider() : null;

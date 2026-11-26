@@ -159,6 +159,7 @@ export const planTripHome = defineTool({
   async run({ venue, mode, event_date, lang }) {
     const { pred, sources } = await predictExit({ venue, event_date, minutes_after_end: 10 });
     const st = STATION_WALK[pred.venue] ?? STATION_WALK.kspodome;
+    await import("@/lib/data/seoul"); // 지하철 실시간 공급자 등록
     const realtime = subwayProvider ? ((await subwayProvider(st.station).catch(() => null)) ?? undefined) : undefined;
     const subwayTotal = st.walkMin + STATION_DELAY[pred.scale] + HEADWAY_WAIT;
     const carTotal = 10 + pred.at.p50; // 차량까지 이동 10분(가정) + 출차 대기
