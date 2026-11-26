@@ -61,7 +61,8 @@
       "high": "混雑"
     },
     "quick": "ショートカット",
-    "askAi": "AIに聞く"
+    "askAi": "AIに聞く",
+    "notices": "お知らせ"
   },
   "chat": {
     "title": "AIコンシェルジュ",

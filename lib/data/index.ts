@@ -1,4 +1,19 @@
 import "server-only";
+import { notices } from "./adapters/notices";
+import { news } from "./adapters/news";
+import { photoGallery } from "./adapters/photoGallery";
+import { skating } from "./adapters/skating";
+import { pool } from "./adapters/pool";
+import { sportsCenter } from "./adapters/sportsCenter";
+import { bundang } from "./adapters/bundang";
+import { ilsan } from "./adapters/ilsan";
+import { soccer } from "./adapters/soccer";
+import { trees } from "./adapters/trees";
+import { roseSquare } from "./adapters/roseSquare";
+import { ecoGallery } from "./adapters/ecoGallery";
+import { library } from "./adapters/library";
+import { courses } from "./adapters/courses";
+import { monthlyMembers } from "./adapters/monthlyMembers";
 import { bundangCourses } from "./adapters/bundangCourses";
 import { events } from "./adapters/events";
 import { eventsEn } from "./adapters/eventsEn";
@@ -35,6 +50,21 @@ export const adapters = {
   sportsCourses,
   bundangCourses,
   ilsanCourses,
+  notices,
+  news,
+  photoGallery,
+  skating,
+  pool,
+  sportsCenter,
+  bundang,
+  ilsan,
+  soccer,
+  trees,
+  roseSquare,
+  ecoGallery,
+  library,
+  courses,
+  monthlyMembers,
 };
 
 export type AdapterKey = keyof typeof adapters;

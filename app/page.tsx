@@ -7,6 +7,8 @@ import { FixtureNotice, SourceBadge } from "@/components/ui/SourceBadge";
 import { composeBriefing } from "@/lib/briefing";
 import { loadWeather } from "@/lib/data/weather";
 import { crowdForDates } from "@/lib/tools/crowd";
+import { adapters } from "@/lib/data";
+import { PostList } from "@/components/cards/MoreViews";
 import { getEvents, type EventsData } from "@/lib/tools/events";
 import { getParkingStatus, type ParkingData } from "@/lib/tools/parking";
 import type { Lang } from "@/lib/tools/types";
@@ -18,12 +20,13 @@ export default async function Home() {
   const lang = (await getLocale()) as Lang;
   const t = await getTranslations();
   const today = todayKST();
-  const [todayEv, upcoming, parking, weather, crowd] = await Promise.all([
+  const [todayEv, upcoming, parking, weather, crowd, notices] = await Promise.all([
     getEvents.run({ date_from: today, date_to: today, lang }),
     getEvents.run({ date_from: addDays(today, 1), date_to: addDays(today, 45), lang }),
     getParkingStatus.run({ lang }),
     loadWeather(),
     crowdForDates([today]),
+    adapters.notices.load(),
   ]);
   const ev = todayEv.data as EventsData;
   const up = upcoming.data as EventsData;
@@ -81,6 +84,11 @@ export default async function Home() {
           </Card>
         </div>
       </div>
+
+      <Card title={t("home.notices")} icon="info">
+        <PostList items={notices.items} limit={4} />
+        <SourceBadge sources={[notices.source]} />
+      </Card>
 
       <Card title={t("home.quick")}>
         <div className="grid grid-cols-4 gap-2">

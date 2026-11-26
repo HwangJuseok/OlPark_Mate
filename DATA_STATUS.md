@@ -1,9 +1,9 @@
 # DATA_STATUS — 활용 데이터 현황
 
-> 자동 생성: `npx tsx scripts/gen-docs.ts` (생성 시각 2026-11-26T22:28:16.562Z)
+> 자동 생성: `npx tsx scripts/gen-docs.ts` (생성 시각 2026-11-26T22:35:36.308Z)
 > 런타임 실제 상태(키 입력 여부·API 응답)는 앱의 **/developers** 와 **/admin → 데이터 품질 리포트**에서 실시간으로 확인할 수 있습니다.
 
-**한국체육산업개발 데이터 34종 연결** — live 1 · file 10 · fixture 22 · 미연결 1
+**한국체육산업개발 데이터 34종 연결** — live 1 · file 10 · fixture 23 · 미연결 0
 (타 기관 보조 데이터 4종 별도)
 
 상태 정의
@@ -13,7 +13,7 @@
 
 | 등급 | key | 데이터 | 유형 | 상태 | 비고 | 스펙 |
 |---|---|---|---|---|---|---|
-| S | `linked` | 올림픽공원 차량입출차·공연·날씨 연계 데이터 | link | **—** | KCISA_API_KEY 입력 시 live | [상세](docs/datasets/linked.md) |
+| S | `linked` | 올림픽공원 차량입출차·공연·날씨 연계 데이터 | link | **fixture** | KCISA_API_KEY 입력 시 live | [상세](docs/datasets/linked.md) |
 | S | `inout` | 올림픽공원 입출차정보(전체구역, 2025) | link | **fixture** | KCISA_API_KEY 입력 시 live | [상세](docs/datasets/inout.md) |
 | S | `parkingLive` | 실시간 주차현황 | api | **live** | 공개 키로 실시간 호출 | [상세](docs/datasets/parkingLive.md) |
 | S | `parkingCongestion` | 주차장 혼잡도 정보 | file | **file** | data.go.kr 파일데이터 원본 가공 | [상세](docs/datasets/parkingCongestion.md) |

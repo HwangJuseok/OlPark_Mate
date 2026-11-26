@@ -4,7 +4,7 @@
 - 엔드포인트: `https://api.kcisa.kr/openapi/API_CPM_009/request`
 - 스펙 확인 페이지: https://www.culture.go.kr/data/openapi/openapiView.do?id=675
 - 요청 인자: serviceKey(필수), numOfRows, pageNo
-- 현재 상태: **—** (KCISA_API_KEY 입력 시 live)
+- 현재 상태: **fixture** (KCISA_API_KEY 입력 시 live)
 - 활용: 출차·수요 예측 모델 학습
 ## 확인한 필드
 확인 근거: 문화데이터광장 상세

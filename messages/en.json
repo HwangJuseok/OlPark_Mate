@@ -61,7 +61,8 @@
       "high": "Busy"
     },
     "quick": "Shortcuts",
-    "askAi": "Ask the AI"
+    "askAi": "Ask the AI",
+    "notices": "Notices"
   },
   "chat": {
     "title": "AI Concierge",

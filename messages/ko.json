@@ -61,7 +61,8 @@
       "high": "혼잡"
     },
     "quick": "바로가기",
-    "askAi": "AI에게 물어보기"
+    "askAi": "AI에게 물어보기",
+    "notices": "공지사항"
   },
   "chat": {
     "title": "AI 컨시어지",

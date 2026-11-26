@@ -8,6 +8,7 @@ import { FixtureNotice, SourceBadge } from "@/components/ui/SourceBadge";
 import type { SourceMeta } from "@/lib/data/types";
 import { VENUES } from "@/lib/data/venues";
 import type { ExitPrediction, TripPlan } from "@/lib/tools/exit";
+import { CourseView, type CourseData } from "@/components/cards/MoreViews";
 import { CompareView, TripView } from "./ExitViews";
 import { WaitChart } from "./WaitChart";
 
@@ -29,6 +30,16 @@ export function ExitClient({ events, today }: { events: EventOption[]; today: st
   const [minute, setMinute] = useState(10);
   const [res, setRes] = useState<{ pred: ExitPrediction; plan: TripPlan; sources: SourceMeta[] } | null>(null);
   const [err, setErr] = useState(false);
+  const [course, setCourse] = useState<{ data: CourseData; sources: SourceMeta[] } | null>(null);
+  const bestMin = res?.pred.best.minute;
+  useEffect(() => {
+    if (!bestMin) return;
+    // 기다리는 동안(추천 출발까지) 걸을 코스: 최소 30분
+    fetch(`/api/tools/suggest_park_course?minutes=${Math.max(30, bestMin + 20)}&lang=${lang}`)
+      .then((r) => r.json())
+      .then((j) => j.data && setCourse({ data: j.data, sources: j.sources }))
+      .catch(() => {});
+  }, [bestMin, lang]);
 
   useEffect(() => {
     const qs = new URLSearchParams({ venue, event_date: date, minutes_after_end: String(minute), lang });
@@ -133,9 +144,15 @@ export function ExitClient({ events, today }: { events: EventOption[]; today: st
             <TripView plan={res.plan} />
           </Card>
           <Card title={t("suggestCourse")} icon="tree">
-            <Link className="text-sm text-orange-600 underline" href={`/chat?q=${encodeURIComponent(lang === "ko" ? `${res.pred.best.minute}분 산책 코스 추천해줘` : `Suggest a ${res.pred.best.minute}-minute walk`)}`}>
-              → {t("suggestCourse")} ({res.pred.best.minute}′)
-            </Link>
+            {course ? (
+              <>
+                <CourseView data={course.data} />
+                <SourceBadge sources={course.sources} />
+                <FixtureNotice sources={course.sources} />
+              </>
+            ) : (
+              <Link className="text-sm text-orange-600 underline" href="/chat">→ {t("suggestCourse")}</Link>
+            )}
           </Card>
         </>
       )}
