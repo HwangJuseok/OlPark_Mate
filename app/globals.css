@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+/* OlPark 디자인 시스템 — 올림픽공원 톤: 네이비 + 오렌지 */
+@theme {
+  --color-navy-950: #061428;
+  --color-navy-900: #0b1f3a;
+  --color-navy-800: #12305a;
+  --color-navy-700: #1b4278;
+  --color-navy-600: #255596;
+  --color-navy-100: #e3ebf6;
+  --color-navy-50: #f2f6fb;
+  --color-orange-600: #d9530f;
+  --color-orange-500: #f26b1d;
+  --color-orange-400: #f7894a;
+  --color-orange-100: #fde6d6;
+  --color-orange-50: #fff4ec;
+  --color-ok: #1f8a4c;
+  --color-warn: #c77700;
+  --color-bad: #c62828;
+  --font-sans: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  --radius-card: 1rem;
+}
+
+:root {
+  --bg: #f4f6fa;
+  --fg: #0b1f3a;
+  --card: #ffffff;
+  --muted: #5b6b82;
+  --line: #dde4ee;
+  color-scheme: light;
+}
+
+html.hc {
+  --bg: #000000;
+  --fg: #ffffff;
+  --card: #000000;
+  --muted: #f0f0f0;
+  --line: #ffffff;
+  color-scheme: dark;
+}
+html.hc .card,
+html.hc .chip { border: 2px solid #fff !important; background: #000 !important; color: #fff !important; }
+html.hc a { text-decoration: underline; }
+html.hc .text-navy-900, html.hc .text-navy-800, html.hc .text-navy-700 { color: #fff !important; }
+html.hc .bg-navy-50, html.hc .bg-navy-100, html.hc .bg-orange-50, html.hc .bg-orange-100 { background: #000 !important; }
+html.hc .bg-orange-500 { background: #ffd400 !important; color: #000 !important; }
+
+html.lg { font-size: 118.75%; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: 0 1px 2px rgb(11 31 58 / 0.04);
+}
+.muted { color: var(--muted); }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 999px;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-orange-500);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  background: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+}
+
+.pb-safe { padding-bottom: calc(env(safe-area-inset-bottom) + 4.5rem); }
