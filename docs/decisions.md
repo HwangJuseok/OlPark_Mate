@@ -46,3 +46,7 @@ SPEC 작업 중 사용자에게 묻지 않고 내린 판단을 기록한다. 형
 - 배경: 입출차 240만 건은 KCISA 키가 있어야 받을 수 있음. SPEC은 "어느 단계에서 멈춰도 배포 가능"과 "수치·그래프로 보여줌"을 동시에 요구.
 - 결정: `build-exit-model.ts`가 실데이터(`data/raw/inout.csv|jsonl`)를 우선 사용하고, 없으면 **합성 데이터**(연 약 240만 건 규모, 공연 일정은 실데이터인 영문 공연정보 2025년분)로 같은 모델을 만든다. 모델 JSON에 `basis:"synthetic"`을 기록하고, 화면·챗봇·MCP 응답 모두 "시연용 합성 데이터"임을 표시한다(출처 배지 '샘플').
 - 영문 공연정보 `공연일자`가 게시일로 의심되어(하루 최대 15건) 날짜별 행사일 1개로 합쳤다.
+
+## D-011 MCP 서버: stateless Streamable HTTP + JSON 응답
+- Vercel 서버리스에서는 인스턴스 간 세션 공유가 불가 → `WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true })`로 요청마다 서버 생성. 도구는 모두 읽기 전용(readOnlyHint), 인증 없음, CORS 허용.
+- Claude Desktop 은 `mcp-remote` 브리지, Claude Code 는 `--transport http` 로 바로 연결. 공식 SDK Client 로 listTools/callTool/listResources 동작 확인.
