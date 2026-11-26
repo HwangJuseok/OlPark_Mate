@@ -1,0 +1,80 @@
+import { z } from "zod";
+import { adapters } from "@/lib/data";
+import type { EventItem, OperationsMonth, RentalItem, SourceMeta } from "@/lib/data/types";
+import { VENUE_MAP } from "@/lib/data/venues";
+import { dayType, monthDays, todayKST } from "@/lib/time";
+import { LangSchema } from "./events";
+import { defineTool, L } from "./types";
+
+/**
+ * 붐빔 지수 (0~100) — 설명 가능한 가산 점수 (docs/model.md '붐빔 지수' 절, 가중치는 가정값)
+ *   행사 점수: 대규모 35 / 중규모 20 / 소규모 10 / 장소 미상 15 (하루 합산, 최대 60)
+ *   요일 점수: 주말·공휴일 +15
+ *   계절 점수: 운영현황 월별 입장객 / 연평균 → (비율-1)×30 (±15 범위)
+ */
+export interface CrowdDay {
+  date: string;
+  score: number;
+  level: "low" | "mid" | "high";
+  events: { title: string; venue?: string }[];
+  parts: { events: number; weekend: number; season: number };
+}
+
+const W = { large: 35, medium: 20, small: 10, unknown: 15, weekend: 15, seasonK: 30 };
+
+function seasonFactors(ops: OperationsMonth[]): Record<number, number> {
+  const park = ops.filter((o) => o.site === "올림픽공원" && o.visitors);
+  const byMonth: Record<number, number[]> = {};
+  park.forEach((o) => (byMonth[o.month] ??= []).push(o.visitors!));
+  const avg = Object.fromEntries(Object.entries(byMonth).map(([m, v]) => [m, v.reduce((a, b) => a + b, 0) / v.length]));
+  const mean = Object.values(avg).reduce((a, b) => a + b, 0) / (Object.values(avg).length || 1);
+  return Object.fromEntries(Object.entries(avg).map(([m, v]) => [Number(m), mean ? v / mean : 1]));
+}
+
+export async function crowdForDates(dates: string[]): Promise<{ days: CrowdDay[]; sources: SourceMeta[] }> {
+  const [ev, en, rt, ops] = await Promise.all([adapters.events.load(), adapters.eventsEn.load(), adapters.rentals.load(), adapters.operations.load()]);
+  const sf = seasonFactors(ops.items);
+  const all: (EventItem | RentalItem)[] = [...ev.items, ...en.items, ...rt.items];
+  const days = dates.map((date) => {
+    const todays = all.filter((e) => e.startDate <= date && (e.endDate ?? e.startDate) >= date);
+    const uniq = new Map<string, EventItem | RentalItem>();
+    todays.forEach((e) => uniq.set(e.title.toLowerCase().replace(/\W/g, "").slice(0, 20), e));
+    let evScore = 0;
+    for (const e of uniq.values()) {
+      const v = e.venue ? VENUE_MAP[e.venue] : undefined;
+      evScore += v ? W[v.scale] : W.unknown;
+    }
+    evScore = Math.min(60, evScore);
+    const weekend = dayType(date) === "weekend" ? W.weekend : 0;
+    const season = Math.max(-15, Math.min(15, Math.round(((sf[Number(date.slice(5, 7))] ?? 1) - 1) * W.seasonK)));
+    const score = Math.max(0, Math.min(100, 20 + evScore + weekend + season));
+    return {
+      date,
+      score,
+      level: (score < 40 ? "low" : score < 65 ? "mid" : "high") as CrowdDay["level"],
+      events: [...uniq.values()].map((e) => ({ title: e.title, venue: e.venue })),
+      parts: { events: evScore, weekend, season },
+    };
+  });
+  return { days, sources: [ev.source, en.source, rt.source, ops.source] };
+}
+
+export const getCrowdCalendar = defineTool({
+  name: "get_crowd_calendar",
+  title: "붐빔 캘린더",
+  description:
+    "대관·공연·운영현황 데이터를 합쳐 월간 날짜별 붐빔 지수(0~100)와 근거를 반환합니다. Monthly crowd index per day from rentals, events and operations data.",
+  input: z.object({ month: z.string().optional().describe("YYYY-MM, 기본값 이번 달"), lang: LangSchema }),
+  async run({ month, lang }) {
+    const m = month ?? todayKST().slice(0, 7);
+    const { days, sources } = await crowdForDates(monthDays(m));
+    const top = [...days].sort((a, b) => b.score - a.score).slice(0, 3);
+    const summary = L(lang, {
+      ko: `${m} 붐빔 예상 상위: ${top.map((d) => `${d.date}(${d.score})`).join(", ")}`,
+      en: `${m} busiest days: ${top.map((d) => `${d.date} (${d.score})`).join(", ")}`,
+      ja: `${m} 混雑予想上位: ${top.map((d) => `${d.date}(${d.score})`).join("、")}`,
+      zh: `${m} 预计最拥挤: ${top.map((d) => `${d.date}(${d.score})`).join("，")}`,
+    });
+    return { data: { month: m, days, weights: W }, sources, summary, card: "crowd" };
+  },
+});

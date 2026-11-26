@@ -1,0 +1,22 @@
+import type { SourceMeta } from "@/lib/data/types";
+import type { Lang, ToolResult } from "@/lib/tools/types";
+
+export interface ChatTurn {
+  role: "user" | "assistant";
+  content: string;
+}
+
+export interface ChatCard {
+  tool: string;
+  card: ToolResult["card"];
+  data: unknown;
+}
+
+export interface ChatReply {
+  text: string;
+  cards: ChatCard[];
+  sources: SourceMeta[];
+  mode: "ai" | "rules";
+  tools: string[];
+  lang: Lang;
+}

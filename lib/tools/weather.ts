@@ -1,0 +1,46 @@
+import { z } from "zod";
+import { loadWeather, type WeatherDay } from "@/lib/data/weather";
+import { listEvents } from "./events";
+import { LangSchema } from "./events";
+import { todayKST } from "@/lib/time";
+import { defineTool, L } from "./types";
+
+export const getWeather = defineTool({
+  name: "get_weather",
+  title: "날씨·야외공연 우천 경고",
+  description:
+    "올림픽공원 날씨 예보와, 해당 날짜 야외 공연장(88잔디마당·수변무대) 공연이 있으면 우천 경고를 반환합니다. Weather forecast for Olympic Park plus rain warnings for outdoor-venue events.",
+  input: z.object({ date: z.string().optional().describe("YYYY-MM-DD, 기본값 오늘"), lang: LangSchema }),
+  async run({ date, lang }) {
+    const d = date ?? todayKST();
+    const w = await loadWeather();
+    const day: WeatherDay | undefined = w?.data.days.find((x) => x.date === d);
+    const { data: ev, sources: evSrc } = await listEvents(d, d, lang);
+    const outdoor = ev.events.filter((e) => e.outdoor);
+    const rainy = !!day && (day.sky === "rain" || (day.rainProb ?? 0) >= 60);
+    const warnings = rainy ? outdoor.map((e) => e.title) : [];
+    const skyTxt = (s?: WeatherDay["sky"]) =>
+      L(lang, {
+        ko: { clear: "맑음", cloudy: "흐림", rain: "비", snow: "눈" }[s ?? "cloudy"],
+        en: s ?? "cloudy",
+        ja: { clear: "晴れ", cloudy: "曇り", rain: "雨", snow: "雪" }[s ?? "cloudy"],
+        zh: { clear: "晴", cloudy: "多云", rain: "雨", snow: "雪" }[s ?? "cloudy"],
+      });
+    const summary = !w
+      ? L(lang, { ko: "날씨 정보를 가져오지 못했습니다.", en: "Weather unavailable.", ja: "天気情報を取得できませんでした。", zh: "无法获取天气信息。" })
+      : !day
+        ? L(lang, { ko: `${d} 예보는 아직 제공되지 않습니다(최대 7일).`, en: `No forecast yet for ${d} (7-day max).`, ja: `${d} の予報はまだありません(最大7日)。`, zh: `${d} 暂无预报(最多7天)。` })
+        : L(lang, {
+            ko: `${d} ${skyTxt(day.sky)}, ${day.tMin}~${day.tMax}°C, 강수확률 ${day.rainProb ?? "-"}%.${warnings.length ? ` 야외공연 우천 주의: ${warnings.join(", ")}` : ""}`,
+            en: `${d}: ${skyTxt(day.sky)}, ${day.tMin}–${day.tMax}°C, rain ${day.rainProb ?? "-"}%.${warnings.length ? ` Rain warning for outdoor shows: ${warnings.join(", ")}` : ""}`,
+            ja: `${d} ${skyTxt(day.sky)}、${day.tMin}〜${day.tMax}°C、降水確率 ${day.rainProb ?? "-"}%。${warnings.length ? ` 野外公演は雨に注意: ${warnings.join(", ")}` : ""}`,
+            zh: `${d} ${skyTxt(day.sky)}，${day.tMin}~${day.tMax}°C，降水概率 ${day.rainProb ?? "-"}%。${warnings.length ? ` 户外演出注意降雨: ${warnings.join(", ")}` : ""}`,
+          });
+    return {
+      data: { date: d, now: d === todayKST() ? w?.data.now : undefined, day, hours: w?.data.hours.filter((h) => h.time.startsWith(d)) ?? [], outdoorEvents: outdoor, warnings },
+      sources: [...(w ? [w.source] : []), ...evSrc],
+      summary,
+      card: "weather",
+    };
+  },
+});
