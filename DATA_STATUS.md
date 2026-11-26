@@ -1,10 +1,10 @@
 # DATA_STATUS — 활용 데이터 현황
 
-> 자동 생성: `npx tsx scripts/gen-docs.ts` (생성 시각 2026-11-26T22:09:12.930Z)
+> 자동 생성: `npx tsx scripts/gen-docs.ts` (생성 시각 2026-11-26T22:28:16.562Z)
 > 런타임 실제 상태(키 입력 여부·API 응답)는 앱의 **/developers** 와 **/admin → 데이터 품질 리포트**에서 실시간으로 확인할 수 있습니다.
 
-**한국체육산업개발 데이터 34종 연결** — live 1 · file 10 · fixture 21 · 미연결 2
-(타 기관 보조 데이터 3종 별도)
+**한국체육산업개발 데이터 34종 연결** — live 1 · file 10 · fixture 22 · 미연결 1
+(타 기관 보조 데이터 4종 별도)
 
 상태 정의
 - **live**: 실시간 API 호출 (실패 시 자동으로 file → fixture 폴백)
@@ -14,7 +14,7 @@
 | 등급 | key | 데이터 | 유형 | 상태 | 비고 | 스펙 |
 |---|---|---|---|---|---|---|
 | S | `linked` | 올림픽공원 차량입출차·공연·날씨 연계 데이터 | link | **—** | KCISA_API_KEY 입력 시 live | [상세](docs/datasets/linked.md) |
-| S | `inout` | 올림픽공원 입출차정보(전체구역, 2025) | link | **—** | KCISA_API_KEY 입력 시 live | [상세](docs/datasets/inout.md) |
+| S | `inout` | 올림픽공원 입출차정보(전체구역, 2025) | link | **fixture** | KCISA_API_KEY 입력 시 live | [상세](docs/datasets/inout.md) |
 | S | `parkingLive` | 실시간 주차현황 | api | **live** | 공개 키로 실시간 호출 | [상세](docs/datasets/parkingLive.md) |
 | S | `parkingCongestion` | 주차장 혼잡도 정보 | file | **file** | data.go.kr 파일데이터 원본 가공 | [상세](docs/datasets/parkingCongestion.md) |
 | S | `eventsEn` | 영문 공연정보 | file | **file** | data.go.kr 파일데이터 원본 가공 | [상세](docs/datasets/eventsEn.md) |
@@ -48,6 +48,7 @@
 | B | `library` | 올림픽공원(지샘터) 도서정보 | link | **fixture** | KCISA_API_KEY 입력 시 live | [상세](docs/datasets/library.md) |
 | B | `monthlyMembers` | 스포츠센터 월회원 이용현황 | link | **fixture** | KCISA_API_KEY 입력 시 live | [상세](docs/datasets/monthlyMembers.md) |
 | X | `kmaForecast` | 기상청 단기예보(동네예보) | api | **—** | KMA_KEY 또는 DATA_GO_KR_KEY 입력 시 live | [상세](docs/datasets/kmaForecast.md) |
+| X | `openMeteo` | Open-Meteo 예보(기상청 키 미설정 시 폴백) | api | **live** |  | [상세](docs/datasets/openMeteo.md) |
 | X | `seoulCity` | 서울시 실시간 도시데이터 | api | **—** | SEOUL_OPEN_API_KEY 입력 시 live | [상세](docs/datasets/seoulCity.md) |
 | X | `seoulSubway` | 서울 지하철 실시간 도착정보 | api | **—** | SEOUL_OPEN_API_KEY 입력 시 live | [상세](docs/datasets/seoulSubway.md) |
 

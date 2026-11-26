@@ -1,7 +1,51 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { ExitClient, type EventOption } from "@/components/exit/ExitClient";
+import { Card } from "@/components/ui/Card";
 import { PageTitle } from "@/components/ui/PageTitle";
+import { loadExitModel } from "@/lib/model/load";
+import { listEvents } from "@/lib/tools/events";
+import type { Lang } from "@/lib/tools/types";
+import { addDays, todayKST } from "@/lib/time";
 
-export default async function Page() {
+export const dynamic = "force-dynamic";
+
+export default async function ExitPage() {
   const t = await getTranslations("exit");
-  return <PageTitle title={t("title")} />;
+  const lang = (await getLocale()) as Lang;
+  const today = todayKST();
+  const [{ data }, model] = await Promise.all([listEvents("2025-01-01", addDays(today, 60), lang), loadExitModel()]);
+  const options: EventOption[] = [...data.events]
+    .reverse()
+    .slice(0, 80)
+    .map((e) => ({ id: e.id, title: e.title, date: e.startDate, venue: e.venue }));
+
+  return (
+    <>
+      <PageTitle title={t("title")} intro={t("intro")} />
+      <ExitClient events={options} today={today} />
+      {model && (
+        <Card title={t("method")} className="mt-3">
+          <details>
+            <summary className="cursor-pointer text-sm font-semibold">{model.basis === "real" ? t("basisReal") : t("basisSynthetic")}</summary>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-xs leading-relaxed">
+              <li>
+                {model.inputs.source} — {model.inputs.records.toLocaleString()} records, −{model.inputs.excludedMissingExit.toLocaleString()} (missing exit time)
+              </li>
+              <li>{t("capacity", { n: model.capacityPerMin })}</li>
+              <li>{t("validation", { mae: model.validation.maeExitsPer10min, base: model.validation.baselineMae })} · {model.validation.holdout}</li>
+              <li>
+                {t("assumptions")}:{" "}
+                {Object.entries(model.assumptions)
+                  .map(([k, v]) => `${k} ${v}`)
+                  .join(" · ")}
+              </li>
+              <li>
+                wait(t) = (N·(1−e<sup>−t/τ</sup>) − S(t)) / capacity — N: 종료 후 120분 초과출차, S(t): 누적 실제 출차
+              </li>
+            </ul>
+          </details>
+        </Card>
+      )}
+    </>
+  );
 }

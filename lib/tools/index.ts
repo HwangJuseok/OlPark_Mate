@@ -2,6 +2,7 @@ import "server-only";
 import { z } from "zod";
 import { getCrowdCalendar } from "./crowd";
 import { getEvents } from "./events";
+import { planTripHome, predictExitWait } from "./exit";
 import { searchFaq } from "./faq";
 import { searchLostItems } from "./lost";
 import { getParkingStatus } from "./parking";
@@ -12,7 +13,7 @@ import { getWeather } from "./weather";
  * 도구 레이어 = MCP 도구 = 챗봇 도구 (단일 구현, SPEC 5장)
  * 새 도구는 이 배열에 추가하면 /api/mcp, /api/chat, /api/tools/<name> 에 동시에 노출된다.
  */
-export const TOOLS: ToolDef[] = [getEvents, getParkingStatus, getWeather, getCrowdCalendar, searchLostItems, searchFaq] as unknown as ToolDef[];
+export const TOOLS: ToolDef[] = [getEvents, getParkingStatus, predictExitWait, planTripHome, getWeather, getCrowdCalendar, searchLostItems, searchFaq] as unknown as ToolDef[];
 
 export const TOOL_MAP: Record<string, ToolDef> = Object.fromEntries(TOOLS.map((t) => [t.name, t]));
 

@@ -4,7 +4,11 @@
     "tagline": "奥林匹克公园 公共数据 AI 礼宾服务",
     "source": "来源",
     "sourcePrefix": "来源: 韩国体育产业开发",
-    "status": { "live": "实时", "file": "文件", "fixture": "样例" },
+    "status": {
+      "live": "实时",
+      "file": "文件",
+      "fixture": "样例"
+    },
     "loading": "加载中…",
     "error": "无法加载数据",
     "retry": "重试",
@@ -51,7 +55,11 @@
     "congestion": "停车场拥挤度(最近记录)",
     "weather": "天气",
     "crowd": "拥挤指数",
-    "crowdLevel": { "low": "宽松", "mid": "一般", "high": "拥挤" },
+    "crowdLevel": {
+      "low": "宽松",
+      "mid": "一般",
+      "high": "拥挤"
+    },
     "quick": "快捷入口",
     "askAi": "问问 AI"
   },
@@ -59,7 +67,14 @@
     "title": "AI 礼宾",
     "placeholder": "关于奥林匹克公园，尽管问",
     "send": "发送",
-    "suggestions": ["今天有什么演出?", "现在停车场拥挤吗?", "演出结束后开车要等多久?", "我丢了钱包", "推荐1小时散步路线", "洗手间在哪里?"],
+    "suggestions": [
+      "今天有什么演出?",
+      "现在停车场拥挤吗?",
+      "演出结束后开车要等多久?",
+      "我丢了钱包",
+      "推荐1小时散步路线",
+      "洗手间在哪里?"
+    ],
     "fallback": "规则回答(未设置 AI 密钥)",
     "ai": "AI 回答",
     "rateLimited": "请求过多，请稍后再试。",
@@ -79,7 +94,11 @@
     "clear": "晴",
     "rain": "雨",
     "scale": "演出规模",
-    "scaleLabel": { "small": "小型", "medium": "中型", "large": "大型" },
+    "scaleLabel": {
+      "small": "小型",
+      "medium": "中型",
+      "large": "大型"
+    },
     "chartTitle": "结束后各时段的预计离场等待",
     "wait": "预计等待",
     "now": "结束后立即出发",
@@ -93,7 +112,21 @@
     "car": "开车回家",
     "suggestCourse": "等待期间的散步路线",
     "method": "预测方法",
-    "selectEvent": "选择演出"
+    "selectEvent": "选择演出",
+    "best": "建议: 结束{n}分钟后出发",
+    "table": "以表格查看",
+    "minute": "结束后(分钟)",
+    "waitMin": "等待(分钟)",
+    "basisSynthetic": "模型基于演示用合成数据，获得真实数据后将重新生成。",
+    "basisReal": "基于2025年真实出入车数据的模型",
+    "capacity": "估计出口处理能力 {n} 辆/分钟",
+    "group": "使用分组: {g}({n} 场)",
+    "validation": "验证(留出集): 每10分钟出车误差 {mae} 辆(基准 {base} 辆)",
+    "assumptions": "假设值",
+    "recent": "近期·即将演出",
+    "custom": "手动选择",
+    "total": "合计约 {n} 分钟",
+    "rec": "推荐"
   },
   "calendar": {
     "title": "拥挤日历",

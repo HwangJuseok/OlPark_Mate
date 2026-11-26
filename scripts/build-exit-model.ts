@@ -1,0 +1,429 @@
+/**
+ * 출차 예측 모델 빌드 (SPEC 4장) — 설명 가능한 통계 모델.
+ *
+ * 입력 우선순위
+ *   1) data/raw/inout.csv   : 입차일시, 출차일시, 입차일, 주차구역 (data.go.kr 15159093 설명의 구성 항목)
+ *   2) data/raw/inout.jsonl : scripts/fetch-kcisa.ts 로 받은 API 원문 (DESCRIPTION/SUB_DESCRIPTION 에서 일시 2개 추출)
+ *   3) 둘 다 없으면 --synthetic : 시연용 합성 데이터 (연 약 240만 건 규모로 보정, basis="synthetic" 로 명시)
+ * 공연 일정: data/processed/eventsEn.json (실데이터, 2025년분) + data/processed/events.json(있으면)
+ *
+ * 출력: data/processed/exit-model.json, data/processed|fixtures/inout.json(일별 요약), docs/model-results.md
+ * 사용: npx tsx scripts/build-exit-model.ts
+ */
+import { createReadStream, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createInterface } from "node:readline";
+import type { EventItem } from "../lib/data/types";
+import { VENUE_MAP } from "../lib/data/venues";
+import type { DayKind, ExitCurve, ExitModel, PostEvent, Scale, Weather } from "../lib/model/types";
+import { dayType } from "../lib/time";
+
+const BIN = 10;
+const BINS = 144; // 하루 10분 x 144
+const K = 12; // 종료 후 0~120분
+const YEAR = "2025";
+
+/* ───────── 가정값 (docs/model.md 에 그대로 게시) ───────── */
+const A = {
+  startWeekday: "19:30",
+  startWeekend: "17:00",
+  runtimeMin: 150, // 공연 시작~종료 평균 러닝타임(가정, 인터미션 포함 콘서트 기준)
+  demandTauMin: 15, // 종료 후 출차 '희망' 시각의 지수분포 시간상수(가정)
+  surgeShare: 0.35, // 출차 급증 판정: 최대 초과출차의 35% 를 처음 넘는 구간 = 종료 시각
+  holdoutFrom: `${YEAR}-10-01`,
+  minGroup: 3,
+};
+
+/* ───────── 일별 집계 구조 ───────── */
+interface Day {
+  entries: Float64Array;
+  exits: Float64Array;
+  missingExit: number;
+  records: number;
+}
+const days = new Map<string, Day>();
+const getDay = (d: string) => {
+  let x = days.get(d);
+  if (!x) days.set(d, (x = { entries: new Float64Array(BINS), exits: new Float64Array(BINS), missingExit: 0, records: 0 }));
+  return x;
+};
+const parseDT = (s?: string): { date: string; bin: number } | null => {
+  if (!s) return null;
+  const m = s.match(/(\d{4})[-./]?(\d{2})[-./]?(\d{2})[ T]?(\d{2}):?(\d{2})/);
+  if (!m) return null;
+  return { date: `${m[1]}-${m[2]}-${m[3]}`, bin: Math.min(BINS - 1, Math.floor((+m[4] * 60 + +m[5]) / BIN)) };
+};
+function addRecord(entry?: string, exit?: string) {
+  const e = parseDT(entry);
+  if (!e) return;
+  const d = getDay(e.date);
+  d.records++;
+  d.entries[e.bin]++;
+  const x = parseDT(exit);
+  if (!x) {
+    d.missingExit++; // 장기주차: 출차일시 누락 → 제외 (SPEC 4장)
+    return;
+  }
+  getDay(x.date).exits[x.bin]++;
+}
+
+/* ───────── 행사 일정 ───────── */
+const loadEvents = (p: string): EventItem[] => (existsSync(p) ? JSON.parse(readFileSync(p, "utf8")).items : []);
+const events = [...loadEvents("data/processed/eventsEn.json"), ...loadEvents("data/processed/events.json")].filter((e) => e.startDate.startsWith(YEAR));
+const eventsByDay = new Map<string, EventItem[]>();
+for (const e of events) {
+  const arr = eventsByDay.get(e.startDate) ?? [];
+  if (!arr.some((x) => x.title.toLowerCase().slice(0, 15) === e.title.toLowerCase().slice(0, 15))) arr.push(e);
+  eventsByDay.set(e.startDate, arr);
+}
+const scaleOf = (e: EventItem): Scale => (e.venue && VENUE_MAP[e.venue] ? VENUE_MAP[e.venue].scale : "medium"); // 장소 미상 → 중규모(가정)
+const SCALE_RANK: Record<Scale, number> = { small: 0, medium: 1, large: 2 };
+
+/* ───────── 날씨(일별 비 여부) ───────── */
+const rainDays = new Set<string>();
+
+/* ───────── 1) 실데이터 로드 ───────── */
+let basis: ExitModel["basis"] = "real";
+let sourceDesc = "";
+async function loadReal(): Promise<boolean> {
+  if (existsSync("data/raw/inout.csv")) {
+    const rl = createInterface({ input: createReadStream("data/raw/inout.csv", "utf8") });
+    let header: string[] | null = null;
+    for await (const line of rl) {
+      const cols = line.split(",").map((c) => c.replace(/^"|"$/g, "").trim());
+      if (!header) {
+        header = cols;
+        for (const need of ["입차일시", "출차일시"]) if (!header.includes(need)) throw new Error(`inout.csv 헤더에 ${need} 없음: ${header.join(",")}`);
+        continue;
+      }
+      addRecord(cols[header.indexOf("입차일시")], cols[header.indexOf("출차일시")]);
+    }
+    sourceDesc = "data/raw/inout.csv (입차일시·출차일시)";
+    return true;
+  }
+  if (existsSync("data/raw/inout.jsonl")) {
+    const rl = createInterface({ input: createReadStream("data/raw/inout.jsonl", "utf8") });
+    let unparsed = 0;
+    for await (const line of rl) {
+      const r = JSON.parse(line) as Record<string, string>;
+      const blob = `${r.DESCRIPTION ?? ""} ${r.SUB_DESCRIPTION ?? ""}`;
+      const dts = blob.match(/\d{4}[-./]?\d{2}[-./]?\d{2}[ T]?\d{2}:?\d{2}(:?\d{2})?/g) ?? [];
+      if (!dts.length) unparsed++;
+      addRecord(dts[0], dts[1]);
+    }
+    if (unparsed) console.warn(`⚠ inout.jsonl: 일시 추출 실패 ${unparsed}건 — DESCRIPTION 형식 확인 필요`);
+    sourceDesc = "data/raw/inout.jsonl (KCISA API_CPM_008)";
+    if (existsSync("data/raw/linked.jsonl")) {
+      // 연계 데이터에서 강수 정보 추출 시도 (필드 형식 미확인 → '강수' 숫자 > 0 이면 비)
+      for (const line of readFileSync("data/raw/linked.jsonl", "utf8").split("\n").filter(Boolean)) {
+        const r = JSON.parse(line) as Record<string, string>;
+        const m = (r.DESCRIPTION ?? "").match(/강수[^\d]{0,6}([\d.]+)/);
+        const d = parseDT(r.ISSUED_DATE ?? r.DESCRIPTION)?.date;
+        if (m && d && Number(m[1]) > 0) rainDays.add(d);
+      }
+    }
+    return true;
+  }
+  return false;
+}
+
+/* ───────── 3) 합성 데이터 (실데이터 없을 때만) ───────── */
+function synthesize() {
+  basis = "synthetic";
+  sourceDesc = "합성(synthetic) — 2025년 365일, 영문 공연정보(실데이터) 일정 기반, 연 약 240만 건 규모로 보정";
+  let seed = 2025;
+  const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  const gauss = () => Math.sqrt(-2 * Math.log(rnd() + 1e-12)) * Math.cos(2 * Math.PI * rnd());
+  const EV_CAP = 35; // 합성용: 행사 차량 출구 처리용량(대/분) — 가정
+  const carry = new Float64Array(24 * 60 + 600); // 자정 이후 출차 → 다음날로 이월
+  const hourW = (dt: DayKind) => {
+    const w = new Array(24).fill(0);
+    for (let h = 6; h <= 22; h++) w[h] = dt === "weekend" ? Math.exp(-((h - 13.5) ** 2) / 18) : Math.exp(-((h - 12) ** 2) / 14) + 0.25 * Math.exp(-((h - 18.5) ** 2) / 4);
+    const s = w.reduce((a, b) => a + b, 0);
+    return w.map((x) => x / s);
+  };
+  for (let t = Date.UTC(2025, 0, 1); t < Date.UTC(2026, 0, 1); t += 86400000) {
+    const date = new Date(t).toISOString().slice(0, 10);
+    const dt = dayType(date);
+    const month = +date.slice(5, 7);
+    const rainy = rnd() < (month === 7 ? 0.45 : month >= 6 && month <= 8 ? 0.3 : 0.12);
+    if (rainy) rainDays.add(date);
+    const season = [0.7, 0.75, 0.9, 1.15, 1.3, 1.15, 0.95, 0.95, 1.1, 1.3, 1.05, 0.8][month - 1];
+    const base = (dt === "weekend" ? 8300 : 5600) * season * (rainy ? 0.75 : 1);
+    const w = hourW(dt);
+    const day = getDay(date);
+    const exitPerMin = new Float64Array(24 * 60 + 600);
+    exitPerMin.set(carry.subarray(0, 600));
+    carry.fill(0);
+    for (let h = 0; h < 24; h++) {
+      const n = Math.round(base * w[h]);
+      for (let i = 0; i < n; i++) {
+        const em = h * 60 + Math.floor(rnd() * 60);
+        day.records++;
+        day.entries[Math.floor(em / BIN)]++;
+        if (rnd() < 0.008) {
+          day.missingExit++;
+          continue;
+        }
+        const dwell = Math.max(15, Math.exp(Math.log(110) + 0.55 * gauss()));
+        const xm = Math.min(24 * 60 + 599, Math.round(em + dwell));
+        exitPerMin[xm]++;
+      }
+    }
+    // 행사 차량: 시작 전 도착, 종료 후 출차 희망 → 출구 용량(SYN_CAP - 배경 출차) 로 FIFO 처리
+    // 영문 공연정보의 '공연일자'는 게시일로 보이는 사례가 있어(하루 최대 15건) 날짜별로 1개 행사일로 합친다 (docs/data-feedback.md)
+    const todays = eventsByDay.get(date) ?? [];
+    for (const ev of todays.length ? [todays.reduce((x, y) => (SCALE_RANK[scaleOf(y)] > SCALE_RANK[scaleOf(x)] ? y : x))] : []) {
+      const sc = scaleOf(ev);
+      const N = Math.round({ large: 2600, medium: 1300, small: 450 }[sc] * (rainy ? 1.15 : 1) * (0.85 + rnd() * 0.3));
+      const start = dt === "weekend" ? 17 * 60 : 19 * 60 + 30;
+      const end = start + A.runtimeMin + Math.round(gauss() * 10);
+      const want: number[] = [];
+      for (let i = 0; i < N; i++) {
+        const em = start - 150 + Math.floor(Math.sqrt(rnd()) * 160);
+        day.records++;
+        day.entries[Math.max(0, Math.floor(em / BIN))]++;
+        want.push(rnd() < 0.05 ? end - Math.floor(rnd() * 30) : end + Math.floor(-Math.log(rnd() + 1e-12) * 14));
+      }
+      want.sort((a, b) => a - b);
+      let qi = 0;
+      for (let m = end - 30; m < 24 * 60 + 600 && qi < want.length; m++) {
+        let cap = EV_CAP;
+        while (cap-- > 0 && qi < want.length && want[qi] <= m) {
+          exitPerMin[m]++;
+          qi++;
+        }
+      }
+    }
+    for (let m = 0; m < 24 * 60; m++) day.exits[Math.floor(m / BIN)] += exitPerMin[m];
+    for (let m = 24 * 60; m < 24 * 60 + 600; m++) carry[m - 24 * 60] = exitPerMin[m];
+  }
+}
+
+/* ───────── 모델 ───────── */
+const pct = (arr: number[], p: number) => {
+  if (!arr.length) return 0;
+  const s = [...arr].sort((a, b) => a - b);
+  const i = (s.length - 1) * p;
+  return s[Math.floor(i)] + (s[Math.ceil(i)] - s[Math.floor(i)]) * (i - Math.floor(i));
+};
+const hhmm = (bin: number) => `${String(Math.floor((bin * BIN) / 60)).padStart(2, "0")}:${String((bin * BIN) % 60).padStart(2, "0")}`;
+const binOf = (t: string) => Math.floor((+t.slice(0, 2) * 60 + +t.slice(3, 5)) / BIN);
+
+interface EvSample {
+  date: string;
+  title: string;
+  venue?: string;
+  scale: Scale;
+  dayType: DayKind;
+  weather: Weather;
+  endBin: number;
+  endMethod: "surge" | "assumed";
+  exc: number[];
+  occ: number[];
+}
+
+function build(): ExitModel {
+  const all = [...days.entries()].filter(([d]) => d.startsWith(YEAR)).sort(([a], [b]) => a.localeCompare(b));
+  const records = all.reduce((s, [, d]) => s + d.records, 0);
+  const missing = all.reduce((s, [, d]) => s + d.missingExit, 0);
+
+  // 출구 처리용량: 10분 출차의 상위 0.5% 값(피크 처리량)을 처리용량으로 추정
+  // 출구 처리용량: 행사일 저녁(17시~) 10분 최대 출차량의 75분위 = 피크 처리량 (행사일이 3일 미만이면 전체 bin 의 99.9분위)
+  const evPeaks = all.filter(([d]) => eventsByDay.has(d)).map(([, d]) => Math.max(...Array.from(d.exits).slice(binOf("17:00"))));
+  const binsAll: number[] = [];
+  all.forEach(([, d]) => d.exits.forEach((v) => binsAll.push(v)));
+  const cap10 = evPeaks.length >= 3 ? pct(evPeaks, 0.75) : pct(binsAll, 0.999);
+  const capacityPerMin = Math.round((cap10 / BIN) * 10) / 10;
+
+  // 비행사일 기준선: (요일유형, bin) 중앙값
+  const baseline: Record<DayKind, number[]> = { weekday: [], weekend: [] };
+  for (const dt of ["weekday", "weekend"] as DayKind[]) {
+    const nd = all.filter(([d]) => !eventsByDay.has(d) && dayType(d) === dt);
+    for (let b = 0; b < BINS; b++) baseline[dt][b] = pct(nd.map(([, x]) => x.exits[b]), 0.5);
+  }
+  // 점유(누적 입차-출차) 프로파일 — 만차 예상시각용
+  const occOf = (d: Day) => {
+    const o: number[] = [];
+    let c = 0;
+    for (let b = 0; b < BINS; b++) o.push((c += d.entries[b] - d.exits[b]));
+    return o;
+  };
+  const occupancyCapacityEst = Math.round(pct(all.map(([, d]) => Math.max(...occOf(d))), 0.98));
+
+  // 행사 샘플: 종료시각 역추정 + 종료 후 초과출차
+  const samples: EvSample[] = [];
+  for (const [date, d] of all) {
+    const evs = eventsByDay.get(date);
+    if (!evs) continue;
+    const dt = dayType(date);
+    const exc = Array.from(d.exits, (v, b) => v - baseline[dt][b]);
+    const winFrom = binOf(dt === "weekend" ? "17:00" : "19:30");
+    const win = exc.slice(winFrom, BINS - 2);
+    const mx = Math.max(...win);
+    const sd = Math.sqrt(exc.reduce((s, v) => s + v * v, 0) / BINS);
+    let endBin = binOf(dt === "weekend" ? A.startWeekend : A.startWeekday) + Math.round(A.runtimeMin / BIN);
+    let endMethod: EvSample["endMethod"] = "assumed";
+    if (mx > 3 * sd && mx > 20) {
+      endBin = winFrom + win.findIndex((v) => v >= A.surgeShare * mx);
+      endMethod = "surge";
+    }
+    const top = evs.reduce((a, b) => (SCALE_RANK[scaleOf(b)] > SCALE_RANK[scaleOf(a)] ? b : a));
+    samples.push({
+      date,
+      title: evs.map((e) => e.title).join(" / "),
+      venue: top.venue,
+      scale: scaleOf(top),
+      dayType: dt,
+      weather: rainDays.has(date) ? "rain" : "clear",
+      endBin,
+      endMethod,
+      exc: Array.from({ length: K }, (_, k) => Math.max(0, Math.round(exc[endBin + k] ?? 0))),
+      occ: occOf(d),
+    });
+  }
+
+  const train = samples.filter((s) => s.date < A.holdoutFrom);
+  const test = samples.filter((s) => s.date >= A.holdoutFrom);
+
+  const keyOf = (s: { scale: string; dayType: string; weather: string }) => `${s.scale}|${s.dayType}|${s.weather}`;
+  const groupFor = (pool: EvSample[], key: string): { from: string; items: EvSample[] } => {
+    const [sc, dt, w] = key.split("|");
+    const tries = [key, `${sc}|*|${w}`, `${sc}|${dt}|*`, `${sc}|*|*`, "*|*|*"];
+    for (const t of tries) {
+      const [a, b, c] = t.split("|");
+      const items = pool.filter((s) => (a === "*" || s.scale === a) && (b === "*" || s.dayType === b) && (c === "*" || s.weather === c));
+      if (items.length >= A.minGroup || t === "*|*|*") return { from: t, items };
+    }
+    return { from: "*|*|*", items: pool };
+  };
+
+  // 대기 = (누적 출차희망 D(t) - 누적 실제출차 S(t)) / 행사차량 처리가능량, 행사별로 계산한 뒤 분위수를 취한다
+  const waitOf = (exc: number[], effCap: number) => {
+    const N = exc.reduce((a, b) => a + b, 0);
+    return Array.from({ length: K + 1 }, (_, i) => {
+      const t = i * BIN;
+      const D = N * (1 - Math.exp(-t / A.demandTauMin));
+      const S = exc.slice(0, i).reduce((a, b) => a + b, 0);
+      return Math.max(0, (D - S) / effCap);
+    });
+  };
+  const curveFrom = (items: EvSample[], from: string, baseRate: number): ExitCurve => {
+    const effCap = Math.max(5, capacityPerMin - baseRate);
+    const p = (q: number) => Array.from({ length: K }, (_, k) => Math.round(pct(items.map((s) => s.exc[k]), q)));
+    const tot = (q: number) => Math.round(pct(items.map((s) => s.exc.reduce((a, b) => a + b, 0)), q));
+    const waits = items.map((s) => waitOf(s.exc, effCap));
+    const wq = (q: number) => Array.from({ length: K + 1 }, (_, i) => Math.round(pct(waits.map((w) => w[i]), q)));
+    return { n: items.length, from, exits: { p50: p(0.5), p90: p(0.9) }, wait: { p50: wq(0.5), p90: wq(0.9) }, total: { p50: tot(0.5), p90: tot(0.9) } };
+  };
+
+  const curves: Record<string, ExitCurve> = {};
+  for (const sc of ["small", "medium", "large"])
+    for (const dt of ["weekday", "weekend"])
+      for (const w of ["clear", "rain"]) {
+        const key = `${sc}|${dt}|${w}`;
+        const g = groupFor(samples, key);
+        const endB = binOf(dt === "weekend" ? "19:30" : "22:00");
+        curves[key] = curveFrom(g.items, g.from, (baseline[dt as DayKind][endB] ?? 0) / BIN);
+      }
+
+  // 홀드아웃 검증 (train 으로만 만든 p50 곡선 vs 실제)
+  const clearMin = (ex: number[]) => {
+    const tot = ex.reduce((a, b) => a + b, 0);
+    let c = 0;
+    for (let k = 0; k < ex.length; k++) if ((c += ex[k]) >= 0.9 * tot) return (k + 1) * BIN;
+    return K * BIN;
+  };
+  const meanCurve = Array.from({ length: K }, (_, k) => train.reduce((s, x) => s + x.exc[k], 0) / Math.max(1, train.length));
+  let mae = 0;
+  let base = 0;
+  let maeClr = 0;
+  const postEvents: PostEvent[] = test.map((s) => {
+    const g = groupFor(train, keyOf(s));
+    const pred = Array.from({ length: K }, (_, k) => Math.round(pct(g.items.map((x) => x.exc[k]), 0.5)));
+    const m = pred.reduce((a, v, k) => a + Math.abs(v - s.exc[k]), 0) / K;
+    mae += m;
+    base += meanCurve.reduce((a, v, k) => a + Math.abs(v - s.exc[k]), 0) / K;
+    maeClr += Math.abs(clearMin(pred) - clearMin(s.exc));
+    return { date: s.date, title: s.title, venue: s.venue, scale: s.scale, dayType: s.dayType, weather: s.weather, estEnd: hhmm(s.endBin), endMethod: s.endMethod, actual: s.exc, predicted: pred, mae: Math.round(m * 10) / 10, actualClearMin: clearMin(s.exc), predictedClearMin: clearMin(pred) };
+  });
+  const nT = Math.max(1, test.length);
+
+  // 점유 프로파일 (규모|요일유형, 6bin=1시간 단위로 축약)
+  const occupancy: Record<string, number[]> = {};
+  for (const sc of ["none", "small", "medium", "large"])
+    for (const dt of ["weekday", "weekend"] as DayKind[]) {
+      const pool =
+        sc === "none"
+          ? all.filter(([d]) => !eventsByDay.has(d) && dayType(d) === dt).map(([, d]) => occOf(d))
+          : samples.filter((s) => s.scale === sc && s.dayType === dt).map((s) => s.occ);
+      if (!pool.length) continue;
+      occupancy[`${sc}|${dt}`] = Array.from({ length: 24 }, (_, h) => Math.round(pct(pool.map((o) => o[h * 6 + 5]), 0.5)));
+    }
+
+  return {
+    basis,
+    generatedAt: new Date().toISOString(),
+    inputs: { records, excludedMissingExit: missing, days: all.length, eventDays: samples.length, eventsUsed: events.length, source: sourceDesc },
+    assumptions: {
+      "공연 시작(평일)": A.startWeekday,
+      "공연 시작(주말·공휴일)": A.startWeekend,
+      "러닝타임(분)": A.runtimeMin,
+      "출차 희망 시간상수 τ(분)": A.demandTauMin,
+      "종료시각 역추정 기준": `기준선 대비 초과출차가 최대치의 ${A.surgeShare * 100}%를 처음 넘는 10분 구간`,
+      "장소 미상 공연의 규모": "medium",
+      "공연장별 규모": "lib/data/venues.ts (가정)",
+      "검증 홀드아웃": `${A.holdoutFrom} 이후`,
+      "그룹 최소 표본": A.minGroup,
+    },
+    capacityPerMin,
+    binMinutes: 10,
+    curves,
+    occupancy,
+    occupancyCapacityEst,
+    validation: { holdout: `${A.holdoutFrom}~${YEAR}-12-31`, events: test.length, maeExitsPer10min: Math.round((mae / nT) * 10) / 10, baselineMae: Math.round((base / nT) * 10) / 10, maeClearMin: Math.round(maeClr / nT) },
+    postEvents,
+  };
+}
+
+/* ───────── 실행 ───────── */
+async function main() {
+const forceSynthetic = process.argv.includes("--synthetic");
+if (forceSynthetic || !(await loadReal())) {
+  if (!forceSynthetic) console.log("실데이터(data/raw/inout.csv|jsonl) 없음 → 합성 데이터로 시연용 모델 생성");
+  synthesize();
+}
+const model = build();
+mkdirSync("data/processed", { recursive: true });
+writeFileSync("data/processed/exit-model.json", JSON.stringify(model));
+
+// 일별 요약 (inout 어댑터용): 실데이터면 processed, 합성이면 fixtures
+const daily = [...days.entries()]
+  .filter(([d]) => d.startsWith(YEAR))
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([date, d]) => {
+    const ex = Array.from(d.exits);
+    const peak = ex.indexOf(Math.max(...ex));
+    return { date, entries: d.records, exits: Math.round(ex.reduce((a, b) => a + b, 0)), missingExit: d.missingExit, peakExitHour: Math.floor((peak * BIN) / 60) };
+  });
+const dailyPath = basis === "real" ? "data/processed/inout.json" : "data/fixtures/inout.json";
+writeFileSync(dailyPath, JSON.stringify({ fetchedAt: model.generatedAt, note: basis === "real" ? undefined : "합성 데이터 일별 요약(시연용). 실데이터 확보 시 data/processed/inout.json 으로 대체.", items: daily }));
+
+const v = model.validation;
+const lines = [
+  `# 출차 모델 결과 (${model.basis === "synthetic" ? "⚠ 합성 데이터 기반 — 시연용" : "실데이터 기반"})`,
+  "",
+  `- 생성: ${model.generatedAt}`,
+  `- 입력: ${model.inputs.source}`,
+  `- 레코드 ${model.inputs.records.toLocaleString()}건 · 출차일시 누락(장기주차) 제외 ${model.inputs.excludedMissingExit.toLocaleString()}건 · 행사일 ${model.inputs.eventDays}일`,
+  `- 추정 출구 처리용량: ${model.capacityPerMin}대/분 (행사일 저녁 10분 최대 출차량의 75분위 기준)`,
+  `- 추정 동시 주차 최대(98분위): ${model.occupancyCapacityEst.toLocaleString()}대`,
+  `- 홀드아웃(${v.holdout}, 행사 ${v.events}건): 10분당 출차 MAE **${v.maeExitsPer10min}대** (기준모델 평균곡선 ${v.baselineMae}대), 90% 출차 완료시각 MAE ${v.maeClearMin}분`,
+  "",
+  "| 그룹 | n | 0분 대기 p50/p90 | 30분 뒤 | 60분 뒤 |",
+  "|---|---|---|---|---|",
+  ...Object.entries(model.curves).map(([k, c]) => `| ${k}${c.from !== k ? ` (←${c.from})` : ""} | ${c.n} | ${c.wait.p50[0]}/${c.wait.p90[0]}분 | ${c.wait.p50[3]}/${c.wait.p90[3]}분 | ${c.wait.p50[6]}/${c.wait.p90[6]}분 |`),
+];
+writeFileSync("docs/model-results.md", lines.join("\n") + "\n");
+console.log(lines.slice(0, 8).join("\n"));
+}
+void main();

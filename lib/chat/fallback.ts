@@ -55,7 +55,7 @@ export async function ruleBasedReply(q: string, lang: Lang): Promise<ChatReply> 
   let matched = INTENTS.filter((i) => i.words.test(q) && TOOL_MAP[i.tool]);
   // "주차 혼잡"처럼 주차 질문이면 붐빔 캘린더는 제외, 출차 질문이면 주차 현황 제외
   if (matched.some((m) => m.tool === "get_parking_status")) matched = matched.filter((m) => m.tool !== "get_crowd_calendar");
-  if (matched.some((m) => m.tool === "predict_exit_wait")) matched = matched.filter((m) => m.tool !== "get_parking_status");
+  if (matched.some((m) => m.tool === "predict_exit_wait" || m.tool === "plan_trip_home")) matched = matched.filter((m) => m.tool !== "get_parking_status" && m.tool !== "get_events");
   matched = matched.slice(0, 2);
   const results: { tool: string; r: ToolResult }[] = [];
   for (const m of matched) {

@@ -1,0 +1,180 @@
+import { z } from "zod";
+import { loadWeather } from "@/lib/data/weather";
+import { inferVenue, VENUE_MAP, VENUES } from "@/lib/data/venues";
+import { loadExitModel, modelSources } from "@/lib/model/load";
+import type { DayKind, Scale, Weather } from "@/lib/model/types";
+import { dayType, todayKST } from "@/lib/time";
+import { LangSchema } from "./events";
+import { defineTool, L, type Lang } from "./types";
+
+/**
+ * 공연장 → 가까운 지하철역·도보시간. 도보시간은 공원 안내지도 기준 대략값(가정, docs/model.md).
+ * 역 정보: 올림픽공원역(5·9호선), 몽촌토성역(8호선), 한성백제역(9호선) — SPEC 3.2
+ */
+export const STATION_WALK: Record<string, { station: string; stationEn: string; lines: string; walkMin: number }> = {
+  kspodome: { station: "올림픽공원역", stationEn: "Olympic Park Stn", lines: "5·9", walkMin: 10 },
+  arena: { station: "올림픽공원역", stationEn: "Olympic Park Stn", lines: "5·9", walkMin: 8 },
+  olympichall: { station: "몽촌토성역", stationEn: "Mongchontoseong Stn", lines: "8", walkMin: 12 },
+  woori: { station: "몽촌토성역", stationEn: "Mongchontoseong Stn", lines: "8", walkMin: 10 },
+  lawn88: { station: "한성백제역", stationEn: "Hanseong Baekje Stn", lines: "9", walkMin: 12 },
+  waterstage: { station: "몽촌토성역", stationEn: "Mongchontoseong Stn", lines: "8", walkMin: 10 },
+};
+/** 대규모 공연 직후 역 혼잡으로 인한 승강장 진입 지연(가정, 분) + 평균 배차대기(가정) */
+const STATION_DELAY: Record<Scale, number> = { small: 2, medium: 5, large: 12 };
+const HEADWAY_WAIT = 4;
+
+export function resolveVenue(v?: string) {
+  if (!v) return VENUE_MAP.kspodome;
+  return VENUE_MAP[v] ?? inferVenue(v) ?? VENUES.find((x) => x.nameEn.toLowerCase() === v.toLowerCase()) ?? VENUE_MAP.kspodome;
+}
+
+export interface ExitPrediction {
+  venue: string;
+  venueName: string;
+  scale: Scale;
+  dayType: DayKind;
+  weather: Weather;
+  weatherFrom: "forecast" | "input" | "default";
+  key: string;
+  curveFrom: string;
+  n: number;
+  minutes: number[];
+  waitP50: number[];
+  waitP90: number[];
+  exitsP50: number[];
+  at: { minute: number; p50: number; p90: number };
+  later: { minute: number; p50: number; p90: number };
+  best: { minute: number; p50: number };
+  basis: "real" | "synthetic";
+  capacityPerMin: number;
+}
+
+export async function predictExit(args: { venue?: string; event_date?: string; minutes_after_end?: number; scale?: Scale; weather?: Weather }) {
+  const model = await loadExitModel();
+  if (!model) throw new Error("exit model not built (run scripts/build-exit-model.ts)");
+  const v = resolveVenue(args.venue);
+  const date = args.event_date ?? todayKST();
+  const scale = args.scale ?? v.scale;
+  let weather: Weather = "clear";
+  let weatherFrom: ExitPrediction["weatherFrom"] = "default";
+  if (args.weather) {
+    weather = args.weather;
+    weatherFrom = "input";
+  } else {
+    const w = await loadWeather();
+    const d = w?.data.days.find((x) => x.date === date);
+    if (d) {
+      weather = d.sky === "rain" || d.sky === "snow" || (d.rainProb ?? 0) >= 60 ? "rain" : "clear";
+      weatherFrom = "forecast";
+    }
+  }
+  const dt = dayType(date);
+  const key = `${scale}|${dt}|${weather}`;
+  const c = model.curves[key];
+  const minutes = c.wait.p50.map((_, i) => i * 10);
+  const at = (m: number) => {
+    const i = Math.max(0, Math.min(minutes.length - 1, Math.round(m / 10)));
+    return { minute: minutes[i], p50: c.wait.p50[i], p90: c.wait.p90[i] };
+  };
+  const m0 = Math.max(10, args.minutes_after_end ?? 10); // 공연장→차량 이동(약 10분)을 감안해 최소 10분
+  // 추천 출발: (기다리는 시간 + 늦춘 시간)이 최소가 되는 시점, 동률이면 빠른 쪽
+  const best = minutes
+    .map((m, i) => ({ minute: m, p50: c.wait.p50[i], cost: m + c.wait.p50[i] }))
+    .filter((x) => x.minute >= 10)
+    .sort((a, b) => a.cost - b.cost || a.minute - b.minute)[0];
+  const pred: ExitPrediction = {
+    venue: v.id,
+    venueName: v.nameKo,
+    scale,
+    dayType: dt,
+    weather,
+    weatherFrom,
+    key,
+    curveFrom: c.from,
+    n: c.n,
+    minutes,
+    waitP50: c.wait.p50,
+    waitP90: c.wait.p90,
+    exitsP50: c.exits.p50,
+    at: at(m0),
+    later: at(m0 + 25),
+    best: { minute: best.minute, p50: best.p50 },
+    basis: model.basis,
+    capacityPerMin: model.capacityPerMin,
+  };
+  return { pred, sources: modelSources(model) };
+}
+
+export const predictExitWait = defineTool({
+  name: "predict_exit_wait",
+  title: "공연 후 출차 대기 예보",
+  description:
+    "공연장·공연일·종료 후 경과 분을 받아 주차장 출차 예상 대기시간(p50/p90)과 '지금 vs 25분 뒤' 비교, 추천 출발 시각을 반환합니다. Predicts parking-exit wait after a show at Olympic Park.",
+  input: z.object({
+    venue: z.string().default("kspodome").describe("kspodome | arena | olympichall | woori | lawn88 | waterstage (또는 공연장 이름)"),
+    event_date: z.string().optional().describe("YYYY-MM-DD"),
+    minutes_after_end: z.number().min(0).max(120).optional().describe("종료 후 출발 예정 시각(분)"),
+    scale: z.enum(["small", "medium", "large"]).optional(),
+    weather: z.enum(["clear", "rain"]).optional(),
+    lang: LangSchema,
+  }),
+  async run({ lang, ...args }) {
+    const { pred, sources } = await predictExit(args);
+    const vn = lang === "ko" ? pred.venueName : VENUE_MAP[pred.venue].nameEn;
+    const syn = pred.basis === "synthetic";
+    const summary = L(lang, {
+      ko: `${vn} 공연 종료 ${pred.at.minute}분 뒤 출발 시 예상 대기 약 ${pred.at.p50}분(혼잡 시 ${pred.at.p90}분), ${pred.later.minute}분 뒤면 약 ${pred.later.p50}분. 추천 출발: 종료 ${pred.best.minute}분 뒤.${syn ? " (시연용 합성 데이터 기반)" : ""}`,
+      en: `Leaving ${pred.at.minute} min after the show at ${vn}: ~${pred.at.p50} min wait (busy: ${pred.at.p90}); at ${pred.later.minute} min: ~${pred.later.p50} min. Suggested: leave ${pred.best.minute} min after the end.${syn ? " (synthetic demo data)" : ""}`,
+      ja: `${vn} 終了${pred.at.minute}分後に出発すると待ち約${pred.at.p50}分(混雑時${pred.at.p90}分)、${pred.later.minute}分後なら約${pred.later.p50}分。おすすめ: 終了${pred.best.minute}分後。${syn ? "(デモ用合成データ)" : ""}`,
+      zh: `${vn} 演出结束${pred.at.minute}分钟后出发预计等待约${pred.at.p50}分钟(拥挤时${pred.at.p90}分钟)，${pred.later.minute}分钟后约${pred.later.p50}分钟。建议结束${pred.best.minute}分钟后出发。${syn ? "(演示用合成数据)" : ""}`,
+    });
+    return { data: pred, sources, summary, card: "exit" };
+  },
+});
+
+export interface TripPlan {
+  venue: string;
+  car: { leaveAt: number; waitP50: number; waitP90: number; totalToExit: number };
+  subway: { station: string; stationEn: string; lines: string; walkMin: number; stationDelay: number; headwayWait: number; total: number; realtime?: { line: string; msg: string }[] };
+  recommend: "car" | "subway";
+}
+
+/** 지하철 실시간 도착(9단계에서 등록) */
+let subwayProvider: ((station: string) => Promise<{ line: string; msg: string }[] | null>) | null = null;
+export function registerSubwayProvider(p: typeof subwayProvider) {
+  subwayProvider = p;
+}
+
+export const planTripHome = defineTool({
+  name: "plan_trip_home",
+  title: "귀가 플랜 비교",
+  description:
+    "공연 후 귀가 방법을 비교합니다: 차(주차장 출차 대기) vs 지하철(가까운 역 도보 + 역 혼잡 + 배차). Compares driving out (exit wait) vs taking the subway after a show.",
+  input: z.object({
+    venue: z.string().default("kspodome"),
+    mode: z.enum(["car", "subway"]).default("car").describe("사용자가 고려 중인 수단"),
+    event_date: z.string().optional(),
+    lang: LangSchema,
+  }),
+  async run({ venue, mode, event_date, lang }) {
+    const { pred, sources } = await predictExit({ venue, event_date, minutes_after_end: 10 });
+    const st = STATION_WALK[pred.venue] ?? STATION_WALK.kspodome;
+    const realtime = subwayProvider ? ((await subwayProvider(st.station).catch(() => null)) ?? undefined) : undefined;
+    const subwayTotal = st.walkMin + STATION_DELAY[pred.scale] + HEADWAY_WAIT;
+    const carTotal = 10 + pred.at.p50; // 차량까지 이동 10분(가정) + 출차 대기
+    const plan: TripPlan = {
+      venue: pred.venue,
+      car: { leaveAt: 10, waitP50: pred.at.p50, waitP90: pred.at.p90, totalToExit: carTotal },
+      subway: { ...st, stationDelay: STATION_DELAY[pred.scale], headwayWait: HEADWAY_WAIT, total: subwayTotal, realtime },
+      recommend: subwayTotal < carTotal ? "subway" : "car",
+    };
+    const stn = (l: Lang) => (l === "ko" ? st.station : st.stationEn);
+    const summary = L(lang, {
+      ko: `차: 주차장 출차까지 약 ${carTotal}분(대기 ${pred.at.p50}분, 혼잡 시 ${pred.at.p90}분). 지하철: ${stn(lang)}(${st.lines}호선) 도보 ${st.walkMin}분 + 역 혼잡 ${STATION_DELAY[pred.scale]}분 + 배차 ${HEADWAY_WAIT}분 ≈ ${subwayTotal}분. 추천: ${plan.recommend === "subway" ? "지하철" : "차"}${mode === "car" && plan.recommend === "car" ? "" : ""}.`,
+      en: `Car: ~${carTotal} min until you exit the lot (wait ${pred.at.p50}, busy ${pred.at.p90}). Subway: ${stn(lang)} (Line ${st.lines}) walk ${st.walkMin} + station crowd ${STATION_DELAY[pred.scale]} + headway ${HEADWAY_WAIT} ≈ ${subwayTotal} min. Recommended: ${plan.recommend}.`,
+      ja: `車: 駐車場を出るまで約${carTotal}分(待ち${pred.at.p50}分)。地下鉄: ${stn(lang)}(${st.lines}号線) 徒歩${st.walkMin}分+駅混雑${STATION_DELAY[pred.scale]}分+待ち${HEADWAY_WAIT}分 ≈ ${subwayTotal}分。おすすめ: ${plan.recommend === "subway" ? "地下鉄" : "車"}。`,
+      zh: `开车: 驶出停车场约${carTotal}分钟(等待${pred.at.p50}分钟)。地铁: ${stn(lang)}(${st.lines}号线) 步行${st.walkMin}分+车站拥挤${STATION_DELAY[pred.scale]}分+候车${HEADWAY_WAIT}分 ≈ ${subwayTotal}分钟。推荐: ${plan.recommend === "subway" ? "地铁" : "开车"}。`,
+    });
+    return { data: { plan, prediction: pred }, sources, summary, card: "trip" };
+  },
+});

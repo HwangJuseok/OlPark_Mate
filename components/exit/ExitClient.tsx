@@ -1,0 +1,144 @@
+"use client";
+
+import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
+import { useEffect, useState } from "react";
+import { Card } from "@/components/ui/Card";
+import { FixtureNotice, SourceBadge } from "@/components/ui/SourceBadge";
+import type { SourceMeta } from "@/lib/data/types";
+import { VENUES } from "@/lib/data/venues";
+import type { ExitPrediction, TripPlan } from "@/lib/tools/exit";
+import { CompareView, TripView } from "./ExitViews";
+import { WaitChart } from "./WaitChart";
+
+export interface EventOption {
+  id: string;
+  title: string;
+  date: string;
+  venue?: string;
+}
+
+export function ExitClient({ events, today }: { events: EventOption[]; today: string }) {
+  const t = useTranslations("exit");
+  const lang = useLocale();
+  const [eventId, setEventId] = useState<string>("");
+  const [venue, setVenue] = useState("kspodome");
+  const [date, setDate] = useState(today);
+  const [scale, setScale] = useState<"" | "small" | "medium" | "large">("");
+  const [weather, setWeather] = useState<"" | "clear" | "rain">("");
+  const [minute, setMinute] = useState(10);
+  const [res, setRes] = useState<{ pred: ExitPrediction; plan: TripPlan; sources: SourceMeta[] } | null>(null);
+  const [err, setErr] = useState(false);
+
+  useEffect(() => {
+    const qs = new URLSearchParams({ venue, event_date: date, minutes_after_end: String(minute), lang });
+    if (scale) qs.set("scale", scale);
+    if (weather) qs.set("weather", weather);
+    let alive = true;
+    Promise.all([
+      fetch(`/api/tools/predict_exit_wait?${qs}`).then((r) => r.json()),
+      fetch(`/api/tools/plan_trip_home?${new URLSearchParams({ venue, event_date: date, lang })}`).then((r) => r.json()),
+    ])
+      .then(([p, tr]) => {
+        if (!alive) return;
+        if (p.error) throw new Error(p.error);
+        setRes({ pred: p.data, plan: tr.data.plan, sources: p.sources });
+        setErr(false);
+      })
+      .catch(() => alive && setErr(true));
+    return () => {
+      alive = false;
+    };
+  }, [venue, date, scale, weather, minute, lang]);
+
+  const pickEvent = (id: string) => {
+    setEventId(id);
+    const e = events.find((x) => x.id === id);
+    if (e) {
+      setDate(e.date);
+      if (e.venue) setVenue(e.venue);
+    }
+  };
+
+  const sel = "w-full rounded-lg border border-[var(--line)] bg-[var(--card)] px-2 py-2 text-sm";
+  return (
+    <div className="space-y-3">
+      <Card>
+        <label className="mb-1 block text-xs font-semibold" htmlFor="ev">
+          {t("selectEvent")}
+        </label>
+        <select id="ev" className={sel} value={eventId} onChange={(e) => pickEvent(e.target.value)}>
+          <option value="">— {t("custom")} —</option>
+          {events.map((e) => (
+            <option key={e.id} value={e.id}>
+              {e.date} · {e.title.slice(0, 48)}
+            </option>
+          ))}
+        </select>
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          <div>
+            <label className="mb-1 block text-xs font-semibold" htmlFor="venue">{t("venue")}</label>
+            <select id="venue" className={sel} value={venue} onChange={(e) => setVenue(e.target.value)}>
+              {VENUES.map((v) => (
+                <option key={v.id} value={v.id}>{lang === "ko" ? v.nameKo : v.nameEn}</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label className="mb-1 block text-xs font-semibold" htmlFor="date">{t("date")}</label>
+            <input id="date" type="date" className={sel} value={date} onChange={(e) => setDate(e.target.value)} />
+          </div>
+          <div>
+            <label className="mb-1 block text-xs font-semibold" htmlFor="scale">{t("scale")}</label>
+            <select id="scale" className={sel} value={scale} onChange={(e) => setScale(e.target.value as typeof scale)}>
+              <option value="">auto</option>
+              {(["small", "medium", "large"] as const).map((s) => (
+                <option key={s} value={s}>{t(`scaleLabel.${s}`)}</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label className="mb-1 block text-xs font-semibold" htmlFor="wx">{t("weather")}</label>
+            <select id="wx" className={sel} value={weather} onChange={(e) => setWeather(e.target.value as typeof weather)}>
+              <option value="">auto</option>
+              <option value="clear">{t("clear")}</option>
+              <option value="rain">{t("rain")}</option>
+            </select>
+          </div>
+        </div>
+        <label className="mt-3 block text-xs font-semibold" htmlFor="min">
+          {t("later", { n: minute })}
+        </label>
+        <input id="min" type="range" min={10} max={90} step={5} value={minute} onChange={(e) => setMinute(+e.target.value)} className="w-full accent-orange-500" />
+      </Card>
+
+      {err && <p className="text-sm text-bad">⚠</p>}
+      {res && (
+        <>
+          <Card title={t("compare", { n: 25 })} icon="car">
+            <CompareView pred={res.pred} />
+            <p className="muted mt-2 text-[11px]">
+              {t(`scaleLabel.${res.pred.scale}`)} · {res.pred.dayType === "weekend" ? t("weekend") : t("weekday")} · {t(res.pred.weather)}
+              {res.pred.weatherFrom === "forecast" ? " (forecast)" : ""}
+            </p>
+          </Card>
+          <Card title={t("chartTitle")}>
+            <WaitChart minutes={res.pred.minutes} p50={res.pred.waitP50} p90={res.pred.waitP90} highlight={Math.round(minute / 10) * 10} />
+            <p className="muted mt-1 text-[11px]">{t("group", { g: res.pred.curveFrom, n: res.pred.n })}</p>
+            <SourceBadge sources={res.sources} />
+            {res.pred.basis === "synthetic" && <p className="mt-2 rounded-lg bg-orange-50 px-2 py-1 text-xs text-orange-600">{t("basisSynthetic")}</p>}
+            <FixtureNotice sources={[]} />
+          </Card>
+          <Card title={`${t("car")} vs ${t("subway")}`} icon="train">
+            <TripView plan={res.plan} />
+          </Card>
+          <Card title={t("suggestCourse")} icon="tree">
+            <Link className="text-sm text-orange-600 underline" href={`/chat?q=${encodeURIComponent(lang === "ko" ? `${res.pred.best.minute}분 산책 코스 추천해줘` : `Suggest a ${res.pred.best.minute}-minute walk`)}`}>
+              → {t("suggestCourse")} ({res.pred.best.minute}′)
+            </Link>
+          </Card>
+        </>
+      )}
+    </div>
+  );
+}
