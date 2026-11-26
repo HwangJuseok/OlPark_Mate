@@ -1,0 +1,36 @@
+{
+ "fetchedAt": "2026-11-27T00:00:00+09:00",
+ "note": "사진명은 data.go.kr '생태공원 갤러리' 설명 예시.",
+ "items": [
+  {
+   "id": "fx-eco-0",
+   "name": "가을 몽촌뜰",
+   "kind": "eco",
+   "place": "몽촌뜰"
+  },
+  {
+   "id": "fx-eco-1",
+   "name": "조각의 숲 자작나무 군락지",
+   "kind": "eco",
+   "place": "조각의 숲 자작나무 군락지"
+  },
+  {
+   "id": "fx-eco-2",
+   "name": "장미광장 봄 개화",
+   "kind": "eco",
+   "place": "장미광장 봄 개화"
+  },
+  {
+   "id": "fx-eco-3",
+   "name": "봄 몽촌뜰",
+   "kind": "eco",
+   "place": "몽촌뜰"
+  },
+  {
+   "id": "fx-eco-4",
+   "name": "뜰꽃마루",
+   "kind": "eco",
+   "place": "뜰꽃마루"
+  }
+ ]
+}

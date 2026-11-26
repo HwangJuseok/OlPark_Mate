@@ -1,0 +1,546 @@
+{
+ "fetchedAt": "2026-11-27T00:00:00+09:00",
+ "note": "합성 샘플(실제 습득물 아님). 실제 유실물(384건)은 문화데이터광장 키 입력 시 자동 반영.",
+ "items": [
+  {
+   "id": "fx-lost-2",
+   "item": "가방",
+   "qty": "1",
+   "place": "남2문 주차장",
+   "foundDate": "2026-11-24",
+   "park": "올림픽공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-3",
+   "item": "지갑",
+   "qty": "1",
+   "place": "핸드볼경기장 입구",
+   "foundDate": "2026-11-24",
+   "park": "올림픽공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-15",
+   "item": "우산",
+   "qty": "1",
+   "place": "미사경정공원 조정호 산책로",
+   "foundDate": "2026-11-24",
+   "park": "미사경정공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-40",
+   "item": "응원봉",
+   "qty": "1",
+   "place": "미사경정공원 매점",
+   "foundDate": "2026-11-24",
+   "park": "미사경정공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-35",
+   "item": "안경",
+   "qty": "1",
+   "place": "KSPO DOME 1층 로비",
+   "foundDate": "2026-11-23",
+   "park": "올림픽공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-41",
+   "item": "응원봉",
+   "qty": "1",
+   "place": "KSPO DOME 1층 로비",
+   "foundDate": "2026-11-23",
+   "park": "올림픽공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-36",
+   "item": "열쇠",
+   "qty": "1",
+   "place": "KSPO DOME 1층 로비",
+   "foundDate": "2026-11-22",
+   "park": "올림픽공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-51",
+   "item": "신분증",
+   "qty": "1",
+   "place": "남2문 주차장",
+   "foundDate": "2026-11-22",
+   "park": "올림픽공원",
+   "status": "반환완료"
+  },
+  {
+   "id": "fx-lost-13",
+   "item": "열쇠",
+   "qty": "1",
+   "place": "88잔디마당",
+   "foundDate": "2026-11-20",
+   "park": "올림픽공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-16",
+   "item": "목도리",
+   "qty": "1",
+   "place": "장미광장",
+   "foundDate": "2026-11-20",
+   "park": "올림픽공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-19",
+   "item": "장갑",
+   "qty": "1",
+   "place": "미사경정공원 조정호 산책로",
+   "foundDate": "2026-11-19",
+   "park": "미사경정공원",
+   "status": "반환완료"
+  },
+  {
+   "id": "fx-lost-0",
+   "item": "모자",
+   "qty": "1",
+   "place": "미사경정공원 매점",
+   "foundDate": "2026-11-17",
+   "park": "미사경정공원",
+   "status": "반환완료"
+  },
+  {
+   "id": "fx-lost-21",
+   "item": "열쇠",
+   "qty": "1",
+   "place": "남2문 주차장",
+   "foundDate": "2026-11-17",
+   "park": "올림픽공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-1",
+   "item": "신분증",
+   "qty": "1",
+   "place": "올림픽홀 객석",
+   "foundDate": "2026-11-15",
+   "park": "올림픽공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-10",
+   "item": "열쇠",
+   "qty": "1",
+   "place": "미사경정공원 매점",
+   "foundDate": "2026-11-15",
+   "park": "미사경정공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-56",
+   "item": "카드지갑",
+   "qty": "1",
+   "place": "남2문 주차장",
+   "foundDate": "2026-11-15",
+   "park": "올림픽공원",
+   "status": "반환완료"
+  },
+  {
+   "id": "fx-lost-32",
+   "item": "카메라",
+   "qty": "1",
+   "place": "장미광장",
+   "foundDate": "2026-11-14",
+   "park": "올림픽공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-43",
+   "item": "응원봉",
+   "qty": "1",
+   "place": "장미광장",
+   "foundDate": "2026-11-11",
+   "park": "올림픽공원",
+   "status": "반환완료"
+  },
+  {
+   "id": "fx-lost-44",
+   "item": "가방",
+   "qty": "1",
+   "place": "장미광장",
+   "foundDate": "2026-11-11",
+   "park": "올림픽공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-52",
+   "item": "카드지갑",
+   "qty": "1",
+   "place": "올림픽홀 객석",
+   "foundDate": "2026-11-11",
+   "park": "올림픽공원",
+   "status": "반환완료"
+  },
+  {
+   "id": "fx-lost-8",
+   "item": "응원봉",
+   "qty": "1",
+   "place": "미사경정공원 조정호 산책로",
+   "foundDate": "2026-11-10",
+   "park": "미사경정공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-25",
+   "item": "가방",
+   "qty": "1",
+   "place": "올림픽홀 객석",
+   "foundDate": "2026-11-09",
+   "park": "올림픽공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-18",
+   "item": "보조배터리",
+   "qty": "1",
+   "place": "평화의광장",
+   "foundDate": "2026-11-06",
+   "park": "올림픽공원",
+   "status": "반환완료"
+  },
+  {
+   "id": "fx-lost-37",
+   "item": "우산",
+   "qty": "1",
+   "place": "핸드볼경기장 입구",
+   "foundDate": "2026-11-06",
+   "park": "올림픽공원",
+   "status": "반환완료"
+  },
+  {
+   "id": "fx-lost-20",
+   "item": "우산",
+   "qty": "1",
+   "place": "미사경정공원 조정호 산책로",
+   "foundDate": "2026-11-05",
+   "park": "미사경정공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-42",
+   "item": "휴대폰",
+   "qty": "1",
+   "place": "올림픽홀 객석",
+   "foundDate": "2026-11-05",
+   "park": "올림픽공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-28",
+   "item": "열쇠",
+   "qty": "1",
+   "place": "몽촌호수 산책로",
+   "foundDate": "2026-11-04",
+   "park": "올림픽공원",
+   "status": "반환완료"
+  },
+  {
+   "id": "fx-lost-46",
+   "item": "가방",
+   "qty": "1",
+   "place": "KSPO DOME 1층 로비",
+   "foundDate": "2026-11-02",
+   "park": "올림픽공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-55",
+   "item": "열쇠",
+   "qty": "1",
+   "place": "미사경정공원 매점",
+   "foundDate": "2026-11-02",
+   "park": "미사경정공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-39",
+   "item": "모자",
+   "qty": "1",
+   "place": "장미광장",
+   "foundDate": "2026-10-31",
+   "park": "올림픽공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-33",
+   "item": "카드지갑",
+   "qty": "1",
+   "place": "KSPO DOME 1층 로비",
+   "foundDate": "2026-10-28",
+   "park": "올림픽공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-23",
+   "item": "응원봉",
+   "qty": "1",
+   "place": "남2문 주차장",
+   "foundDate": "2026-10-27",
+   "park": "올림픽공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-14",
+   "item": "가방",
+   "qty": "1",
+   "place": "평화의광장",
+   "foundDate": "2026-10-26",
+   "park": "올림픽공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-50",
+   "item": "지갑",
+   "qty": "1",
+   "place": "올림픽홀 객석",
+   "foundDate": "2026-10-25",
+   "park": "올림픽공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-59",
+   "item": "모자",
+   "qty": "1",
+   "place": "올림픽홀 객석",
+   "foundDate": "2026-10-25",
+   "park": "올림픽공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-47",
+   "item": "응원봉",
+   "qty": "1",
+   "place": "장미광장",
+   "foundDate": "2026-10-24",
+   "park": "올림픽공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-12",
+   "item": "보조배터리",
+   "qty": "1",
+   "place": "핸드볼경기장 입구",
+   "foundDate": "2026-10-23",
+   "park": "올림픽공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-34",
+   "item": "무선이어폰",
+   "qty": "1",
+   "place": "핸드볼경기장 입구",
+   "foundDate": "2026-10-23",
+   "park": "올림픽공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-54",
+   "item": "가방",
+   "qty": "1",
+   "place": "올림픽홀 객석",
+   "foundDate": "2026-10-23",
+   "park": "올림픽공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-17",
+   "item": "휴대폰",
+   "qty": "1",
+   "place": "미사경정공원 매점",
+   "foundDate": "2026-10-21",
+   "park": "미사경정공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-58",
+   "item": "카메라",
+   "qty": "1",
+   "place": "미사경정공원 매점",
+   "foundDate": "2026-10-19",
+   "park": "미사경정공원",
+   "status": "반환완료"
+  },
+  {
+   "id": "fx-lost-24",
+   "item": "무선이어폰",
+   "qty": "1",
+   "place": "미사경정공원 매점",
+   "foundDate": "2026-10-18",
+   "park": "미사경정공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-7",
+   "item": "지갑",
+   "qty": "1",
+   "place": "평화의광장",
+   "foundDate": "2026-10-16",
+   "park": "올림픽공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-30",
+   "item": "열쇠",
+   "qty": "1",
+   "place": "장미광장",
+   "foundDate": "2026-10-15",
+   "park": "올림픽공원",
+   "status": "반환완료"
+  },
+  {
+   "id": "fx-lost-53",
+   "item": "응원봉",
+   "qty": "1",
+   "place": "올림픽홀 객석",
+   "foundDate": "2026-10-15",
+   "park": "올림픽공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-4",
+   "item": "카메라",
+   "qty": "1",
+   "place": "KSPO DOME 1층 로비",
+   "foundDate": "2026-10-14",
+   "park": "올림픽공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-22",
+   "item": "모자",
+   "qty": "1",
+   "place": "미사경정공원 매점",
+   "foundDate": "2026-10-14",
+   "park": "미사경정공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-26",
+   "item": "카드지갑",
+   "qty": "1",
+   "place": "미사경정공원 매점",
+   "foundDate": "2026-10-14",
+   "park": "미사경정공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-45",
+   "item": "안경",
+   "qty": "1",
+   "place": "평화의광장",
+   "foundDate": "2026-10-13",
+   "park": "올림픽공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-11",
+   "item": "목도리",
+   "qty": "1",
+   "place": "장미광장",
+   "foundDate": "2026-10-12",
+   "park": "올림픽공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-29",
+   "item": "안경",
+   "qty": "1",
+   "place": "평화의광장",
+   "foundDate": "2026-10-12",
+   "park": "올림픽공원",
+   "status": "반환완료"
+  },
+  {
+   "id": "fx-lost-48",
+   "item": "응원봉",
+   "qty": "1",
+   "place": "평화의광장",
+   "foundDate": "2026-10-12",
+   "park": "올림픽공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-6",
+   "item": "안경",
+   "qty": "1",
+   "place": "88잔디마당",
+   "foundDate": "2026-10-09",
+   "park": "올림픽공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-27",
+   "item": "카드지갑",
+   "qty": "1",
+   "place": "미사경정공원 매점",
+   "foundDate": "2026-10-09",
+   "park": "미사경정공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-38",
+   "item": "신분증",
+   "qty": "1",
+   "place": "KSPO DOME 1층 로비",
+   "foundDate": "2026-10-08",
+   "park": "올림픽공원",
+   "status": "반환완료"
+  },
+  {
+   "id": "fx-lost-57",
+   "item": "보조배터리",
+   "qty": "1",
+   "place": "평화의광장",
+   "foundDate": "2026-10-08",
+   "park": "올림픽공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-5",
+   "item": "열쇠",
+   "qty": "1",
+   "place": "몽촌호수 산책로",
+   "foundDate": "2026-10-07",
+   "park": "올림픽공원",
+   "status": "반환완료"
+  },
+  {
+   "id": "fx-lost-31",
+   "item": "지갑",
+   "qty": "1",
+   "place": "핸드볼경기장 입구",
+   "foundDate": "2026-10-05",
+   "park": "올림픽공원",
+   "status": "반환완료"
+  },
+  {
+   "id": "fx-lost-9",
+   "item": "휴대폰",
+   "qty": "1",
+   "place": "장미광장",
+   "foundDate": "2026-10-03",
+   "park": "올림픽공원",
+   "status": "보관중"
+  },
+  {
+   "id": "fx-lost-49",
+   "item": "카메라",
+   "qty": "1",
+   "place": "미사경정공원 매점",
+   "foundDate": "2026-10-02",
+   "park": "미사경정공원",
+   "status": "보관중"
+  }
+ ]
+}

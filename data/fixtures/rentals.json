@@ -1,0 +1,1375 @@
+{
+ "fetchedAt": "2026-11-27T00:00:00+09:00",
+ "note": "문화데이터광장 키 미설정 → '영문 공연정보'(실데이터) 일정을 대관 일정으로 대체. 실제 대관정보(2013~, 717건)는 키 입력 시 자동 반영.",
+ "items": [
+  {
+   "id": "fx-r-B046-7244",
+   "title": "CHA EUN-WOO 2024 Just One 10 Minute ［Mystery Elevator］ Encore in Seoul",
+   "startDate": "2024-07-01",
+   "endDate": "2024-07-01"
+  },
+  {
+   "id": "fx-r-B046-7243",
+   "title": "10CM 1st Fan Concert 〈10CM YOU〉",
+   "startDate": "2024-07-01",
+   "endDate": "2024-07-01"
+  },
+  {
+   "id": "fx-r-B046-7240",
+   "title": "DPR SEOUL CONCERT 2024 ［The Dream Reborn Tour］",
+   "startDate": "2024-07-12",
+   "endDate": "2024-07-12"
+  },
+  {
+   "id": "fx-r-B046-7239",
+   "title": "2024 SG Wannabe Concert : Our Song ENCORE",
+   "startDate": "2024-07-20",
+   "endDate": "2024-07-20"
+  },
+  {
+   "id": "fx-r-B046-7238",
+   "title": "2024 Whee In 1ST WORLD TOUR：WHEE IN THE MOOD［BEYOND］ENCORE",
+   "startDate": "2024-07-20",
+   "endDate": "2024-07-20"
+  },
+  {
+   "id": "fx-r-B046-7230",
+   "title": "2024 BAEKHYUN ASIA TOUR ‘Lonsdaleite［dot］’",
+   "startDate": "2024-07-20",
+   "endDate": "2024-07-20"
+  },
+  {
+   "id": "fx-r-B046-7242",
+   "title": "2024 Red Velvet FANCON TOUR &lt;HAPPINESS : My Dear, ReVe1uv&gt; in SEOUL",
+   "startDate": "2024-08-01",
+   "endDate": "2024-08-01"
+  },
+  {
+   "id": "fx-r-B046-7241",
+   "title": "2024 (G)I-DLE WORLD TOUR [iDOL] IN SEOUL",
+   "startDate": "2024-08-01",
+   "endDate": "2024-08-01"
+  },
+  {
+   "id": "fx-r-B046-7253",
+   "title": "RESFFECT Festival 2024",
+   "venue": "lawn88",
+   "startDate": "2024-08-06",
+   "endDate": "2024-08-06"
+  },
+  {
+   "id": "fx-r-B046-7252",
+   "title": "Nile Rodgers ＆ CHIC Live in Seoul",
+   "startDate": "2024-08-06",
+   "endDate": "2024-08-06"
+  },
+  {
+   "id": "fx-r-B046-7251",
+   "title": "AAA TOUR BY HYUKOH ＆ SUNSET ROLLERCOASTER",
+   "startDate": "2024-08-06",
+   "endDate": "2024-08-06"
+  },
+  {
+   "id": "fx-r-B046-7250",
+   "title": "2024 KEYLAND ON：AND ON 〈＃〉",
+   "startDate": "2024-08-06",
+   "endDate": "2024-08-06"
+  },
+  {
+   "id": "fx-r-B046-7249",
+   "title": "dingo music concert 〈Killing Voice〉",
+   "startDate": "2024-08-06",
+   "endDate": "2024-08-06"
+  },
+  {
+   "id": "fx-r-B046-7248",
+   "title": "god 2024 CONCERT 〈CHAPTER 0〉",
+   "startDate": "2024-08-06",
+   "endDate": "2024-08-06"
+  },
+  {
+   "id": "fx-r-B046-7247",
+   "title": "2024 ZEROBASEONE THE FIRST TOUR ［TIMELESS WORLD］ IN SEOUL",
+   "startDate": "2024-08-06",
+   "endDate": "2024-08-06"
+  },
+  {
+   "id": "fx-r-B046-7246",
+   "title": "2024 RIIZE FAN－CON ‘RIIZING DAY’ FINALE in SEOUL",
+   "startDate": "2024-08-06",
+   "endDate": "2024-08-06"
+  },
+  {
+   "id": "fx-r-B046-7245",
+   "title": "2024 성시경 with friends ［자, 오늘은］",
+   "startDate": "2024-08-06",
+   "endDate": "2024-08-06"
+  },
+  {
+   "id": "fx-r-B046-7237",
+   "title": "IVE THE 1ST WORLD TOUR ‘SHOW WHAT I HAVE’－ENCORE",
+   "startDate": "2024-08-06",
+   "endDate": "2024-08-06"
+  },
+  {
+   "id": "fx-r-B046-7236",
+   "title": "2024 PARK SEO JUN FANMEETING ‘SEO JUN TIME’",
+   "startDate": "2024-08-06",
+   "endDate": "2024-08-06"
+  },
+  {
+   "id": "fx-r-B046-7235",
+   "title": "2024 TREASURE RELAY TOUR [REBOOT] FINAL IN SEOUL",
+   "startDate": "2024-08-06",
+   "endDate": "2024-08-06"
+  },
+  {
+   "id": "fx-r-B046-7234",
+   "title": "2024 LEE GIKWANG SOLO CONCERT ［OBSESSED］",
+   "startDate": "2024-08-06",
+   "endDate": "2024-08-06"
+  },
+  {
+   "id": "fx-r-B046-7233",
+   "title": "LUCY 1st WORLD TOUR written by FLOWER ENCORE in SEOUL",
+   "startDate": "2024-08-06",
+   "endDate": "2024-08-06"
+  },
+  {
+   "id": "fx-r-B046-7232",
+   "title": "Stray Kids World Tour〈dominATE SEOUL〉",
+   "startDate": "2024-08-06",
+   "endDate": "2024-08-06"
+  },
+  {
+   "id": "fx-r-B046-7231",
+   "title": "TAEYANG 2024 TOUR ［THE LIGHT YEAR］ IN SEOUL",
+   "startDate": "2024-08-06",
+   "endDate": "2024-08-06"
+  },
+  {
+   "id": "fx-r-B046-7256",
+   "title": "2024 2NE1 CONCERT ［WELCOME BACK］ IN SEOUL",
+   "startDate": "2024-08-09",
+   "endDate": "2024-08-09"
+  },
+  {
+   "id": "fx-r-B046-7255",
+   "title": "BoA LIVE TOUR－BoA：One’s Own",
+   "startDate": "2024-08-09",
+   "endDate": "2024-08-09"
+  },
+  {
+   "id": "fx-r-B046-7254",
+   "title": "2024 CNBLUE LIVE－VOYAGE into X",
+   "startDate": "2024-08-09",
+   "endDate": "2024-08-09"
+  },
+  {
+   "id": "fx-r-B046-7261",
+   "title": "GRAND MINT FESTIVAL 2024",
+   "venue": "lawn88",
+   "startDate": "2024-08-14",
+   "endDate": "2024-08-14"
+  },
+  {
+   "id": "fx-r-B046-7260",
+   "title": "2024 CRAVITY FAN－CON 〈BEYOND YOUR MEMORIES〉",
+   "startDate": "2024-08-14",
+   "endDate": "2024-08-14"
+  },
+  {
+   "id": "fx-r-B046-7259",
+   "title": "2024 SUPER JUNIOR-D&E WORLD TOUR：ECLIPSE",
+   "startDate": "2024-08-14",
+   "endDate": "2024-08-14"
+  },
+  {
+   "id": "fx-r-B046-7268",
+   "title": "2024 아트 포레스트 페스티벌 ART FOR;REST FESTIVAL",
+   "venue": "lawn88",
+   "startDate": "2024-08-19",
+   "endDate": "2024-08-19"
+  },
+  {
+   "id": "fx-r-B046-7267",
+   "title": "2024 NAM WOO HYUN CONCERT &lt;식목일4 - TREEWORLD&gt;",
+   "startDate": "2024-08-19",
+   "endDate": "2024-08-19"
+  },
+  {
+   "id": "fx-r-B046-7291",
+   "title": "The 6th SLOW LIFE SLOW LIVE 2024",
+   "startDate": "2024-09-13",
+   "endDate": "2024-09-13"
+  },
+  {
+   "id": "fx-r-B046-7290",
+   "title": "2024 KISS OF LIFE 1ST WORLD TOUR ［KISS ROAD］ IN SEOUL",
+   "startDate": "2024-09-13",
+   "endDate": "2024-09-13"
+  },
+  {
+   "id": "fx-r-B046-7289",
+   "title": "2024 songolmae Concert ‘Aspiration’ Second [Always-Spring]",
+   "startDate": "2024-09-13",
+   "endDate": "2024-09-13"
+  },
+  {
+   "id": "fx-r-B046-7288",
+   "title": "2024 ONEW FAN CONCERT ‘Hola！’",
+   "startDate": "2024-09-13",
+   "endDate": "2024-09-13"
+  },
+  {
+   "id": "fx-r-B046-7287",
+   "title": "TOMORROW X TOGETHER WORLD TOUR 〈ACT : PROMISE〉 ENCORE IN SEOUL",
+   "startDate": "2024-09-13",
+   "endDate": "2024-09-13"
+  },
+  {
+   "id": "fx-r-B046-7305",
+   "title": "Xdinary Heroes Concert",
+   "startDate": "2024-10-07",
+   "endDate": "2024-10-07"
+  },
+  {
+   "id": "fx-r-B046-7304",
+   "title": "2024 YOUNHA Year-end CONCERT 〈GROWTH THEORY〉",
+   "startDate": "2024-10-07",
+   "endDate": "2024-10-07"
+  },
+  {
+   "id": "fx-r-B046-7303",
+   "title": "JX 2024 CONCERT &lt; IDENTITY &gt; in Seoul",
+   "startDate": "2024-10-07",
+   "endDate": "2024-10-07"
+  },
+  {
+   "id": "fx-r-B046-7302",
+   "title": "2024 DOYOUNG CONCERT［Dearest Youth，］",
+   "startDate": "2024-10-07",
+   "endDate": "2024-10-07"
+  },
+  {
+   "id": "fx-r-B046-7301",
+   "title": "2024 JAEHYUN FAN－CON 〈Mute〉",
+   "startDate": "2024-10-07",
+   "endDate": "2024-10-07"
+  },
+  {
+   "id": "fx-r-B046-7336",
+   "title": "J.Y. Park 30th Anniversary Concert 〈Still JYP〉",
+   "startDate": "2024-10-29",
+   "endDate": "2024-10-29"
+  },
+  {
+   "id": "fx-r-B046-7335",
+   "title": "GUMMY Tour Concert 2024 〈LOVE〉-서울",
+   "startDate": "2024-10-29",
+   "endDate": "2024-10-29"
+  },
+  {
+   "id": "fx-r-B046-7334",
+   "title": "2024 Dynamicduo Concert “In The Long Run” - Seoul",
+   "startDate": "2024-10-29",
+   "endDate": "2024-10-29"
+  },
+  {
+   "id": "fx-r-B046-7333",
+   "title": "2024 KWON JIN AH Year-end Concert 〈This Winter〉",
+   "startDate": "2024-10-29",
+   "endDate": "2024-10-29"
+  },
+  {
+   "id": "fx-r-B046-7332",
+   "title": "2024 ROYKIM CONCERT 〈R♥y actually〉",
+   "startDate": "2024-10-29",
+   "endDate": "2024-10-29"
+  },
+  {
+   "id": "fx-r-B046-7331",
+   "title": "2024 Sung Si kyung Year-end Concert 〈SUNG SI KYUNG〉",
+   "startDate": "2024-10-29",
+   "endDate": "2024-10-29"
+  },
+  {
+   "id": "fx-r-B046-7330",
+   "title": "[서울 앵콜] 2024 이찬원 콘서트 ‘ 찬가（燦歌）’",
+   "startDate": "2024-10-29",
+   "endDate": "2024-10-29"
+  },
+  {
+   "id": "fx-r-B046-7329",
+   "title": "INFINITE 15TH ANNIVERSARY CONCERT : LIMITED EDITION",
+   "startDate": "2024-10-29",
+   "endDate": "2024-10-29"
+  },
+  {
+   "id": "fx-r-B046-7328",
+   "title": "ZICO LIVE : JOIN THE PARADE",
+   "startDate": "2024-10-29",
+   "endDate": "2024-10-29"
+  },
+  {
+   "id": "fx-r-B046-7327",
+   "title": "[SEOUL] 2024 JUKJAE TOUR 〈CLICHE〉",
+   "startDate": "2024-10-29",
+   "endDate": "2024-10-29"
+  },
+  {
+   "id": "fx-r-B046-7326",
+   "title": "2024 HA HYUN SANG CONCERT 〈Elegy〉",
+   "startDate": "2024-10-29",
+   "endDate": "2024-10-29"
+  },
+  {
+   "id": "fx-r-B046-7325",
+   "title": "Cho Yong-pil & TheGreatBirth Concert - Seoul: Celebrating the 20th Album Release",
+   "startDate": "2024-10-29",
+   "endDate": "2024-10-29"
+  },
+  {
+   "id": "fx-r-B046-7347",
+   "title": "KYUHYUN 10th Anniversary Asia Tour ［COLORS］ in SEOUL",
+   "startDate": "2024-11-11",
+   "endDate": "2024-11-11"
+  },
+  {
+   "id": "fx-r-B046-7346",
+   "title": "2024 CRUSH CONCERT ［CRUSH HOUR : O］",
+   "startDate": "2024-11-11",
+   "endDate": "2024-11-11"
+  },
+  {
+   "id": "fx-r-B046-7368",
+   "title": "2025 DAVICHI CONCERT 〈A Stitch in Time〉",
+   "startDate": "2024-11-22",
+   "endDate": "2024-11-22"
+  },
+  {
+   "id": "fx-r-B046-7367",
+   "title": "Road to Kingdom: ACE OF ACE Concert",
+   "startDate": "2024-11-22",
+   "endDate": "2024-11-22"
+  },
+  {
+   "id": "fx-r-B046-7366",
+   "title": "김희재 콘서트 ‘HEERE WE GO’",
+   "startDate": "2024-11-22",
+   "endDate": "2024-11-22"
+  },
+  {
+   "id": "fx-r-B046-7369",
+   "title": "Live Nation Presents Benson Boone",
+   "startDate": "2024-11-26",
+   "endDate": "2024-11-26"
+  },
+  {
+   "id": "fx-r-B046-7417",
+   "title": "2025 LEECHANGSUB SOLO CONCERT 〈The Wayfarer〉 ENCORE",
+   "startDate": "2025-01-09",
+   "endDate": "2025-01-09"
+  },
+  {
+   "id": "fx-r-B046-7416",
+   "title": "2024 YOUNGTAK CONCERT “TAK SHOW3” - ENCORE",
+   "startDate": "2025-01-09",
+   "endDate": "2025-01-09"
+  },
+  {
+   "id": "fx-r-B046-7415",
+   "title": "2025 황영웅 앨범 발매 쇼케이스 PANORAMA : SHOWKING",
+   "startDate": "2025-01-09",
+   "endDate": "2025-01-09"
+  },
+  {
+   "id": "fx-r-B046-7414",
+   "title": "TOUCHED Concert ‘HIGHLIGHT Ⅲ’",
+   "startDate": "2025-01-09",
+   "endDate": "2025-01-09"
+  },
+  {
+   "id": "fx-r-B046-7413",
+   "title": "GFRIEND 10th Anniversary &lt; Season of Memories &gt;",
+   "startDate": "2025-01-09",
+   "endDate": "2025-01-09"
+  },
+  {
+   "id": "fx-r-B046-7412",
+   "title": "2025 SUHO CONCERT 〈SU:HOMME〉 ENCORE",
+   "startDate": "2025-01-09",
+   "endDate": "2025-01-09"
+  },
+  {
+   "id": "fx-r-B046-7411",
+   "title": "I.M WORLD TOUR 〈Off The Beat〉 FINAL IN SEOUL",
+   "startDate": "2025-01-09",
+   "endDate": "2025-01-09"
+  },
+  {
+   "id": "fx-r-B046-7410",
+   "title": "2025 BABYMONSTER 1st WORLD TOUR 〈HELLO MONSTERS〉 IN SEOUL",
+   "startDate": "2025-01-09",
+   "endDate": "2025-01-09"
+  },
+  {
+   "id": "fx-r-B046-7438",
+   "title": "BoyWithUke BURNOUT WORLD TOUR 2025",
+   "startDate": "2025-01-15",
+   "endDate": "2025-01-15"
+  },
+  {
+   "id": "fx-r-B046-7437",
+   "title": "KEHLANI - CRASH WORLD TOUR in Seoul",
+   "startDate": "2025-01-15",
+   "endDate": "2025-01-15"
+  },
+  {
+   "id": "fx-r-B046-7436",
+   "title": "keshi: REQUIEM TOUR IN SEOUL",
+   "startDate": "2025-01-15",
+   "endDate": "2025-01-15"
+  },
+  {
+   "id": "fx-r-B046-7435",
+   "title": "2025 ONEW CONCERT [ONEW THE LIVE : CONNECTION] IN SEOUL",
+   "startDate": "2025-01-15",
+   "endDate": "2025-01-15"
+  },
+  {
+   "id": "fx-r-B046-7434",
+   "title": "2025 박지현 콘서트 쇼맨쉽 ‘SHOWMANSHIP’",
+   "startDate": "2025-01-15",
+   "endDate": "2025-01-15"
+  },
+  {
+   "id": "fx-r-B046-7433",
+   "title": "2025 The Black Skirts Concert “SONGS TO BRING YOU HOME”",
+   "startDate": "2025-01-15",
+   "endDate": "2025-01-15"
+  },
+  {
+   "id": "fx-r-B046-7432",
+   "title": "GFRIEND 10th Anniversary &lt; Season of Memories &gt;",
+   "startDate": "2025-01-15",
+   "endDate": "2025-01-15"
+  },
+  {
+   "id": "fx-r-B046-7431",
+   "title": "2025 NCT WISH ASIA TOUR LOG in SEOUL",
+   "startDate": "2025-01-15",
+   "endDate": "2025-01-15"
+  },
+  {
+   "id": "fx-r-B046-7430",
+   "title": "2025 TWS 1ST FANMEETING 〈42:CLUB〉 IN SEOUL",
+   "startDate": "2025-01-15",
+   "endDate": "2025-01-15"
+  },
+  {
+   "id": "fx-r-B046-7429",
+   "title": "2025 LEECHANGSUB SOLO CONCERT 〈The Wayfarer〉 ENCORE",
+   "startDate": "2025-01-15",
+   "endDate": "2025-01-15"
+  },
+  {
+   "id": "fx-r-B046-7428",
+   "title": "2024-25 aespa LIVE TOUR－SYNK：PARALLEL LINE－ENCORE",
+   "startDate": "2025-01-15",
+   "endDate": "2025-01-15"
+  },
+  {
+   "id": "fx-r-B046-7427",
+   "title": "TAEYEON CONCERT - The TENSE",
+   "startDate": "2025-01-15",
+   "endDate": "2025-01-15"
+  },
+  {
+   "id": "fx-r-B046-7426",
+   "title": "j-hope Tour ‘HOPE ON THE STAGE’ in SEOUL",
+   "startDate": "2025-01-15",
+   "endDate": "2025-01-15"
+  },
+  {
+   "id": "fx-r-B046-7425",
+   "title": "2025 YOUNHA ENCORE CONCERT 〈GROWTH THEORY : Final Edition〉",
+   "startDate": "2025-01-15",
+   "endDate": "2025-01-15"
+  },
+  {
+   "id": "fx-r-B046-7424",
+   "title": "THE BOYZ FAN-CON 〈THE B LAND〉",
+   "startDate": "2025-01-15",
+   "endDate": "2025-01-15"
+  },
+  {
+   "id": "fx-r-B046-7467",
+   "title": "2025 2NE1 CONCERT ［WELCOME BACK］ ENCORE IN SEOUL",
+   "startDate": "2025-02-04",
+   "endDate": "2025-02-04"
+  },
+  {
+   "id": "fx-r-B046-7466",
+   "title": "2025 ATEEZ WORLD TOUR [TOWARDS THE LIGHT : WILL TO POWER] FINALE IN SEOUL",
+   "startDate": "2025-02-04",
+   "endDate": "2025-02-04"
+  },
+  {
+   "id": "fx-r-B046-7483",
+   "title": "2025 STAYC TOUR ‘STAY TUNED’",
+   "startDate": "2025-02-25",
+   "endDate": "2025-02-25"
+  },
+  {
+   "id": "fx-r-B046-7482",
+   "title": "EUNHYUK LIVE TOUR 2025 -Limitless: Time- Special in SEOUL",
+   "startDate": "2025-02-25",
+   "endDate": "2025-02-25"
+  },
+  {
+   "id": "fx-r-B046-7481",
+   "title": "2025 BTOB FAN-CON ‘3,2,1 GO! MELympic’",
+   "startDate": "2025-02-25",
+   "endDate": "2025-02-25"
+  },
+  {
+   "id": "fx-r-B046-7507",
+   "title": "2025 OH MY GIRL CONCERT [Milky Way]",
+   "startDate": "2025-03-18",
+   "endDate": "2025-03-18"
+  },
+  {
+   "id": "fx-r-B046-7504",
+   "title": "YUURI ARENA LIVE 2025 at SEOUL",
+   "startDate": "2025-03-18",
+   "endDate": "2025-03-18"
+  },
+  {
+   "id": "fx-r-B046-7503",
+   "title": "2025 ZEROBASEONE FAN-CON［BLUE MANSION］",
+   "startDate": "2025-03-18",
+   "endDate": "2025-03-18"
+  },
+  {
+   "id": "fx-r-B046-7502",
+   "title": "Showmusical Again &lt; DreamHigh &gt;",
+   "startDate": "2025-03-18",
+   "endDate": "2025-03-18"
+  },
+  {
+   "id": "fx-r-B046-7510",
+   "title": "SHINee WORLD Ⅶ [E.S.S.A.Y] (Every Stage Shines Around You)",
+   "startDate": "2025-03-25",
+   "endDate": "2025-03-25"
+  },
+  {
+   "id": "fx-r-B046-7509",
+   "title": "DAESUNG 2025 ASIA TOUR：D’s WAVE IN SEOUL",
+   "startDate": "2025-03-25",
+   "endDate": "2025-03-25"
+  },
+  {
+   "id": "fx-r-B046-7508",
+   "title": "2024-25 TAEMIN WORLD TOUR [Ephemeral Gaze] Finale",
+   "startDate": "2025-03-25",
+   "endDate": "2025-03-25"
+  },
+  {
+   "id": "fx-r-B046-7523",
+   "title": "2025 BIBI 1st WORLD TOUR ［EVE］ IN SEOUL",
+   "startDate": "2025-04-02",
+   "endDate": "2025-04-02"
+  },
+  {
+   "id": "fx-r-B046-7522",
+   "title": "2025 N.Flying LIVE ‘＆CON4 : FULL CIRCLE’",
+   "startDate": "2025-04-02",
+   "endDate": "2025-04-02"
+  },
+  {
+   "id": "fx-r-B046-7521",
+   "title": "Beautiful Mint Life 2025",
+   "startDate": "2025-04-02",
+   "endDate": "2025-04-02"
+  },
+  {
+   "id": "fx-r-B046-7520",
+   "title": "2025 Jay Park World Tour [Serenades & Body Rolls]",
+   "startDate": "2025-04-02",
+   "endDate": "2025-04-02"
+  },
+  {
+   "id": "fx-r-B046-7519",
+   "title": "2025 KAI SOLO CONCERT TOUR 〈KAION〉 IN SEOUL",
+   "startDate": "2025-04-02",
+   "endDate": "2025-04-02"
+  },
+  {
+   "id": "fx-r-B046-7518",
+   "title": "Xdinary Heroes〈Beautiful Mind〉World Tour in SEOUL",
+   "startDate": "2025-04-02",
+   "endDate": "2025-04-02"
+  },
+  {
+   "id": "fx-r-B046-7517",
+   "title": "The 17TH SEOUL JAZZ FESTIVAL 2025",
+   "venue": "lawn88",
+   "startDate": "2025-04-02",
+   "endDate": "2025-04-02"
+  },
+  {
+   "id": "fx-r-B046-7530",
+   "title": "[서울] 2025 멜로망스 전국투어 콘서트 〈Romance Station〉",
+   "startDate": "2025-04-18",
+   "endDate": "2025-04-18"
+  },
+  {
+   "id": "fx-r-B046-7529",
+   "title": "DAY6 3RD WORLD TOUR〈FOREVER YOUNG〉FINALE in SEOUL",
+   "startDate": "2025-04-18",
+   "endDate": "2025-04-18"
+  },
+  {
+   "id": "fx-r-B046-7542",
+   "title": "2025 ILLIT GLITTER DAY IN SEOUL",
+   "startDate": "2025-05-02",
+   "endDate": "2025-05-02"
+  },
+  {
+   "id": "fx-r-B046-7541",
+   "title": "2025 IRENE & SEULGI Concert Tour [ BALANCE ] in SEOUL",
+   "startDate": "2025-05-02",
+   "endDate": "2025-05-02"
+  },
+  {
+   "id": "fx-r-B046-7540",
+   "title": "Seoul Park Music Festival 2025",
+   "venue": "lawn88",
+   "startDate": "2025-05-02",
+   "endDate": "2025-05-02"
+  },
+  {
+   "id": "fx-r-B046-7539",
+   "title": "2025 BAEKHYUN WORLD TOUR 〈Reverie〉 in SEOUL",
+   "startDate": "2025-05-02",
+   "endDate": "2025-05-02"
+  },
+  {
+   "id": "fx-r-B046-7544",
+   "title": "[서울 앵콜] 2025 박지현 콘서트 쇼맨쉽 ‘SHOWMANSHIP’",
+   "startDate": "2025-05-09",
+   "endDate": "2025-05-09"
+  },
+  {
+   "id": "fx-r-B046-7556",
+   "title": "2025 RIIZE CONCERT TOUR [RIIZING LOUD] IN SEOUL",
+   "startDate": "2025-05-19",
+   "endDate": "2025-05-19"
+  },
+  {
+   "id": "fx-r-B046-7555",
+   "title": "2025 PALMTREE ISLAND 3rd GALA CONCERT",
+   "startDate": "2025-05-19",
+   "endDate": "2025-05-19"
+  },
+  {
+   "id": "fx-r-B046-7564",
+   "title": "BOYNEXTDOOR TOUR ‘KNOCK ON Vol.1’ FINAL",
+   "startDate": "2025-05-27",
+   "endDate": "2025-05-27"
+  },
+  {
+   "id": "fx-r-B046-7566",
+   "title": "HIGHLIGHT LIVE 2025 [RIDE OR DIE]",
+   "startDate": "2025-05-28",
+   "endDate": "2025-05-28"
+  },
+  {
+   "id": "fx-r-B046-7580",
+   "title": "2025 MONSTA X CONNECT X",
+   "startDate": "2025-06-16",
+   "endDate": "2025-06-16"
+  },
+  {
+   "id": "fx-r-B046-7596",
+   "title": "https://www.ticketlink.co.kr/global/en/product/56356",
+   "startDate": "2025-07-11",
+   "endDate": "2025-07-11"
+  },
+  {
+   "id": "fx-r-B046-7600",
+   "title": "https://triple.global/en/ticket/places/25000507/products/25006575",
+   "startDate": "2025-07-21",
+   "endDate": "2025-07-21"
+  },
+  {
+   "id": "fx-r-B046-7599",
+   "title": "https://www.ticketlink.co.kr/global/en/product/57359",
+   "startDate": "2025-07-21",
+   "endDate": "2025-07-21"
+  },
+  {
+   "id": "fx-r-B046-7608",
+   "title": "SUPER JUNIOR 20th Anniversary TOUR 〈SUPER SHOW 10〉 in SEOUL",
+   "startDate": "2025-07-22",
+   "endDate": "2025-07-22"
+  },
+  {
+   "id": "fx-r-B046-7607",
+   "title": "2025 NAM WOO HYUN CONCERT &lt;식목일5 - 나무高 :TREE HIGH SCHOOL&gt;",
+   "startDate": "2025-07-22",
+   "endDate": "2025-07-22"
+  },
+  {
+   "id": "fx-r-B046-7606",
+   "title": "2025 PLAVE Asia Tour ［DASH: Quantum Leap］ in Seoul",
+   "startDate": "2025-07-22",
+   "endDate": "2025-07-22"
+  },
+  {
+   "id": "fx-r-B046-7605",
+   "title": "2025 KANGDANIEL CONCERT ［ACT : NEW EPISODE］",
+   "startDate": "2025-07-22",
+   "endDate": "2025-07-22"
+  },
+  {
+   "id": "fx-r-B046-7604",
+   "title": "2025 10CM 단독공연 〈5.0〉",
+   "startDate": "2025-07-22",
+   "endDate": "2025-07-22"
+  },
+  {
+   "id": "fx-r-B046-7603",
+   "title": "THE BOYZ〈THE BLAZE〉WORLD TOUR in SEOUL",
+   "startDate": "2025-07-22",
+   "endDate": "2025-07-22"
+  },
+  {
+   "id": "fx-r-B046-7602",
+   "title": "2025 ONEW WORLD TOUR [ONEW THE LIVE : PERCENT (%)] IN SEOUL",
+   "startDate": "2025-07-22",
+   "endDate": "2025-07-22"
+  },
+  {
+   "id": "fx-r-B046-7601",
+   "title": "2025 WayV Concert Tour [NO Way OUT] in SEOUL",
+   "startDate": "2025-07-22",
+   "endDate": "2025-07-22"
+  },
+  {
+   "id": "fx-r-B046-7615",
+   "title": "2025 TAEMIN FANMEETING [CLASS-MATE]",
+   "startDate": "2025-07-28",
+   "endDate": "2025-07-28"
+  },
+  {
+   "id": "fx-r-B046-7645",
+   "title": "2025 IU FAN MEET-UP ［Bye, Summer］",
+   "startDate": "2025-08-14",
+   "endDate": "2025-08-14"
+  },
+  {
+   "id": "fx-r-B046-7666",
+   "title": "2025 HA HYUN SANG CONCERT 〈Navy Horizon〉",
+   "startDate": "2025-08-27",
+   "endDate": "2025-08-27"
+  },
+  {
+   "id": "fx-r-B046-7665",
+   "title": "2025-26 TREASURE TOUR［PULSE ON］IN SEOUL",
+   "startDate": "2025-08-27",
+   "endDate": "2025-08-27"
+  },
+  {
+   "id": "fx-r-B046-7664",
+   "title": "2025 QWER 1ST WORLDTOUR [ROCKATION]",
+   "startDate": "2025-08-27",
+   "endDate": "2025-08-27"
+  },
+  {
+   "id": "fx-r-B046-7663",
+   "title": "2025 ZEROBASEONE WORLD TOUR ［HERE ＆ NOW］ IN SEOUL",
+   "startDate": "2025-08-27",
+   "endDate": "2025-08-27"
+  },
+  {
+   "id": "fx-r-B046-7662",
+   "title": "Gen Hoshino presents MAD HOPE Asia Tour in SEOUL",
+   "startDate": "2025-08-27",
+   "endDate": "2025-08-27"
+  },
+  {
+   "id": "fx-r-B046-7661",
+   "title": "2025 KEYLAND : Uncanny Valley",
+   "startDate": "2025-08-27",
+   "endDate": "2025-08-27"
+  },
+  {
+   "id": "fx-r-B046-7660",
+   "title": "크리스토퍼 내한공연 CHRISTOPHER LIVE IN SEOUL 2025",
+   "startDate": "2025-08-27",
+   "endDate": "2025-08-27"
+  },
+  {
+   "id": "fx-r-B046-7659",
+   "title": "Someday Festival 2025 - week 1",
+   "venue": "lawn88",
+   "startDate": "2025-08-27",
+   "endDate": "2025-08-27"
+  },
+  {
+   "id": "fx-r-B046-7658",
+   "title": "Grand Mint Festival 2025",
+   "venue": "lawn88",
+   "startDate": "2025-08-27",
+   "endDate": "2025-08-27"
+  },
+  {
+   "id": "fx-r-B046-7693",
+   "title": "2025 THE SHIN SEUNG HUN SHOW 〈SINCERELY 35〉",
+   "startDate": "2025-09-25",
+   "endDate": "2025-09-25"
+  },
+  {
+   "id": "fx-r-B046-7692",
+   "title": "NEXZ SPECIAL CONCERT〈ONE BEAT〉",
+   "startDate": "2025-09-25",
+   "endDate": "2025-09-25"
+  },
+  {
+   "id": "fx-r-B046-7736",
+   "title": "2025 N.Flying LIVE ‘&CON4 ENCORE : Let’s Roll &4EVER’",
+   "startDate": "2025-10-28",
+   "endDate": "2025-10-28"
+  },
+  {
+   "id": "fx-r-B046-7735",
+   "title": "2025-26 Lim Jae-beom’s 40th anniversary concert. “I am Lim Jae-beom.” - Seoul",
+   "startDate": "2025-10-28",
+   "endDate": "2025-10-28"
+  },
+  {
+   "id": "fx-r-B046-7734",
+   "title": "2025 EPIK HIGH CONCERT",
+   "startDate": "2025-10-28",
+   "endDate": "2025-10-28"
+  },
+  {
+   "id": "fx-r-B046-7733",
+   "title": "2025 KYUHYUN Concert ‘The Classic’",
+   "startDate": "2025-10-28",
+   "endDate": "2025-10-28"
+  },
+  {
+   "id": "fx-r-B046-7732",
+   "title": "2025-26 ROY KIM LIVE TOUR [ja, daumm] - Seoul",
+   "startDate": "2025-10-28",
+   "endDate": "2025-10-28"
+  },
+  {
+   "id": "fx-r-B046-7731",
+   "title": "YdBB Concert ‘Our Night - Curtain Call’",
+   "startDate": "2025-10-28",
+   "endDate": "2025-10-28"
+  },
+  {
+   "id": "fx-r-B046-7730",
+   "title": "2025 ILLIT GLITTER DAY ENCORE",
+   "startDate": "2025-10-28",
+   "endDate": "2025-10-28"
+  },
+  {
+   "id": "fx-r-B046-7729",
+   "title": "IVE WORLD TOUR 〈SHOW WHAT I AM〉",
+   "startDate": "2025-10-28",
+   "endDate": "2025-10-28"
+  },
+  {
+   "id": "fx-r-B046-7728",
+   "title": "DAESUNG 2025 ASIA TOUR: D’s WAVE ENCORE-SEOUL",
+   "startDate": "2025-10-28",
+   "endDate": "2025-10-28"
+  },
+  {
+   "id": "fx-r-B046-7727",
+   "title": "2025 god CONCERT &lt; ICONIC BOX &gt; - 서울",
+   "startDate": "2025-10-28",
+   "endDate": "2025-10-28"
+  },
+  {
+   "id": "fx-r-B046-7726",
+   "title": "2025 정승환의 안녕, 겨울",
+   "startDate": "2025-10-28",
+   "endDate": "2025-10-28"
+  },
+  {
+   "id": "fx-r-B046-7725",
+   "title": "2025 LEE JUN YOUNG ENCORE FANMEETING [Scene by JUNYOUNG : Another Scene]",
+   "startDate": "2025-10-28",
+   "endDate": "2025-10-28"
+  },
+  {
+   "id": "fx-r-B046-7724",
+   "title": "2025 LUCY 8TH CONCERT 〈LUCID LINE〉",
+   "startDate": "2025-10-28",
+   "endDate": "2025-10-28"
+  },
+  {
+   "id": "fx-r-B046-7743",
+   "title": "2025 JUNGWOO FANMEETING [Golden Sugar Time]",
+   "startDate": "2025-11-06",
+   "endDate": "2025-11-06"
+  },
+  {
+   "id": "fx-r-B046-7609",
+   "title": "2025 aespa LIVE TOUR - SYNK : aeXIS LINE -",
+   "startDate": "2025-11-22",
+   "endDate": "2025-11-22"
+  },
+  {
+   "id": "fx-r-B046-7756",
+   "title": "2025 DAY6 Special Concert ‘The Present’",
+   "startDate": "2025-11-24",
+   "endDate": "2025-11-24"
+  },
+  {
+   "id": "fx-r-B046-7753",
+   "title": "2025 BAEKHYUN WORLD TOUR ‘Reverie [dot]’",
+   "startDate": "2025-11-24",
+   "endDate": "2025-11-24"
+  },
+  {
+   "id": "fx-r-B046-7752",
+   "title": "2025 박지현 팬콘서트 멥버쉽 “MEMBERSHIP”",
+   "startDate": "2025-11-24",
+   "endDate": "2025-11-24"
+  },
+  {
+   "id": "fx-r-B046-7794",
+   "title": "2025-26 ONEW WORLD TOUR [ONEW THE LIVE : PERCENT (%)] ENCORE",
+   "startDate": "2026-01-13",
+   "endDate": "2026-01-13"
+  },
+  {
+   "id": "fx-r-B046-7793",
+   "title": "2026 CRAVITY FAN-CON 〈VITY FESTA〉",
+   "venue": "lawn88",
+   "startDate": "2026-01-13",
+   "endDate": "2026-01-13"
+  },
+  {
+   "id": "fx-r-B046-7792",
+   "title": "2026 CNBLUE LIVE ‘3LOGY’",
+   "startDate": "2026-01-13",
+   "endDate": "2026-01-13"
+  },
+  {
+   "id": "fx-r-B046-7791",
+   "title": "2026 Car, the garden 〈BLUE HEART〉",
+   "startDate": "2026-01-13",
+   "endDate": "2026-01-13"
+  },
+  {
+   "id": "fx-r-B046-7790",
+   "title": "2026 MONSTA X WORLD TOUR [THE X : NEXUS]",
+   "startDate": "2026-01-13",
+   "endDate": "2026-01-13"
+  },
+  {
+   "id": "fx-r-B046-7789",
+   "title": "2026 TAEYONG CONCERT 〈TY TRACK - REMASTERED〉",
+   "startDate": "2026-01-13",
+   "endDate": "2026-01-13"
+  },
+  {
+   "id": "fx-r-B046-7788",
+   "title": "CLOSE YOUR EYES 1ST TOUR [BEYOND YOUR EYES] IN SEOUL",
+   "startDate": "2026-01-13",
+   "endDate": "2026-01-13"
+  },
+  {
+   "id": "fx-r-B046-7787",
+   "title": "2026 i-dle WORLD TOUR [Syncopation] IN SEOUL",
+   "startDate": "2026-01-13",
+   "endDate": "2026-01-13"
+  },
+  {
+   "id": "fx-r-B046-7786",
+   "title": "2026 Hearts2Hearts FANMEETING 〈HEARTS 2 HOUSE〉",
+   "startDate": "2026-01-13",
+   "endDate": "2026-01-13"
+  },
+  {
+   "id": "fx-r-B046-7822",
+   "title": "wave to earth - love. 0.3",
+   "startDate": "2026-02-02",
+   "endDate": "2026-02-02"
+  },
+  {
+   "id": "fx-r-B046-7821",
+   "title": "2026 TXT MOA CON",
+   "startDate": "2026-02-02",
+   "endDate": "2026-02-02"
+  },
+  {
+   "id": "fx-r-B046-7820",
+   "title": "FAM＋ILY : FAMILY : FAM I LOVE YOU",
+   "startDate": "2026-02-02",
+   "endDate": "2026-02-02"
+  },
+  {
+   "id": "fx-r-B046-7836",
+   "title": "SUPER JUNIOR 20th Anniversary TOUR 〈SUPER SHOW 10〉 SJ-CORE in SEOUL",
+   "startDate": "2026-02-06",
+   "endDate": "2026-02-06"
+  },
+  {
+   "id": "fx-r-B046-7835",
+   "title": "2026 NCT DREAM TOUR 〈THE DREAM SHOW 4 : FUTURE THE DREAM〉 FINALE",
+   "startDate": "2026-02-06",
+   "endDate": "2026-02-06"
+  },
+  {
+   "id": "fx-r-B046-7834",
+   "title": "2026 P1Harmony LIVE [P1ustage H : MOST WANTED ENCORE] IN SEOUL",
+   "startDate": "2026-02-06",
+   "endDate": "2026-02-06"
+  },
+  {
+   "id": "fx-r-B046-7833",
+   "title": "Sing Again 4 National Tour Concert ? Seoul",
+   "startDate": "2026-02-06",
+   "endDate": "2026-02-06"
+  },
+  {
+   "id": "fx-r-B046-7832",
+   "title": "ILLIT LIVE ‘PRESS START♥’ in SEOUL",
+   "startDate": "2026-02-06",
+   "endDate": "2026-02-06"
+  },
+  {
+   "id": "fx-r-B046-7831",
+   "title": "2026 RIIZE CONCERT TOUR [RIIZING LOUD] FINALE IN SEOUL",
+   "startDate": "2026-02-06",
+   "endDate": "2026-02-06"
+  },
+  {
+   "id": "fx-r-B046-7857",
+   "title": "2026 TWS 2ND FANMEETING 〈42:CLUB〉 IN SEOUL",
+   "startDate": "2026-02-24",
+   "endDate": "2026-02-24"
+  },
+  {
+   "id": "fx-r-B046-7856",
+   "title": "2026 KIMSUNGKYU LIVE [LV4: Leap to Vector] in SEOUL",
+   "startDate": "2026-02-24",
+   "endDate": "2026-02-24"
+  },
+  {
+   "id": "fx-r-B046-7855",
+   "title": "QWER 1ST WORLD TOUR 〈ROCKATION : HOMECOMING〉",
+   "startDate": "2026-02-24",
+   "endDate": "2026-02-24"
+  },
+  {
+   "id": "fx-r-B046-7885",
+   "title": "2025-2026 이찬원 〈찬가 : 찬란한 하루〉 앵콜 콘서트",
+   "startDate": "2026-03-23",
+   "endDate": "2026-03-23"
+  },
+  {
+   "id": "fx-r-B046-7884",
+   "title": "King Gnu CEN+RAL Tour 2026 in Seoul",
+   "startDate": "2026-03-23",
+   "endDate": "2026-03-23"
+  },
+  {
+   "id": "fx-r-B046-7883",
+   "title": "[서울] 2026 박지현 콘서트 쇼맨쉽 시즌2 “SHOWMANSHIP SEASON 2”",
+   "startDate": "2026-03-23",
+   "endDate": "2026-03-23"
+  },
+  {
+   "id": "fx-r-B046-7882",
+   "title": "BEAT ON STREET VOL.1 ? in Seoul",
+   "startDate": "2026-03-23",
+   "endDate": "2026-03-23"
+  },
+  {
+   "id": "fx-r-B046-7880",
+   "title": "amazarashi ASIA TOUR 2026 in SEOUL",
+   "startDate": "2026-03-23",
+   "endDate": "2026-03-23"
+  },
+  {
+   "id": "fx-r-B046-7879",
+   "title": "2026 Weverse Con Festival - GREEN PASS",
+   "venue": "lawn88",
+   "startDate": "2026-03-23",
+   "endDate": "2026-03-23"
+  },
+  {
+   "id": "fx-r-B046-7878",
+   "title": "2026 HA HYUN SANG Archive Live 〈New Boat〉",
+   "startDate": "2026-03-23",
+   "endDate": "2026-03-23"
+  },
+  {
+   "id": "fx-r-B046-7877",
+   "title": "2026 Kwon Jin Ah Concert ‘Peony : Another Dream’",
+   "startDate": "2026-03-23",
+   "endDate": "2026-03-23"
+  },
+  {
+   "id": "fx-r-B046-7876",
+   "title": "2026 Seoul Park Music Festival",
+   "venue": "lawn88",
+   "startDate": "2026-03-23",
+   "endDate": "2026-03-23"
+  },
+  {
+   "id": "fx-r-B046-7890",
+   "title": "Kodaline - Farewell Tour in Seoul",
+   "startDate": "2026-03-30",
+   "endDate": "2026-03-30"
+  },
+  {
+   "id": "fx-r-B046-7895",
+   "title": "LiVE is Smile Always～15～ in Seoul",
+   "startDate": "2026-04-07",
+   "endDate": "2026-04-07"
+  },
+  {
+   "id": "fx-r-B046-7894",
+   "title": "2026 XIA 6TH ASIA TOUR CONCERT ‘GRAVITY’ IN SEOUL",
+   "startDate": "2026-04-07",
+   "endDate": "2026-04-07"
+  },
+  {
+   "id": "fx-r-B046-7893",
+   "title": "ENHYPEN WORLD TOUR ‘BLOOD SAGA’ IN SEOUL",
+   "startDate": "2026-04-07",
+   "endDate": "2026-04-07"
+  },
+  {
+   "id": "fx-r-B046-7907",
+   "title": "Lilas LIVE TOUR 2026 “Laugh” in Seoul",
+   "startDate": "2026-04-23",
+   "endDate": "2026-04-23"
+  },
+  {
+   "id": "fx-r-B046-7906",
+   "title": "- The Trilogy I - 2026 SHINee WORLD VIII : [THE INVERT]",
+   "startDate": "2026-04-23",
+   "endDate": "2026-04-23"
+  },
+  {
+   "id": "fx-r-B046-7929",
+   "title": "NELL X REDOOR : MINTPAPER 20th SPECIAL LIVE",
+   "startDate": "2026-05-21",
+   "endDate": "2026-05-21"
+  },
+  {
+   "id": "fx-r-B046-7928",
+   "title": "BOYNEXTDOOR TOUR ‘KNOCK ON Vol.2’ IN SEOUL",
+   "startDate": "2026-05-21",
+   "endDate": "2026-05-21"
+  },
+  {
+   "id": "fx-r-B046-7927",
+   "title": "2026 TWS TOUR ＇24/7:FOR:YOU＇ IN SEOUL",
+   "startDate": "2026-05-21",
+   "endDate": "2026-05-21"
+  },
+  {
+   "id": "fx-r-B046-7926",
+   "title": "OFFICIAL HIGE DANDISM ASIA TOUR 2026 - Seoul",
+   "startDate": "2026-05-21",
+   "endDate": "2026-05-21"
+  },
+  {
+   "id": "fx-r-B046-7925",
+   "title": "Chang Kiha X Car, the garden : MINTPAPER 20th",
+   "startDate": "2026-05-21",
+   "endDate": "2026-05-21"
+  },
+  {
+   "id": "fx-r-B046-7924",
+   "title": "TOUCHED X DRAGON PONY: MINTPAPER 20th SPECIAL",
+   "startDate": "2026-05-21",
+   "endDate": "2026-05-21"
+  },
+  {
+   "id": "fx-r-B046-7949",
+   "title": "TWICE 〈THIS IS FOR〉 WORLD TOUR FINALE in SEOUL",
+   "startDate": "2026-06-04",
+   "endDate": "2026-06-04"
+  },
+  {
+   "id": "fx-r-B046-7948",
+   "title": "DAY6 10th Anniversary Tour〈The DECADE〉FINALE in SEOUL",
+   "startDate": "2026-06-04",
+   "endDate": "2026-06-04"
+  },
+  {
+   "id": "fx-r-B046-7947",
+   "title": "2026 TWS TOUR＇24/7:FOR:YOU＇IN SEOUL",
+   "startDate": "2026-06-04",
+   "endDate": "2026-06-04"
+  },
+  {
+   "id": "fx-r-B046-8000",
+   "title": "BOYNEXTDOOR TOUR ‘KNOCK ON Vol.2’ IN SEOUL",
+   "startDate": "2026-07-17",
+   "endDate": "2026-07-17"
+  },
+  {
+   "id": "fx-r-B046-8001",
+   "title": "natori ONE-MAN LIVE TOUR ‘Koshin (March)’ in Seoul",
+   "startDate": "2026-07-18",
+   "endDate": "2026-07-18"
+  },
+  {
+   "id": "fx-r-B046-8002",
+   "title": "2026 SUPER JUNIOR-83z FANCON TOUR [1983]",
+   "startDate": "2026-07-24",
+   "endDate": "2026-07-24"
+  },
+  {
+   "id": "fx-r-B046-7984",
+   "title": "Stray Kids World Tour 〈RUN IT SEOUL〉",
+   "startDate": "2026-07-25",
+   "endDate": "2026-07-25"
+  },
+  {
+   "id": "fx-r-B046-7985",
+   "title": "LiVE is Smile Always～15～ in Seoul",
+   "startDate": "2026-08-01",
+   "endDate": "2026-08-01"
+  },
+  {
+   "id": "fx-r-B046-7987",
+   "title": "ITZY The 5th Fan Meeting 있지 믿지, 날자! “ALL IN, MIDZY”",
+   "startDate": "2026-08-07",
+   "endDate": "2026-08-07"
+  },
+  {
+   "id": "fx-r-B046-7986",
+   "title": "OFFICIAL HIGE DANDISM ASIA TOUR 2026",
+   "startDate": "2026-08-07",
+   "endDate": "2026-08-07"
+  },
+  {
+   "id": "fx-r-B046-7988",
+   "title": "Kodaline - Farewell Tour in Seoul",
+   "startDate": "2026-08-12",
+   "endDate": "2026-08-12"
+  },
+  {
+   "id": "fx-r-B046-7989",
+   "title": "THORNAPPLE Concert &#x27;My Century&#x27; - Seoul",
+   "startDate": "2026-08-15",
+   "endDate": "2026-08-15"
+  },
+  {
+   "id": "fx-r-B046-7990",
+   "title": "live ICON 9 : ONEWE X Dragon Pony",
+   "startDate": "2026-08-17",
+   "endDate": "2026-08-17"
+  },
+  {
+   "id": "fx-r-B046-7991",
+   "title": "Steve Lacy: Oh yeah? Asia Tour in Seoul",
+   "startDate": "2026-08-19",
+   "endDate": "2026-08-19"
+  },
+  {
+   "id": "fx-r-B046-7993",
+   "title": "Active singer 3 with family festival〈현역가왕3〉with 현역가왕 패밀리 페스티벌 - 서울",
+   "venue": "lawn88",
+   "startDate": "2026-08-22",
+   "endDate": "2026-08-22"
+  },
+  {
+   "id": "fx-r-B046-7994",
+   "title": "Jeon Yu Jin 2nd Fan Concert &#x27;TWENTY-ONE&#x27;",
+   "startDate": "2026-08-29",
+   "endDate": "2026-08-29"
+  },
+  {
+   "id": "fx-r-B046-7992",
+   "title": "“SHOWMANSHIP SEASON 2” ENCORE",
+   "startDate": "2026-08-29",
+   "endDate": "2026-08-29"
+  },
+  {
+   "id": "fx-r-B046-7995",
+   "title": "2026 DONGHAE 1ST SOLO ENCORE CONCERT [ALIVE] in SEOUL",
+   "startDate": "2026-09-04",
+   "endDate": "2026-09-04"
+  },
+  {
+   "id": "fx-r-B046-7996",
+   "title": "2026 Sung Si Kyung with friends ［So, today］",
+   "startDate": "2026-09-05",
+   "endDate": "2026-09-05"
+  },
+  {
+   "id": "fx-r-B046-7997",
+   "title": "NCT 127 5TH TOUR ‘NEO CITY : SEOUL - THE REDLINE’",
+   "startDate": "2026-09-18",
+   "endDate": "2026-09-18"
+  },
+  {
+   "id": "fx-r-B046-8005",
+   "title": "2026 Kim Yong-bin Concert &#x27;SERENADE&#x27;",
+   "startDate": "2026-09-19",
+   "endDate": "2026-09-19"
+  },
+  {
+   "id": "fx-r-B046-7998",
+   "title": "2026 izna Concert Tour: WHO DAT GIRL？in SEOUL",
+   "startDate": "2026-09-19",
+   "endDate": "2026-09-19"
+  },
+  {
+   "id": "fx-r-B046-8023",
+   "title": "2026 Redoor 〈Memory〉",
+   "startDate": "2026-09-26",
+   "endDate": "2026-09-26"
+  },
+  {
+   "id": "fx-r-B046-7999",
+   "title": "Silica Gel Asia Tour 〈Syn.THE.Size: Ballad of You〉 in Seoul",
+   "startDate": "2026-09-26",
+   "endDate": "2026-09-26"
+  },
+  {
+   "id": "fx-r-B046-8009",
+   "title": "\"IDOL1ST KENTY\" ASIA TOUR 2026 in SEOUL",
+   "startDate": "2026-10-03",
+   "endDate": "2026-10-03"
+  },
+  {
+   "id": "fx-r-B046-8006",
+   "title": "2026 &TEAM CONCERT TOUR ‘BLAZE THE WAY’ ENCORE in KSPO DOME",
+   "venue": "kspodome",
+   "startDate": "2026-10-03",
+   "endDate": "2026-10-03"
+  },
+  {
+   "id": "fx-r-B046-8008",
+   "title": "2026 AKMU CONCERT [Paradise of Rumors]",
+   "startDate": "2026-10-09",
+   "endDate": "2026-10-09"
+  },
+  {
+   "id": "fx-r-B046-8007",
+   "title": "Grand Mint Festival 2026",
+   "venue": "lawn88",
+   "startDate": "2026-10-17",
+   "endDate": "2026-10-17"
+  }
+ ]
+}

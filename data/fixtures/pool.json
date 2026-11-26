@@ -1,0 +1,36 @@
+{
+ "fetchedAt": "2026-11-27T00:00:00+09:00",
+ "note": "제목은 data.go.kr '올림픽수영장 정보' 설명 예시.",
+ "items": [
+  {
+   "id": "fx-pool-0",
+   "title": "등록안내 및 운영 계획",
+   "date": "2026-11-25",
+   "url": "https://www.ksponco.or.kr/sports/board.es?mid=a50301000000&bid=0001"
+  },
+  {
+   "id": "fx-pool-1",
+   "title": "주차혼잡안내",
+   "date": "2026-11-19",
+   "url": "https://www.ksponco.or.kr/sports/board.es?mid=a50301000000&bid=0001"
+  },
+  {
+   "id": "fx-pool-2",
+   "title": "프로그램 신설",
+   "date": "2026-11-13",
+   "url": "https://www.ksponco.or.kr/sports/board.es?mid=a50301000000&bid=0001"
+  },
+  {
+   "id": "fx-pool-3",
+   "title": "공개수업",
+   "date": "2026-11-07",
+   "url": "https://www.ksponco.or.kr/sports/board.es?mid=a50301000000&bid=0001"
+  },
+  {
+   "id": "fx-pool-4",
+   "title": "특강 모집",
+   "date": "2026-11-01",
+   "url": "https://www.ksponco.or.kr/sports/board.es?mid=a50301000000&bid=0001"
+  }
+ ]
+}

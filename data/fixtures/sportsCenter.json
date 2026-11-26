@@ -1,0 +1,36 @@
+{
+ "fetchedAt": "2026-11-27T00:00:00+09:00",
+ "note": "제목은 data.go.kr '올림픽공원 스포츠센터 정보' 설명 예시.",
+ "items": [
+  {
+   "id": "fx-ctr-0",
+   "title": "회원모집 안내",
+   "date": "2026-11-25",
+   "url": "https://www.ksponco.or.kr/sports/board.es?mid=a60301000000&bid=0005"
+  },
+  {
+   "id": "fx-ctr-1",
+   "title": "폐전지 수거 캠페인",
+   "date": "2026-11-19",
+   "url": "https://www.ksponco.or.kr/sports/board.es?mid=a60301000000&bid=0005"
+  },
+  {
+   "id": "fx-ctr-2",
+   "title": "회원등록 ESG이벤트",
+   "date": "2026-11-13",
+   "url": "https://www.ksponco.or.kr/sports/board.es?mid=a60301000000&bid=0005"
+  },
+  {
+   "id": "fx-ctr-3",
+   "title": "휴관안내",
+   "date": "2026-11-07",
+   "url": "https://www.ksponco.or.kr/sports/board.es?mid=a60301000000&bid=0005"
+  },
+  {
+   "id": "fx-ctr-4",
+   "title": "SNS 이벤트",
+   "date": "2026-11-01",
+   "url": "https://www.ksponco.or.kr/sports/board.es?mid=a60301000000&bid=0005"
+  }
+ ]
+}

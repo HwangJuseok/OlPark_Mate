@@ -1,0 +1,68 @@
+import type { DatasetInfo } from "./types";
+
+/**
+ * 활용 데이터 카탈로그.
+ * - url/endpoint/modified/cycle 은 모두 data.go.kr·문화데이터광장·한국체육산업개발 상세페이지에서 확인한 값 (docs/datasets/*.md)
+ * - endpoint 의 api.kcisa.kr 주소는 data.go.kr LINK → 문화데이터광장 상세페이지 샘플코드에서 확인
+ */
+export const KSPO = "한국체육산업개발(주)";
+const DG = (id: string, t: "openapi" | "fileData" = "openapi") => `https://www.data.go.kr/data/${id}/${t}.do`;
+const KCISA = "https://api.kcisa.kr/openapi";
+
+export const DATASETS: DatasetInfo[] = [
+  // ───── S급 ─────
+  { key: "linked", tier: "S", nameKo: "올림픽공원 차량입출차·공연·날씨 연계 데이터", nameEn: "Parking × events × weather linked data", provider: KSPO, url: DG("15164822"), endpoint: `${KCISA}/API_CPM_009/request`, kind: "link", envKey: "KCISA_API_KEY", usage: "출차·수요 예측 모델 학습", modified: "2026-09-21", cycle: "실시간" },
+  { key: "inout", tier: "S", nameKo: "올림픽공원 입출차정보(전체구역, 2025)", nameEn: "Parking entry/exit records 2025 (~2.4M)", provider: KSPO, url: DG("15159093"), endpoint: `${KCISA}/API_CPM_008/request`, kind: "link", envKey: "KCISA_API_KEY", usage: "공연 후 출차 패턴 분석 (오프라인 집계)", modified: "2026-08-11", cycle: "실시간" },
+  { key: "parkingLive", tier: "S", nameKo: "실시간 주차현황", nameEn: "Real-time parking status", provider: KSPO, url: DG("15168686"), endpoint: "https://www.ksponco.or.kr/online/main/parkingorsApi.do", kind: "api", usage: "실시간 주차 안내", modified: "2026-10-13", cycle: "실시간" },
+  { key: "parkingCongestion", tier: "S", nameKo: "주차장 혼잡도 정보", nameEn: "Parking lot congestion", provider: KSPO, url: DG("15164156", "fileData"), kind: "file", usage: "주차장별 원활/혼잡/만차 패턴", modified: "2026-09-22", cycle: "월간" },
+  { key: "eventsEn", tier: "S", nameKo: "영문 공연정보", nameEn: "Performance info (English)", provider: KSPO, url: DG("15149169", "fileData"), kind: "file", usage: "외국인 챗봇·공연 일정", modified: "2026-09-21", cycle: "연간" },
+  { key: "events", tier: "S", nameKo: "올림픽공원 공연정보", nameEn: "Olympic Park performances", provider: KSPO, url: DG("3037877"), endpoint: `${KCISA}/service/rest/meta/KSCperf`, kind: "link", envKey: "KCISA_API_KEY", usage: "공연 일정·장소", modified: "2026-09-21", cycle: "실시간" },
+  { key: "rentals", tier: "S", nameKo: "올림픽공원 대관정보", nameEn: "Facility rentals", provider: KSPO, url: DG("15015212"), endpoint: `${KCISA}/service/rest/meta12/getKSCD0803`, kind: "link", envKey: "KCISA_API_KEY", usage: "붐빔 캘린더·운영자 예보", modified: "2026-11-23", cycle: "실시간" },
+  { key: "operations", tier: "S", nameKo: "올림픽공원 운영현황(입장객·주차장)", nameEn: "Park operations (visitors, parking)", provider: KSPO, url: DG("3074924"), endpoint: `${KCISA}/service/rest/meta12/getKSCD0801`, kind: "link", envKey: "KCISA_API_KEY", usage: "연간·월별 방문 패턴", modified: "2026-09-21", cycle: "실시간" },
+  { key: "lostItems", tier: "S", nameKo: "올림픽공원 및 미사경정공원 유실물 정보", nameEn: "Lost & found items", provider: KSPO, url: DG("15038496"), endpoint: `${KCISA}/service/rest/meta/KSClost`, kind: "link", envKey: "KCISA_API_KEY", usage: "유실물 다국어 검색", modified: "2026-09-21", cycle: "실시간" },
+  // ───── A급 ─────
+  { key: "faq", tier: "A", nameKo: "자주 묻는 질문정보", nameEn: "FAQ", provider: KSPO, url: DG("15089962", "fileData"), kind: "file", usage: "챗봇 지식·폴백 응답", modified: "2026-09-22", cycle: "연간" },
+  { key: "notices", tier: "A", nameKo: "공지사항", nameEn: "Notices", provider: KSPO, url: DG("15100882"), endpoint: `${KCISA}/service/rest/meta/KSCnoti`, kind: "link", envKey: "KCISA_API_KEY", usage: "챗봇 공지 안내", modified: "2026-09-21", cycle: "실시간" },
+  { key: "news", tier: "A", nameKo: "올팍소식", nameEn: "OlPark news", provider: KSPO, url: DG("15100884"), endpoint: `${KCISA}/service/rest/meta/KSCopno`, kind: "link", envKey: "KCISA_API_KEY", usage: "공원 소식", modified: "2026-09-21", cycle: "실시간" },
+  { key: "posters", tier: "A", nameKo: "공연 포스터 정보", nameEn: "Performance posters", provider: KSPO, url: "http://www.culture.go.kr/info/apiGuideB.do", kind: "link", envKey: "KCISA_API_KEY", usage: "공연 카드 이미지", modified: "2024-04-04" },
+  { key: "trees", tier: "A", nameKo: "올림픽공원 수목정보", nameEn: "Trees", provider: KSPO, url: DG("15024888"), endpoint: `${KCISA}/service/rest/meta13/getKSCD0801`, kind: "link", envKey: "KCISA_API_KEY", usage: "산책 코스", modified: "2026-09-21", cycle: "실시간" },
+  { key: "roseSquare", tier: "A", nameKo: "올림픽공원 장미광장", nameEn: "Rose Square", provider: KSPO, url: DG("15056986"), endpoint: `${KCISA}/service/rest/meta/KSCrose`, kind: "link", envKey: "KCISA_API_KEY", usage: "산책 코스(장미 시즌)", modified: "2026-09-21", cycle: "실시간" },
+  { key: "ecoGallery", tier: "A", nameKo: "생태공원 갤러리", nameEn: "Eco park gallery", provider: KSPO, url: DG("15056581"), endpoint: `${KCISA}/service/rest/meta/KSCseng`, kind: "link", envKey: "KCISA_API_KEY", usage: "산책 코스 사진", modified: "2026-09-21", cycle: "실시간" },
+  { key: "photoGallery", tier: "A", nameKo: "포토 갤러리", nameEn: "Photo gallery", provider: KSPO, url: DG("15058240"), endpoint: `${KCISA}/service/rest/meta/KSCphot`, kind: "link", envKey: "KCISA_API_KEY", usage: "공원 소식 사진", modified: "2026-09-21", cycle: "실시간" },
+  { key: "lawn", tier: "A", nameKo: "잔디시설정보", nameEn: "Lawn areas", provider: KSPO, url: DG("15143220", "fileData"), kind: "file", usage: "피크닉·산책 코스(개방 기간)", modified: "2026-09-21", cycle: "연간" },
+  // ───── B급 ─────
+  { key: "skating", tier: "B", nameKo: "올림픽공원 스케이트장 정보", nameEn: "Skating rink notices", provider: KSPO, url: DG("15056810"), endpoint: `${KCISA}/service/rest/meta/KSCskat`, kind: "link", envKey: "KCISA_API_KEY", usage: "주민 모드(겨울)", modified: "2026-09-21", cycle: "실시간" },
+  { key: "skatingEvents", tier: "B", nameKo: "스케이트장 이벤트 정보", nameEn: "Skating rink events", provider: KSPO, url: DG("15090719", "fileData"), kind: "file", usage: "주민 모드(겨울)", modified: "2026-09-21", cycle: "1회성" },
+  { key: "tennis", tier: "B", nameKo: "테니스장 예약현황", nameEn: "Tennis court reservations", provider: KSPO, url: "https://www.ksponco.or.kr/online/main/monthlyApi.do", endpoint: "https://www.ksponco.or.kr/online/main/monthlyApi.do", kind: "api", envKey: "KSPO_TENNIS_API_KEY", usage: "주민 모드(빈 코트)", modified: "2025-10-22" },
+  { key: "pool", tier: "B", nameKo: "올림픽수영장 정보", nameEn: "Olympic pool notices", provider: KSPO, url: DG("15059528"), endpoint: `${KCISA}/service/rest/meta/KSCswno`, kind: "link", envKey: "KCISA_API_KEY", usage: "주민 모드", modified: "2026-09-21", cycle: "실시간" },
+  { key: "poolCourses", tier: "B", nameKo: "올림픽수영장 강좌정보", nameEn: "Olympic pool classes", provider: KSPO, url: DG("15101610", "fileData"), kind: "file", usage: "주민 모드(강좌)", modified: "2026-11-24", cycle: "연간" },
+  { key: "sportsCenter", tier: "B", nameKo: "올림픽공원 스포츠센터 정보", nameEn: "Sports center notices", provider: KSPO, url: DG("15056513"), endpoint: `${KCISA}/service/rest/meta/KSCless`, kind: "link", envKey: "KCISA_API_KEY", usage: "주민 모드", modified: "2026-09-21", cycle: "실시간" },
+  { key: "sportsCourses", tier: "B", nameKo: "올림픽스포츠센터 강좌정보", nameEn: "Olympic sports center classes", provider: KSPO, url: DG("15110953", "fileData"), kind: "file", usage: "주민 모드(강좌)", modified: "2026-09-21", cycle: "반기" },
+  { key: "bundang", tier: "B", nameKo: "분당올림픽스포츠센터 정보", nameEn: "Bundang sports center notices", provider: KSPO, url: DG("15059479"), endpoint: `${KCISA}/service/rest/meta/KSCbuno`, kind: "link", envKey: "KCISA_API_KEY", usage: "주민 모드(분당)", modified: "2026-09-21", cycle: "실시간" },
+  { key: "bundangCourses", tier: "B", nameKo: "분당스포츠센터 강좌정보", nameEn: "Bundang sports center classes", provider: KSPO, url: DG("15118652", "fileData"), kind: "file", usage: "주민 모드(분당 강좌)", modified: "2026-11-25", cycle: "연간" },
+  { key: "ilsan", tier: "B", nameKo: "일산올림픽스포츠센터 정보", nameEn: "Ilsan sports center notices", provider: KSPO, url: DG("15059219"), endpoint: `${KCISA}/service/rest/meta/KSCilsa`, kind: "link", envKey: "KCISA_API_KEY", usage: "주민 모드(일산)", modified: "2026-09-21", cycle: "실시간" },
+  { key: "ilsanCourses", tier: "B", nameKo: "일산스포츠센터 강좌정보", nameEn: "Ilsan sports center classes", provider: KSPO, url: DG("15114776", "fileData"), kind: "file", usage: "주민 모드(일산 강좌)", modified: "2026-11-24", cycle: "연간" },
+  { key: "sportsEvents", tier: "B", nameKo: "스포츠센터 이벤트 정보", nameEn: "Sports center events", provider: KSPO, url: DG("15098997", "fileData"), kind: "file", usage: "주민 모드(이벤트)", modified: "2026-09-21", cycle: "반기" },
+  { key: "soccer", tier: "B", nameKo: "올팍축구장 정보", nameEn: "OlPark football pitch notices", provider: KSPO, url: DG("15057697"), endpoint: `${KCISA}/service/rest/meta/KSCsocc`, kind: "link", envKey: "KCISA_API_KEY", usage: "주민 모드", modified: "2026-09-21", cycle: "실시간" },
+  { key: "courses", tier: "B", nameKo: "올림픽공원 교육강좌정보", nameEn: "Lifelong-learning classes", provider: KSPO, url: DG("15029122"), endpoint: `${KCISA}/service/rest/meta15/getKSCD0920`, kind: "link", envKey: "KCISA_API_KEY", usage: "주민 모드(교육)", modified: "2026-09-21", cycle: "실시간" },
+  { key: "library", tier: "B", nameKo: "올림픽공원(지샘터) 도서정보", nameEn: "Jisaemteo library books", provider: KSPO, url: DG("15008517"), endpoint: `${KCISA}/service/rest/meta2018/getKSCD0820181`, kind: "link", envKey: "KCISA_API_KEY", usage: "주민 모드(도서)", modified: "2026-09-21", cycle: "실시간" },
+  { key: "monthlyMembers", tier: "B", nameKo: "스포츠센터 월회원 이용현황", nameEn: "Sports center monthly members", provider: KSPO, url: DG("15059122"), endpoint: `${KCISA}/service/rest/meta12/getKSCD0802`, kind: "link", envKey: "KCISA_API_KEY", usage: "운영자 추이", modified: "2026-09-21", cycle: "실시간" },
+  // ───── 타 기관(보조) ─────
+  { key: "kmaForecast", tier: "X", nameKo: "기상청 단기예보(동네예보)", nameEn: "KMA short-term forecast", provider: "기상청", url: "https://www.data.go.kr/data/15084084/openapi.do", endpoint: "https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getVilageFcst", kind: "api", envKey: ["KMA_KEY", "DATA_GO_KR_KEY"], usage: "날씨·야외공연 우천 경고" },
+  { key: "seoulCity", tier: "X", nameKo: "서울시 실시간 도시데이터", nameEn: "Seoul real-time city data", provider: "서울특별시", url: "https://data.seoul.go.kr/dataList/OA-21285/A/1/datasetView.do", endpoint: "http://openapi.seoul.go.kr:8088/{KEY}/json/citydata/1/5/{AREA}", kind: "api", envKey: "SEOUL_OPEN_API_KEY", usage: "인구 혼잡도·12시간 예측" },
+  { key: "seoulSubway", tier: "X", nameKo: "서울 지하철 실시간 도착정보", nameEn: "Seoul subway real-time arrivals", provider: "서울특별시", url: "https://data.seoul.go.kr/dataList/OA-12764/F/1/datasetView.do", endpoint: "http://swopenapi.seoul.go.kr/api/subway/{KEY}/json/realtimeStationArrival/0/10/{STATION}", kind: "api", envKey: "SEOUL_OPEN_API_KEY", usage: "귀가 플랜(지하철)" },
+];
+
+export const DATASET_MAP: Record<string, DatasetInfo> = Object.fromEntries(DATASETS.map((d) => [d.key, d]));
+
+export function datasetInfo(key: string): DatasetInfo {
+  const d = DATASET_MAP[key];
+  if (!d) throw new Error(`unknown dataset ${key}`);
+  return d;
+}
+
+export function hasEnv(info: DatasetInfo): boolean {
+  if (!info.envKey) return true;
+  const keys = Array.isArray(info.envKey) ? info.envKey : [info.envKey];
+  return keys.some((k) => !!process.env[k]);
+}

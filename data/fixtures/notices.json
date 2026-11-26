@@ -1,0 +1,36 @@
+{
+ "fetchedAt": "2026-11-27T00:00:00+09:00",
+ "note": "제목은 data.go.kr '공지사항' 설명의 예시 문구. 날짜는 샘플.",
+ "items": [
+  {
+   "id": "fx-noti-0",
+   "title": "상호존중의 날 운영",
+   "date": "2026-11-25",
+   "url": "https://www.ksponco.or.kr/board.es?mid=a10301000000&bid=0046"
+  },
+  {
+   "id": "fx-noti-1",
+   "title": "자전거 대여소 안내",
+   "date": "2026-11-19",
+   "url": "https://www.ksponco.or.kr/board.es?mid=a10301000000&bid=0046"
+  },
+  {
+   "id": "fx-noti-2",
+   "title": "대관 접수 안내",
+   "date": "2026-11-13",
+   "url": "https://www.ksponco.or.kr/board.es?mid=a10301000000&bid=0046"
+  },
+  {
+   "id": "fx-noti-3",
+   "title": "버스킹 공연 안내",
+   "date": "2026-11-07",
+   "url": "https://www.ksponco.or.kr/board.es?mid=a10301000000&bid=0046"
+  },
+  {
+   "id": "fx-noti-4",
+   "title": "서비스 중단 안내",
+   "date": "2026-11-01",
+   "url": "https://www.ksponco.or.kr/board.es?mid=a10301000000&bid=0046"
+  }
+ ]
+}

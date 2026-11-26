@@ -1,0 +1,258 @@
+{
+ "fetchedAt": "2026-11-27T00:00:00+09:00",
+ "note": "합성 샘플(실제 수치 아님). 실제 운영현황(2013~, 584건)은 문화데이터광장 키 입력 시 자동 반영.",
+ "items": [
+  {
+   "year": 2023,
+   "month": 1,
+   "site": "올림픽공원",
+   "visitors": 490390,
+   "cars": 50517
+  },
+  {
+   "year": 2023,
+   "month": 2,
+   "site": "올림픽공원",
+   "visitors": 528598,
+   "cars": 61794
+  },
+  {
+   "year": 2023,
+   "month": 3,
+   "site": "올림픽공원",
+   "visitors": 722267,
+   "cars": 90179
+  },
+  {
+   "year": 2023,
+   "month": 4,
+   "site": "올림픽공원",
+   "visitors": 1076194,
+   "cars": 122524
+  },
+  {
+   "year": 2023,
+   "month": 5,
+   "site": "올림픽공원",
+   "visitors": 1214541,
+   "cars": 133090
+  },
+  {
+   "year": 2023,
+   "month": 6,
+   "site": "올림픽공원",
+   "visitors": 1147604,
+   "cars": 123574
+  },
+  {
+   "year": 2023,
+   "month": 7,
+   "site": "올림픽공원",
+   "visitors": 868051,
+   "cars": 97651
+  },
+  {
+   "year": 2023,
+   "month": 8,
+   "site": "올림픽공원",
+   "visitors": 838057,
+   "cars": 82015
+  },
+  {
+   "year": 2023,
+   "month": 9,
+   "site": "올림픽공원",
+   "visitors": 927581,
+   "cars": 102160
+  },
+  {
+   "year": 2023,
+   "month": 10,
+   "site": "올림픽공원",
+   "visitors": 1271570,
+   "cars": 151910
+  },
+  {
+   "year": 2023,
+   "month": 11,
+   "site": "올림픽공원",
+   "visitors": 933667,
+   "cars": 100024
+  },
+  {
+   "year": 2023,
+   "month": 12,
+   "site": "올림픽공원",
+   "visitors": 676097,
+   "cars": 64675
+  },
+  {
+   "year": 2024,
+   "month": 1,
+   "site": "올림픽공원",
+   "visitors": 509834,
+   "cars": 52312
+  },
+  {
+   "year": 2024,
+   "month": 2,
+   "site": "올림픽공원",
+   "visitors": 564467,
+   "cars": 56087
+  },
+  {
+   "year": 2024,
+   "month": 3,
+   "site": "올림픽공원",
+   "visitors": 797965,
+   "cars": 94282
+  },
+  {
+   "year": 2024,
+   "month": 4,
+   "site": "올림픽공원",
+   "visitors": 1007232,
+   "cars": 106851
+  },
+  {
+   "year": 2024,
+   "month": 5,
+   "site": "올림픽공원",
+   "visitors": 1225812,
+   "cars": 126902
+  },
+  {
+   "year": 2024,
+   "month": 6,
+   "site": "올림픽공원",
+   "visitors": 1147017,
+   "cars": 121631
+  },
+  {
+   "year": 2024,
+   "month": 7,
+   "site": "올림픽공원",
+   "visitors": 908748,
+   "cars": 97303
+  },
+  {
+   "year": 2024,
+   "month": 8,
+   "site": "올림픽공원",
+   "visitors": 825294,
+   "cars": 84129
+  },
+  {
+   "year": 2024,
+   "month": 9,
+   "site": "올림픽공원",
+   "visitors": 955453,
+   "cars": 107592
+  },
+  {
+   "year": 2024,
+   "month": 10,
+   "site": "올림픽공원",
+   "visitors": 1330692,
+   "cars": 132741
+  },
+  {
+   "year": 2024,
+   "month": 11,
+   "site": "올림픽공원",
+   "visitors": 979295,
+   "cars": 96773
+  },
+  {
+   "year": 2024,
+   "month": 12,
+   "site": "올림픽공원",
+   "visitors": 673154,
+   "cars": 76907
+  },
+  {
+   "year": 2025,
+   "month": 1,
+   "site": "올림픽공원",
+   "visitors": 516220,
+   "cars": 54308
+  },
+  {
+   "year": 2025,
+   "month": 2,
+   "site": "올림픽공원",
+   "visitors": 551010,
+   "cars": 66668
+  },
+  {
+   "year": 2025,
+   "month": 3,
+   "site": "올림픽공원",
+   "visitors": 852247,
+   "cars": 91338
+  },
+  {
+   "year": 2025,
+   "month": 4,
+   "site": "올림픽공원",
+   "visitors": 1073547,
+   "cars": 122863
+  },
+  {
+   "year": 2025,
+   "month": 5,
+   "site": "올림픽공원",
+   "visitors": 1255565,
+   "cars": 155119
+  },
+  {
+   "year": 2025,
+   "month": 6,
+   "site": "올림픽공원",
+   "visitors": 1112954,
+   "cars": 132784
+  },
+  {
+   "year": 2025,
+   "month": 7,
+   "site": "올림픽공원",
+   "visitors": 908006,
+   "cars": 103317
+  },
+  {
+   "year": 2025,
+   "month": 8,
+   "site": "올림픽공원",
+   "visitors": 832718,
+   "cars": 100491
+  },
+  {
+   "year": 2025,
+   "month": 9,
+   "site": "올림픽공원",
+   "visitors": 1082281,
+   "cars": 108285
+  },
+  {
+   "year": 2025,
+   "month": 10,
+   "site": "올림픽공원",
+   "visitors": 1290092,
+   "cars": 155409
+  },
+  {
+   "year": 2025,
+   "month": 11,
+   "site": "올림픽공원",
+   "visitors": 1023199,
+   "cars": 100605
+  },
+  {
+   "year": 2025,
+   "month": 12,
+   "site": "올림픽공원",
+   "visitors": 659459,
+   "cars": 74376
+  }
+ ]
+}

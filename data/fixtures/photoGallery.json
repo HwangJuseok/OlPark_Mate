@@ -1,0 +1,30 @@
+{
+ "fetchedAt": "2026-11-27T00:00:00+09:00",
+ "note": "제목은 data.go.kr '포토 갤러리' 설명의 예시 문구.",
+ "items": [
+  {
+   "id": "fx-photo-0",
+   "title": "농촌일촌돕기 봉사활동",
+   "date": "2026-11-25",
+   "url": "https://www.ksponco.or.kr/gallery.es?mid=a10303000000&bid=0038"
+  },
+  {
+   "id": "fx-photo-1",
+   "title": "업무협약 체결",
+   "date": "2026-11-19",
+   "url": "https://www.ksponco.or.kr/gallery.es?mid=a10303000000&bid=0038"
+  },
+  {
+   "id": "fx-photo-2",
+   "title": "공원 캠페인 시행",
+   "date": "2026-11-13",
+   "url": "https://www.ksponco.or.kr/gallery.es?mid=a10303000000&bid=0038"
+  },
+  {
+   "id": "fx-photo-3",
+   "title": "적극행정 우수사례 경진대회 부서 시상식",
+   "date": "2026-11-07",
+   "url": "https://www.ksponco.or.kr/gallery.es?mid=a10303000000&bid=0038"
+  }
+ ]
+}

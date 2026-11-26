@@ -1,0 +1,41 @@
+{
+ "fetchedAt": "2026-11-27T00:00:00+09:00",
+ "note": "장미 계통명은 data.go.kr '장미광장' 설명 예시. 개화 시기는 FAQ(장미광장 만개 시기) 답변 기준.",
+ "items": [
+  {
+   "id": "fx-rose-0",
+   "name": "Hybrid Tea Roses",
+   "kind": "rose",
+   "season": "5~6월(봄), 9~10월(가을)",
+   "place": "장미광장"
+  },
+  {
+   "id": "fx-rose-1",
+   "name": "Antique Touch Roses",
+   "kind": "rose",
+   "season": "5~6월(봄), 9~10월(가을)",
+   "place": "장미광장"
+  },
+  {
+   "id": "fx-rose-2",
+   "name": "Floribunda Roses",
+   "kind": "rose",
+   "season": "5~6월(봄), 9~10월(가을)",
+   "place": "장미광장"
+  },
+  {
+   "id": "fx-rose-3",
+   "name": "Landscape Roses",
+   "kind": "rose",
+   "season": "5~6월(봄), 9~10월(가을)",
+   "place": "장미광장"
+  },
+  {
+   "id": "fx-rose-4",
+   "name": "Climbing Roses",
+   "kind": "rose",
+   "season": "5~6월(봄), 9~10월(가을)",
+   "place": "장미광장"
+  }
+ ]
+}

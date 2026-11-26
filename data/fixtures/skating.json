@@ -1,0 +1,48 @@
+{
+ "fetchedAt": "2026-11-27T00:00:00+09:00",
+ "note": "제목은 data.go.kr '스케이트장 정보' 설명 예시. 설명상 2019~2021 시즌까지 운영.",
+ "items": [
+  {
+   "id": "fx-skat-0",
+   "title": "스케이트 강습 일정",
+   "date": "2026-11-25",
+   "url": "https://www.ksponco.or.kr/olympicpark/"
+  },
+  {
+   "id": "fx-skat-1",
+   "title": "개장식 안내",
+   "date": "2026-11-19",
+   "url": "https://www.ksponco.or.kr/olympicpark/"
+  },
+  {
+   "id": "fx-skat-2",
+   "title": "일일입장 안내",
+   "date": "2026-11-13",
+   "url": "https://www.ksponco.or.kr/olympicpark/"
+  },
+  {
+   "id": "fx-skat-3",
+   "title": "연휴 운영 일정",
+   "date": "2026-11-07",
+   "url": "https://www.ksponco.or.kr/olympicpark/"
+  },
+  {
+   "id": "fx-skat-4",
+   "title": "운영 중단 안내",
+   "date": "2026-11-01",
+   "url": "https://www.ksponco.or.kr/olympicpark/"
+  },
+  {
+   "id": "fx-skat-5",
+   "title": "환불 규정",
+   "date": "2026-10-26",
+   "url": "https://www.ksponco.or.kr/olympicpark/"
+  },
+  {
+   "id": "fx-skat-6",
+   "title": "운영 종료 안내",
+   "date": "2026-10-20",
+   "url": "https://www.ksponco.or.kr/olympicpark/"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "fetchedAt": "2026-11-27T00:00:00+09:00",
+ "note": "제목은 data.go.kr 설명 예시.",
+ "items": [
+  {
+   "id": "fx-bd-0",
+   "title": "프로그램 신설",
+   "date": "2026-11-25",
+   "url": "https://www.ksponco.or.kr/sports/board.es?mid=b10301000000&bid=0017"
+  },
+  {
+   "id": "fx-bd-1",
+   "title": "공개수업",
+   "date": "2026-11-19",
+   "url": "https://www.ksponco.or.kr/sports/board.es?mid=b10301000000&bid=0017"
+  },
+  {
+   "id": "fx-bd-2",
+   "title": "할인제도",
+   "date": "2026-11-13",
+   "url": "https://www.ksponco.or.kr/sports/board.es?mid=b10301000000&bid=0017"
+  },
+  {
+   "id": "fx-bd-3",
+   "title": "특강 모집",
+   "date": "2026-11-07",
+   "url": "https://www.ksponco.or.kr/sports/board.es?mid=b10301000000&bid=0017"
+  },
+  {
+   "id": "fx-bd-4",
+   "title": "회원 모집",
+   "date": "2026-11-01",
+   "url": "https://www.ksponco.or.kr/sports/board.es?mid=b10301000000&bid=0017"
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "fetchedAt": "2026-11-27T00:00:00+09:00",
+ "note": "강좌명은 data.go.kr '교육강좌정보' 설명 예시. 설명상 현재는 음악연습실만 운영.",
+ "items": [
+  {
+   "id": "fx-edu-0",
+   "center": "올림픽공원 평생교육원",
+   "sport": "음악·무용",
+   "name": "통기타",
+   "ongoing": true
+  },
+  {
+   "id": "fx-edu-1",
+   "center": "올림픽공원 평생교육원",
+   "sport": "음악·무용",
+   "name": "드럼",
+   "ongoing": true
+  },
+  {
+   "id": "fx-edu-2",
+   "center": "올림픽공원 평생교육원",
+   "sport": "음악·무용",
+   "name": "색소폰",
+   "ongoing": true
+  },
+  {
+   "id": "fx-edu-3",
+   "center": "올림픽공원 평생교육원",
+   "sport": "음악·무용",
+   "name": "하모니카",
+   "ongoing": true
+  },
+  {
+   "id": "fx-edu-4",
+   "center": "올림픽공원 평생교육원",
+   "sport": "음악·무용",
+   "name": "칼림바",
+   "ongoing": true
+  },
+  {
+   "id": "fx-edu-5",
+   "center": "올림픽공원 평생교육원",
+   "sport": "음악·무용",
+   "name": "탭댄스",
+   "ongoing": true
+  },
+  {
+   "id": "fx-edu-6",
+   "center": "올림픽공원 평생교육원",
+   "sport": "음악·무용",
+   "name": "훌라댄스",
+   "ongoing": true
+  }
+ ]
+}

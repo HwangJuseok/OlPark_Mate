@@ -1,0 +1,36 @@
+{
+ "fetchedAt": "2026-11-27T00:00:00+09:00",
+ "note": "도서명은 data.go.kr '도서정보' 설명 예시(16,101권 중 일부).",
+ "items": [
+  {
+   "id": "fx-book-0",
+   "title": "다시 쓰는 여성 세계사",
+   "url": "https://www.ksponco.or.kr/lib/book/one/list?mid=b30201000000"
+  },
+  {
+   "id": "fx-book-1",
+   "title": "동물 권리 이야기",
+   "url": "https://www.ksponco.or.kr/lib/book/one/list?mid=b30201000000"
+  },
+  {
+   "id": "fx-book-2",
+   "title": "한국의 전통미장기술",
+   "url": "https://www.ksponco.or.kr/lib/book/one/list?mid=b30201000000"
+  },
+  {
+   "id": "fx-book-3",
+   "title": "고전 콘서트",
+   "url": "https://www.ksponco.or.kr/lib/book/one/list?mid=b30201000000"
+  },
+  {
+   "id": "fx-book-4",
+   "title": "신기한 동물 그림책",
+   "url": "https://www.ksponco.or.kr/lib/book/one/list?mid=b30201000000"
+  },
+  {
+   "id": "fx-book-5",
+   "title": "진화 그림책",
+   "url": "https://www.ksponco.or.kr/lib/book/one/list?mid=b30201000000"
+  }
+ ]
+}
