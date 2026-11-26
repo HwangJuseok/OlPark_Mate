@@ -24,7 +24,7 @@ const INTENTS: Intent[] = [
   { tool: "get_weather", words: /날씨|비 와|비와|우산|기온|weather|rain|umbrella|天気|雨|天气|下雨/i, args: (q, lang) => ({ date: /내일|tomorrow|明日|明天/i.test(q) ? addDays(todayKST(), 1) : todayKST(), lang }) },
   { tool: "get_crowd_calendar", words: /붐비|혼잡|사람 많|crowd|busy|混雑|混んで|拥挤|人多/i, args: (_q, lang) => ({ lang }) },
   { tool: "suggest_park_course", words: /산책|코스|걷|walk|stroll|route|散歩|散策|コース|散步|路线/i, args: (q, lang) => ({ minutes: Number(q.match(/(\d+)\s*(분|min|分)/)?.[1] ?? (q.match(/(\d+)\s*(시간|hour|時間|小时)/)?.[1] ? Number(q.match(/(\d+)\s*(시간|hour|時間|小时)/)![1]) * 60 : 60)), lang }) },
-  { tool: "get_local_sports", words: /스케이트|테니스|수영|축구|강좌|도서|skate|tennis|swim|pool|soccer|football|class|library|スケート|テニス|プール|サッカー|図書|滑冰|网球|游泳|足球|课程|图书/i, args: (q, lang) => ({ type: /스케이트|skat|スケート|滑冰/i.test(q) ? "skating" : /테니스|tennis|テニス|网球/i.test(q) ? "tennis" : /수영|swim|pool|プール|游泳/i.test(q) ? "pool" : /축구|soccer|football|サッカー|足球/i.test(q) ? "soccer" : /도서|library|図書|图书/i.test(q) ? "library" : /강좌|class|课程/i.test(q) ? "course" : "center", lang }) },
+  { tool: "get_local_sports", words: /스케이트|테니스|수영|축구|강좌|도서|skate|tennis|swim|pool|soccer|football|class|library|スケート|テニス|プール|サッカー|図書|滑冰|网球|游泳|足球|课程|图书/i, args: (q, lang) => ({ type: /스케이트|skat|スケート|滑冰/i.test(q) ? "skating" : /테니스|tennis|テニス|网球/i.test(q) ? "tennis" : /수영|swim|pool|プール|游泳/i.test(q) ? "pool" : /축구|soccer|football|サッカー|足球/i.test(q) ? "soccer" : /도서|library|図書|图书/i.test(q) ? "library" : /강좌|class|课程/i.test(q) ? "course" : "center", query: /수영|swim|プール|游泳/i.test(q) && !/수영장|pool/i.test(q) ? "수영" : /요가|yoga|ヨガ|瑜伽/i.test(q) ? "요가" : /헬스|gym|fitness/i.test(q) ? "헬스" : undefined, lang }) },
   { tool: "get_notices", words: /공지|소식|notice|news|お知らせ|公告|新闻/i, args: (_q, lang) => ({ limit: 5, lang }) },
   { tool: "get_events", words: /공연|콘서트|행사|뭐 있|축제|concert|show|event|festival|what'?s on|公演|コンサート|イベント|演出|演唱会|活动/i, args: (q, lang) => {
       const t = todayKST();
@@ -56,6 +56,7 @@ export async function ruleBasedReply(q: string, lang: Lang): Promise<ChatReply> 
   // "주차 혼잡"처럼 주차 질문이면 붐빔 캘린더는 제외, 출차 질문이면 주차 현황 제외
   if (matched.some((m) => m.tool === "get_parking_status")) matched = matched.filter((m) => m.tool !== "get_crowd_calendar");
   if (matched.some((m) => m.tool === "predict_exit_wait" || m.tool === "plan_trip_home")) matched = matched.filter((m) => m.tool !== "get_parking_status" && m.tool !== "get_events");
+  if (matched.some((m) => m.tool === "get_local_sports")) matched = matched.filter((m) => m.tool !== "get_events");
   matched = matched.slice(0, 2);
   const results: { tool: string; r: ToolResult }[] = [];
   for (const m of matched) {

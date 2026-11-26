@@ -1,7 +1,8 @@
 "use client";
 
-/** 주민 모드 도구 카드 (8단계에서 구현) */
+import { LocalView } from "@/components/cards/LocalView";
+import type { LocalData } from "@/lib/tools/local";
+
 export function LocalCard({ data }: { data: unknown }) {
-  void data;
-  return null;
+  return <LocalView data={data as LocalData} limit={5} />;
 }

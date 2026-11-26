@@ -1,4 +1,5 @@
 import "server-only";
+import { tennis } from "./adapters/tennis";
 import { notices } from "./adapters/notices";
 import { news } from "./adapters/news";
 import { photoGallery } from "./adapters/photoGallery";
@@ -65,6 +66,7 @@ export const adapters = {
   library,
   courses,
   monthlyMembers,
+  tennis,
 };
 
 export type AdapterKey = keyof typeof adapters;

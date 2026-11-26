@@ -1,0 +1,89 @@
+import { z } from "zod";
+import { adapters } from "@/lib/data";
+import type { BoardPost, CenterEvent, CourseItem, SourceMeta } from "@/lib/data/types";
+import { addDays, todayKST } from "@/lib/time";
+import { LangSchema } from "./events";
+import { defineTool, L } from "./types";
+
+export const LOCAL_TYPES = ["skating", "tennis", "pool", "center", "soccer", "course", "library"] as const;
+export type LocalType = (typeof LOCAL_TYPES)[number];
+
+export interface LocalData {
+  type: LocalType;
+  notices: BoardPost[];
+  courses: CourseItem[];
+  events: CenterEvent[];
+  tennis?: { date: string; court: string; free: number; total: number }[];
+  books?: { id: string; title: string; author?: string; url?: string }[];
+  winter?: boolean;
+  courseSports?: string[];
+}
+
+const curEvents = (items: CenterEvent[], center?: RegExp) =>
+  items.filter((e) => !center || center.test(e.center)).sort((a, b) => (b.start ?? b.date ?? "").localeCompare(a.start ?? a.date ?? "")).slice(0, 6);
+
+export async function localSports(type: LocalType, q?: string): Promise<{ data: LocalData; sources: SourceMeta[] }> {
+  const today = todayKST();
+  const m = Number(today.slice(5, 7));
+  const base: LocalData = { type, notices: [], courses: [], events: [] };
+  const filterQ = (c: CourseItem[]) => (q ? c.filter((x) => `${x.sport} ${x.name}`.includes(q)) : c);
+  switch (type) {
+    case "skating": {
+      const [n, e] = await Promise.all([adapters.skating.load(), adapters.skatingEvents.load()]);
+      return { data: { ...base, notices: n.items, events: curEvents(e.items), winter: m === 12 || m <= 2 }, sources: [n.source, e.source] };
+    }
+    case "tennis": {
+      const t = await adapters.tennis.load();
+      const end = addDays(today, 14);
+      const tennis = t.items.filter((d) => d.date >= today && d.date <= end).map((d) => ({ date: d.date, court: d.court, free: Math.max(0, d.total - d.reserved), total: d.total }));
+      return { data: { ...base, tennis }, sources: [t.source] };
+    }
+    case "pool": {
+      const [n, c, e] = await Promise.all([adapters.pool.load(), adapters.poolCourses.load(), adapters.sportsEvents.load()]);
+      return { data: { ...base, notices: n.items, courses: filterQ(c.items).slice(0, 40), events: curEvents(e.items, /수영/), courseSports: [...new Set(c.items.map((x) => x.sport))].slice(0, 20) }, sources: [n.source, c.source, e.source] };
+    }
+    case "center": {
+      const [n, c, bc, ic, bn, il, e] = await Promise.all([adapters.sportsCenter.load(), adapters.sportsCourses.load(), adapters.bundangCourses.load(), adapters.ilsanCourses.load(), adapters.bundang.load(), adapters.ilsan.load(), adapters.sportsEvents.load()]);
+      const courses = filterQ([...c.items, ...bc.items, ...ic.items]);
+      return {
+        data: { ...base, notices: [...n.items, ...bn.items.map((p) => ({ ...p, category: "분당" })), ...il.items.map((p) => ({ ...p, category: "일산" }))], courses: courses.slice(0, 60), events: curEvents(e.items, /스포츠센터/), courseSports: [...new Set([...c.items, ...bc.items, ...ic.items].map((x) => x.sport))].slice(0, 30) },
+        sources: [n.source, c.source, bc.source, ic.source, bn.source, il.source, e.source],
+      };
+    }
+    case "soccer": {
+      const n = await adapters.soccer.load();
+      return { data: { ...base, notices: n.items }, sources: [n.source] };
+    }
+    case "course": {
+      const c = await adapters.courses.load();
+      return { data: { ...base, courses: c.items }, sources: [c.source] };
+    }
+    case "library": {
+      const b = await adapters.library.load();
+      const books = (q ? b.items.filter((x) => x.title.includes(q) || (x.author ?? "").includes(q)) : b.items).slice(0, 30);
+      return { data: { ...base, books }, sources: [b.source] };
+    }
+  }
+}
+
+export const getLocalSports = defineTool({
+  name: "get_local_sports",
+  title: "주민 생활체육 정보",
+  description:
+    "주민 모드: 스케이트장(겨울)·테니스장 빈 코트·올림픽수영장·스포츠센터(올림픽/분당/일산) 강좌·축구장·평생교육 강좌·지샘터 도서 정보를 반환합니다. Community sports info for residents.",
+  input: z.object({ type: z.enum(LOCAL_TYPES).default("center"), query: z.string().optional().describe("강좌/도서 검색어"), lang: LangSchema }),
+  async run({ type, query, lang }) {
+    const { data, sources } = await localSports(type, query);
+    const nC = data.courses.length;
+    const NAMES: Record<LocalType, [string, string, string, string]> = { skating: ["스케이트장", "Skating rink", "スケート場", "滑冰场"], tennis: ["테니스장", "Tennis", "テニス場", "网球场"], pool: ["올림픽수영장", "Olympic pool", "オリンピックプール", "奥林匹克游泳馆"], center: ["스포츠센터", "Sports centers", "スポーツセンター", "体育中心"], soccer: ["올팍축구장", "Football pitch", "サッカー場", "足球场"], course: ["평생교육원", "Lifelong learning", "生涯教育院", "终身教育院"], library: ["지샘터 도서관", "Library", "図書館", "图书馆"] };
+    const nm = NAMES[type][["ko", "en", "ja", "zh"].indexOf(lang)];
+    const freeCourts = data.tennis?.filter((d) => d.date === todayKST()).reduce((s, d) => s + d.free, 0);
+    const summary = L(lang, {
+      ko: `${nm}: 공지 ${data.notices.length}건, 강좌 ${nC}건${data.tennis ? `, 오늘 빈 코트 ${freeCourts ?? 0}면` : ""}${data.books ? `, 도서 ${data.books.length}권` : ""}${data.winter ? " (겨울 시즌)" : ""}. ${data.courses.slice(0, 3).map((c) => `${c.name} ${c.time ?? ""}`).join(" / ")}`,
+      en: `${nm}: ${data.notices.length} notices, ${nC} classes${data.tennis ? `, ${freeCourts ?? 0} free courts today` : ""}${data.books ? `, ${data.books.length} books` : ""}. (Korean source)`,
+      ja: `${nm}: お知らせ${data.notices.length}件、講座${nC}件${data.tennis ? `、本日の空きコート${freeCourts ?? 0}面` : ""}。`,
+      zh: `${nm}: 公告${data.notices.length}条，课程${nC}个${data.tennis ? `，今日空闲场地${freeCourts ?? 0}块` : ""}。`,
+    });
+    return { data, sources, summary, card: "local" };
+  },
+});
