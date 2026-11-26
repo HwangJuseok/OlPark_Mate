@@ -408,6 +408,17 @@ const daily = [...days.entries()]
 const dailyPath = basis === "real" ? "data/processed/inout.json" : "data/fixtures/inout.json";
 writeFileSync(dailyPath, JSON.stringify({ fetchedAt: model.generatedAt, note: basis === "real" ? undefined : "합성 데이터 일별 요약(시연용). 실데이터 확보 시 data/processed/inout.json 으로 대체.", items: daily }));
 
+// 연계 데이터(linked) 형태의 시간대별 샘플 — 합성일 때만 fixture 로 기록 (실데이터는 KCISA live)
+if (basis === "synthetic") {
+  const hours: { date: string; hour: number; carsIn: number; carsOut: number; eventTitle?: string; rainMm?: number }[] = [];
+  for (const [date, d] of [...days.entries()].filter(([dd]) => eventsByDay.has(dd)).slice(0, 14)) {
+    for (let h = 0; h < 24; h++) {
+      const sum = (arr: Float64Array) => Math.round(arr.slice(h * 6, h * 6 + 6).reduce((x, y) => x + y, 0));
+      hours.push({ date, hour: h, carsIn: sum(d.entries), carsOut: sum(d.exits), eventTitle: eventsByDay.get(date)?.[0]?.title, rainMm: rainDays.has(date) ? 1 : 0 });
+    }
+  }
+  writeFileSync("data/fixtures/linked.json", JSON.stringify({ fetchedAt: model.generatedAt, note: "합성 샘플(시간대별 입·출차/공연/강수). 실제 연계 데이터(7,803건)는 KCISA 키 입력 시 반영.", items: hours }));
+}
 const v = model.validation;
 const lines = [
   `# 출차 모델 결과 (${model.basis === "synthetic" ? "⚠ 합성 데이터 기반 — 시연용" : "실데이터 기반"})`,

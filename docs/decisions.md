@@ -50,3 +50,9 @@ SPEC 작업 중 사용자에게 묻지 않고 내린 판단을 기록한다. 형
 ## D-011 MCP 서버: stateless Streamable HTTP + JSON 응답
 - Vercel 서버리스에서는 인스턴스 간 세션 공유가 불가 → `WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true })`로 요청마다 서버 생성. 도구는 모두 읽기 전용(readOnlyHint), 인증 없음, CORS 허용.
 - Claude Desktop 은 `mcp-remote` 브리지, Claude Code 는 `--transport http` 로 바로 연결. 공식 SDK Client 로 listTools/callTool/listResources 동작 확인.
+
+## D-012 운영자 대시보드
+- 인증: 데모용 단일 비밀번호(`ADMIN_PASSWORD`, 기본 olpark2026) → httpOnly 쿠키(8시간). 실제 운영 시 기관 SSO로 교체.
+- 만차 예상: 모델의 행사 규모별 시간대 점유 중앙값이 "연중 동시주차 98분위(추정 최대치)"의 95%를 넘는 시각. 주차면 수 공식 데이터가 없어 **추정치**임을 표기.
+- 주차구역별: 혼잡도 이력에서 같은 요일유형의 '만차' 비율이 50% 이상인 첫 시간대. 공연장-주차구역 인접 매핑은 가정(`lib/data/venues.ts`).
+- 인력 제안: 종료 후 10분 최대 출차 p90 100대당 1명(가정). 갱신 지연: '실시간' 데이터셋은 메타 수정일 기준 90일, 월간 45일, 반기 200일, 연간 400일 초과 시 표시.
