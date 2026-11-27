@@ -4,7 +4,7 @@
  * OlPark 디자인 시스템 (D-020)
  * - 브랜드: 올림픽공원 잔디·숲을 닮은 밝은 초록. 토스(파랑)와 구분되도록 초록을 주색으로 쓴다.
  * - 회색 단계(ink): 토스 디자인 시스템 회색을 따른다. 라이트 grey50~900(#f9fafb~#191f28), 다크 배경 #17171c·카드 #202027·
- *   grey100~900(#2c2c35~#ffffff). 라이트/다크는 시스템 설정을 따라 자동으로 바뀐다(D-025).
+ *   grey100~900(#2c2c35~#ffffff). 기본은 라이트, 상단 달 버튼으로 다크 전환(D-027).
  * - 대비: 흰 글자를 올리는 버튼색(brand-solid #0c8541)은 4.7:1, 보조 글자(ink-600 #5f6b78)는 연회색 배경에서도 4.9:1 (WCAG AA).
  */
 @theme {
@@ -64,41 +64,40 @@
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  /* 토스 다크: 배경 #17171c, 카드(레이어) #202027, grey100 #2c2c35, grey200 #3c3c47, grey600 #9e9ea4, grey700 #c3c3c6, grey800 #e4e4e5, grey900 #ffffff
-     대비(카드 위): 보조 글자 6.1:1, 초록 8.0:1, 빨강 5.8:1 */
-  :root:not(.hc) {
-    --brand-50: #13291c;
-    --brand-100: #1a3a26;
-    --brand-400: #3ccf78;
-    --brand-500: #3ccf78;
-    --brand-600: #3ccf78;
-    --brand-700: #5ad98c;
-    --ink-50: #2c2c35;
-    --ink-100: #3c3c47;
-    --ink-600: #9e9ea4;
-    --ink-700: #c3c3c6;
-    --ink-800: #e4e4e5;
-    --ink-900: #ffffff;
-    --ink-950: #ffffff;
-    --ok: #3ccf78;
-    --warn: #f5a524;
-    --bad: #ff6b5e;
-    --ok-bg: #143322;
-    --warn-bg: #3a2a0c;
-    --bad-bg: #3d1714;
+/* 다크 모드: 상단 달 버튼으로 켠다(쿠키 olpark_dark). 기본은 토스처럼 밝은 화면 */
+/* 토스 다크: 배경 #17171c, 카드(레이어) #202027, grey100 #2c2c35, grey200 #3c3c47, grey600 #9e9ea4, grey700 #c3c3c6, grey800 #e4e4e5, grey900 #ffffff
+   대비(카드 위): 보조 글자 6.1:1, 초록 8.0:1, 빨강 5.8:1 */
+html.dark:not(.hc) {
+  --brand-50: #13291c;
+  --brand-100: #1a3a26;
+  --brand-400: #3ccf78;
+  --brand-500: #3ccf78;
+  --brand-600: #3ccf78;
+  --brand-700: #5ad98c;
+  --ink-50: #2c2c35;
+  --ink-100: #3c3c47;
+  --ink-600: #9e9ea4;
+  --ink-700: #c3c3c6;
+  --ink-800: #e4e4e5;
+  --ink-900: #ffffff;
+  --ink-950: #ffffff;
+  --ok: #3ccf78;
+  --warn: #f5a524;
+  --bad: #ff6b5e;
+  --ok-bg: #143322;
+  --warn-bg: #3a2a0c;
+  --bad-bg: #3d1714;
 
-    /* 다크: 어두울수록 한산, 밝을수록 붐빔(배경과 대비가 커지는 쪽이 강조) */
-    --heat-0: #2c3a31; --heat-1: #1f5534; --heat-2: #1d7a40; --heat-3: #2fa65c; --heat-4: #5ad98c;
-    --heat-fg-0: #ffffff; --heat-fg-1: #ffffff; --heat-fg-2: #ffffff; --heat-fg-3: #17171c; --heat-fg-4: #17171c;
+  /* 다크: 어두울수록 한산, 밝을수록 붐빔(배경과 대비가 커지는 쪽이 강조) */
+  --heat-0: #2c3a31; --heat-1: #1f5534; --heat-2: #1d7a40; --heat-3: #2fa65c; --heat-4: #5ad98c;
+  --heat-fg-0: #ffffff; --heat-fg-1: #ffffff; --heat-fg-2: #ffffff; --heat-fg-3: #17171c; --heat-fg-4: #17171c;
 
-    --bg: #17171c;
-    --fg: #ffffff;
-    --card: #202027;
-    --muted: #9e9ea4;
-    --line: #2c2c35;
-    color-scheme: dark;
-  }
+  --bg: #17171c;
+  --fg: #ffffff;
+  --card: #202027;
+  --muted: #9e9ea4;
+  --line: #2c2c35;
+  color-scheme: dark;
 }
 
 /* 고대비 모드 (사용자 설정) */
@@ -191,3 +190,4 @@ body {
 
 /* 하단 플로팅 탭바 높이만큼 여백 */
 .pb-safe { padding-bottom: calc(env(safe-area-inset-bottom) + 6rem); }
+@media (min-width: 1024px) { .pb-safe { padding-bottom: 2.5rem; } } /* 넓은 화면은 하단 탭이 없음 */

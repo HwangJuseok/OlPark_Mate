@@ -19,7 +19,17 @@ export interface EventOption {
   venue?: string;
 }
 
-export function ExitClient({ events, today, initialVenue, initialDate }: { events: EventOption[]; today: string; initialVenue?: string; initialDate?: string }) {
+export function ExitClient({
+  events,
+  today,
+  initialVenue,
+  initialDate,
+}: {
+  events: EventOption[];
+  today: string;
+  initialVenue?: string;
+  initialDate?: string;
+}) {
   const t = useTranslations("exit");
   const lang = useLocale();
   const [eventId, setEventId] = useState<string>("");
@@ -28,27 +38,43 @@ export function ExitClient({ events, today, initialVenue, initialDate }: { event
   const [scale, setScale] = useState<"" | "small" | "medium" | "large">("");
   const [weather, setWeather] = useState<"" | "clear" | "rain">("");
   const [minute, setMinute] = useState(10);
-  const [res, setRes] = useState<{ pred: ExitPrediction; plan: TripPlan; sources: SourceMeta[] } | null>(null);
+  const [res, setRes] = useState<{
+    pred: ExitPrediction;
+    plan: TripPlan;
+    sources: SourceMeta[];
+  } | null>(null);
   const [err, setErr] = useState(false);
-  const [course, setCourse] = useState<{ data: CourseData; sources: SourceMeta[] } | null>(null);
+  const [course, setCourse] = useState<{
+    data: CourseData;
+    sources: SourceMeta[];
+  } | null>(null);
   const bestMin = res?.pred.best.minute;
   useEffect(() => {
     if (!bestMin) return;
     // 기다리는 동안(추천 출발까지) 걸을 코스: 최소 30분
-    fetch(`/api/tools/suggest_park_course?minutes=${Math.max(30, bestMin + 20)}&lang=${lang}`)
+    fetch(
+      `/api/tools/suggest_park_course?minutes=${Math.max(30, bestMin + 20)}&lang=${lang}`,
+    )
       .then((r) => r.json())
       .then((j) => j.data && setCourse({ data: j.data, sources: j.sources }))
       .catch(() => {});
   }, [bestMin, lang]);
 
   useEffect(() => {
-    const qs = new URLSearchParams({ venue, event_date: date, minutes_after_end: String(minute), lang });
+    const qs = new URLSearchParams({
+      venue,
+      event_date: date,
+      minutes_after_end: String(minute),
+      lang,
+    });
     if (scale) qs.set("scale", scale);
     if (weather) qs.set("weather", weather);
     let alive = true;
     Promise.all([
       fetch(`/api/tools/predict_exit_wait?${qs}`).then((r) => r.json()),
-      fetch(`/api/tools/plan_trip_home?${new URLSearchParams({ venue, event_date: date, lang })}`).then((r) => r.json()),
+      fetch(
+        `/api/tools/plan_trip_home?${new URLSearchParams({ venue, event_date: date, lang })}`,
+      ).then((r) => r.json()),
     ])
       .then(([p, tr]) => {
         if (!alive) return;
@@ -71,75 +97,154 @@ export function ExitClient({ events, today, initialVenue, initialDate }: { event
     }
   };
 
-  const sel = "w-full rounded-lg border border-[var(--line)] bg-[var(--card)] px-2 py-2 text-sm";
+  const sel =
+    "w-full rounded-lg border border-[var(--line)] bg-[var(--card)] px-2 py-2 text-sm";
+  // 넓은 화면: 왼쪽 [조건·비교·그래프], 오른쪽 [차 vs 지하철·기다리는 동안 산책 코스]
   return (
-    <div className="space-y-3">
-      <Card>
-        <label className="mb-1 block text-xs font-semibold" htmlFor="ev">
-          {t("selectEvent")}
-        </label>
-        <select id="ev" className={sel} value={eventId} onChange={(e) => pickEvent(e.target.value)}>
-          <option value="">— {t("custom")} —</option>
-          {events.map((e) => (
-            <option key={e.id} value={e.id}>
-              {e.date} · {e.title.slice(0, 48)}
-            </option>
-          ))}
-        </select>
-        <div className="mt-3 grid grid-cols-2 gap-2">
-          <div>
-            <label className="mb-1 block text-xs font-semibold" htmlFor="venue">{t("venue")}</label>
-            <select id="venue" className={sel} value={venue} onChange={(e) => setVenue(e.target.value)}>
-              {VENUES.map((v) => (
-                <option key={v.id} value={v.id}>{lang === "ko" ? v.nameKo : v.nameEn}</option>
-              ))}
-            </select>
+    <div className="grid gap-3 lg:grid-cols-[3fr_2fr] lg:items-start lg:gap-4">
+      <div className="min-w-0 space-y-3 lg:space-y-4">
+        <Card>
+          <label className="mb-1 block text-xs font-semibold" htmlFor="ev">
+            {t("selectEvent")}
+          </label>
+          <select
+            id="ev"
+            className={sel}
+            value={eventId}
+            onChange={(e) => pickEvent(e.target.value)}
+          >
+            <option value="">— {t("custom")} —</option>
+            {events.map((e) => (
+              <option key={e.id} value={e.id}>
+                {e.date} · {e.title.slice(0, 48)}
+              </option>
+            ))}
+          </select>
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            <div>
+              <label
+                className="mb-1 block text-xs font-semibold"
+                htmlFor="venue"
+              >
+                {t("venue")}
+              </label>
+              <select
+                id="venue"
+                className={sel}
+                value={venue}
+                onChange={(e) => setVenue(e.target.value)}
+              >
+                {VENUES.map((v) => (
+                  <option key={v.id} value={v.id}>
+                    {lang === "ko" ? v.nameKo : v.nameEn}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label
+                className="mb-1 block text-xs font-semibold"
+                htmlFor="date"
+              >
+                {t("date")}
+              </label>
+              <input
+                id="date"
+                type="date"
+                className={sel}
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
+              />
+            </div>
+            <div>
+              <label
+                className="mb-1 block text-xs font-semibold"
+                htmlFor="scale"
+              >
+                {t("scale")}
+              </label>
+              <select
+                id="scale"
+                className={sel}
+                value={scale}
+                onChange={(e) => setScale(e.target.value as typeof scale)}
+              >
+                <option value="">{t("auto")}</option>
+                {(["small", "medium", "large"] as const).map((s) => (
+                  <option key={s} value={s}>
+                    {t(`scaleLabel.${s}`)}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold" htmlFor="wx">
+                {t("weather")}
+              </label>
+              <select
+                id="wx"
+                className={sel}
+                value={weather}
+                onChange={(e) => setWeather(e.target.value as typeof weather)}
+              >
+                <option value="">{t("auto")}</option>
+                <option value="clear">{t("clear")}</option>
+                <option value="rain">{t("rain")}</option>
+              </select>
+            </div>
           </div>
-          <div>
-            <label className="mb-1 block text-xs font-semibold" htmlFor="date">{t("date")}</label>
-            <input id="date" type="date" className={sel} value={date} onChange={(e) => setDate(e.target.value)} />
-          </div>
-          <div>
-            <label className="mb-1 block text-xs font-semibold" htmlFor="scale">{t("scale")}</label>
-            <select id="scale" className={sel} value={scale} onChange={(e) => setScale(e.target.value as typeof scale)}>
-              <option value="">{t("auto")}</option>
-              {(["small", "medium", "large"] as const).map((s) => (
-                <option key={s} value={s}>{t(`scaleLabel.${s}`)}</option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label className="mb-1 block text-xs font-semibold" htmlFor="wx">{t("weather")}</label>
-            <select id="wx" className={sel} value={weather} onChange={(e) => setWeather(e.target.value as typeof weather)}>
-              <option value="">{t("auto")}</option>
-              <option value="clear">{t("clear")}</option>
-              <option value="rain">{t("rain")}</option>
-            </select>
-          </div>
-        </div>
-        <label className="mt-3 block text-xs font-semibold" htmlFor="min">
-          {t("later", { n: minute })}
-        </label>
-        <input id="min" type="range" min={10} max={90} step={5} value={minute} onChange={(e) => setMinute(+e.target.value)} className="w-full accent-brand-500" />
-      </Card>
+          <label className="mt-3 block text-xs font-semibold" htmlFor="min">
+            {t("later", { n: minute })}
+          </label>
+          <input
+            id="min"
+            type="range"
+            min={10}
+            max={90}
+            step={5}
+            value={minute}
+            onChange={(e) => setMinute(+e.target.value)}
+            className="w-full accent-brand-500"
+          />
+        </Card>
 
-      {err && <p className="text-sm text-bad">⚠</p>}
+        {err && <p className="text-sm text-bad">⚠</p>}
+        {res && (
+          <>
+            <Card title={t("compare", { n: 25 })} icon="car">
+              <CompareView pred={res.pred} />
+              <p className="muted mt-2 text-[11px]">
+                {t(`scaleLabel.${res.pred.scale}`)} ·{" "}
+                {res.pred.dayType === "weekend" ? t("weekend") : t("weekday")} ·{" "}
+                {t(res.pred.weather)}
+                {res.pred.weatherFrom === "forecast"
+                  ? ` ${t("byForecast")}`
+                  : ""}
+              </p>
+            </Card>
+            <Card title={t("chartTitle")}>
+              <WaitChart
+                minutes={res.pred.minutes}
+                p50={res.pred.waitP50}
+                p90={res.pred.waitP90}
+                highlight={Math.round(minute / 10) * 10}
+              />
+              <p className="muted mt-1 text-[11px]">
+                {t("group", { n: res.pred.n })}
+              </p>
+              <SourceBadge sources={res.sources} />
+              {res.pred.basis === "synthetic" && (
+                <p className="mt-2 rounded-lg bg-brand-50 px-2 py-1 text-xs text-brand-600">
+                  {t("basisSynthetic")}
+                </p>
+              )}
+              <FixtureNotice sources={[]} />
+            </Card>
+          </>
+        )}
+      </div>
       {res && (
-        <>
-          <Card title={t("compare", { n: 25 })} icon="car">
-            <CompareView pred={res.pred} />
-            <p className="muted mt-2 text-[11px]">
-              {t(`scaleLabel.${res.pred.scale}`)} · {res.pred.dayType === "weekend" ? t("weekend") : t("weekday")} · {t(res.pred.weather)}
-              {res.pred.weatherFrom === "forecast" ? ` ${t("byForecast")}` : ""}
-            </p>
-          </Card>
-          <Card title={t("chartTitle")}>
-            <WaitChart minutes={res.pred.minutes} p50={res.pred.waitP50} p90={res.pred.waitP90} highlight={Math.round(minute / 10) * 10} />
-            <p className="muted mt-1 text-[11px]">{t("group", { n: res.pred.n })}</p>
-            <SourceBadge sources={res.sources} />
-            {res.pred.basis === "synthetic" && <p className="mt-2 rounded-lg bg-brand-50 px-2 py-1 text-xs text-brand-600">{t("basisSynthetic")}</p>}
-            <FixtureNotice sources={[]} />
-          </Card>
+        <div className="min-w-0 space-y-3 lg:space-y-4">
           <Card title={`${t("car")} vs ${t("subway")}`} icon="train">
             <TripView plan={res.plan} />
           </Card>
@@ -151,10 +256,12 @@ export function ExitClient({ events, today, initialVenue, initialDate }: { event
                 <FixtureNotice sources={course.sources} />
               </>
             ) : (
-              <Link className="text-sm text-brand-600 underline" href="/chat">{t("suggestCourse")} ›</Link>
+              <Link className="text-sm text-brand-600 underline" href="/chat">
+                {t("suggestCourse")} ›
+              </Link>
             )}
           </Card>
-        </>
+        </div>
       )}
     </div>
   );

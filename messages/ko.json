@@ -71,7 +71,9 @@
     "language": "언어",
     "textSize": "글자 크게",
     "contrast": "고대비",
-    "skip": "본문 바로가기"
+    "skip": "본문 바로가기",
+    "darkMode": "다크 모드",
+    "contrastDesc": "검은 배경에 흰 글자·노란 강조로 아주 또렷하게 보여 줘요"
   },
   "home": {
     "greeting": "올림픽공원에 온 걸 환영해요",
@@ -100,7 +102,8 @@
     "toCalendar": "붐빔 캘린더 보기",
     "hourly": "시간별 예보",
     "hourLabel": "{h}시",
-    "parkExhibits": "지금 공원에서 열리는 전시·행사"
+    "parkExhibits": "지금 공원에서 열리는 전시·행사",
+    "nextDays": "앞으로 3일"
   },
   "chat": {
     "title": "AI 도우미",
@@ -259,7 +262,8 @@
     "count": "한국체육산업개발 데이터 {n}종을 연결했어요"
   },
   "more": {
-    "title": "더보기"
+    "title": "더보기",
+    "settings": "화면 설정"
   },
   "event": {
     "date": "공연일",

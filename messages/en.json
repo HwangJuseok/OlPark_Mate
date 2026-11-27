@@ -71,7 +71,9 @@
     "language": "Language",
     "textSize": "Larger text",
     "contrast": "High contrast",
-    "skip": "Skip to content"
+    "skip": "Skip to content",
+    "darkMode": "Dark mode",
+    "contrastDesc": "White text on black with yellow highlights for maximum legibility"
   },
   "home": {
     "greeting": "Welcome to Olympic Park",
@@ -100,7 +102,8 @@
     "toCalendar": "Open crowd calendar",
     "hourly": "Hourly forecast",
     "hourLabel": "{h}h",
-    "parkExhibits": "Exhibitions & programs in the park now"
+    "parkExhibits": "Exhibitions & programs in the park now",
+    "nextDays": "Next 3 days"
   },
   "chat": {
     "title": "AI Assistant",
@@ -259,7 +262,8 @@
     "count": "{n} KSPO&CO datasets connected"
   },
   "more": {
-    "title": "More"
+    "title": "More",
+    "settings": "Display settings"
   },
   "event": {
     "date": "Date",

@@ -1,6 +1,6 @@
 /**
  * 빠른 화면 확인용 스크린샷 (모바일 390px, 전체 페이지)
- * AXE=1 이면 접근성 위반 요소를 출력
+ * AXE=1 이면 접근성 위반 요소를 출력 · WIDTH=1280 화면 폭 · DARK=1 다크 모드
  * 사용: OUT_DIR=<폴더> BASE_URL=http://localhost:3000 npx tsx scripts/shot.ts / /exit /calendar
  */
 import { mkdirSync } from "node:fs";
@@ -14,7 +14,11 @@ async function main() {
   mkdirSync(OUT, { recursive: true });
   const paths = process.argv.slice(2).length ? process.argv.slice(2) : ["/"];
   const browser = await chromium.launch();
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, locale: "ko-KR", colorScheme: (process.env.SCHEME as "light" | "dark") ?? "light" });
+  const ctx = await browser.newContext({ viewport: { width: Number(process.env.WIDTH ?? 390), height: 900 }, deviceScaleFactor: 1, locale: "ko-KR", colorScheme: (process.env.SCHEME as "light" | "dark") ?? "light" });
+  // DARK=1: 다크 모드 쿠키, HC=1: 고대비 쿠키
+  const host = new URL(BASE).hostname;
+  if (process.env.DARK) await ctx.addCookies([{ name: "olpark_dark", value: "1", domain: host, path: "/" }]);
+  if (process.env.HC) await ctx.addCookies([{ name: "olpark_hc", value: "1", domain: host, path: "/" }]);
   for (const p of paths) {
     const page = await ctx.newPage();
     await page.goto(BASE + p, { waitUntil: "networkidle" });

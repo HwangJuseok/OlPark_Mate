@@ -5,6 +5,7 @@ import { cookies } from "next/headers";
 import "./globals.css";
 import { AppHeader } from "@/components/layout/AppHeader";
 import { BottomTabs } from "@/components/layout/BottomTabs";
+import { PageWidth } from "@/components/layout/PageWidth";
 import { SwRegister } from "@/components/layout/SwRegister";
 import { PageSources, SourcesProvider } from "@/components/ui/SourceBadge";
 
@@ -29,7 +30,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const locale = await getLocale();
   const t = await getTranslations();
   const c = await cookies();
-  const cls = [c.get("olpark_lg")?.value === "1" ? "lg" : "", c.get("olpark_hc")?.value === "1" ? "hc" : ""]
+  const cls = [c.get("olpark_lg")?.value === "1" ? "lg" : "", c.get("olpark_dark")?.value === "1" ? "dark" : "", c.get("olpark_hc")?.value === "1" ? "hc" : ""]
     .filter(Boolean)
     .join(" ");
   return (
@@ -41,10 +42,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <NextIntlClientProvider>
           <AppHeader />
           <SourcesProvider>
-            <main id="main" className="mx-auto w-full max-w-3xl px-4 pt-4 pb-safe">
-              {children}
-              <PageSources />
-              <footer className="muted mt-6 mb-4 text-center text-xs">{t("common.footer")}</footer>
+            <main id="main" className="w-full px-4 pt-4 pb-safe lg:px-6 lg:pt-6">
+              <PageWidth>
+                {children}
+                <PageSources />
+                <footer className="muted mt-6 mb-4 text-center text-xs">{t("common.footer")}</footer>
+              </PageWidth>
             </main>
           </SourcesProvider>
           <BottomTabs />

@@ -71,7 +71,9 @@
     "language": "语言",
     "textSize": "放大文字",
     "contrast": "高对比度",
-    "skip": "跳到正文"
+    "skip": "跳到正文",
+    "darkMode": "深色模式",
+    "contrastDesc": "黑底白字加黄色强调，显示最清晰"
   },
   "home": {
     "greeting": "欢迎来到奥林匹克公园",
@@ -100,7 +102,8 @@
     "toCalendar": "查看拥挤日历",
     "hourly": "逐时预报",
     "hourLabel": "{h}点",
-    "parkExhibits": "公园内正在举办的展览·活动"
+    "parkExhibits": "公园内正在举办的展览·活动",
+    "nextDays": "未来3天"
   },
   "chat": {
     "title": "AI 助手",
@@ -259,7 +262,8 @@
     "count": "已连接韩国体育产业开发数据 {n} 种"
   },
   "more": {
-    "title": "更多"
+    "title": "更多",
+    "settings": "显示设置"
   },
   "event": {
     "date": "演出日期",

@@ -74,7 +74,7 @@ export function PageSources() {
         {t("sourcesTitle")}
       </h2>
       <p className="muted mt-0.5 text-xs">{t("sourcesIntro")}</p>
-      <div className="mt-3 space-y-3">
+      <div className="mt-3 grid gap-x-8 gap-y-3 md:grid-cols-2 lg:grid-cols-3">
         {[...groups.entries()].map(([provider, items]) => (
           <div key={provider}>
             <p className="text-xs font-semibold text-ink-700">{provider}</p>

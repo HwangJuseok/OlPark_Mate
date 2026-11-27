@@ -1,6 +1,11 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { CrowdGauge, EventList, ParkingView, WeatherView } from "@/components/cards/Cards";
+import {
+  CrowdGauge,
+  EventList,
+  ParkingView,
+  WeatherView,
+} from "@/components/cards/Cards";
 import { Card } from "@/components/ui/Card";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { FixtureNotice, SourceBadge } from "@/components/ui/SourceBadge";
@@ -21,24 +26,41 @@ export default async function Home() {
   const lang = (await getLocale()) as Lang;
   const t = await getTranslations();
   const today = todayKST();
-  const [todayEv, upcoming, parking, weather, crowd, notices, city, hot] = await Promise.all([
-    getEvents.run({ date_from: today, date_to: today, lang }),
-    getEvents.run({ date_from: addDays(today, 1), date_to: addDays(today, 45), lang }),
-    getParkingStatus.run({ lang }),
-    loadWeather(),
-    crowdForDates([today]),
-    adapters.notices.load(),
-    loadCityCrowd(),
-    adapters.hotNews.load(),
-  ]);
+  const [todayEv, upcoming, parking, weather, crowd, notices, city, hot] =
+    await Promise.all([
+      getEvents.run({ date_from: today, date_to: today, lang }),
+      getEvents.run({
+        date_from: addDays(today, 1),
+        date_to: addDays(today, 45),
+        lang,
+      }),
+      getParkingStatus.run({ lang }),
+      loadWeather(),
+      crowdForDates([today]),
+      adapters.notices.load(),
+      loadCityCrowd(),
+      adapters.hotNews.load(),
+    ]);
   const ev = todayEv.data as EventsData;
   const up = upcoming.data as EventsData;
   const pk = parking.data as ParkingData;
   const cd = crowd.days[0];
   const wday = weather?.data.days.find((d) => d.date === today);
   // 공원 안 전시·행사(서울시 도시데이터) — 오늘 진행 중인 것만, 같은 제목 중복 제거
-  const parkEvents = [...new Map((city?.data.events ?? []).filter((e) => e.from <= today && e.to >= today).map((e) => [e.name, e])).values()].slice(0, 4);
-  const briefing = composeBriefing(lang, { weather: weather?.data, today, events: ev, crowd: cd, parking: pk });
+  const parkEvents = [
+    ...new Map(
+      (city?.data.events ?? [])
+        .filter((e) => e.from <= today && e.to >= today)
+        .map((e) => [e.name, e]),
+    ).values(),
+  ].slice(0, 4);
+  const briefing = composeBriefing(lang, {
+    weather: weather?.data,
+    today,
+    events: ev,
+    crowd: cd,
+    parking: pk,
+  });
 
   const quick: { href: string; key: string; icon: IconName }[] = [
     { href: "/chat", key: "chat", icon: "chat" },
@@ -47,96 +69,178 @@ export default async function Home() {
     { href: "/local", key: "local", icon: "people" },
   ];
 
+  // 오늘 공연 외에 다가오는 공연도 함께(이미 오늘 목록에 있는 공연은 제외)
+  const todayIds = new Set(ev.events.map((e) => e.id));
+  const nextUp = {
+    ...up,
+    events: up.events.filter((e) => !todayIds.has(e.id)),
+  };
+
+  /*
+   * 배치: 좁은 화면 1열 → sm 2열 → lg 3열(웹사이트형).
+   * lg 에서는 칸을 직접 지정해 빈 곳이 없게 한다:
+   *   1행 [요약(2칸)][날씨]  2~3행 [공연·행사(2칸, 2행)][주차] / [붐빔]  4행 [공지(2칸)][바로가기]
+   */
   return (
-    <div className="space-y-3">
-      <section className="card bg-brand-50 p-5">
-        <p className="text-xs font-semibold text-brand-700">
-          {t("home.briefing")} · {today}
-        </p>
-        <p className="mt-1.5 text-[18px] leading-snug font-bold tracking-tight text-ink-900">{briefing}</p>
-        <Link href="/chat" className="btn-primary mt-4 flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-3 text-[15px]">
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
+      <section className="card flex flex-col justify-between bg-brand-50 p-5 sm:col-span-2 lg:col-span-2 lg:row-start-1 lg:p-6">
+        <div>
+          <p className="text-xs font-semibold text-brand-700">
+            {t("home.briefing")} · {today}
+          </p>
+          <p className="mt-1.5 text-[18px] leading-snug font-bold tracking-tight text-ink-900 lg:text-[22px]">
+            {briefing}
+          </p>
+        </div>
+        <Link
+          href="/chat"
+          className="btn-primary mt-4 flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-3 text-[15px] lg:w-auto lg:self-start lg:px-6"
+        >
           <Icon name="chat" className="h-5 w-5" /> {t("home.askAi")}
         </Link>
       </section>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <Card title={t("home.todayEvents")} icon="music" className="sm:col-span-2">
-          <EventList data={ev.events.length ? ev : { ...ev, events: [], recent: [] }} showRecent={false} />
-          {!ev.events.length && up.events.length > 0 && (
-            <>
-              <p className="mt-3 mb-1 text-xs font-semibold text-ink-700">{t("home.upcoming")}</p>
-              <EventList data={up} limit={3} />
-            </>
-          )}
-          {!ev.events.length && !up.events.length && <EventList data={{ ...up, events: [] }} limit={3} hideEmptyNote />}
-          {parkEvents.length > 0 && (
-            <div className="mt-4">
-              <p className="mb-1.5 text-xs font-semibold text-ink-700">{t("home.parkExhibits")}</p>
-              <ul className="space-y-2">
-                {parkEvents.map((e) => (
-                  <li key={e.name} className="flex gap-3">
-                    {e.thumb ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={e.thumb} alt="" loading="lazy" className="h-12 w-12 shrink-0 rounded-lg bg-ink-100 object-cover" />
-                    ) : null}
-                    <div className="min-w-0">
-                      <a href={e.url} target="_blank" rel="noreferrer" className="line-clamp-2 text-sm font-semibold leading-snug text-ink-900 underline-offset-2 hover:underline">
-                        {e.name}
-                      </a>
-                      <p className="muted text-xs">
-                        {e.from} ~ {e.to} · {e.place}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-          <SourceBadge sources={todayEv.sources} />
-          <FixtureNotice sources={todayEv.sources} />
-        </Card>
-
-        <Card title={t("home.parking")} icon="parking">
-          <ParkingView data={pk} />
-          <SourceBadge sources={parking.sources} />
-        </Card>
-
-        <div className="min-w-0 space-y-3">
-          <Card title={t("home.weather")} icon="sun">
-            <WeatherView now={weather?.data.now} day={wday} hours={weather?.data.hours.filter((h) => h.time.startsWith(today))} />
-            {weather && <SourceBadge sources={[weather.source]} />}
-          </Card>
-          <Card title={t("home.crowd")} icon="people">
-            <CrowdGauge day={cd} />
-            {city && (
-              <div className="mt-3 rounded-xl bg-ink-50 p-3">
-                <p className="muted text-xs">{t("home.crowdLiveTitle")}</p>
-                <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-sm font-semibold text-ink-900">
-                  <span className={`pill ${/붐빔/.test(city.data.level) ? "pill-bad" : /보통/.test(city.data.level) ? "pill-warn" : "pill-ok"}`}>{city.data.level}</span>
-                  {t("home.crowdLive", { min: city.data.min.toLocaleString(), max: city.data.max.toLocaleString() })}
-                </p>
-                <p className="muted mt-0.5 text-[11px]">{t("common.observedAt", { time: city.data.time.slice(11) })}</p>
-              </div>
-            )}
-            <SourceBadge sources={[...crowd.sources, ...(city ? [city.source] : [])]} />
-          </Card>
-        </div>
-      </div>
-
-      <Card title={t("home.notices")} icon="info">
-        <PostList items={[...hot.items.slice(0, 2), ...notices.items].slice(0, 5)} limit={5} />
-        <SourceBadge sources={[hot.source, notices.source]} />
+      <Card
+        title={t("home.todayEvents")}
+        icon="music"
+        className="sm:col-span-2 lg:col-span-2 lg:row-span-2 lg:row-start-2"
+      >
+        <EventList
+          data={ev.events.length ? ev : { ...ev, events: [], recent: [] }}
+          showRecent={false}
+        />
+        {nextUp.events.length > 0 && (
+          <>
+            <p className="mt-4 mb-1.5 text-xs font-semibold text-ink-700">
+              {t("home.upcoming")}
+            </p>
+            <EventList
+              data={nextUp}
+              limit={ev.events.length ? 3 : 4}
+              hideEmptyNote
+            />
+          </>
+        )}
+        {!ev.events.length && !nextUp.events.length && (
+          <EventList data={{ ...up, events: [] }} limit={3} hideEmptyNote />
+        )}
+        {parkEvents.length > 0 && (
+          <div className="mt-4">
+            <p className="mb-1.5 text-xs font-semibold text-ink-700">
+              {t("home.parkExhibits")}
+            </p>
+            <ul className="grid gap-2 lg:grid-cols-2 lg:gap-3">
+              {parkEvents.map((e) => (
+                <li key={e.name} className="flex gap-3">
+                  {e.thumb ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={e.thumb}
+                      alt=""
+                      loading="lazy"
+                      className="h-12 w-12 shrink-0 rounded-lg bg-ink-100 object-cover"
+                    />
+                  ) : null}
+                  <div className="min-w-0">
+                    <a
+                      href={e.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="line-clamp-2 text-sm font-semibold leading-snug text-ink-900 underline-offset-2 hover:underline"
+                    >
+                      {e.name}
+                    </a>
+                    <p className="muted text-xs">
+                      {e.from} ~ {e.to} · {e.place}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        <SourceBadge sources={todayEv.sources} />
+        <FixtureNotice sources={todayEv.sources} />
       </Card>
 
-      <Card title={t("home.quick")}>
-        <div className="grid grid-cols-4 gap-2">
+      <Card
+        title={t("home.parking")}
+        icon="parking"
+        className="lg:col-start-3 lg:row-start-2"
+      >
+        <ParkingView data={pk} />
+        <SourceBadge sources={parking.sources} />
+      </Card>
+
+      <Card
+        title={t("home.weather")}
+        icon="sun"
+        className="lg:col-start-3 lg:row-start-1"
+      >
+        <WeatherView
+          now={weather?.data.now}
+          day={wday}
+          hours={weather?.data.hours.filter((h) => h.time.startsWith(today))}
+          days={weather?.data.days.filter((d) => d.date > today).slice(0, 3)}
+        />
+        {weather && <SourceBadge sources={[weather.source]} />}
+      </Card>
+
+      <Card
+        title={t("home.crowd")}
+        icon="people"
+        className="lg:col-start-3 lg:row-start-3"
+      >
+        <CrowdGauge day={cd} />
+        {city && (
+          <div className="mt-3 rounded-xl bg-ink-50 p-3">
+            <p className="muted text-xs">{t("home.crowdLiveTitle")}</p>
+            <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-sm font-semibold text-ink-900">
+              <span
+                className={`pill ${/붐빔/.test(city.data.level) ? "pill-bad" : /보통/.test(city.data.level) ? "pill-warn" : "pill-ok"}`}
+              >
+                {city.data.level}
+              </span>
+              {t("home.crowdLive", {
+                min: city.data.min.toLocaleString(),
+                max: city.data.max.toLocaleString(),
+              })}
+            </p>
+            <p className="muted mt-0.5 text-[11px]">
+              {t("common.observedAt", { time: city.data.time.slice(11) })}
+            </p>
+          </div>
+        )}
+        <SourceBadge
+          sources={[...crowd.sources, ...(city ? [city.source] : [])]}
+        />
+      </Card>
+
+      <Card title={t("home.quick")} className="lg:col-start-3 lg:row-start-4">
+        <div className="grid grid-cols-4 gap-2 lg:grid-cols-2">
           {quick.map((q) => (
-            <Link key={q.href} href={q.href} className="flex flex-col items-center gap-1.5 rounded-xl bg-ink-50 px-1 py-3 text-center text-[12px] font-semibold text-ink-800">
+            <Link
+              key={q.href}
+              href={q.href}
+              className="flex flex-col items-center gap-1.5 rounded-xl bg-ink-50 px-1 py-3 text-center text-[12px] font-semibold text-ink-800 hover:bg-ink-100"
+            >
               <Icon name={q.icon} className="h-6 w-6 text-brand-500" />
               {t(`nav.${q.key}`)}
             </Link>
           ))}
         </div>
+      </Card>
+
+      <Card
+        title={t("home.notices")}
+        icon="info"
+        className="sm:col-span-2 lg:col-span-2 lg:row-start-4"
+      >
+        <PostList
+          items={[...hot.items.slice(0, 2), ...notices.items].slice(0, 5)}
+          limit={5}
+        />
+        <SourceBadge sources={[hot.source, notices.source]} />
       </Card>
     </div>
   );

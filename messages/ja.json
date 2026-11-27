@@ -71,7 +71,9 @@
     "language": "言語",
     "textSize": "文字を大きく",
     "contrast": "ハイコントラスト",
-    "skip": "本文へ移動"
+    "skip": "本文へ移動",
+    "darkMode": "ダークモード",
+    "contrastDesc": "黒背景に白文字・黄色の強調でくっきり表示します"
   },
   "home": {
     "greeting": "オリンピック公園へようこそ",
@@ -100,7 +102,8 @@
     "toCalendar": "混雑カレンダーを見る",
     "hourly": "時間別予報",
     "hourLabel": "{h}時",
-    "parkExhibits": "いま公園で開催中の展示・イベント"
+    "parkExhibits": "いま公園で開催中の展示・イベント",
+    "nextDays": "今後3日間"
   },
   "chat": {
     "title": "AIアシスタント",
@@ -259,7 +262,8 @@
     "count": "韓国体育産業開発データ {n}種を連携"
   },
   "more": {
-    "title": "その他"
+    "title": "その他",
+    "settings": "表示設定"
   },
   "event": {
     "date": "公演日",
