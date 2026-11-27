@@ -65,7 +65,8 @@
     "lost": "遺失物検索",
     "local": "住民モード",
     "admin": "運営者ダッシュボード",
-    "developers": "開発者 · MCP"
+    "developers": "開発者 · MCP",
+    "seats": "座席ビュー"
   },
   "a11y": {
     "language": "言語",
@@ -302,12 +303,8 @@
     "venue": "会場",
     "unknownVenue": "Venue unknown",
     "inferred": "inferred from title",
-    "tickets": "Tickets & details",
     "preview3d": "自分の席から見たステージ",
-    "load3d": "3Dモデルを読み込む",
-    "size": "about {mb} MB · Wi-Fi recommended",
-    "loading3d": "3Dモデルを読み込み中…",
-    "noModel": "No 3D content has been published for this venue yet (KSPO DOME only).",
+    "noModel": "この会場の3D座席ビューはまだありません。KSPO DOME・ハンドボール競技場・ウリ金融アートホールを見られます。",
     "exitForecast": "この公演の出庫予報",
     "cast": "出演",
     "age": "観覧年齢",
@@ -315,49 +312,107 @@
     "bookAt": "{name}で予約",
     "officialPage": "オリンピック公園の公演案内",
     "kopisNote": "公演時間・料金・予約先は公演芸術統合電算網(KOPIS)の情報です。予約サイトで最新情報をご確認ください。",
-    "detailPage": "公演詳細",
-    "stage": "ステージ",
-    "seatDistance": "ステージまで約{m}m",
-    "stageNote": "設計用3Dモデルにステージがないため、片側にステージを置く一般的な配置(幅26m、大型画面22×10m)を仮定しました。公演により異なります。",
-    "seatMapTitle": "座席表から席を選んでください",
-    "seatMapLabel": "KSPO DOME 座席表",
-    "seatMapNote": "ブロック番号は画面用の区分で、実際のチケットと異なる場合があります。1・2階は前・中・後列を選べます。",
-    "rowPick": "列",
-    "row": {
-      "front": "前列",
-      "mid": "中列",
-      "back": "後列"
+    "detailPage": "公演詳細"
+  },
+  "seats": {
+    "title": "座席ビュー",
+    "intro": "予約した席からステージがどう見えるか3Dで確認できます。座席をタップするか座席番号を入力してください。",
+    "venueTabs": "会場",
+    "venue": {
+      "kspodome": "KSPO DOME",
+      "handball": "ハンドボール競技場",
+      "woori": "ウリ金融アートホール"
     },
-    "seeFromSeat": "{seat}から見る",
-    "seatViewLabel": "{seat}から見たステージの3D",
+    "photoVenue": {
+      "kspodome": "KSPO DOME",
+      "handball": "티켓링크 라이브 아레나",
+      "woori": "우리금융아트홀"
+    },
+    "load": "{venue}を3Dで見る",
+    "size": "約{mb}MB・Wi-Fi推奨",
+    "loading": "3D会場を読み込み中…",
+    "error": "3Dを読み込めませんでした。右の説明はそのまま見られます。",
+    "viewLabel": "{venue} 3D座席ビュー",
+    "overviewHint": "座席をタップするとその席からステージが見えます",
+    "overviewDrag": "ドラッグで回転・ホイールで拡大",
+    "eyeSit": "座った目線",
+    "eyeStand": "立った目線",
+    "toCenter": "ステージ中央まで{m}m",
     "dragToLook": "ドラッグで見回す",
-    "view3dError": "3Dを読み込めませんでした。再読み込みしてください。",
-    "calcView": "この席からの見え方を計算しています…",
-    "reportVisible": "ステージ・画面 {p}% 見える",
-    "reportDown": "ステージを{deg}°見下ろします",
-    "reportLevel": "ステージは目の高さに近いです",
-    "reportPerson": "歌手は画面の高さの約{p}%に見えます",
-    "reportBlocked": "手すりや照明などで一部見えにくいです",
-    "verdict": {
-      "close": "とても近い",
+    "close": "全体表示に戻る",
+    "reps": "代表的な席をすぐ見る",
+    "rep": {
+      "floorFront": "フロア前方",
+      "t2Front": "2階正面",
+      "t2Side": "2階横",
+      "t3Front": "3階正面",
+      "t3Side": "3階横",
+      "w1Front": "1階前方",
+      "w1Mid": "1階中央",
+      "w1Back": "1階後方",
+      "w1Side": "1階横",
+      "w2": "2階"
+    },
+    "finder": "予約した席を探す",
+    "tierLabel": "階",
+    "tier": {
+      "floor": "フロア",
+      "t1": "1階",
+      "t2": "2階",
+      "t3": "3階"
+    },
+    "section": "ブロック",
+    "row": "列",
+    "num": "番号",
+    "numHint": "この列は1〜{max}番です",
+    "go": "この席からステージを見る",
+    "notFound": "その席が見つかりません。ブロック・列・番号を確認してください。",
+    "seatName": "{tier} {section}ブロック {row}列 {num}番",
+    "sectionSuffix": "구역",
+    "photoWord": "시야",
+    "legend": "見え方の色",
+    "cls": {
       "good": "よく見える",
-      "far": "少し遠い",
-      "veryFar": "遠い",
-      "blocked": "見えにくい所あり",
-      "sideStage": "ステージ横の席です"
+      "slight": "少し隠れる",
+      "much": "かなり隠れる",
+      "poor": "ほぼ見えない"
     },
-    "angle": {
-      "front": "ステージを正面から見ます",
-      "angled": "ステージを{deg}°斜めから見ます",
-      "side": "横から見ます({deg}°) — 画面の一部が見えにくいかも"
+    "count": "{n}席",
+    "pickPrompt": "3Dで座席をタップするか、予約した席を入力すると、その席からの見え方をお知らせします。",
+    "desc": {
+      "front": "ステージの正面です。",
+      "angled": "ステージを{deg}°斜めから見ます。",
+      "side": "ステージをほぼ横({deg}°)から見ます。",
+      "dist": "ステージ上の人まで約{m}mです。",
+      "down": "{deg}°見下ろします。",
+      "up": "ステージを少し見上げます。",
+      "clear": "前の人の頭に隠れずよく見えます。",
+      "frontSlight": "前の人の頭でステージの下の方が少し隠れます。",
+      "frontMuch": "前の人の頭でステージがかなり隠れます。座席が互い違いなので頭の間から見えます。",
+      "sideStage": "ステージの横なので、ステージ前面と大型スクリーンが斜めに見えます。",
+      "far": "遠いので人は小さく見えます。大型スクリーンも一緒に見てください。",
+      "standing": "全員が立つと座席の互い違いどおりに立たないため、前の人の頭に少し多く隠れます。"
     },
-    "tip": {
-      "close": "表情まで肉眼で見えます。",
-      "good": "ステージ全体と画面が一度に見えます。",
-      "far": "表情は大型画面で見ることになります。",
-      "veryFar": "双眼鏡があると便利です。",
-      "blocked": "他の列・ブロックも比べてみてください。",
-      "sideStage": "大型画面はほとんど見えません。ステージと左右のサブ画面を見ることになります。"
-    }
+    "listen": "音声で聞く",
+    "stopListen": "停止",
+    "photos": "このブロックの実際の写真を探す",
+    "layoutTitle": "ステージ配置チェック",
+    "layout": {
+      "end": "エンドステージ",
+      "thrust": "花道ステージ"
+    },
+    "layoutGood": "よく見える席 {p}%",
+    "layoutFixed": "ステージが固定された劇場なので配置は1つです。よく見える席 {p}%。",
+    "note": "座席番号は表示用の配置で、実際のチケットと異なる場合があります。見え方は3Dモデルで測った座席の高さと前の人の頭(座高基準)から計算した推定です。",
+    "stageAssumed": "ステージは公演ごとに異なります。ここでは会場の一方の端にステージを置いて計算しました。",
+    "stageReal": "ステージは会場3Dモデルの実際のステージです。",
+    "more": "ほかの会場の座席ビューを見る",
+    "posture": "自分の姿勢",
+    "postureDesc": "立つと目線が約30cm上がります。前の人も同じ姿勢として隠れ具合を計算します。",
+    "postureSit": "座って見るとき",
+    "postureStand": "立って見るとき",
+    "hintClose": "案内を閉じる",
+    "bigger": "大きく見る",
+    "smaller": "小さく見る"
   }
 }

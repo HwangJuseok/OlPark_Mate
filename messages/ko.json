@@ -65,7 +65,8 @@
     "lost": "유실물 찾기",
     "local": "주민 모드",
     "admin": "운영자 대시보드",
-    "developers": "개발자 · MCP"
+    "developers": "개발자 · MCP",
+    "seats": "좌석 시야"
   },
   "a11y": {
     "language": "언어",
@@ -302,12 +303,8 @@
     "venue": "공연장",
     "unknownVenue": "장소 정보 없음",
     "inferred": "제목으로 짐작",
-    "tickets": "예매·상세",
     "preview3d": "내 자리에서 보이는 무대",
-    "load3d": "3D 모델 불러오기",
-    "size": "약 {mb}MB · Wi-Fi에서 보는 걸 추천해요",
-    "loading3d": "3D 모델을 불러오고 있어요…",
-    "noModel": "이 공연장은 3D 콘텐츠를 준비하고 있어요. 지금은 KSPO DOME을 볼 수 있어요.",
+    "noModel": "이 공연장은 3D 좌석 시야가 아직 없어요. KSPO DOME·핸드볼경기장·우리금융아트홀을 볼 수 있어요.",
     "exitForecast": "이 공연 출차 예보 보기",
     "cast": "출연",
     "age": "관람 연령",
@@ -315,49 +312,107 @@
     "bookAt": "{name}에서 예매하기",
     "officialPage": "올림픽공원 공연 안내",
     "kopisNote": "공연 시간·가격·예매처는 공연예술통합전산망(KOPIS)에서 가져왔어요. 바뀔 수 있으니 예매처에서 다시 확인해 주세요.",
-    "detailPage": "공연 상세",
-    "stage": "무대",
-    "seatDistance": "무대까지 약 {m}m",
-    "stageNote": "설계용 3D 모델에는 무대가 없어, 한쪽 끝에 무대를 세운 일반적인 콘서트 배치(무대 폭 26m, 대형 화면 22×10m)를 가정했어요. 공연마다 무대 위치와 크기가 다를 수 있어요.",
-    "seatMapTitle": "좌석 배치도에서 내 자리를 골라 보세요",
-    "seatMapLabel": "KSPO DOME 좌석 배치도",
-    "seatMapNote": "구역 번호는 화면용 구분이라 실제 티켓 구역 번호와 다를 수 있어요. 1·2층은 앞·중간·뒤 열을 고를 수 있어요.",
-    "rowPick": "열",
-    "row": {
-      "front": "앞열",
-      "mid": "중간열",
-      "back": "뒷열"
+    "detailPage": "공연 상세"
+  },
+  "seats": {
+    "title": "좌석 시야",
+    "intro": "예매한 자리에서 무대가 어떻게 보이는지 3D로 미리 확인해요. 좌석을 누르거나 좌석 번호를 입력하세요.",
+    "venueTabs": "공연장",
+    "venue": {
+      "kspodome": "KSPO DOME",
+      "handball": "핸드볼경기장",
+      "woori": "우리금융아트홀"
     },
-    "seeFromSeat": "{seat}에서 보기",
-    "seatViewLabel": "{seat}에서 본 무대 3D 시야",
+    "photoVenue": {
+      "kspodome": "KSPO DOME",
+      "handball": "티켓링크 라이브 아레나",
+      "woori": "우리금융아트홀"
+    },
+    "load": "{venue} 3D로 보기",
+    "size": "약 {mb}MB · 와이파이에서 보는 걸 권해요",
+    "loading": "3D 공연장을 불러오는 중이에요…",
+    "error": "3D를 불러오지 못했어요. 오른쪽 설명은 그대로 볼 수 있어요.",
+    "viewLabel": "{venue} 3D 좌석 시야",
+    "overviewHint": "좌석을 누르면 그 자리에서 무대를 봐요",
+    "overviewDrag": "끌어서 돌리기 · 휠로 확대",
+    "eyeSit": "앉은 눈높이",
+    "eyeStand": "선 눈높이",
+    "toCenter": "무대 중앙까지 {m}m",
     "dragToLook": "끌어서 둘러보기",
-    "view3dError": "3D를 불러오지 못했어요. 새로고침해 주세요.",
-    "calcView": "이 자리에서 보이는 모습을 계산하고 있어요…",
-    "reportVisible": "무대·화면 {p}% 보임",
-    "reportDown": "무대를 {deg}° 내려다봐요",
-    "reportLevel": "무대와 눈높이가 비슷해요",
-    "reportPerson": "가수는 화면 높이의 약 {p}% 크기로 보여요",
-    "reportBlocked": "난간·조명 같은 구조물에 일부 가려요",
-    "verdict": {
-      "close": "아주 가까워요",
-      "good": "잘 보여요",
-      "far": "조금 멀어요",
-      "veryFar": "멀어요",
-      "blocked": "가리는 게 있어요",
-      "sideStage": "무대 옆 자리예요"
+    "close": "전체 보기로 돌아가기",
+    "reps": "대표 자리 바로 보기",
+    "rep": {
+      "floorFront": "플로어 앞",
+      "t2Front": "2층 정면",
+      "t2Side": "2층 옆",
+      "t3Front": "3층 정면",
+      "t3Side": "3층 옆",
+      "w1Front": "1층 앞",
+      "w1Mid": "1층 가운데",
+      "w1Back": "1층 뒤",
+      "w1Side": "1층 옆",
+      "w2": "2층"
     },
-    "angle": {
-      "front": "무대를 정면에서 봐요",
-      "angled": "무대를 {deg}° 비스듬히 봐요",
-      "side": "무대를 옆에서 봐요({deg}°) — 화면 한쪽이 덜 보일 수 있어요"
+    "finder": "예매한 자리 찾기",
+    "tierLabel": "층",
+    "tier": {
+      "floor": "플로어",
+      "t1": "1층",
+      "t2": "2층",
+      "t3": "3층"
     },
-    "tip": {
-      "close": "표정까지 맨눈으로 보여요.",
-      "good": "무대 전체와 화면이 한눈에 들어와요.",
-      "far": "표정은 대형 화면으로 보게 돼요.",
-      "veryFar": "쌍안경이 있으면 좋아요. 표정은 대형 화면으로 봐요.",
-      "blocked": "자리 앞 구조물을 피하려면 다른 열이나 구역도 비교해 보세요.",
-      "sideStage": "대형 화면이 거의 보이지 않아요. 무대와 양옆 보조 화면을 보게 돼요."
-    }
+    "section": "구역",
+    "row": "열",
+    "num": "번호",
+    "numHint": "이 열은 1~{max}번까지 있어요",
+    "go": "이 자리에서 무대 보기",
+    "notFound": "그 자리를 찾지 못했어요. 구역·열·번호를 확인해 주세요.",
+    "seatName": "{tier} {section}구역 {row}열 {num}번",
+    "sectionSuffix": "구역",
+    "photoWord": "시야",
+    "legend": "시야 색 안내",
+    "cls": {
+      "good": "잘 보임",
+      "slight": "조금 가림",
+      "much": "많이 가림",
+      "poor": "거의 안 보임"
+    },
+    "count": "{n}석",
+    "pickPrompt": "3D에서 좌석을 누르거나, 예매한 자리를 입력하면 그 자리에서 무대가 어떻게 보이는지 알려 드려요.",
+    "desc": {
+      "front": "무대 정면이에요.",
+      "angled": "무대를 {deg}° 비스듬히 봐요.",
+      "side": "무대를 거의 옆({deg}°)에서 봐요.",
+      "dist": "무대 위 사람까지 약 {m}m예요.",
+      "down": "{deg}° 내려다봐요.",
+      "up": "무대를 살짝 올려다봐요.",
+      "clear": "앞사람 머리에 가리지 않고 잘 보여요.",
+      "frontSlight": "앞사람 머리에 무대 아래쪽이 조금 가려요.",
+      "frontMuch": "앞사람 머리에 무대가 많이 가려요. 좌석이 엇갈려 있어 머리 사이로 보여요.",
+      "sideStage": "무대 옆쪽이라 무대 앞면과 대형 화면이 비스듬하게 보여요.",
+      "far": "멀어서 사람은 작게 보여요. 대형 화면을 함께 보세요.",
+      "standing": "다 같이 서 있으면 좌석 엇갈림대로 서지 않아 앞사람 머리에 조금 더 가려요."
+    },
+    "listen": "소리로 듣기",
+    "stopListen": "그만 듣기",
+    "photos": "이 구역 실제 사진 찾아보기",
+    "layoutTitle": "무대 배치 점검",
+    "layout": {
+      "end": "끝무대",
+      "thrust": "돌출무대"
+    },
+    "layoutGood": "잘 보이는 자리 {p}%",
+    "layoutFixed": "무대가 고정된 극장이라 배치는 하나예요. 잘 보이는 자리 {p}%.",
+    "note": "좌석 번호는 화면용 배치라 실제 티켓의 구역·열·번호와 다를 수 있어요. 시야는 3D 모델에서 잰 좌석 높이와 앞사람 머리(앉은 키 기준)로 계산한 추정이에요.",
+    "stageAssumed": "무대는 공연마다 달라요. 여기선 경기장 한쪽 끝 무대를 세워 계산했어요.",
+    "stageReal": "무대는 공연장 3D 모델의 실제 무대예요.",
+    "more": "다른 공연장 좌석 시야 보기",
+    "posture": "내 자세",
+    "postureDesc": "일어서면 눈높이가 약 30cm 올라가요. 앞사람도 나와 같은 자세라고 보고 가림을 계산해요.",
+    "postureSit": "앉아서 볼 때",
+    "postureStand": "일어서서 볼 때",
+    "hintClose": "안내 닫기",
+    "bigger": "크게 보기",
+    "smaller": "작게 보기"
   }
 }

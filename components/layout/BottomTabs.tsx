@@ -13,7 +13,7 @@ const TABS: { href: string; key: string; icon: IconName }[] = [
   { href: "/more", key: "more", icon: "grid" },
 ];
 
-const MORE_PATHS = ["/more", "/lost", "/local", "/admin", "/developers"];
+const MORE_PATHS = ["/more", "/lost", "/local", "/seats", "/admin", "/developers"];
 
 export function BottomTabs() {
   const t = useTranslations("nav");

@@ -1,23 +1,20 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { SeatExperience } from "@/components/events/SeatExperience";
+import { SeatExplorer } from "@/components/seats/SeatExplorer";
 import { Card } from "@/components/ui/Card";
 import { PageTitle } from "@/components/ui/PageTitle";
 import { FixtureNotice, SourceBadge } from "@/components/ui/SourceBadge";
 import { datasetInfo } from "@/lib/data/registry";
 import type { SourceMeta } from "@/lib/data/types";
 import { VENUE_MAP } from "@/lib/data/venues";
+import { EVENT_VENUE_TO_SEATVIEW } from "@/lib/seatview";
 import { listEvents } from "@/lib/tools/events";
 import type { Lang } from "@/lib/tools/types";
 import { addDays, todayKST } from "@/lib/time";
 
 export const dynamic = "force-dynamic";
 
-/** 실감형 3D 모델이 있는 공연장 (현재 KSPO DOME = 올림픽 체조경기장) */
-const MODELS: Record<string, { src: string; sizeMB: number }> = {
-  kspodome: { src: "/models/kspodome.glb", sizeMB: 7.9 },
-};
 
 export default async function EventPage({
   params,
@@ -37,7 +34,8 @@ export default async function EventPage({
   );
   if (!ev) notFound();
   const v = ev.venue ? VENUE_MAP[ev.venue] : undefined;
-  const model = ev.venue ? MODELS[ev.venue] : undefined;
+  const seatVenue = ev.venue ? EVENT_VENUE_TO_SEATVIEW[ev.venue] : undefined;
+  const ts = await getTranslations("seats");
   const info = datasetInfo("realistic");
   const realisticSource: SourceMeta = {
     key: info.key,
@@ -140,9 +138,12 @@ export default async function EventPage({
         </Card>
 
         <Card title={t("preview3d")} icon="grid">
-          {model ? (
+          {seatVenue ? (
             <>
-              <SeatExperience src={model.src} sizeMB={model.sizeMB} />
+              <SeatExplorer initialVenue={seatVenue} venues={[seatVenue]} />
+              <Link href={`/seats?venue=${seatVenue}`} className="mt-3 inline-block text-[14px] font-semibold text-brand-600">
+                {ts("more")} ›
+              </Link>
               <SourceBadge sources={[realisticSource]} />
             </>
           ) : (

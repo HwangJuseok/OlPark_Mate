@@ -10,6 +10,7 @@ const LINKS: { href: string; key: string }[] = [
   { href: "/chat", key: "chat" },
   { href: "/exit", key: "exit" },
   { href: "/calendar", key: "calendar" },
+  { href: "/seats", key: "seats" },
   { href: "/lost", key: "lost" },
   { href: "/local", key: "local" },
   { href: "/more", key: "more" },

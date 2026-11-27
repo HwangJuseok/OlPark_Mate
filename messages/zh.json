@@ -65,7 +65,8 @@
     "lost": "失物招领",
     "local": "居民模式",
     "admin": "运营者看板",
-    "developers": "开发者 · MCP"
+    "developers": "开发者 · MCP",
+    "seats": "座位视野"
   },
   "a11y": {
     "language": "语言",
@@ -302,12 +303,8 @@
     "venue": "场馆",
     "unknownVenue": "Venue unknown",
     "inferred": "inferred from title",
-    "tickets": "Tickets & details",
     "preview3d": "从你的座位看舞台",
-    "load3d": "加载3D模型",
-    "size": "about {mb} MB · Wi-Fi recommended",
-    "loading3d": "正在加载3D模型…",
-    "noModel": "No 3D content has been published for this venue yet (KSPO DOME only).",
+    "noModel": "该场馆暂无3D座位视野。可查看KSPO DOME、手球馆、友利金融艺术厅。",
     "exitForecast": "查看该演出的离场预报",
     "cast": "演员",
     "age": "观看年龄",
@@ -315,49 +312,107 @@
     "bookAt": "在{name}订票",
     "officialPage": "奥林匹克公园演出介绍",
     "kopisNote": "演出时间、票价和订票链接来自韩国演出艺术综合信息网(KOPIS)，请在订票网站再次确认。",
-    "detailPage": "演出详情",
-    "stage": "舞台",
-    "seatDistance": "距舞台约{m}米",
-    "stageNote": "设计用3D模型没有舞台，因此假设为一端舞台的常见演唱会布局(舞台宽26米，大屏22×10米)。不同演出可能不同。",
-    "seatMapTitle": "在座位图上选择你的座位",
-    "seatMapLabel": "KSPO DOME 座位图",
-    "seatMapNote": "区号为界面用划分，可能与门票区号不同。1、2层可选前、中、后排。",
-    "rowPick": "排",
-    "row": {
-      "front": "前排",
-      "mid": "中排",
-      "back": "后排"
+    "detailPage": "演出详情"
+  },
+  "seats": {
+    "title": "座位视野",
+    "intro": "用3D预先看看从你买到的座位看舞台是什么样子。点击座位或输入座位号。",
+    "venueTabs": "场馆",
+    "venue": {
+      "kspodome": "KSPO DOME",
+      "handball": "手球馆",
+      "woori": "友利金融艺术厅"
     },
-    "seeFromSeat": "从{seat}观看",
-    "seatViewLabel": "从{seat}看到的舞台3D视野",
-    "dragToLook": "拖动环顾",
-    "view3dError": "无法加载3D，请刷新。",
-    "calcView": "正在计算该座位的视野…",
-    "reportVisible": "可见舞台·屏幕 {p}%",
-    "reportDown": "俯视舞台 {deg}°",
-    "reportLevel": "舞台与视线高度相近",
-    "reportPerson": "歌手约占画面高度的 {p}%",
-    "reportBlocked": "部分被栏杆或灯光设备遮挡",
-    "verdict": {
-      "close": "非常近",
-      "good": "视野好",
-      "far": "稍远",
-      "veryFar": "较远",
-      "blocked": "有遮挡",
-      "sideStage": "舞台侧面座位"
+    "photoVenue": {
+      "kspodome": "KSPO DOME",
+      "handball": "티켓링크 라이브 아레나",
+      "woori": "우리금융아트홀"
     },
-    "angle": {
-      "front": "正面看舞台",
-      "angled": "以{deg}°斜看舞台",
-      "side": "从侧面看({deg}°) — 屏幕一侧可能看不清"
+    "load": "用3D查看{venue}",
+    "size": "约{mb}MB・建议使用Wi-Fi",
+    "loading": "正在加载3D场馆…",
+    "error": "无法加载3D。右侧说明仍可查看。",
+    "viewLabel": "{venue} 3D座位视野",
+    "overviewHint": "点击座位即可从该位置看舞台",
+    "overviewDrag": "拖动旋转・滚轮缩放",
+    "eyeSit": "坐姿视线",
+    "eyeStand": "站姿视线",
+    "toCenter": "距舞台中央{m}米",
+    "dragToLook": "拖动环顾四周",
+    "close": "返回全景",
+    "reps": "快速查看代表座位",
+    "rep": {
+      "floorFront": "内场前排",
+      "t2Front": "2层正面",
+      "t2Side": "2层侧面",
+      "t3Front": "3层正面",
+      "t3Side": "3层侧面",
+      "w1Front": "1层前排",
+      "w1Mid": "1层中间",
+      "w1Back": "1层后排",
+      "w1Side": "1层侧面",
+      "w2": "2层"
     },
-    "tip": {
-      "close": "肉眼可看到表情。",
-      "good": "舞台和屏幕一览无余。",
-      "far": "表情要通过大屏幕看。",
-      "veryFar": "建议带望远镜。",
-      "blocked": "可比较其他排或区域。",
-      "sideStage": "几乎看不到主屏幕，需要看舞台和两侧的辅助屏幕。"
-    }
+    "finder": "查找我的座位",
+    "tierLabel": "层",
+    "tier": {
+      "floor": "内场",
+      "t1": "1层",
+      "t2": "2层",
+      "t3": "3层"
+    },
+    "section": "区",
+    "row": "排",
+    "num": "号",
+    "numHint": "这一排有1~{max}号",
+    "go": "从这个座位看舞台",
+    "notFound": "找不到该座位。请确认区、排、号。",
+    "seatName": "{tier} {section}区 {row}排 {num}号",
+    "sectionSuffix": "구역",
+    "photoWord": "시야",
+    "legend": "视野颜色说明",
+    "cls": {
+      "good": "清楚",
+      "slight": "略有遮挡",
+      "much": "遮挡较多",
+      "poor": "几乎看不见"
+    },
+    "count": "{n}座",
+    "pickPrompt": "在3D中点击座位，或输入你的座位，即可了解从那里看舞台的样子。",
+    "desc": {
+      "front": "正对舞台。",
+      "angled": "以{deg}°斜看舞台。",
+      "side": "几乎从侧面({deg}°)看舞台。",
+      "dist": "距舞台上的人约{m}米。",
+      "down": "俯视{deg}°。",
+      "up": "略微仰视舞台。",
+      "clear": "不会被前排的头挡住，看得很清楚。",
+      "frontSlight": "前排的头会挡住舞台下方一点。",
+      "frontMuch": "前排的头挡住舞台较多。座位交错，可从头之间看到。",
+      "sideStage": "位于舞台侧面，舞台正面和大屏幕看起来是斜的。",
+      "far": "距离较远，人看起来较小。请同时观看大屏幕。",
+      "standing": "大家都站着时不会按交错座位站立，前排的头会多挡一些。"
+    },
+    "listen": "语音播放",
+    "stopListen": "停止",
+    "photos": "查找该区的实拍照片",
+    "layoutTitle": "舞台布局检查",
+    "layout": {
+      "end": "端部舞台",
+      "thrust": "伸展舞台"
+    },
+    "layoutGood": "看得清的座位 {p}%",
+    "layoutFixed": "这是舞台固定的剧场，只有一种布局。看得清的座位 {p}%。",
+    "note": "座位号为显示用布局，可能与实际门票不同。视野是根据3D模型测得的座位高度和前排观众头部(坐高)计算的估计值。",
+    "stageAssumed": "舞台因演出而异。这里假设舞台位于场馆一端进行计算。",
+    "stageReal": "舞台为场馆3D模型中的实际舞台。",
+    "more": "查看其他场馆的座位视野",
+    "posture": "我的姿势",
+    "postureDesc": "站起来时视线升高约30厘米。按前排观众与你姿势相同来计算遮挡。",
+    "postureSit": "坐着看时",
+    "postureStand": "站着看时",
+    "hintClose": "关闭提示",
+    "bigger": "放大查看",
+    "smaller": "缩小"
   }
 }

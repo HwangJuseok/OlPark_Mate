@@ -13,6 +13,7 @@ export default async function MorePage() {
     { href: "/lost", key: "lost", icon: "bag" },
     { href: "/local", key: "local", icon: "people" },
     { href: "/calendar", key: "calendar", icon: "calendar" },
+    { href: "/seats", key: "seats", icon: "seat" },
     { href: "/developers", key: "developers", icon: "code" },
     { href: "/admin", key: "admin", icon: "shield" },
   ];

@@ -65,7 +65,8 @@
     "lost": "Lost & Found",
     "local": "Residents",
     "admin": "Operator Dashboard",
-    "developers": "Developers · MCP"
+    "developers": "Developers · MCP",
+    "seats": "Seat view"
   },
   "a11y": {
     "language": "Language",
@@ -302,12 +303,8 @@
     "venue": "Venue",
     "unknownVenue": "Venue unknown",
     "inferred": "inferred from title",
-    "tickets": "Tickets & details",
     "preview3d": "Stage view from your seat",
-    "load3d": "Load 3D model",
-    "size": "about {mb} MB · Wi-Fi recommended",
-    "loading3d": "Loading 3D model…",
-    "noModel": "No 3D content has been published for this venue yet (KSPO DOME only).",
+    "noModel": "No 3D seat view for this venue yet. KSPO DOME, Handball Arena and Woori Art Hall are available.",
     "exitForecast": "Exit forecast for this show",
     "cast": "Cast",
     "age": "Age",
@@ -315,49 +312,107 @@
     "bookAt": "Book on {name}",
     "officialPage": "Olympic Park event page",
     "kopisNote": "Times, prices and ticket links come from KOPIS (Korea Performing Arts Box Office Information System). Please double-check with the ticket site.",
-    "detailPage": "Event details",
-    "stage": "Stage",
-    "seatDistance": "About {m} m to the stage",
-    "stageNote": "The design model has no stage, so a typical end-stage layout (26 m wide stage, 22×10 m screen) is assumed. Actual stages vary by show.",
-    "seatMapTitle": "Pick your seat on the map",
-    "seatMapLabel": "KSPO DOME seating map",
-    "seatMapNote": "Section numbers are for this screen and may differ from ticket sections. For tiers 1 and 2, choose front, middle or back rows.",
-    "rowPick": "Row",
-    "row": {
-      "front": "Front",
-      "mid": "Middle",
-      "back": "Back"
+    "detailPage": "Event details"
+  },
+  "seats": {
+    "title": "Seat view",
+    "intro": "Preview in 3D how the stage looks from your ticketed seat. Tap a seat or enter your seat number.",
+    "venueTabs": "Venue",
+    "venue": {
+      "kspodome": "KSPO DOME",
+      "handball": "Handball Arena",
+      "woori": "Woori Art Hall"
     },
-    "seeFromSeat": "View from {seat}",
-    "seatViewLabel": "3D view of the stage from {seat}",
+    "photoVenue": {
+      "kspodome": "KSPO DOME",
+      "handball": "Ticketlink Live Arena",
+      "woori": "Woori Financial Art Hall"
+    },
+    "load": "View {venue} in 3D",
+    "size": "About {mb}MB · Wi-Fi recommended",
+    "loading": "Loading the 3D venue…",
+    "error": "Couldn't load 3D. The description on the right still works.",
+    "viewLabel": "{venue} 3D seat view",
+    "overviewHint": "Tap a seat to see the stage from there",
+    "overviewDrag": "Drag to rotate · scroll to zoom",
+    "eyeSit": "seated eye level",
+    "eyeStand": "standing eye level",
+    "toCenter": "{m} m to stage center",
     "dragToLook": "Drag to look around",
-    "view3dError": "Could not load 3D. Please refresh.",
-    "calcView": "Calculating the view from this seat…",
-    "reportVisible": "{p}% of stage visible",
-    "reportDown": "Looking down {deg}° at the stage",
-    "reportLevel": "Stage is near eye level",
-    "reportPerson": "A performer appears about {p}% of the screen height",
-    "reportBlocked": "Partly blocked by railings or rigging",
-    "verdict": {
-      "close": "Very close",
-      "good": "Good view",
-      "far": "A bit far",
-      "veryFar": "Far",
-      "blocked": "Partly blocked",
-      "sideStage": "Side-of-stage seat"
+    "close": "Back to overview",
+    "reps": "Jump to a typical seat",
+    "rep": {
+      "floorFront": "Floor front",
+      "t2Front": "2F center",
+      "t2Side": "2F side",
+      "t3Front": "3F center",
+      "t3Side": "3F side",
+      "w1Front": "1F front",
+      "w1Mid": "1F middle",
+      "w1Back": "1F back",
+      "w1Side": "1F side",
+      "w2": "2F"
     },
-    "angle": {
-      "front": "You face the stage head-on",
-      "angled": "You see the stage at {deg}°",
-      "side": "Side view ({deg}°) — part of the screen may be hard to see"
+    "finder": "Find my seat",
+    "tierLabel": "Level",
+    "tier": {
+      "floor": "Floor",
+      "t1": "1F",
+      "t2": "2F",
+      "t3": "3F"
     },
-    "tip": {
-      "close": "You can see expressions with the naked eye.",
-      "good": "The whole stage and screen fit in view.",
-      "far": "You will follow faces on the big screen.",
-      "veryFar": "Binoculars help; follow faces on the big screen.",
-      "blocked": "Compare other rows or sections to avoid obstructions.",
-      "sideStage": "The main screen is barely visible; you will watch the stage and side screens."
-    }
+    "section": "Section",
+    "row": "Row",
+    "num": "Seat",
+    "numHint": "This row has seats 1–{max}",
+    "go": "See the stage from this seat",
+    "notFound": "Couldn't find that seat. Please check the section, row and number.",
+    "seatName": "{tier} Sec {section} Row {row} Seat {num}",
+    "sectionSuffix": "",
+    "photoWord": "seat view",
+    "legend": "View colors",
+    "cls": {
+      "good": "Clear",
+      "slight": "Slightly blocked",
+      "much": "Mostly blocked",
+      "poor": "Barely visible"
+    },
+    "count": "{n} seats",
+    "pickPrompt": "Tap a seat in 3D or enter your seat to see how the stage looks from there.",
+    "desc": {
+      "front": "You face the stage head-on.",
+      "angled": "You see the stage at a {deg}° angle.",
+      "side": "You see the stage almost from the side ({deg}°).",
+      "dist": "About {m} m to the performer.",
+      "down": "You look down {deg}°.",
+      "up": "You look slightly up at the stage.",
+      "clear": "Heads in front don't block your view.",
+      "frontSlight": "Heads in front block a little of the lower stage.",
+      "frontMuch": "Heads in front block much of the stage; you see between them since seats are staggered.",
+      "sideStage": "From the side, the stage front and big screen look skewed.",
+      "far": "It's far, so performers look small. Watch the big screen too.",
+      "standing": "When everyone stands, people don't line up with the staggered seats, so heads block a bit more."
+    },
+    "listen": "Listen",
+    "stopListen": "Stop",
+    "photos": "Find real photos of this section",
+    "layoutTitle": "Stage layout check",
+    "layout": {
+      "end": "End stage",
+      "thrust": "Thrust stage"
+    },
+    "layoutGood": "{p}% clear seats",
+    "layoutFixed": "A theater with a fixed stage, so there is one layout. {p}% clear seats.",
+    "note": "Seat numbers are a display layout and may differ from real tickets. Views are estimates from seat heights measured in the 3D model and the head of the person in front (seated).",
+    "stageAssumed": "Stages vary by show; here we assume an end stage at one end of the arena.",
+    "stageReal": "The stage is the real one in the venue's 3D model.",
+    "more": "See other venues",
+    "posture": "My posture",
+    "postureDesc": "Standing raises your eyes by about 30 cm. People in front are assumed to do the same.",
+    "postureSit": "Seated",
+    "postureStand": "Standing",
+    "hintClose": "Close tip",
+    "bigger": "Enlarge",
+    "smaller": "Shrink"
   }
 }
