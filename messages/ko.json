@@ -413,6 +413,8 @@
     "postureStand": "일어서서 볼 때",
     "hintClose": "안내 닫기",
     "bigger": "크게 보기",
-    "smaller": "작게 보기"
+    "smaller": "작게 보기",
+    "cardClose": "카드 닫기",
+    "overviewBtn": "전체 보기"
   }
 }

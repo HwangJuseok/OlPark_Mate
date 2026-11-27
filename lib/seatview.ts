@@ -10,6 +10,8 @@
  *    1층 객석 x -22→-39 에서 의자 -2.0→2.3m, 2층 발코니 x -40→-46 에서 7.6→11.7m, 객석 가운데 z≈-3.6. 실제 무대가 있다.
  * 좌석 번호 체계는 화면용(실제 티켓의 구역·열·번호와 다를 수 있음).
  */
+import SEAT_HEIGHTS from "./data/seatHeights.json";
+
 export type V3 = [number, number, number];
 export type Layout = "end" | "thrust";
 /** 내 자세 — 앞사람도 같은 자세라고 본다(앉는 공연은 다 같이 앉고, 스탠딩 공연은 다 같이 선다) */
@@ -127,7 +129,7 @@ export const VENUES: Record<VenueId, VenueDef> = {
       { id: "floorFront", near: [-15, 0, H.cz] },
       { id: "t2Front", near: [33, 5, H.cz] },
       { id: "t2Side", near: [H.cx, 5, -26] },
-      { id: "t3Front", near: [41, 10, H.cz] },
+      { id: "t3Front", near: [40, 10, -9] }, // 가운데(z≈0)는 출입구 터널 옆이라 한 구역 옆 가운데 자리
       { id: "t3Side", near: [H.cx, 10, -34] },
     ],
   },
@@ -261,10 +263,47 @@ function genWoori(): Seat[] {
   return out;
 }
 
+/** 배치만 만든 좌석(높이는 열 표 기준) — scripts/seat-heights.ts 가 이 순서대로 좌석별 의자 높이를 잰다 */
+export function rawSeats(id: VenueId): Seat[] {
+  return id === "kspodome" ? genKspo() : id === "handball" ? genHandball() : genWoori();
+}
+
+function decodeHeights(id: VenueId, n: number): Int16Array | null {
+  const h = (SEAT_HEIGHTS as Record<string, { n: number; cm: string } | undefined>)[id];
+  if (!h || h.n !== n) return null; // 배치가 바뀌었는데 다시 재지 않았으면 열 표로
+  const bin = atob(h.cm);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new Int16Array(bytes.buffer);
+}
+
 const cache = new Map<VenueId, Seat[]>();
+/**
+ * 화면에 쓰는 좌석: 좌석마다 3D 모델에서 잰 의자 등받이 끝 + 0.55m 를 눈높이로(lib/data/seatHeights.json),
+ * 의자가 없는 자리(통로·출입구·벽)는 빼고, 열마다 번호를 1부터 다시 매긴다.
+ */
 export function venueSeats(id: VenueId): Seat[] {
-  if (!cache.has(id)) cache.set(id, id === "kspodome" ? genKspo() : id === "handball" ? genHandball() : genWoori());
-  return cache.get(id)!;
+  if (cache.has(id)) return cache.get(id)!;
+  const raw = rawSeats(id);
+  const cm = decodeHeights(id, raw.length);
+  let seats = raw;
+  if (cm) {
+    seats = [];
+    raw.forEach((s, i) => {
+      if (cm[i] === -32768) return;
+      const y = cm[i] / 100;
+      seats.push({ ...s, eye: [s.eye[0], s.flat ? s.eye[1] : y + EYE_ABOVE_CHAIR, s.eye[2]] });
+    });
+    const count = new Map<string, number>();
+    seats = seats.map((s) => {
+      const k = `${s.tier}-${s.section}-${s.row}`;
+      const num = (count.get(k) ?? 0) + 1;
+      count.set(k, num);
+      return { ...s, num, key: `${k}-${num}` };
+    });
+  }
+  cache.set(id, seats);
+  return seats;
 }
 
 export interface TierIndex {

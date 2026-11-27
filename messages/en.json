@@ -413,6 +413,8 @@
     "postureStand": "Standing",
     "hintClose": "Close tip",
     "bigger": "Enlarge",
-    "smaller": "Shrink"
+    "smaller": "Shrink",
+    "cardClose": "Close card",
+    "overviewBtn": "Overview"
   }
 }

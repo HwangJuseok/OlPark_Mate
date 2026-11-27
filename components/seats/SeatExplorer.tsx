@@ -41,6 +41,8 @@ export function SeatExplorer({
   const [load, setLoad] = useState(false);
   const [scene, setScene] = useState<SceneState>("loading");
   const [hintClosed, setHintClosed] = useState(false);
+  /** 내 자리 카드를 닫은 자리(다른 자리를 고르면 다시 보임) */
+  const [cardClosedFor, setCardClosedFor] = useState<string | null>(null);
   const [big, setBig] = useState(false);
   const viewRef = useRef<HTMLDivElement>(null);
   /** 크게 보기 ↔ 보통: 지원 브라우저는 화면 전환 애니메이션(View Transitions)으로 패널이 미끄러지듯 자리를 옮긴다 */
@@ -71,7 +73,10 @@ export function SeatExplorer({
     () => new Map(seats.map((s, i) => [s.key, i])),
     [seats],
   );
-  const layouts = useMemo<Layout[]>(() => (v.stage ? ["end", "thrust"] : ["end"]), [v]);
+  const layouts = useMemo<Layout[]>(
+    () => (v.stage ? ["end", "thrust"] : ["end"]),
+    [v],
+  );
   const results = useMemo(() => {
     const out = {} as Record<Layout, (ViewResult | null)[]>;
     for (const l of layouts) {
@@ -202,19 +207,35 @@ export function SeatExplorer({
             </div>
           )}
 
-          {/* 위 왼쪽 안내 카드 */}
-          {load && scene === "ready" && mode === "seat" && sel && res && (
-            <div className="pointer-events-none absolute top-3 left-3 max-w-[calc(100%-15rem)] rounded-xl bg-black/65 px-3.5 py-2.5 text-[13px] leading-snug backdrop-blur-sm">
-              <p className="font-bold">
-                {t(`venue.${venueId}`)} · {seatName(sel)} ·{" "}
-                {posture === "stand" ? t("eyeStand") : t("eyeSit")}
-              </p>
-              <p className="mt-0.5 text-white/90">
-                {t("toCenter", { m: res.distance })}
-              </p>
-              <p className="mt-0.5 text-white/80">✋ {t("dragToLook")}</p>
-            </div>
-          )}
+          {/* 위 왼쪽 내 자리 카드 — ✕ 는 카드만 닫는다(시야 화면은 그대로, 다른 자리를 고르면 다시 보임) */}
+          {load &&
+            scene === "ready" &&
+            mode === "seat" &&
+            sel &&
+            res &&
+            cardClosedFor !== `${venueId}-${sel.key}` && (
+              <div className="absolute top-16 left-3 flex max-w-[calc(100%-1.5rem)] sm:top-3 sm:max-w-[calc(100%-17rem)] items-start gap-2 rounded-xl bg-black/65 py-2.5 pr-2 pl-3.5 text-[13px] leading-snug backdrop-blur-sm">
+                <div className="pointer-events-none min-w-0">
+                  <p className="font-bold">
+                    {t(`venue.${venueId}`)} · {seatName(sel)} ·{" "}
+                    {posture === "stand" ? t("eyeStand") : t("eyeSit")}
+                  </p>
+                  <p className="mt-0.5 text-white/90">
+                    {t("toCenter", { m: res.distance })}
+                  </p>
+                  <p className="mt-0.5 text-white/80">✋ {t("dragToLook")}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setCardClosedFor(`${venueId}-${sel.key}`)}
+                  aria-label={t("cardClose")}
+                  title={t("cardClose")}
+                  className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/15 text-base font-bold hover:bg-white/30"
+                >
+                  ✕
+                </button>
+              </div>
+            )}
           {/* 전체 보기 안내: 누르면 닫힘(다시 나오지 않음) */}
           {load && scene === "ready" && mode === "overview" && !hintClosed && (
             <button
@@ -236,7 +257,7 @@ export function SeatExplorer({
               </span>
             </button>
           )}
-          {/* 위 오른쪽: 크게 보기 · 전체 보기로 */}
+          {/* 위 오른쪽: 크게 보기 · 전체 보기(내 자리에서 나가기 — 카메라가 날아서 돌아감) */}
           <div className="absolute top-3 right-3 flex gap-2">
             <button
               type="button"
@@ -254,10 +275,9 @@ export function SeatExplorer({
                 type="button"
                 onClick={() => setMode("overview")}
                 aria-label={t("close")}
-                title={t("close")}
-                className="grid h-10 w-10 place-items-center rounded-full bg-black/65 text-xl font-bold backdrop-blur-sm hover:bg-black/80"
+                className="flex h-10 items-center gap-1.5 rounded-full bg-black/65 px-3.5 text-[13px] font-semibold backdrop-blur-sm hover:bg-black/80"
               >
-                ✕
+                <span aria-hidden>←</span> {t("overviewBtn")}
               </button>
             )}
           </div>

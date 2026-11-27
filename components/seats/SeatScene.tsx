@@ -37,7 +37,19 @@ interface Ctx {
   thrust: THREE.Group | null;
   performer: THREE.Group;
   clip: THREE.Plane;
+  /** 카메라 이동 애니메이션(전체 보기 ↔ 내 자리를 순간 이동 대신 날아가듯) */
+  anim: { cur: Fly | null };
 }
+interface Fly {
+  from: THREE.Vector3;
+  to: THREE.Vector3;
+  fromT: THREE.Vector3;
+  toT: THREE.Vector3;
+  t0: number;
+  dur: number;
+  done: () => void;
+}
+const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
 function screenTexture(T: Three) {
   const cv = document.createElement("canvas");
@@ -256,13 +268,27 @@ export function SeatScene({
         });
         ro.observe(el);
         let raf = 0;
+        const anim: { cur: Fly | null } = { cur: null };
         const loop = () => {
-          controls.update();
+          const f = anim.cur;
+          if (f) {
+            const k = f.dur <= 0 ? 1 : Math.min(1, (performance.now() - f.t0) / f.dur);
+            const e = ease(k);
+            camera.position.lerpVectors(f.from, f.to, e);
+            controls.target.lerpVectors(f.fromT, f.toT, e);
+            camera.lookAt(controls.target);
+            if (k >= 1) {
+              anim.cur = null;
+              controls.enabled = true;
+              f.done();
+            }
+          }
+          if (!anim.cur) controls.update();
           renderer.render(scene, camera);
           raf = requestAnimationFrame(loop);
         };
         loop();
-        ctx.current = { T, camera, controls, seatMesh, marker, thrust, performer, clip };
+        ctx.current = { T, camera, controls, seatMesh, marker, thrust, performer, clip, anim };
         cleanup = () => {
           cancelAnimationFrame(raf);
           ro.disconnect();
@@ -333,43 +359,59 @@ export function SeatScene({
       controls.update();
       return;
     }
+    // 처음 그릴 때(공연장을 새로 불러옴)는 바로, 그 뒤 자리·모드가 바뀌면 날아가듯 이동(움직임 줄이기 설정이면 바로)
+    const instant = !prev || !prev.key.startsWith(`${ready}-${venue.id}-`) || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fly = (to: THREE.Vector3, toT: THREE.Vector3, dur: number, done: () => void) => {
+      c.anim.cur = null;
+      controls.enabled = false;
+      c.anim.cur = { from: camera.position.clone(), to, fromT: controls.target.clone(), toT, t0: performance.now(), dur: instant ? 0 : dur, done };
+    };
     if (mode === "seat" && seat) {
       const eye = new T.Vector3(...eyeOf(seat, standing ? "stand" : "sit"));
       const f = focusOf(venue, layout);
       const look = new T.Vector3(f[0], f[1] + 1.2, f[2]);
-      camera.position.copy(eye);
-      controls.minDistance = 0;
-      controls.maxDistance = Infinity;
-      controls.target.copy(eye.clone().add(look.clone().sub(eye).normalize().multiplyScalar(0.5)));
-      controls.enableZoom = false;
-      controls.rotateSpeed = 0.3; // 그 자리에서 고개를 돌리듯(감도 낮춤)
-      controls.minPolarAngle = 0;
-      controls.maxPolarAngle = Math.PI;
-      seatMesh.visible = false;
-      marker.visible = false;
-      clip.constant = 1e6; // 내 자리에선 지붕까지 보이게
+      const target = eye.clone().add(look.clone().sub(eye).normalize().multiplyScalar(0.5));
+      const fromOverview = prev?.key.includes("-overview-");
+      if (selected !== null) {
+        marker.position.set(seat.eye[0], seat.eye[1] + 0.4, seat.eye[2]);
+        marker.visible = !!fromOverview;
+      }
+      fly(eye, target, fromOverview ? 1100 : 700, () => {
+        controls.minDistance = 0;
+        controls.maxDistance = Infinity;
+        controls.enableZoom = false;
+        controls.rotateSpeed = 0.3; // 그 자리에서 고개를 돌리듯(감도 낮춤)
+        controls.minPolarAngle = 0;
+        controls.maxPolarAngle = Math.PI;
+        seatMesh.visible = false; // 도착하면 좌석 색 상자·표시를 치우고 지붕까지 그린다
+        marker.visible = false;
+        clip.constant = 1e6;
+        controls.update();
+      });
     } else {
       const [tx, ty, tz] = venue.overviewTarget;
       const R = venue.overviewRadius;
       const [fx, fz] = venue.facing;
-      controls.target.set(tx, ty, tz);
-      camera.position.set(tx + fx * R * 0.6, ty + R * 0.8, tz + fz * R * 0.6);
-      controls.enableZoom = true;
-      controls.zoomSpeed = 0.6;
-      controls.rotateSpeed = 0.5;
-      controls.minDistance = R * 0.3;
-      controls.maxDistance = R * 1.5;
-      controls.minPolarAngle = 0;
-      controls.maxPolarAngle = 1.35;
+      // 떠날 때 바로 지붕을 자르고 좌석 색을 다시 보여 준다
       seatMesh.visible = true;
       clip.constant = venue.clipY;
       if (seat) {
         marker.position.set(seat.eye[0], seat.eye[1] + 0.4, seat.eye[2]);
         marker.visible = true;
       } else marker.visible = false;
+      controls.minDistance = 0;
+      controls.maxDistance = Infinity;
+      fly(new T.Vector3(tx + fx * R * 0.6, ty + R * 0.8, tz + fz * R * 0.6), new T.Vector3(tx, ty, tz), 1100, () => {
+        controls.enableZoom = true;
+        controls.zoomSpeed = 0.6;
+        controls.rotateSpeed = 0.5;
+        controls.minDistance = R * 0.3;
+        controls.maxDistance = R * 1.5;
+        controls.minPolarAngle = 0;
+        controls.maxPolarAngle = 1.35;
+        controls.update();
+      });
     }
-    camera.updateProjectionMatrix();
-    controls.update();
   }, [ready, mode, selected, standing, layout, venue, seats]);
 
   return <div ref={box} role="img" aria-label={label} className="absolute inset-0 overflow-hidden rounded-2xl" />;

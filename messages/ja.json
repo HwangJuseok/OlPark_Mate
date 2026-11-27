@@ -413,6 +413,8 @@
     "postureStand": "立って見るとき",
     "hintClose": "案内を閉じる",
     "bigger": "大きく見る",
-    "smaller": "小さく見る"
+    "smaller": "小さく見る",
+    "cardClose": "カードを閉じる",
+    "overviewBtn": "全体表示"
   }
 }

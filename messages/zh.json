@@ -413,6 +413,8 @@
     "postureStand": "站着看时",
     "hintClose": "关闭提示",
     "bigger": "放大查看",
-    "smaller": "缩小"
+    "smaller": "缩小",
+    "cardClose": "关闭卡片",
+    "overviewBtn": "全景"
   }
 }
