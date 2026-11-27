@@ -1,9 +1,9 @@
 # DATA_STATUS — 활용 데이터 현황
 
 > 자동 생성: `npx tsx --conditions=react-server --env-file=.env scripts/check-apis.ts && npx tsx scripts/gen-docs.ts`
-> 점검 시각: 2026-11-27T09:28:05.609Z · 실제 호출 결과(키 값은 기록하지 않음). 실행 중 상태는 앱 **/developers**, **/admin → 데이터 품질 리포트**.
+> 점검 시각: 2026-11-27T10:01:52.802Z · 실제 호출 결과(키 값은 기록하지 않음). 실행 중 상태는 앱 **/developers**, **/admin → 데이터 품질 리포트**.
 
-**한국체육산업개발 데이터 40종** — live 20 · file 4 · 키 없음 7 · 키오류 6 · 응답없음 1 · 기타 2
+**한국체육산업개발 데이터 40종** — live 24 · file 4 · 키 없음 6 · 키오류 0 · 응답없음 1 · 기타 5
 
 상태 정의
 - **live**: 실시간 API 정상 응답
@@ -18,9 +18,9 @@
 |---|---|---|---|---|---|---|---|---|---|
 | S | `linked` | 올림픽공원 차량입출차·공연·날씨 연계 데이터 | `KCISA_KEY_LINKED` | **file** | file | 7803 | 2025-07-28 | 2026-09-21 | [스펙](docs/datasets/linked.md) |
 | S | `inout` | 올림픽공원 입출차 정보(2024-07, 215,528건) | `DATA_GO_KR_KEY` | **file** | file | 31 | 2024-07-31 | 2024-07-31 | [스펙](docs/datasets/inout.md) |
-| S | `inout2025` | 올림픽공원 입출차정보(전체구역, 2025, 약 240만 건) | `KCISA_KEY_INOUT2025` | **키 없음** | fixture | 0 |  | ⚠ 오래됨(최종수정 2026-08-11) | [스펙](docs/datasets/inout2025.md) |
+| S | `inout2025` | 올림픽공원 입출차정보(전체구역, 2025, 약 240만 건) | `KCISA_KEY_INOUT2025` | **live** | — | 1 |  | ⚠ 오래됨(최종수정 2026-08-11) | [스펙](docs/datasets/inout2025.md) |
 | S | `parkingLive` | 실시간 주차현황 | `KSPONCO_PARKING_API_KEY` | **live** | — | 1 |  | 2026-10-13 | [스펙](docs/datasets/parkingLive.md) |
-| S | `parkingCongestion` | 주차장 혼잡도 정보 | `DATA_GO_KR_KEY` | **키오류** | file | 699 | 2026-08-12 | ⚠ 오래됨(최종수정 2026-09-22) | [스펙](docs/datasets/parkingCongestion.md) |
+| S | `parkingCongestion` | 주차장 혼잡도 정보 | `DATA_GO_KR_KEY` | **live** | — | 699 | 2026-08-12 | ⚠ 오래됨(최종수정 2026-09-22) | [스펙](docs/datasets/parkingCongestion.md) |
 | S | `eventsEn` | 영문 공연정보 | `DATA_GO_KR_KEY` | **live** | — | 286 | 2026-10-17 | 2026-09-21 | [스펙](docs/datasets/eventsEn.md) |
 | S | `events` | 올림픽공원 공연정보 | `KCISA_KEY_EVENTS` | **live** | — | 164 | 2024-11-01 | 2026-09-21 | [스펙](docs/datasets/events.md) |
 | S | `rentals` | 올림픽공원 대관정보 | `KCISA_KEY_RENTALS` | **live** | — | 717 |  | 2026-11-23 | [스펙](docs/datasets/rentals.md) |
@@ -34,7 +34,7 @@
 | A | `roseSquare` | 올림픽공원 장미광장 | `KCISA_KEY_ROSESQUARE` | **키 없음** | fixture | 5 |  | 2026-09-21 | [스펙](docs/datasets/roseSquare.md) |
 | A | `ecoGallery` | 생태공원 갤러리 | `KCISA_KEY_ECOGALLERY` | **live** | — | 268 |  | 2026-09-21 | [스펙](docs/datasets/ecoGallery.md) |
 | A | `photoGallery` | 포토 갤러리 | `KCISA_KEY_PHOTOGALLERY` | **live** | — | 50 | 2026-11-27 | 2026-09-21 | [스펙](docs/datasets/photoGallery.md) |
-| A | `lawn` | 잔디시설정보 | `DATA_GO_KR_KEY` | **키오류** | file | 7 |  | 2026-09-21 | [스펙](docs/datasets/lawn.md) |
+| A | `lawn` | 잔디시설정보 | `DATA_GO_KR_KEY` | **live** | — | 7 |  | 2026-09-21 | [스펙](docs/datasets/lawn.md) |
 | A | `hotNews` | 올림픽공원 핫뉴스 정보 | `DATA_GO_KR_KEY` | **live** | — | 126 | 2026-06-19 | 2026-06-19 | [스펙](docs/datasets/hotNews.md) |
 | A | `ecoPhotos` | 생태공원 갤러리(비정형데이터) | `—` | **file** | file | 233 | 2012-09-11 | 2026-07-13 | [스펙](docs/datasets/ecoPhotos.md) |
 | A | `realistic` | 올림픽공원 공연장 실감형 콘텐츠 | `—` | **file** |  | 1 |  | 2025-03-24 | [스펙](docs/datasets/realistic.md) |
@@ -42,14 +42,14 @@
 | B | `skatingEvents` | 스케이트장 이벤트 정보 | `DATA_GO_KR_KEY` | **live** | — | 23 | 2015-01-10 | 2026-09-21 | [스펙](docs/datasets/skatingEvents.md) |
 | B | `tennis` | 테니스장 예약현황 | `KSPO_TENNIS_API_KEY` | **키 없음** | fixture | 63 | 2026-12-17 | 2025-10-22 | [스펙](docs/datasets/tennis.md) |
 | B | `pool` | 올림픽수영장 정보 | `KCISA_KEY_POOL` | **live** | — | 50 | 2026-11-27 | 2026-09-21 | [스펙](docs/datasets/pool.md) |
-| B | `poolCourses` | 올림픽수영장 강좌정보 | `DATA_GO_KR_KEY` | **키오류** | file | 281 | 2026-12-01 | 2026-11-24 | [스펙](docs/datasets/poolCourses.md) |
+| B | `poolCourses` | 올림픽수영장 강좌정보 | `DATA_GO_KR_KEY` | **응답 형식 이상** | file | 281 | 2026-12-01 | 2026-11-24 | [스펙](docs/datasets/poolCourses.md) |
 | B | `sportsCenter` | 올림픽공원 스포츠센터 정보 | `KCISA_KEY_SPORTSCENTER` | **live** | — | 50 | 2026-11-27 | 2026-09-21 | [스펙](docs/datasets/sportsCenter.md) |
 | B | `sportsCourses` | 올림픽스포츠센터 강좌정보 | `DATA_GO_KR_KEY` | **live** | — | 1344 | 2026-06-01 | 2026-09-21 | [스펙](docs/datasets/sportsCourses.md) |
 | B | `bundang` | 분당올림픽스포츠센터 정보 | `KCISA_KEY_BUNDANG` | **키 없음** | fixture | 5 | 2026-11-25 | 2026-09-21 | [스펙](docs/datasets/bundang.md) |
-| B | `bundangCourses` | 분당스포츠센터 강좌정보 | `DATA_GO_KR_KEY` | **키오류** | file | 313 | 2026-12-01 | 2026-11-25 | [스펙](docs/datasets/bundangCourses.md) |
+| B | `bundangCourses` | 분당스포츠센터 강좌정보 | `DATA_GO_KR_KEY` | **응답 형식 이상** | file | 313 | 2026-12-01 | 2026-11-25 | [스펙](docs/datasets/bundangCourses.md) |
 | B | `ilsan` | 일산올림픽스포츠센터 정보 | `KCISA_KEY_ILSAN` | **키 없음** | fixture | 5 | 2026-11-25 | 2026-09-21 | [스펙](docs/datasets/ilsan.md) |
-| B | `ilsanCourses` | 일산스포츠센터 강좌정보 | `DATA_GO_KR_KEY` | **키오류** | file | 359 | 2026-12-01 | 2026-11-24 | [스펙](docs/datasets/ilsanCourses.md) |
-| B | `sportsEvents` | 스포츠센터 이벤트 정보 | `DATA_GO_KR_KEY` | **키오류** | file | 301 | 2026-06-17 | 2026-09-21 | [스펙](docs/datasets/sportsEvents.md) |
+| B | `ilsanCourses` | 일산스포츠센터 강좌정보 | `DATA_GO_KR_KEY` | **응답 형식 이상** | file | 359 | 2026-12-01 | 2026-11-24 | [스펙](docs/datasets/ilsanCourses.md) |
+| B | `sportsEvents` | 스포츠센터 이벤트 정보 | `DATA_GO_KR_KEY` | **live** | — | 301 | 2026-06-17 | 2026-09-21 | [스펙](docs/datasets/sportsEvents.md) |
 | B | `soccer` | 올팍축구장 정보 | `KCISA_KEY_SOCCER` | **live** | — | 50 | 2026-11-27 | 2026-09-21 | [스펙](docs/datasets/soccer.md) |
 | B | `courses` | 올림픽공원 교육강좌정보 | `KCISA_KEY_COURSES` | **키 없음** | fixture | 7 |  | 2026-09-21 | [스펙](docs/datasets/courses.md) |
 | B | `library` | 올림픽공원(지샘터) 도서정보 | `KCISA_KEY_LIBRARY` | **live** | — | 100 |  | 2026-09-21 | [스펙](docs/datasets/library.md) |

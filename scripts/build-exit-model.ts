@@ -120,8 +120,10 @@ const rainDays = new Set<string>();
 let basis: ExitModel["basis"] = "real";
 let sourceDesc = "";
 async function loadReal(): Promise<boolean> {
-  if (existsSync("data/raw/inout.csv")) {
-    const rl = createInterface({ input: createReadStream("data/raw/inout.csv", "utf8") });
+  // 1순위 2025 전체구역(240만 건, KCISA) → 2순위 2024-07(21만 건, data.go.kr)
+  const csv = existsSync("data/raw/inout2025._done") ? "data/raw/inout2025.csv" : existsSync("data/raw/inout.csv") ? "data/raw/inout.csv" : null;
+  if (csv) {
+    const rl = createInterface({ input: createReadStream(csv, "utf8") });
     let header: string[] | null = null;
     for await (const line of rl) {
       const cols = line.split(",").map((c) => c.replace(/^"|"$/g, "").trim());
@@ -132,7 +134,7 @@ async function loadReal(): Promise<boolean> {
       }
       addRecord(cols[header.indexOf("입차일시")], cols[header.indexOf("출차일시")]);
     }
-    sourceDesc = "data/raw/inout.csv (입차일시·출차일시)";
+    sourceDesc = `${csv} (입차일시·출차일시)`;
     return true;
   }
   if (existsSync("data/raw/inout.jsonl")) {

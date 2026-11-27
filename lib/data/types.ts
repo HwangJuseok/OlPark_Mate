@@ -112,6 +112,9 @@ export interface LostItem {
 
 /** 연계 데이터 시간 단위 행 (scripts/process-linked.ts) */
 export interface LinkedRow {
+  localId?: number;
+  /** 검증에서 비정상(±1 순차 변화 구간 등)으로 판정 → 차트·보정에서 제외 */
+  suspect?: boolean;
   ts: string; // YYYY-MM-DDTHH:00 (KST)
   date: string;
   hour: number;

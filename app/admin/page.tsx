@@ -67,7 +67,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   };
   const mpRows = (mp.items as { year: number; month: number; place: string; cars: number }[]).filter((r) => r.place.includes("올림픽"));
   const parkMonths = mpRows.map((r) => ({ x: `${String(r.year).slice(2)}.${String(r.month).padStart(2, "0")}`, v: r.cars }));
-  const lkRows = lk.items as { hour: number; parked: number | null; date: string }[];
+  const lkRows = (lk.items as { hour: number; parked: number | null; date: string; suspect?: boolean }[]).filter((r) => !r.suspect);
   const hourly = Array.from({ length: 24 }, (_, h) => {
     const v = lkRows.filter((r) => r.hour === h && r.parked !== null).map((r) => r.parked!);
     return { x: `${h}`, v: v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : 0 };

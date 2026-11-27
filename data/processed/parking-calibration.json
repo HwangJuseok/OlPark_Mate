@@ -1,24 +1,24 @@
 {
-  "generatedAt": "2026-11-27T09:25:10.573Z",
+  "generatedAt": "2026-11-27T09:58:23.777Z",
   "capacityEst": 4359,
   "basis": "연계 데이터 '주차대수'(2025 시간대별 주차 중 차량) 연간 최대 — 입출차 실데이터는 한 달치(2024-07)라 연중 최대로 쓰기 어려움",
   "linked": {
     "max": 4359,
-    "p99": 3023,
+    "p99": 3025,
     "maxAt": "2025-04-06T15:00"
   },
   "thresholds": {
-    "busyPct": 35,
+    "busyPct": 36,
     "fullPct": 44,
     "method": "혼잡도 CSV 등급별 같은 시각 주차대수 중앙값의 중간점"
   },
   "congestionJoin": {
-    "matched": 634,
+    "matched": 633,
     "perLevel": {
       "smooth": {
-        "n": 186,
-        "median": 1221,
-        "medianPct": 28
+        "n": 185,
+        "median": 1291,
+        "medianPct": 30
       },
       "busy": {
         "n": 218,

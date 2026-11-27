@@ -1,12 +1,12 @@
 {
- "checkedAt": "2026-11-27T09:28:05.609Z",
+ "checkedAt": "2026-11-27T10:01:52.802Z",
  "datasets": {
   "linked": {
    "status": "file",
    "fallback": "file",
    "count": 7803,
    "latest": "2025-07-28",
-   "ms": 12,
+   "ms": 11,
    "auth": "kcisa",
    "keySource": "dataset"
   },
@@ -15,47 +15,43 @@
    "fallback": "file",
    "count": 31,
    "latest": "2024-07-31",
-   "ms": 2,
+   "ms": 1,
    "auth": "dataGoKr"
   },
   "inout2025": {
-   "status": "키 없음",
-   "fallback": "fixture",
-   "count": 0,
+   "status": "live",
+   "count": 1,
    "latest": null,
-   "error": "키 없음",
-   "ms": 2,
+   "ms": 261,
    "auth": "kcisa",
-   "keySource": "none"
+   "keySource": "dataset"
   },
   "parkingLive": {
    "status": "live",
    "count": 1,
    "latest": null,
-   "ms": 104,
+   "ms": 55,
    "auth": "parking"
   },
   "parkingCongestion": {
-   "status": "키오류",
-   "fallback": "file",
+   "status": "live",
    "count": 699,
    "latest": "2026-08-12",
-   "error": "키오류(401: 유효하지 않은 인증키 — 해당 데이터 활용신청 필요)",
-   "ms": 97,
+   "ms": 993,
    "auth": "dataGoKr"
   },
   "eventsEn": {
    "status": "live",
    "count": 286,
    "latest": "2026-10-17",
-   "ms": 91,
+   "ms": 723,
    "auth": "dataGoKr"
   },
   "events": {
    "status": "live",
    "count": 164,
    "latest": "2024-11-01",
-   "ms": 1840,
+   "ms": 2153,
    "auth": "kcisa",
    "keySource": "dataset"
   },
@@ -63,7 +59,7 @@
    "status": "live",
    "count": 717,
    "latest": null,
-   "ms": 475,
+   "ms": 445,
    "auth": "kcisa",
    "keySource": "dataset"
   },
@@ -73,7 +69,7 @@
    "count": 36,
    "latest": "2025-12-01",
    "error": "응답에 수치 필드 없음(항목명만 제공)",
-   "ms": 5731,
+   "ms": 5134,
    "auth": "kcisa",
    "keySource": "dataset"
   },
@@ -83,7 +79,7 @@
    "count": 50,
    "latest": "2024-12-17",
    "error": "응답 없음(타임아웃)",
-   "ms": 15005,
+   "ms": 15007,
    "auth": "kcisa",
    "keySource": "dataset"
   },
@@ -91,14 +87,14 @@
    "status": "live",
    "count": 49,
    "latest": "2026-08-19",
-   "ms": 136,
+   "ms": 391,
    "auth": "dataGoKr"
   },
   "notices": {
    "status": "live",
    "count": 50,
    "latest": "2021-02-24",
-   "ms": 1298,
+   "ms": 1142,
    "auth": "kcisa",
    "keySource": "dataset"
   },
@@ -106,7 +102,7 @@
    "status": "live",
    "count": 50,
    "latest": "2024-12-17",
-   "ms": 6211,
+   "ms": 5545,
    "auth": "kcisa",
    "keySource": "dataset"
   },
@@ -119,7 +115,7 @@
    "status": "live",
    "count": 182,
    "latest": null,
-   "ms": 223,
+   "ms": 251,
    "auth": "kcisa",
    "keySource": "dataset"
   },
@@ -129,7 +125,7 @@
    "count": 5,
    "latest": null,
    "error": "키 없음",
-   "ms": 2,
+   "ms": 1,
    "auth": "kcisa",
    "keySource": "none"
   },
@@ -137,7 +133,7 @@
    "status": "live",
    "count": 268,
    "latest": null,
-   "ms": 264,
+   "ms": 253,
    "auth": "kcisa",
    "keySource": "dataset"
   },
@@ -145,24 +141,22 @@
    "status": "live",
    "count": 50,
    "latest": "2026-11-27",
-   "ms": 200,
+   "ms": 201,
    "auth": "kcisa",
    "keySource": "dataset"
   },
   "lawn": {
-   "status": "키오류",
-   "fallback": "file",
+   "status": "live",
    "count": 7,
    "latest": null,
-   "error": "키오류(401: 유효하지 않은 인증키 — 해당 데이터 활용신청 필요)",
-   "ms": 61,
+   "ms": 344,
    "auth": "dataGoKr"
   },
   "hotNews": {
    "status": "live",
    "count": 126,
    "latest": "2026-06-19",
-   "ms": 103,
+   "ms": 561,
    "auth": "dataGoKr"
   },
   "ecoPhotos": {
@@ -182,7 +176,7 @@
    "status": "live",
    "count": 11,
    "latest": "2026-11-27",
-   "ms": 100,
+   "ms": 99,
    "auth": "kcisa",
    "keySource": "dataset"
   },
@@ -190,7 +184,7 @@
    "status": "live",
    "count": 23,
    "latest": "2015-01-10",
-   "ms": 59,
+   "ms": 255,
    "auth": "dataGoKr"
   },
   "tennis": {
@@ -206,24 +200,24 @@
    "status": "live",
    "count": 50,
    "latest": "2026-11-27",
-   "ms": 781,
+   "ms": 753,
    "auth": "kcisa",
    "keySource": "dataset"
   },
   "poolCourses": {
-   "status": "키오류",
+   "status": "응답 형식 이상",
    "fallback": "file",
    "count": 281,
    "latest": "2026-12-01",
-   "error": "키오류(401: 유효하지 않은 인증키 — 해당 데이터 활용신청 필요)",
-   "ms": 61,
+   "error": "행 수(8238)가 실시간 상한(5000) 초과 → 파일 사용",
+   "ms": 2158,
    "auth": "dataGoKr"
   },
   "sportsCenter": {
    "status": "live",
    "count": 50,
    "latest": "2026-11-27",
-   "ms": 19678,
+   "ms": 20101,
    "auth": "kcisa",
    "keySource": "dataset"
   },
@@ -231,7 +225,7 @@
    "status": "live",
    "count": 1344,
    "latest": "2026-06-01",
-   "ms": 575,
+   "ms": 715,
    "auth": "dataGoKr"
   },
   "bundang": {
@@ -245,12 +239,12 @@
    "keySource": "none"
   },
   "bundangCourses": {
-   "status": "키오류",
+   "status": "응답 형식 이상",
    "fallback": "file",
    "count": 313,
    "latest": "2026-12-01",
-   "error": "키오류(401: 유효하지 않은 인증키 — 해당 데이터 활용신청 필요)",
-   "ms": 44,
+   "error": "행 수(13466)가 실시간 상한(5000) 초과 → 파일 사용",
+   "ms": 1322,
    "auth": "dataGoKr"
   },
   "ilsan": {
@@ -259,33 +253,31 @@
    "count": 5,
    "latest": "2026-11-25",
    "error": "키 없음",
-   "ms": 0,
+   "ms": 1,
    "auth": "kcisa",
    "keySource": "none"
   },
   "ilsanCourses": {
-   "status": "키오류",
+   "status": "응답 형식 이상",
    "fallback": "file",
    "count": 359,
    "latest": "2026-12-01",
-   "error": "키오류(401: 유효하지 않은 인증키 — 해당 데이터 활용신청 필요)",
-   "ms": 38,
+   "error": "행 수(18036)가 실시간 상한(5000) 초과 → 파일 사용",
+   "ms": 1027,
    "auth": "dataGoKr"
   },
   "sportsEvents": {
-   "status": "키오류",
-   "fallback": "file",
+   "status": "live",
    "count": 301,
    "latest": "2026-06-17",
-   "error": "키오류(401: 유효하지 않은 인증키 — 해당 데이터 활용신청 필요)",
-   "ms": 49,
+   "ms": 163,
    "auth": "dataGoKr"
   },
   "soccer": {
    "status": "live",
    "count": 50,
    "latest": "2026-11-27",
-   "ms": 596,
+   "ms": 625,
    "auth": "kcisa",
    "keySource": "dataset"
   },
@@ -303,7 +295,7 @@
    "status": "live",
    "count": 100,
    "latest": null,
-   "ms": 2574,
+   "ms": 2335,
    "auth": "kcisa",
    "keySource": "dataset"
   },
@@ -311,14 +303,14 @@
    "status": "live",
    "count": 72,
    "latest": "2025-12-01",
-   "ms": 72,
+   "ms": 305,
    "auth": "dataGoKr"
   },
   "sportsItems": {
    "status": "live",
    "count": 375,
    "latest": "2025-06-16",
-   "ms": 77,
+   "ms": 86,
    "auth": "dataGoKr"
   },
   "monthlyMembers": {
@@ -340,7 +332,7 @@
    "status": "live",
    "count": 161,
    "latest": null,
-   "ms": 70,
+   "ms": 100,
    "auth": "dataGoKr"
   },
   "openMeteo": {

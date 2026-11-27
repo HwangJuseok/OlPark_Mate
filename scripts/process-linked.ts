@@ -48,6 +48,7 @@ function main() {
       .map((x) => x.replace(/^\s*,\s*/, "").trim())
       .filter(Boolean);
     rows.push({
+      localId: Number(r.LOCAL_ID) || undefined,
       ts: `${m[1]}T${m[2]}:00`,
       date: m[1],
       hour: Number(m[2]),
@@ -114,6 +115,35 @@ function main() {
   const distinctPerDay = [...byDate.values()].map((rs) => new Set(rs.map((r) => r.parked)).size);
   const medianDistinct = [...distinctPerDay].sort((a, b) => a - b)[Math.floor(distinctPerDay.length / 2)];
 
+  // 2-b) LOCAL_ID 순서 전체에서 '정확히 ±1' 씩 변하는 연속 구간 (같은 날 안만 보면 놓침 — 2026-11-27 재검증)
+  const byId = rows.filter((r) => r.localId !== undefined && r.parked !== null).sort((a, b) => a.localId! - b.localId!);
+  const runs: LinkedRow[][] = [];
+  let run: LinkedRow[] = [byId[0]];
+  for (let i = 1; i < byId.length; i++) {
+    const ok = byId[i].localId === byId[i - 1].localId! + 1 && Math.abs(byId[i].parked! - byId[i - 1].parked!) === 1;
+    if (ok) run.push(byId[i]);
+    else {
+      if (run.length >= 5) runs.push(run);
+      run = [byId[i]];
+    }
+  }
+  if (run.length >= 5) runs.push(run);
+  // 의심 판정: 여러 날에 걸치거나, 낮(10~17시) 값이 300대 미만인 구간 (밤사이 한두 대씩 줄어드는 자연 변화는 제외)
+  const suspectRuns = runs.filter((r) => r[0].date !== r.at(-1)!.date || r.some((x) => x.hour >= 10 && x.hour <= 17 && (x.parked ?? 0) < 300));
+  suspectRuns.flat().forEach((r) => (r.suspect = true));
+  const idSeq = {
+    runsTotal: runs.length,
+    recordsInRuns: runs.reduce((a, r) => a + r.length, 0),
+    suspectRuns: suspectRuns.length,
+    suspectRecords: suspectRuns.reduce((a, r) => a + r.length, 0),
+    detail: runs.map((r) => ({ ids: `${r[0].localId}-${r.at(-1)!.localId}`, from: r[0].ts, to: r.at(-1)!.ts, values: `${r[0].parked}→${r.at(-1)!.parked}`, n: r.length, suspect: suspectRuns.includes(r) })),
+  };
+  // 월별 낮(10~17시) 중앙값 — 급락 구간 확인용
+  const monthDay: Record<string, number> = {};
+  const byM: Record<string, number[]> = {};
+  rows.filter((r) => r.hour >= 10 && r.hour <= 17 && r.parked !== null).forEach((r) => (byM[r.date.slice(0, 7)] ??= []).push(r.parked!));
+  for (const [mo, v] of Object.entries(byM)) monthDay[mo] = [...v].sort((a, b) => a - b)[Math.floor(v.length / 2)];
+
   /* ── 검증 3: 날짜별 누락 시간대 ── */
   const first = rows[0].date;
   const last = rows.at(-1)!.date;
@@ -138,7 +168,7 @@ function main() {
     duplicateTimestamps: dupTs,
     range: { first, last, days: totalDays },
     check1_visitorsRatio: { pairs: both.length, exactlyTimes3: exact3, ratioDistribution: ratioCount, byDayKind, integerShare: Math.round(integerShare * 1000) / 10, visitorsEstimated },
-    check2_parkedSequence: { constantDays, monotoneIncreasingDays: monotoneDays, plusOneRunsOf5h: plus1Runs, longestIncreasingRunHours: longest, medianDistinctValuesPerDay: medianDistinct, examples },
+    check2_parkedSequence: { byLocalId: idSeq, daytimeMedianByMonth: monthDay, constantDays, monotoneIncreasingDays: monotoneDays, plusOneRunsOf5h: plus1Runs, longestIncreasingRunHours: longest, medianDistinctValuesPerDay: medianDistinct, examples },
     check3_missingHours: { expectedHours: totalDays * 24, present: new Set(rows.map((r) => r.ts)).size, missingHours, fullyMissingDays: fullyMissing, daysWithGaps: missingByDate.length, byMonth, worst: [...missingByDate].sort((a, b) => b.hours - a.hours).slice(0, 10) },
     other: {
       eventHours: rows.filter((r) => r.events.length).length,

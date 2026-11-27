@@ -16,7 +16,8 @@ const pct = (a: number[], p: number) => {
 };
 
 function main() {
-  const linked = JSON.parse(readFileSync("data/processed/linked.json", "utf8")).items as LinkedRow[];
+  // 검증에서 비정상(±1 순차 변화)으로 판정된 레코드는 제외
+  const linked = (JSON.parse(readFileSync("data/processed/linked.json", "utf8")).items as LinkedRow[]).filter((r) => !r.suspect);
   const parked = linked.map((r) => r.parked).filter((x): x is number => x !== null);
   const model = existsSync("data/processed/exit-model.json") ? (JSON.parse(readFileSync("data/processed/exit-model.json", "utf8")) as ExitModel) : null;
   // 입출차 실데이터라도 1년 가까이(300일 이상) 덮어야 연중 최대치로 볼 수 있음 — 2024-07 한 달치만 공개된 상태에서는 연계 데이터 사용
