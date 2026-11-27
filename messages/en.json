@@ -315,6 +315,7 @@
     "price": "Price",
     "bookAt": "Book on {name}",
     "officialPage": "Olympic Park event page",
-    "kopisNote": "Times, prices and ticket links come from KOPIS (Korea Performing Arts Box Office Information System). Please double-check with the ticket site."
+    "kopisNote": "Times, prices and ticket links come from KOPIS (Korea Performing Arts Box Office Information System). Please double-check with the ticket site.",
+    "detailPage": "Event details"
   }
 }

@@ -1,9 +1,12 @@
 import Link from "next/link";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { EventSummaryList } from "@/components/events/EventSummaryList";
 import { Card } from "@/components/ui/Card";
 import { PageTitle } from "@/components/ui/PageTitle";
 import { FixtureNotice, SourceBadge } from "@/components/ui/SourceBadge";
 import { crowdForDates } from "@/lib/tools/crowd";
+import { listEvents } from "@/lib/tools/events";
+import type { Lang } from "@/lib/tools/types";
 import { monthDays, todayKST, weekday } from "@/lib/time";
 
 export const dynamic = "force-dynamic";
@@ -37,6 +40,23 @@ export default async function CalendarPage({
     crowd.find((c) => c.date === sp.day) ??
     [...crowd].sort((a, b) => b.score - a.score)[0];
   const wd = ["일", "월", "화", "수", "목", "금", "토"];
+  // 고른 날의 공연 상세(포스터·시각·가격·예매처) — 누르면 요약 창. 상세가 없는 항목(제목만)은 그대로 보여 준다
+  const lang = (await getLocale()) as Lang;
+  const dayEvents = sel
+    ? (await listEvents(sel.date, sel.date, lang)).data.events
+    : [];
+  const norm = (x: string) => x.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+  const titlesOnly = (sel?.events ?? [])
+    .filter(
+      (c) =>
+        !dayEvents.some(
+          (d) =>
+            (c.venue && d.venue === c.venue) ||
+            norm(d.title).includes(norm(c.title).slice(0, 12)) ||
+            norm(c.title).includes(norm(d.title).slice(0, 12)),
+        ),
+    )
+    .map((c) => c.title);
   return (
     <>
       <PageTitle title={t("calendar.title")} intro={t("calendar.intro")} />
@@ -151,20 +171,17 @@ export default async function CalendarPage({
               s: `${sel.parts.season >= 0 ? "+" : ""}${sel.parts.season}`,
             })}
           </p>
-          <ul className="mt-3 space-y-1.5">
-            {sel.events.length ? (
-              sel.events.map((e, i) => (
-                <li
-                  key={i}
-                  className="rounded-xl bg-ink-50 px-3 py-2 text-sm font-medium text-ink-900"
-                >
-                  {e.title}
-                </li>
-              ))
+          <div className="mt-3">
+            {dayEvents.length || titlesOnly.length ? (
+              <EventSummaryList
+                events={dayEvents}
+                titlesOnly={titlesOnly}
+                date={sel?.date}
+              />
             ) : (
-              <li className="muted text-sm">{t("home.noEventsToday")}</li>
+              <p className="muted text-sm">{t("home.noEventsToday")}</p>
             )}
-          </ul>
+          </div>
           <Link
             href={`/exit`}
             className="mt-3 inline-block text-sm font-semibold text-brand-600"
