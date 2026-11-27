@@ -3,29 +3,36 @@
 > 2026 한국체육산업개발(주) 공공데이터 활용 경진대회 응모작
 > **공공데이터 한 번 가공 → 관광객·시민·기관 모두에게 가치**
 
-올림픽공원 공공데이터를 하나의 데이터 엔진으로 모으고, 이를 **MCP 서버로 개방**해서 다음 네 가지를 하나의 웹앱(PWA)으로 제공합니다.
+올림픽공원 공공데이터를 하나의 데이터 엔진으로 모으고, 이를 **MCP 서버로 개방**해서 다음 다섯 가지를 하나의 웹앱(PWA)으로 제공합니다.
 
 1. **AI 도우미**(ko/en/ja/zh): 공연·주차·날씨·유실물·산책 코스·생활체육 안내. 쓰인 데이터 출처는 화면 맨 아래에 모아 보여 줍니다.
 2. **공연 후 출차 예보**: 입출차 데이터를 공연·날씨와 연계한 통계 모델로 "지금 vs 25분 뒤" 대기시간을 비교하고, 차와 지하철 중 귀가 방법을 추천합니다.
 3. **운영자 대시보드**: 행사일 수요 예보(만차 예상, 인력·임시주차장), 운영현황 추이, 사후 리포트, 데이터 품질 리포트.
 4. **주민 모드**: 스케이트장(겨울), 테니스 빈 코트, 수영·스포츠센터(올림픽·분당·일산) 강좌, 축구장, 교육강좌, 도서.
+5. **좌석 시야**: 예매한 자리(층·구역·열·번호)를 넣으면 실제 공연장 3D 모델 위에서 그 자리의 1인칭 시야와 가림 정도(잘 보임~거의 안 보임), 끝무대·돌출무대 비교를 보여 줍니다.
 
 - 배포 URL: `https://<배포 후 기입>.vercel.app` (Vercel 연결 후)
-- MCP: `https://<배포 URL>/api/mcp` (Streamable HTTP, 인증 없음) → 연결 방법은 앱의 **/developers**
+- MCP: `https://<배포 URL>/api/mcp` (Streamable HTTP, 인증 없음) → 연결 방법은 앱의 **/developers**(운영자 대시보드 안 카드에서 연결, 페이지는 공개)
 - 활용 데이터: **한국체육산업개발 38종**(실시간 live 19종 · 파일 3종 · 키오류→파일 6종 · 키 없음→샘플 7종 등, 실제 호출 점검 결과는 [DATA_STATUS.md](DATA_STATUS.md)) + 보조 4종(기상청, 서울시 도시데이터·지하철, Open-Meteo)
-- 실감형 콘텐츠: KSPO DOME 3D 미리보기(공연 상세 화면), 생태공원 갤러리 사진 233장(산책 코스·챗봇 카드)
+- 실감형 콘텐츠: **좌석 시야**(KSPO DOME·핸드볼경기장·우리금융아트홀 3D — 자리별로 무대가 어떻게 보이는지, 공연 상세에도 연결), 생태공원 갤러리 사진 233장(산책 코스·챗봇 카드)
 
 ## 화면
 
-| 홈 | AI 도우미 | 출차 예보 | 붐빔 캘린더 |
-|---|---|---|---|
-| ![](screenshots/ko/01-home.png) | ![](screenshots/ko/02-chat.png) | ![](screenshots/ko/03-exit.png) | ![](screenshots/ko/04-calendar.png) |
+웹사이트 폭(1280px) 기준입니다. 넓은 화면은 상단 메뉴, 좁은 화면(모바일)은 하단 탭으로 바뀝니다.
 
-| 유실물 | 주민 모드 | 운영자 | 개발자·MCP |
-|---|---|---|---|
-| ![](screenshots/ko/05-lost.png) | ![](screenshots/ko/06-local.png) | ![](screenshots/ko/07-admin.png) | ![](screenshots/ko/08-developers.png) |
+| 홈 | AI 도우미 | 출차 예보 |
+|---|---|---|
+| ![홈](screenshots/ko/01-home.png) | ![AI 도우미](screenshots/ko/02-chat.png) | ![출차 예보](screenshots/ko/03-exit.png) |
 
-영문 화면은 [screenshots/en](screenshots/en)에 있습니다.
+| 붐빔 캘린더 | 좌석 시야 | 유실물 찾기 |
+|---|---|---|
+| ![붐빔 캘린더](screenshots/ko/04-calendar.png) | ![좌석 시야](screenshots/ko/05-seats.png) | ![유실물 찾기](screenshots/ko/06-lost.png) |
+
+| 주민 모드 | 운영자 대시보드 | 개발자·MCP (대시보드 안) |
+|---|---|---|
+| ![주민 모드](screenshots/ko/07-local.png) | ![운영자 대시보드](screenshots/ko/08-admin.png) | ![개발자·MCP](screenshots/ko/09-developers.png) |
+
+유실물·운영자·개발자 화면은 위쪽만 담았습니다. 영문 화면은 [screenshots/en](screenshots/en)에 있습니다.
 
 ## 아키텍처
 
@@ -52,7 +59,7 @@ flowchart LR
     AD --> TL
     TL --> MCP[/api/mcp<br/>MCP 서버/]
     TL --> CHAT[/api/chat<br/>Claude haiku tool use<br/>+ 규칙 기반 폴백/]
-    TL --> UI[화면: 홈·출차·캘린더·유실물<br/>주민·운영자·개발자]
+    TL --> UI[화면: 홈·출차·캘린더·좌석 시야<br/>유실물·주민·운영자·개발자]
   end
   KC --> AD
   KS --> AD
