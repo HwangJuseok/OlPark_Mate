@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* dark: 변형은 시스템 설정이 아니라 html.dark(달 버튼)를 따른다 */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /*
  * OlPark 디자인 시스템 (D-020)
  * - 브랜드: 올림픽공원 잔디·숲을 닮은 밝은 초록. 토스(파랑)와 구분되도록 초록을 주색으로 쓴다.

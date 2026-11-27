@@ -176,7 +176,11 @@
     "waitN": "Wait {n} min",
     "carDetail": "10 min to car + wait {wait} min (busy: {p90})",
     "subwayDetail": "{st} (Line {lines}) · walk {walk} + station crowd {crowd} + headway {head} min",
-    "inputsLine": "{n} entry/exit records used ({ex} without exit time excluded)"
+    "inputsLine": "{n} entry/exit records used ({ex} without exit time excluded)",
+    "tripHow": "Based on leaving 10 min after the show. Car = 10 min walk to the car + predicted exit wait (from 2025 entry/exit records). Subway = walk to the station + station crowding (2/5/12 min by show size) + 4 min headway. Walking, crowding and headway are assumptions; the shorter option is recommended.",
+    "showRealtime": "Show live subway arrivals",
+    "hideRealtime": "Hide live arrivals",
+    "realtimeNote": "Live arrivals from Seoul City. Not used in the estimate above."
   },
   "calendar": {
     "title": "Crowd Calendar",
@@ -184,7 +188,9 @@
     "legend": "Crowd level",
     "events": "{n} events",
     "range": "quiet → busy",
-    "parts": "events +{e} · weekend/holiday +{w} · season {s} (base 20)"
+    "parts": "events +{e} · weekend/holiday +{w} · season {s} (base 20)",
+    "monthTitle": "{y}. {m}",
+    "dayTitle": "{m}/{d}"
   },
   "lost": {
     "title": "Lost & Found",
