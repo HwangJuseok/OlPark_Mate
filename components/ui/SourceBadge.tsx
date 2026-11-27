@@ -66,10 +66,10 @@ export function SourceBadge({
   return null;
 }
 
-/** 상태 점 색: 실시간 초록 · 저장본 회색 · 예시 주황 */
+/** 상태 점 색: 실시간 밝은 초록 · 저장본 짙은 남색 · 예시 주황 */
 const MODE_DOT: Record<string, string> = {
-  live: "bg-ok",
-  file: "bg-ink-600",
+  live: "bg-[var(--dot-live)]",
+  file: "bg-[var(--dot-saved)]",
   fixture: "bg-warn",
 };
 
@@ -101,7 +101,7 @@ export function PageSources() {
             <span key={m} className="inline-flex items-center gap-1">
               <i
                 aria-hidden
-                className={`inline-block h-1.5 w-1.5 rounded-full ${MODE_DOT[m] ?? ""}`}
+                className={`inline-block h-2 w-2 rounded-full ${MODE_DOT[m] ?? ""}`}
               />
               {t(`status.${m}`)}
             </span>
@@ -117,7 +117,7 @@ export function PageSources() {
                 <span key={s.key} className="inline-flex items-center gap-1">
                   <i
                     aria-hidden
-                    className={`inline-block h-1.5 w-1.5 rounded-full ${MODE_DOT[s.mode] ?? ""}`}
+                    className={`inline-block h-2 w-2 rounded-full ${MODE_DOT[s.mode] ?? ""}`}
                   />
                   <a
                     href={s.url}

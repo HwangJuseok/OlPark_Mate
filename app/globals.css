@@ -56,6 +56,10 @@
   --heat-0: #edfaf2; --heat-1: #bfeccf; --heat-2: #7fd9a3; --heat-3: #18a052; --heat-4: #0a6b33;
   --heat-fg-0: #191f28; --heat-fg-1: #191f28; --heat-fg-2: #191f28; --heat-fg-3: #191f28; --heat-fg-4: #ffffff;
 
+  /* 데이터 출처 상태 점: 실시간 밝은 초록 / 저장본 짙은 남색 (D-031) */
+  --dot-live: #22c55e;
+  --dot-saved: #1e3a8a;
+
   --bg: #f2f4f6;
   --fg: #191f28;
   --card: #ffffff;
@@ -91,6 +95,9 @@ html.dark:not(.hc) {
   /* 다크: 어두울수록 한산, 밝을수록 붐빔(배경과 대비가 커지는 쪽이 강조) */
   --heat-0: #2c3a31; --heat-1: #1f5534; --heat-2: #1d7a40; --heat-3: #2fa65c; --heat-4: #5ad98c;
   --heat-fg-0: #ffffff; --heat-fg-1: #ffffff; --heat-fg-2: #ffffff; --heat-fg-3: #17171c; --heat-fg-4: #17171c;
+
+  --dot-live: #3ccf78;
+  --dot-saved: #8fa8e0; /* 다크 배경에서 보이도록 같은 남색 계열을 밝게 */
 
   --bg: #17171c;
   --fg: #ffffff;

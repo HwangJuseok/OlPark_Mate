@@ -10,7 +10,7 @@ async function main() {
     await page.screenshot({ path: `${out}/chat-empty-${w}.png` });
     await page.fill("#chat-input", "오늘 공연 뭐 있어?");
     await page.keyboard.press("Enter");
-    await page.waitForSelector("li .card", { timeout: 30000 }).catch(() => {});
+    await page.waitForSelector("ol li:nth-child(2)", { timeout: 30000 }).catch(() => {});
     await page.waitForTimeout(1500);
     await page.screenshot({ path: `${out}/chat-reply-${w}.png` });
     await page.close();
