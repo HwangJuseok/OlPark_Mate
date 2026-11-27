@@ -86,7 +86,7 @@ export const suggestParkCourse = defineTool({
   async run({ minutes, season, lang }) {
     const c = await buildCourse(minutes, season, lang);
     const summary = L(lang, {
-      ko: `약 ${c.minutes}분 코스: ${c.stops.map((s) => s.name).join(" → ")}. ${c.stops.flatMap((s) => s.lawn ?? []).join(", ")}`,
+      ko: `약 ${c.minutes}분 코스를 추천해요: ${c.stops.map((s) => s.name).join(" → ")}.${c.stops.some((s) => s.lawn) ? ` ${c.stops.flatMap((s) => s.lawn ?? []).join(", ")}` : ""}`,
       en: `About ${c.minutes} min: ${c.stops.map((s) => s.name).join(" → ")}. ${c.stops.flatMap((s) => s.lawn ?? []).join(", ")}`,
       ja: `約${c.minutes}分コース: ${c.stops.map((s) => s.name).join(" → ")}`,
       zh: `约${c.minutes}分钟路线: ${c.stops.map((s) => s.name).join(" → ")}`,

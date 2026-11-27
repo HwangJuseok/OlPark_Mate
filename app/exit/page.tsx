@@ -28,10 +28,10 @@ export default async function ExitPage({ searchParams }: { searchParams: Promise
       {model && (
         <Card title={t("method")} className="mt-3">
           <details>
-            <summary className="cursor-pointer text-sm font-semibold">{model.basis === "real" ? t("basisReal") : t("basisSynthetic")}</summary>
+            <summary className="cursor-pointer text-sm font-semibold">{model.basis === "real" ? t("basisReal", { n: model.inputs.records.toLocaleString() }) : t("basisSynthetic")}</summary>
             <ul className="mt-2 list-disc space-y-1 pl-5 text-xs leading-relaxed">
               <li>
-                {model.inputs.source} — {model.inputs.records.toLocaleString()} records, −{model.inputs.excludedMissingExit.toLocaleString()} (missing exit time)
+                {t("inputsLine", { n: model.inputs.records.toLocaleString(), ex: model.inputs.excludedMissingExit.toLocaleString() })} · {model.inputs.source}
               </li>
               <li>{t("capacity", { n: model.capacityPerMin })}</li>
               <li>{t("validation", { mae: model.validation.maeExitsPer10min, base: model.validation.baselineMae })} · {model.validation.holdout}</li>

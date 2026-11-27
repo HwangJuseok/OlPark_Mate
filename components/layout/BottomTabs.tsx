@@ -21,9 +21,10 @@ export function BottomTabs() {
   return (
     <nav
       aria-label="main"
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--line)] bg-[var(--card)] pb-[env(safe-area-inset-bottom)]"
+      className="fixed inset-x-0 bottom-0 z-30 px-3 pb-[calc(env(safe-area-inset-bottom)+0.75rem)]"
     >
-      <ul className="mx-auto grid max-w-3xl grid-cols-5">
+      {/* 플로팅 탭바: 화면 하단에 떠 있는 둥근 막대 (탭 5개) */}
+      <ul className="mx-auto grid max-w-md grid-cols-5 rounded-2xl border border-[var(--line)] bg-[var(--card)] px-1 shadow-[0_8px_24px_rgb(0_0_0/0.12)]">
         {TABS.map((tab) => {
           const active =
             tab.href === "/" ? path === "/" : tab.href === "/more" ? MORE_PATHS.some((p) => path.startsWith(p)) : path.startsWith(tab.href);
@@ -32,8 +33,8 @@ export function BottomTabs() {
               <Link
                 href={tab.href}
                 aria-current={active ? "page" : undefined}
-                className={`flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium ${
-                  active ? "text-orange-600" : "muted"
+                className={`flex flex-col items-center gap-0.5 py-2 text-[11px] font-semibold ${
+                  active ? "text-brand-600" : "text-ink-600"
                 }`}
               >
                 <Icon name={tab.icon} className="h-6 w-6" />

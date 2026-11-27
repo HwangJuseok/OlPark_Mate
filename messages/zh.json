@@ -1,13 +1,13 @@
 {
   "common": {
     "appName": "OlPark Agent",
-    "tagline": "奥林匹克公园 公共数据 AI 礼宾服务",
+    "tagline": "用公共数据回答的奥林匹克公园AI助手",
     "source": "来源",
     "sourcePrefix": "来源: 韩国体育产业开发",
     "status": {
       "live": "实时",
-      "file": "文件",
-      "fixture": "样例"
+      "file": "保存数据",
+      "fixture": "示例"
     },
     "loading": "加载中…",
     "error": "无法加载数据",
@@ -32,14 +32,33 @@
       "busy": "拥挤",
       "full": "满车"
     },
-    "occupancyBasis": "Base {cap} cars (2025 peak) · busy ≥{busy}% · full ≥{full}% (calibrated to congestion CSV)",
     "maintenance": "API维护中 — 显示最后数值",
     "lastValue": "无响应 — 显示最后数值",
-    "estimatedValue": "估计值"
+    "estimatedValue": "估计值",
+    "sourcesTitle": "数据来源",
+    "sourcesIntro": "本页面使用以下公共数据制作。点击名称可打开原始页面。",
+    "parkingNow": "现在停有{n}辆车",
+    "parkingMsg": {
+      "smooth": "车位充足",
+      "busy": "有点拥挤，建议早点来",
+      "full": "快满了，建议乘公共交通"
+    },
+    "parkingScale": "相当于最拥挤时({cap}辆)的{pct}%",
+    "howCalc": "计算方法",
+    "occupancyHow": "以2025年同时停车最多的{cap}辆为100%。与各区拥挤记录对比，超过{busy}%时多为拥挤，超过{full}%时多为满位。这是估算值，不是官方车位数。",
+    "zonesTitle": "各区拥挤度",
+    "zonesTypical": "{day}{hour}点左右的平常情况",
+    "zonesLast": "该时段没有记录，显示各区最近记录",
+    "recordRange": "记录期间 {from} ~ {to} ({days}天)",
+    "weekday": "工作日",
+    "weekend": "周末",
+    "observedAt": "{time} 时点",
+    "aboutMinutes": "约{n}分钟",
+    "walkApprox": "🚶 步行时间为大致估算"
   },
   "nav": {
     "home": "首页",
-    "chat": "AI 礼宾",
+    "chat": "AI 助手",
     "exit": "离场预报",
     "calendar": "拥挤日历",
     "more": "更多",
@@ -61,9 +80,7 @@
     "upcoming": "即将上演",
     "noEventsToday": "今天没有演出信息",
     "parking": "停车状况",
-    "parkingNow": "当前停车 {n} 辆",
     "parkingZones": "东2·南2·北2 停车区合计",
-    "congestion": "停车场拥挤度(最近记录)",
     "weather": "天气",
     "crowd": "拥挤指数",
     "crowdLevel": {
@@ -73,10 +90,19 @@
     },
     "quick": "快捷入口",
     "askAi": "问问 AI",
-    "notices": "公告"
+    "notices": "公告",
+    "recent": "最近演出",
+    "venueInferred": "* 场馆根据标题推测",
+    "crowdToday": "今日预计",
+    "crowdParts": "活动 +{e} · 周末 +{w} · 季节 {s}",
+    "crowdLive": "现在公园里有{min}~{max}人",
+    "crowdLiveTitle": "实时人口(首尔市)",
+    "toCalendar": "查看拥挤日历",
+    "hourly": "逐时预报",
+    "hourLabel": "{h}点"
   },
   "chat": {
-    "title": "AI 礼宾",
+    "title": "AI 助手",
     "placeholder": "关于奥林匹克公园，尽管问",
     "send": "发送",
     "suggestions": [
@@ -87,7 +113,7 @@
       "推荐1小时散步路线",
       "洗手间在哪里?"
     ],
-    "fallback": "规则回答(未设置 AI 密钥)",
+    "fallback": "快速回答",
     "ai": "AI 回答",
     "rateLimited": "请求过多，请稍后再试。",
     "disclaimer": "仅回答与奥林匹克公园相关的问题。基于公共数据，可能与实际情况不同。",
@@ -115,7 +141,7 @@
     "wait": "预计等待",
     "now": "结束后立即出发",
     "later": "{n}分钟后出发",
-    "compare": "现在 vs {n}分钟后",
+    "compare": "什么时候离开等得最少",
     "saving": "少等 {n} 分钟",
     "p50": "一般(中位数)",
     "p90": "拥挤时(90%)",
@@ -130,22 +156,31 @@
     "minute": "结束后(分钟)",
     "waitMin": "等待(分钟)",
     "basisSynthetic": "模型基于演示用合成数据，获得真实数据后将重新生成。",
-    "basisReal": "基于2025年真实出入车数据的模型",
+    "basisReal": "用{n}条真实出入车记录训练的模型",
     "capacity": "估计出口处理能力 {n} 辆/分钟",
-    "group": "使用分组: {g}({n} 场)",
+    "group": "参考了{n}场类似演出",
     "validation": "验证(留出集): 每10分钟出车误差 {mae} 辆(基准 {base} 辆)",
     "assumptions": "假设值",
     "recent": "近期·即将演出",
     "custom": "手动选择",
     "total": "合计约 {n} 分钟",
     "rec": "推荐",
-    "clearAt": "几乎无需等待: 结束{n}分钟后"
+    "clearAt": "几乎无需等待: 结束{n}分钟后",
+    "auto": "自动",
+    "byForecast": "(预报)",
+    "p90short": "拥挤时 {n}分钟",
+    "waitN": "等待 {n}分钟",
+    "carDetail": "到车10分钟 + 等待{wait}分钟 (拥挤时{p90}分钟)",
+    "subwayDetail": "{st}({lines}号线) · 步行{walk}分 + 车站拥挤{crowd}分 + 候车{head}分",
+    "inputsLine": "使用出入车记录{n}条(排除无出场时间{ex}条)"
   },
   "calendar": {
     "title": "拥挤日历",
     "intro": "综合场地租用、演出与运营数据，显示每日拥挤程度。",
     "legend": "拥挤程度",
-    "events": "{n} 场活动"
+    "events": "{n} 场活动",
+    "range": "空闲 → 拥挤",
+    "parts": "活动 +{e} · 周末·假日 +{w} · 季节 {s} (基础 20)"
   },
   "lost": {
     "title": "失物招领",

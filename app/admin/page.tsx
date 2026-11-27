@@ -48,7 +48,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           <form action={login} className="flex gap-2">
             <label htmlFor="pw" className="sr-only">{t("password")}</label>
             <input id="pw" name="password" type="password" placeholder={t("password")} className="min-w-0 flex-1 rounded-lg border border-[var(--line)] px-3 py-2" autoComplete="current-password" />
-            <button className="rounded-lg bg-navy-800 px-4 text-white">{t("login")}</button>
+            <button className="btn-primary rounded-lg px-4">{t("login")}</button>
           </form>
           {sp.e && <p className="mt-2 text-sm text-bad">{t("wrong")}</p>}
           <p className="muted mt-2 text-xs">Demo: ADMIN_PASSWORD (default olpark2026)</p>
@@ -83,7 +83,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     return { x, v: ds.length ? Math.round(ds.reduce((s, d) => s + d.exits, 0) / ds.length) : 0 };
   });
   const examples = (model?.postEvents ?? []).map((p) => p.date);
-  const MODE: Record<string, string> = { live: "text-ok", file: "text-navy-700", fixture: "text-orange-600", none: "text-bad" };
+  const MODE: Record<string, string> = { live: "text-ok", file: "text-ink-700", fixture: "text-brand-600", none: "text-bad" };
 
   return (
     <>
@@ -99,13 +99,13 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           <form className="mb-2 flex flex-wrap items-center gap-2 text-sm">
             <label htmlFor="d" className="text-xs font-semibold">{t("dateLabel")}</label>
             <input id="d" type="date" name="date" defaultValue={date} className="rounded-lg border border-[var(--line)] px-2 py-1" />
-            <button className="rounded-lg bg-navy-800 px-3 py-1 text-white">OK</button>
+            <button className="btn-primary rounded-lg px-3 py-1">OK</button>
           </form>
           {examples.length > 0 && (
             <p className="mb-2 text-xs">
               {t("examples")}:{" "}
               {examples.map((d) => (
-                <Link key={d} href={`/admin?date=${d}`} className="mr-2 text-orange-600 underline">{d}</Link>
+                <Link key={d} href={`/admin?date=${d}`} className="mr-2 text-brand-600 underline">{d}</Link>
               ))}
             </p>
           )}
@@ -113,13 +113,13 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             {f.events.length ? f.events.map((e) => e.title).join(" / ").slice(0, 140) : t("noEvent")} · <b>{f.scale}</b> · {f.dayType}
           </p>
           <div className="my-2 grid grid-cols-2 gap-2 text-center">
-            <div className="rounded-xl bg-navy-50 p-2">
+            <div className="rounded-xl bg-ink-50 p-2">
               <p className="muted text-xs">{t("fullAt")}</p>
               <p className="text-xl font-bold">{f.fullAt ?? "—"}</p>
             </div>
-            <div className="rounded-xl bg-orange-50 p-2">
+            <div className="rounded-xl bg-brand-50 p-2">
               <p className="muted text-xs">{t("overflow")}</p>
-              <p className="text-xl font-bold text-orange-600">{f.overflowAt ?? "—"}</p>
+              <p className="text-xl font-bold text-brand-600">{f.overflowAt ?? "—"}</p>
             </div>
           </div>
           <p className="text-xs font-semibold">{t("occupancy")}</p>
@@ -131,14 +131,14 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           <p className="mt-2 text-xs font-semibold">{t("zones")}</p>
           <div className="grid grid-cols-3 gap-1 text-xs sm:grid-cols-4">
             {f.zones.map((z) => (
-              <div key={z.zone} className={`rounded-lg border p-1.5 ${z.near ? "border-orange-500" : "border-[var(--line)]"}`}>
-                <b>{z.zone}</b> {z.near && <span className="text-orange-600">· {t("nearVenue")}</span>}
+              <div key={z.zone} className={`rounded-lg border p-1.5 ${z.near ? "border-brand-500" : "border-[var(--line)]"}`}>
+                <b>{z.zone}</b> {z.near && <span className="text-brand-600">· {t("nearVenue")}</span>}
                 <div className="muted">{z.fullFromHour !== null ? t("hourFrom", { h: z.fullFromHour }) : t("neverFull")}</div>
               </div>
             ))}
           </div>
           <SourceBadge sources={fc.sources} />
-          {f.basis === "synthetic" && <p className="mt-2 rounded-lg bg-orange-50 px-2 py-1 text-xs text-orange-600">시연용 합성 데이터 기반 · synthetic demo data</p>}
+          {f.basis === "synthetic" && <p className="mt-2 rounded-lg bg-brand-50 px-2 py-1 text-xs text-brand-600">시연용 합성 데이터 기반 · synthetic demo data</p>}
         </Card>
 
         {/* 2. 운영현황 추이 */}

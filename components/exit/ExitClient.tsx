@@ -102,7 +102,7 @@ export function ExitClient({ events, today, initialVenue, initialDate }: { event
           <div>
             <label className="mb-1 block text-xs font-semibold" htmlFor="scale">{t("scale")}</label>
             <select id="scale" className={sel} value={scale} onChange={(e) => setScale(e.target.value as typeof scale)}>
-              <option value="">auto</option>
+              <option value="">{t("auto")}</option>
               {(["small", "medium", "large"] as const).map((s) => (
                 <option key={s} value={s}>{t(`scaleLabel.${s}`)}</option>
               ))}
@@ -111,7 +111,7 @@ export function ExitClient({ events, today, initialVenue, initialDate }: { event
           <div>
             <label className="mb-1 block text-xs font-semibold" htmlFor="wx">{t("weather")}</label>
             <select id="wx" className={sel} value={weather} onChange={(e) => setWeather(e.target.value as typeof weather)}>
-              <option value="">auto</option>
+              <option value="">{t("auto")}</option>
               <option value="clear">{t("clear")}</option>
               <option value="rain">{t("rain")}</option>
             </select>
@@ -120,7 +120,7 @@ export function ExitClient({ events, today, initialVenue, initialDate }: { event
         <label className="mt-3 block text-xs font-semibold" htmlFor="min">
           {t("later", { n: minute })}
         </label>
-        <input id="min" type="range" min={10} max={90} step={5} value={minute} onChange={(e) => setMinute(+e.target.value)} className="w-full accent-orange-500" />
+        <input id="min" type="range" min={10} max={90} step={5} value={minute} onChange={(e) => setMinute(+e.target.value)} className="w-full accent-brand-500" />
       </Card>
 
       {err && <p className="text-sm text-bad">⚠</p>}
@@ -130,14 +130,14 @@ export function ExitClient({ events, today, initialVenue, initialDate }: { event
             <CompareView pred={res.pred} />
             <p className="muted mt-2 text-[11px]">
               {t(`scaleLabel.${res.pred.scale}`)} · {res.pred.dayType === "weekend" ? t("weekend") : t("weekday")} · {t(res.pred.weather)}
-              {res.pred.weatherFrom === "forecast" ? " (forecast)" : ""}
+              {res.pred.weatherFrom === "forecast" ? ` ${t("byForecast")}` : ""}
             </p>
           </Card>
           <Card title={t("chartTitle")}>
             <WaitChart minutes={res.pred.minutes} p50={res.pred.waitP50} p90={res.pred.waitP90} highlight={Math.round(minute / 10) * 10} />
-            <p className="muted mt-1 text-[11px]">{t("group", { g: res.pred.curveFrom, n: res.pred.n })}</p>
+            <p className="muted mt-1 text-[11px]">{t("group", { n: res.pred.n })}</p>
             <SourceBadge sources={res.sources} />
-            {res.pred.basis === "synthetic" && <p className="mt-2 rounded-lg bg-orange-50 px-2 py-1 text-xs text-orange-600">{t("basisSynthetic")}</p>}
+            {res.pred.basis === "synthetic" && <p className="mt-2 rounded-lg bg-brand-50 px-2 py-1 text-xs text-brand-600">{t("basisSynthetic")}</p>}
             <FixtureNotice sources={[]} />
           </Card>
           <Card title={`${t("car")} vs ${t("subway")}`} icon="train">
@@ -151,7 +151,7 @@ export function ExitClient({ events, today, initialVenue, initialDate }: { event
                 <FixtureNotice sources={course.sources} />
               </>
             ) : (
-              <Link className="text-sm text-orange-600 underline" href="/chat">→ {t("suggestCourse")}</Link>
+              <Link className="text-sm text-brand-600 underline" href="/chat">{t("suggestCourse")} ›</Link>
             )}
           </Card>
         </>

@@ -57,13 +57,13 @@ export const getEvents = defineTool({
     const summary =
       n > 0
         ? L(lang, {
-            ko: `${from}~${to} 공연 ${n}건. 가장 가까운 공연: ${first.startDate} ${first.title}`,
+            ko: `${from}~${to}에 공연이 ${n}건 있어요. 가장 가까운 공연은 ${first.startDate} ${first.title}이에요.`,
             en: `${n} events between ${from} and ${to}. Next: ${first.startDate} ${first.title}`,
             ja: `${from}〜${to} の公演 ${n}件。直近: ${first.startDate} ${first.title}`,
             zh: `${from}至${to}共有${n}场演出。最近: ${first.startDate} ${first.title}`,
           })
         : L(lang, {
-            ko: `${from}~${to} 기간에 등록된 공연 정보가 없습니다. 최근 공연: ${data.recent.map((e) => `${e.startDate} ${e.title}`).slice(0, 3).join(", ") || "없음"}`,
+            ko: `${from}~${to}에는 공연이 없어요.${data.recent.length ? ` 최근 공연은 ${data.recent.map((e) => `${e.startDate} ${e.title}`).slice(0, 3).join(", ")}이었어요.` : ""}`,
             en: `No events listed for ${from}–${to}. Recent: ${data.recent.map((e) => `${e.startDate} ${e.title}`).slice(0, 3).join(", ") || "none"}`,
             ja: `${from}〜${to} の公演情報はありません。最近の公演: ${data.recent.map((e) => `${e.startDate} ${e.title}`).slice(0, 3).join(", ") || "なし"}`,
             zh: `${from}至${to}暂无演出信息。最近演出: ${data.recent.map((e) => `${e.startDate} ${e.title}`).slice(0, 3).join(", ") || "无"}`,

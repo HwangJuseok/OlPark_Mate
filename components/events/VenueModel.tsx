@@ -21,16 +21,16 @@ export function VenueModel({ src, sizeMB, title }: { src: string; sizeMB: number
 
   if (!load) {
     return (
-      <button type="button" onClick={() => setLoad(true)} className="flex h-56 w-full flex-col items-center justify-center gap-2 rounded-xl bg-navy-900 text-white">
+      <button type="button" onClick={() => setLoad(true)} className="flex h-56 w-full flex-col items-center justify-center gap-2 rounded-xl bg-brand-50 text-brand-700 border border-brand-100">
         <span className="text-3xl" aria-hidden>
           ⛶
         </span>
         <span className="font-semibold">{t("load3d")}</span>
-        <span className="text-xs text-navy-100">{t("size", { mb: sizeMB })}</span>
+        <span className="text-xs text-ink-700">{t("size", { mb: sizeMB })}</span>
       </button>
     );
   }
-  if (!ready) return <div className="grid h-72 place-items-center rounded-xl bg-navy-50 text-sm">{t("loading3d")}</div>;
+  if (!ready) return <div className="grid h-72 place-items-center rounded-xl bg-ink-50 text-sm">{t("loading3d")}</div>;
   return createElement("model-viewer", {
     src,
     alt: title,
@@ -41,6 +41,6 @@ export function VenueModel({ src, sizeMB, title }: { src: string; sizeMB: number
     exposure: "1.1",
     "camera-orbit": "35deg 58deg 62%",
     "field-of-view": "28deg",
-    style: { width: "100%", height: "20rem", background: "#eef3fa", borderRadius: "0.75rem" },
+    style: { width: "100%", height: "20rem", background: "#edfaf2", borderRadius: "0.75rem" },
   });
 }

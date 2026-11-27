@@ -6,6 +6,7 @@ import "./globals.css";
 import { AppHeader } from "@/components/layout/AppHeader";
 import { BottomTabs } from "@/components/layout/BottomTabs";
 import { SwRegister } from "@/components/layout/SwRegister";
+import { PageSources, SourcesProvider } from "@/components/ui/SourceBadge";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("common");
@@ -19,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0b1f3a",
+  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#ffffff" }, { media: "(prefers-color-scheme: dark)", color: "#1c1c21" }],
   width: "device-width",
   initialScale: 1,
 };
@@ -39,10 +40,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </a>
         <NextIntlClientProvider>
           <AppHeader />
-          <main id="main" className="mx-auto w-full max-w-3xl px-4 pt-3 pb-safe">
-            {children}
-            <footer className="muted mt-10 mb-4 text-center text-xs">{t("common.footer")}</footer>
-          </main>
+          <SourcesProvider>
+            <main id="main" className="mx-auto w-full max-w-3xl px-4 pt-4 pb-safe">
+              {children}
+              <PageSources />
+              <footer className="muted mt-6 mb-4 text-center text-xs">{t("common.footer")}</footer>
+            </main>
+          </SourcesProvider>
           <BottomTabs />
           <SwRegister />
         </NextIntlClientProvider>

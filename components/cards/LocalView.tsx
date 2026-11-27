@@ -9,7 +9,7 @@ export function LocalView({ data, limit = 12 }: { data: LocalData; limit?: numbe
   return (
     <div className="space-y-3">
       {data.winter !== undefined && (
-        <p className={`rounded-lg px-2 py-1 text-xs ${data.winter ? "bg-navy-900 text-white" : "bg-navy-50"}`}>
+        <p className={`rounded-lg px-2 py-1 text-xs ${data.winter ? "bg-brand-100 text-brand-700 font-semibold" : "bg-ink-50"}`}>
           ❄ {t("winter")}
           {data.winter ? " ✓" : ""} · 2012~2015 events, notices up to 2021 season (official data)
         </p>

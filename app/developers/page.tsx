@@ -9,13 +9,13 @@ export const dynamic = "force-dynamic";
 
 const MODE_CLS: Record<string, string> = {
   live: "bg-green-50 text-ok",
-  file: "bg-navy-50 text-navy-700",
-  fixture: "bg-orange-50 text-orange-600",
+  file: "bg-ink-50 text-ink-700",
+  fixture: "bg-brand-50 text-brand-600",
   none: "bg-red-50 text-bad",
 };
 
 function Code({ children }: { children: string }) {
-  return <pre tabIndex={0} className="mt-1 overflow-x-auto rounded-lg bg-navy-950 p-3 text-[12px] leading-relaxed text-navy-50">{children}</pre>;
+  return <pre tabIndex={0} className="mt-1 overflow-x-auto code-block rounded-lg p-3 text-[12px] leading-relaxed">{children}</pre>;
 }
 
 export default async function DevelopersPage() {
@@ -56,7 +56,7 @@ export default async function DevelopersPage() {
               const props = Object.keys((tool.input_schema as { properties?: Record<string, unknown> }).properties ?? {});
               return (
                 <li key={tool.name} className="py-2">
-                  <p className="font-mono text-sm font-semibold text-navy-800">
+                  <p className="font-mono text-sm font-semibold text-ink-800">
                     {tool.name}({props.join(", ")})
                   </p>
                   <p className="muted text-xs leading-relaxed">{tool.description}</p>
@@ -67,7 +67,7 @@ export default async function DevelopersPage() {
         </Card>
 
         <Card title={t("datasets")} icon="database">
-          <p className="mb-2 text-sm font-semibold text-orange-600">{t("count", { n: connected })}</p>
+          <p className="mb-2 text-sm font-semibold text-brand-600">{t("count", { n: connected })}</p>
           <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="table">
             <table className="w-full min-w-[520px] text-left text-xs">
               <thead className="muted">

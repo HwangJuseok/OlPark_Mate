@@ -32,7 +32,7 @@ export function PrefsControls({ initialLg, initialHc }: { initialLg: boolean; in
         onClick={() => toggle("lg", !lg)}
         aria-pressed={lg}
         title={t("textSize")}
-        className={`h-8 min-w-8 rounded-md px-1.5 text-sm font-bold ${lg ? "bg-orange-600" : "bg-navy-800"}`}
+        className={`h-9 min-w-9 rounded-xl px-2 text-sm font-bold ${lg ? "btn-primary" : "bg-ink-50 text-ink-800"}`}
       >
         가<span className="text-xs">+</span>
         <span className="sr-only">{t("textSize")}</span>
@@ -42,7 +42,7 @@ export function PrefsControls({ initialLg, initialHc }: { initialLg: boolean; in
         onClick={() => toggle("hc", !hc)}
         aria-pressed={hc}
         title={t("contrast")}
-        className={`h-8 w-8 rounded-md text-sm ${hc ? "bg-orange-600" : "bg-navy-800"}`}
+        className={`h-9 w-9 rounded-xl text-sm ${hc ? "btn-primary" : "bg-ink-50 text-ink-800"}`}
       >
         <span aria-hidden>◐</span>
         <span className="sr-only">{t("contrast")}</span>
@@ -58,7 +58,7 @@ export function PrefsControls({ initialLg, initialHc }: { initialLg: boolean; in
           setCookie(LOCALE_COOKIE, e.target.value);
           start(() => router.refresh());
         }}
-        className="h-8 rounded-md bg-navy-800 px-1.5 text-sm text-white"
+        className="h-9 rounded-xl bg-ink-50 px-2 text-sm font-medium text-ink-800"
       >
         {LOCALES.map((l) => (
           <option key={l} value={l}>

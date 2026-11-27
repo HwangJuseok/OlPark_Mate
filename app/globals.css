@@ -1,49 +1,116 @@
 @import "tailwindcss";
 
-/* OlPark 디자인 시스템 — 올림픽공원 톤: 네이비 + 오렌지 */
+/*
+ * OlPark 디자인 시스템 (D-020)
+ * - 브랜드: 올림픽공원 잔디·숲을 닮은 밝은 초록. 토스(파랑)와 구분되도록 초록을 주색으로 쓴다.
+ * - 회색 단계(ink): 본문·보조 텍스트·구분선. 라이트/다크 모드에서 값이 자동으로 바뀐다.
+ * - 대비: 흰 글자를 올리는 버튼색(brand-solid #0c8541)은 4.7:1, 보조 글자(ink-600 #5f6b78)는 연회색 배경에서도 4.9:1 (WCAG AA).
+ */
 @theme {
-  --color-navy-950: #061428;
-  --color-navy-900: #0b1f3a;
-  --color-navy-800: #12305a;
-  --color-navy-700: #1b4278;
-  --color-navy-600: #255596;
-  --color-navy-100: #e3ebf6;
-  --color-navy-50: #f2f6fb;
-  --color-orange-600: #b8460b;
-  --color-orange-500: #f26b1d;
-  --color-orange-400: #f7894a;
-  --color-orange-100: #fde6d6;
-  --color-orange-50: #fff4ec;
-  --color-ok: #17703c;
-  --color-warn: #925400;
-  --color-bad: #b3261e;
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-solid: #0c8541;
+  --color-ink-50: var(--ink-50);
+  --color-ink-100: var(--ink-100);
+  --color-ink-600: var(--ink-600);
+  --color-ink-700: var(--ink-700);
+  --color-ink-800: var(--ink-800);
+  --color-ink-900: var(--ink-900);
+  --color-ink-950: var(--ink-950);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
   --font-sans: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
-  --radius-card: 1rem;
+  --radius-card: 1.25rem;
 }
 
 :root {
-  --bg: #f4f6fa;
-  --fg: #0b1f3a;
+  --brand-50: #edfaf2;
+  --brand-100: #d3f3df;
+  --brand-400: #3ccf78;
+  --brand-500: #1aab55;
+  --brand-600: #0a7a3b;
+  --brand-700: #097538;
+  --ink-50: #f2f4f6;
+  --ink-100: #e5e8eb;
+  --ink-600: #5f6b78;
+  --ink-700: #4e5968;
+  --ink-800: #333d4b;
+  --ink-900: #191f28;
+  --ink-950: #101418;
+  --ok: #0a7a3b;
+  --warn: #b45309;
+  --bad: #c4261b;
+  --ok-bg: #e6f6ec;
+  --warn-bg: #fff4e0;
+  --bad-bg: #fdecea;
+
+  --bg: #f2f4f6;
+  --fg: #191f28;
   --card: #ffffff;
-  --muted: #5b6b82;
-  --line: #dde4ee;
+  --muted: #5f6b78;
+  --line: #e5e8eb;
   color-scheme: light;
 }
 
+@media (prefers-color-scheme: dark) {
+  :root:not(.hc) {
+    --brand-50: #11261a;
+    --brand-100: #173823;
+    --brand-400: #3ccf78;
+    --brand-500: #2fbf6a;
+    --brand-600: #3ccf78;
+    --brand-700: #5ad98c;
+    --ink-50: #24242b;
+    --ink-100: #34343d;
+    --ink-600: #9ea7b3;
+    --ink-700: #b5bcc6;
+    --ink-800: #d1d6db;
+    --ink-900: #eef0f3;
+    --ink-950: #ffffff;
+    --ok: #3ccf78;
+    --warn: #f5a524;
+    --bad: #ff6b5e;
+    --ok-bg: #143322;
+    --warn-bg: #3a2a0c;
+    --bad-bg: #3d1714;
+
+    --bg: #101013;
+    --fg: #eef0f3;
+    --card: #1c1c21;
+    --muted: #9ea7b3;
+    --line: #2e2e36;
+    color-scheme: dark;
+  }
+}
+
+/* 고대비 모드 (사용자 설정) */
 html.hc {
   --bg: #000000;
   --fg: #ffffff;
   --card: #000000;
   --muted: #f0f0f0;
   --line: #ffffff;
+  --ink-50: #000;
+  --ink-100: #fff;
+  --ink-600: #fff;
+  --ink-700: #fff;
+  --ink-800: #fff;
+  --ink-900: #fff;
+  --brand-50: #000;
+  --brand-100: #000;
+  --brand-600: #ffd400;
+  --brand-700: #ffd400;
   color-scheme: dark;
 }
 html.hc .card,
 html.hc .chip { border: 2px solid #fff !important; background: #000 !important; color: #fff !important; }
 html.hc a { text-decoration: underline; }
-html.hc .text-navy-900, html.hc .text-navy-800, html.hc .text-navy-700 { color: #fff !important; }
-html.hc .bg-navy-50, html.hc .bg-navy-100, html.hc .bg-orange-50, html.hc .bg-orange-100 { background: #000 !important; }
-html.hc .bg-orange-500, html.hc .bg-orange-600 { background: #ffd400 !important; color: #000 !important; }
+html.hc .btn-primary { background: #ffd400 !important; color: #000 !important; }
 
 html.lg { font-size: 118.75%; }
 
@@ -53,13 +120,13 @@ body {
   color: var(--fg);
   font-family: var(--font-sans);
   -webkit-tap-highlight-color: transparent;
+  word-break: keep-all;
 }
 
+/* 카드: 테두리 없이 흰 면 + 넉넉한 여백 (라이트), 다크에서는 한 단계 밝은 면 */
 .card {
   background: var(--card);
-  border: 1px solid var(--line);
   border-radius: var(--radius-card);
-  box-shadow: 0 1px 2px rgb(11 31 58 / 0.04);
 }
 .muted { color: var(--muted); }
 .chip {
@@ -75,8 +142,24 @@ body {
   background: var(--card);
 }
 
+/* 주 행동 버튼: 다크 모드에서도 같은 초록 + 흰 글자 (대비 4.7:1) */
+.btn-primary {
+  background: var(--color-brand-solid);
+  color: #fff;
+  font-weight: 600;
+}
+.btn-primary:hover { filter: brightness(1.06); }
+
+/* 상태 알약 (원활·혼잡·만차 / 여유·보통·붐빔) */
+.pill { display: inline-flex; align-items: center; gap: 0.25rem; border-radius: 999px; padding: 0.125rem 0.625rem; font-size: 0.8125rem; font-weight: 700; }
+.pill-ok { background: var(--ok-bg); color: var(--ok); }
+.pill-warn { background: var(--warn-bg); color: var(--warn); }
+.pill-bad { background: var(--bad-bg); color: var(--bad); }
+
+.code-block { background: #191f28; color: #e5e8eb; }
+
 :focus-visible {
-  outline: 3px solid var(--color-orange-500);
+  outline: 3px solid var(--brand-500);
   outline-offset: 2px;
 }
 
@@ -88,9 +171,10 @@ body {
   left: 1rem;
   top: 1rem;
   z-index: 100;
-  background: #fff;
+  background: var(--card);
   padding: 0.5rem 1rem;
   border-radius: 0.5rem;
 }
 
-.pb-safe { padding-bottom: calc(env(safe-area-inset-bottom) + 4.5rem); }
+/* 하단 플로팅 탭바 높이만큼 여백 */
+.pb-safe { padding-bottom: calc(env(safe-area-inset-bottom) + 6rem); }

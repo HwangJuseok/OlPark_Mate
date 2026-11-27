@@ -40,7 +40,7 @@ export const findFacilities = defineTool({
     const items = (nearHits.length ? nearHits : all).map((f) => ({ ...f, map: mapUrl(f) }));
     const places = [...new Set(items.map((f) => f.place))];
     const summary = L(lang, {
-      ko: `${type} ${items.length}곳${near && !nearHits.length ? `(‘${near}’ 주변 기록 없음 → 전체)` : ""}: ${places.slice(0, 8).join(", ")}${places.length > 8 ? " 등" : ""}. (2021년 기준 공단 데이터, 현장 상황과 다를 수 있음)`,
+      ko: `${type} ${items.length}곳이 있어요${near && !nearHits.length ? `(‘${near}’ 주변 기록이 없어 전체를 보여 줘요)` : ""}: ${places.slice(0, 8).join(", ")}${places.length > 8 ? " 등" : ""}. 2021년 공단 데이터라 현장과 다를 수 있어요.`,
       en: `${items.length} ${type} location(s)${near && !nearHits.length ? ` (none recorded near '${near}', showing all)` : ""}: ${places.slice(0, 8).join(", ")}. (2021 data; may differ on site)`,
       ja: `${type} ${items.length}か所: ${places.slice(0, 8).join("、")}。(2021年時点のデータ)`,
       zh: `${type} 共 ${items.length} 处: ${places.slice(0, 8).join("，")}。(2021年数据，可能与现场不同)`,

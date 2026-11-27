@@ -27,13 +27,13 @@ export function composeBriefing(
   } else if (p.crowd?.level === "high") {
     parts.push(tx({ ko: "오늘은 붐빌 것으로 예상돼요 — 대중교통을 추천해요", en: "Busy day expected — take public transport", ja: "混雑が予想されます — 公共交通機関がおすすめ", zh: "预计今天较拥挤 — 建议乘公共交通" }));
   } else {
-    parts.push(tx({ ko: "오늘은 등록된 공연이 없어 비교적 한산할 것으로 보여요", en: "No shows listed today, so it should be relatively quiet", ja: "本日は公演がなく比較的空いていそうです", zh: "今天没有演出，预计较为宽松" }));
+    parts.push(tx({ ko: "오늘은 공연이 없어서 비교적 한산할 것 같아요", en: "No shows listed today, so it should be relatively quiet", ja: "本日は公演がなく比較的空いていそうです", zh: "今天没有演出，预计较为宽松" }));
   }
   if (day) {
-    if ((day.rainProb ?? 0) >= 60 || day.sky === "rain") parts.push(tx({ ko: "비 소식이 있으니 우산 챙기세요", en: "rain is likely, bring an umbrella", ja: "雨の予報なので傘をお持ちください", zh: "可能下雨，请带伞" }));
-    if (day.sky === "snow") parts.push(tx({ ko: "눈 예보가 있어 미끄럼에 주의하세요", en: "snow is forecast, watch your step", ja: "雪の予報です、足元にご注意を", zh: "预报有雪，注意防滑" }));
-    if ((day.tMin ?? 99) <= 5) parts.push(tx({ ko: `최저 ${Math.round(day.tMin!)}°C, 겉옷 챙기세요`, en: `low of ${Math.round(day.tMin!)}°C — bring a jacket`, ja: `最低${Math.round(day.tMin!)}°C、上着をお忘れなく`, zh: `最低${Math.round(day.tMin!)}°C，请带外套` }));
-    else if ((day.tMax ?? 0) >= 30) parts.push(tx({ ko: "한낮 더위에 물을 챙기세요", en: "it will be hot, stay hydrated", ja: "日中は暑いので水分補給を", zh: "白天炎热，注意补水" }));
+    if ((day.rainProb ?? 0) >= 60 || day.sky === "rain") parts.push(tx({ ko: "비 소식이 있으니 우산을 챙겨요", en: "rain is likely, bring an umbrella", ja: "雨の予報なので傘をお持ちください", zh: "可能下雨，请带伞" }));
+    if (day.sky === "snow") parts.push(tx({ ko: "눈 예보가 있어 길이 미끄러울 수 있어요", en: "snow is forecast, watch your step", ja: "雪の予報です、足元にご注意を", zh: "预报有雪，注意防滑" }));
+    if ((day.tMin ?? 99) <= 5) parts.push(tx({ ko: `최저 ${Math.round(day.tMin!)}°C라 겉옷을 챙겨요`, en: `low of ${Math.round(day.tMin!)}°C — bring a jacket`, ja: `最低${Math.round(day.tMin!)}°C、上着をお忘れなく`, zh: `最低${Math.round(day.tMin!)}°C，请带外套` }));
+    else if ((day.tMax ?? 0) >= 30) parts.push(tx({ ko: "한낮에 더우니 물을 챙겨요", en: "it will be hot, stay hydrated", ja: "日中は暑いので水分補給を", zh: "白天炎热，注意补水" }));
   }
   return parts.join(" · ");
 }

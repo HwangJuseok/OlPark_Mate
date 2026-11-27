@@ -5,10 +5,11 @@ import { useState } from "react";
 import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 // 검증된 팔레트 (dataviz validate_palette: light 모드 전 항목 PASS) — p50 네이비, p90 오렌지
-export const SERIES = { p50: "#255596", p90: "#f26b1d" };
+export const SERIES = { p50: "#1aab55", p90: "#f08c00" };
 
 export function WaitChart({ minutes, p50, p90, highlight }: { minutes: number[]; p50: number[]; p90: number[]; highlight?: number }) {
   const t = useTranslations("exit");
+  const tc = useTranslations("common");
   const [table, setTable] = useState(false);
   const data = minutes.map((m, i) => ({ m, p50: p50[i], p90: p90[i] })).filter((d) => d.m >= 10);
   const last = data.at(-1);
@@ -21,7 +22,7 @@ export function WaitChart({ minutes, p50, p90, highlight }: { minutes: number[];
         <span className="flex items-center gap-1">
           <i className="inline-block h-0.5 w-4 border-t-2 border-dashed" style={{ borderColor: SERIES.p90 }} /> {t("p90")}
         </span>
-        <button type="button" onClick={() => setTable(!table)} className="ml-auto text-navy-600 underline" aria-pressed={table}>
+        <button type="button" onClick={() => setTable(!table)} className="ml-auto text-ink-600 underline" aria-pressed={table}>
           {t("table")}
         </button>
       </div>
@@ -48,15 +49,15 @@ export function WaitChart({ minutes, p50, p90, highlight }: { minutes: number[];
         <div className="h-56 w-full" role="img" aria-label={t("chartTitle")}>
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={data} margin={{ top: 12, right: 12, bottom: 4, left: -16 }}>
-              <CartesianGrid stroke="#e3ebf6" vertical={false} />
-              <XAxis dataKey="m" tick={{ fontSize: 11, fill: "#5b6b82" }} tickLine={false} axisLine={{ stroke: "#dde4ee" }} unit="′" />
-              <YAxis tick={{ fontSize: 11, fill: "#5b6b82" }} tickLine={false} axisLine={false} allowDecimals={false} />
+              <CartesianGrid stroke="#8b95a1" strokeOpacity={0.25} vertical={false} />
+              <XAxis dataKey="m" tick={{ fontSize: 11, fill: "#6b7684" }} tickLine={false} axisLine={{ stroke: "#8b95a1" }} unit="′" />
+              <YAxis tick={{ fontSize: 11, fill: "#6b7684" }} tickLine={false} axisLine={false} allowDecimals={false} />
               <Tooltip
-                formatter={(v, name) => [`${v} min`, name === "p50" ? t("p50") : t("p90")]}
+                formatter={(v, name) => [tc("minutes", { n: String(v) }), name === "p50" ? t("p50") : t("p90")]}
                 labelFormatter={(m) => t("minutesAfter", { n: String(m) })}
-                contentStyle={{ fontSize: 12, borderRadius: 8 }}
+                contentStyle={{ fontSize: 12, borderRadius: 8, background: "var(--card)", border: "1px solid var(--line)", color: "var(--fg)" }}
               />
-              {highlight !== undefined && <ReferenceLine x={highlight} stroke="#5b6b82" strokeDasharray="3 3" />}
+              {highlight !== undefined && <ReferenceLine x={highlight} stroke="#8b95a1" strokeDasharray="3 3" />}
               <Line type="monotone" dataKey="p90" stroke={SERIES.p90} strokeWidth={2} strokeDasharray="5 4" dot={false} activeDot={{ r: 4 }} isAnimationActive={false} />
               <Line type="monotone" dataKey="p50" stroke={SERIES.p50} strokeWidth={2} dot={false} activeDot={{ r: 4 }} isAnimationActive={false} />
             </LineChart>

@@ -1,12 +1,12 @@
 {
   "common": {
     "appName": "OlPark Agent",
-    "tagline": "オリンピック公園 公共データ AIコンシェルジュ",
+    "tagline": "公共データで答えるオリンピック公園AIアシスタント",
     "source": "出典",
     "sourcePrefix": "出典: 韓国体育産業開発",
     "status": {
       "live": "リアルタイム",
-      "file": "ファイル",
+      "file": "保存データ",
       "fixture": "サンプル"
     },
     "loading": "読み込み中…",
@@ -32,14 +32,33 @@
       "busy": "混雑",
       "full": "満車"
     },
-    "occupancyBasis": "Base {cap} cars (2025 peak) · busy ≥{busy}% · full ≥{full}% (calibrated to congestion CSV)",
     "maintenance": "API点検中 — 最終値を表示",
     "lastValue": "応答なし — 最終値を表示",
-    "estimatedValue": "推定値"
+    "estimatedValue": "推定値",
+    "sourcesTitle": "データの出典",
+    "sourcesIntro": "この画面は以下の公共データで作られています。名前を押すと元のページが開きます。",
+    "parkingNow": "現在{n}台駐車中",
+    "parkingMsg": {
+      "smooth": "空きに余裕があります",
+      "busy": "やや混んでいます。早めの来場がおすすめ",
+      "full": "ほぼ満車です。公共交通がおすすめ"
+    },
+    "parkingScale": "最も混んだ時({cap}台)の{pct}%の水準です",
+    "howCalc": "計算方法",
+    "occupancyHow": "2025年に同時に最も多く駐車した{cap}台を100%としました。区域別の混雑記録と比べると、{busy}%を超えると混雑、{full}%を超えると満車の区域が多くありました。公式の駐車台数ではなく推定値です。",
+    "zonesTitle": "区域別の混雑度",
+    "zonesTypical": "{day}の{hour}時ごろのふだんの様子",
+    "zonesLast": "この時間帯の記録がないため、区域ごとの最新記録を表示",
+    "recordRange": "記録期間 {from} ~ {to} ({days}日)",
+    "weekday": "平日",
+    "weekend": "週末",
+    "observedAt": "{time}時点",
+    "aboutMinutes": "約{n}分",
+    "walkApprox": "🚶 徒歩時間はおおよその値です"
   },
   "nav": {
     "home": "ホーム",
-    "chat": "AIコンシェルジュ",
+    "chat": "AIアシスタント",
     "exit": "出庫予報",
     "calendar": "混雑カレンダー",
     "more": "その他",
@@ -61,9 +80,7 @@
     "upcoming": "今後の公演",
     "noEventsToday": "本日の公演情報はありません",
     "parking": "駐車状況",
-    "parkingNow": "現在 {n}台 駐車中",
     "parkingZones": "東2・南2・北2 駐車区域の合計",
-    "congestion": "駐車場混雑度(最近の記録)",
     "weather": "天気",
     "crowd": "混雑指数",
     "crowdLevel": {
@@ -73,10 +90,19 @@
     },
     "quick": "ショートカット",
     "askAi": "AIに聞く",
-    "notices": "お知らせ"
+    "notices": "お知らせ",
+    "recent": "最近の公演",
+    "venueInferred": "* 会場はタイトルから推定",
+    "crowdToday": "今日の予想",
+    "crowdParts": "行事 +{e} · 週末 +{w} · 季節 {s}",
+    "crowdLive": "いま公園に{min}~{max}人",
+    "crowdLiveTitle": "リアルタイム人口(ソウル市)",
+    "toCalendar": "混雑カレンダーを見る",
+    "hourly": "時間別予報",
+    "hourLabel": "{h}時"
   },
   "chat": {
-    "title": "AIコンシェルジュ",
+    "title": "AIアシスタント",
     "placeholder": "オリンピック公園について何でも聞いてください",
     "send": "送信",
     "suggestions": [
@@ -87,7 +113,7 @@
       "1時間の散歩コースを教えて",
       "トイレはどこ?"
     ],
-    "fallback": "ルールベース回答(AIキー未設定)",
+    "fallback": "クイック回答",
     "ai": "AI回答",
     "rateLimited": "リクエストが多すぎます。しばらくしてから再度お試しください。",
     "disclaimer": "オリンピック公園に関する質問のみ回答します。公共データに基づくため実際と異なる場合があります。",
@@ -115,7 +141,7 @@
     "wait": "予想待ち時間",
     "now": "終了直後に出発",
     "later": "{n}分後に出発",
-    "compare": "今 vs {n}分後",
+    "compare": "いつ出れば待ちが短い?",
     "saving": "{n}分短縮",
     "p50": "通常(中央値)",
     "p90": "混雑時(90%)",
@@ -130,22 +156,31 @@
     "minute": "終了後(分)",
     "waitMin": "待ち(分)",
     "basisSynthetic": "デモ用の合成データに基づくモデルです。実データ入手後に再生成されます。",
-    "basisReal": "2025年の入出庫実データに基づくモデル",
+    "basisReal": "入出庫の実データ{n}件で学習したモデル",
     "capacity": "推定出口処理能力 {n}台/分",
-    "group": "使用グループ: {g}(公演{n}件)",
+    "group": "似た公演{n}件を参考にしました",
     "validation": "検証(ホールドアウト): 10分あたり出庫誤差 {mae}台(基準 {base}台)",
     "assumptions": "仮定値",
     "recent": "最近・今後の公演",
     "custom": "手動で選択",
     "total": "合計 約{n}分",
     "rec": "おすすめ",
-    "clearAt": "ほぼ待たずに出るには: 終了{n}分後"
+    "clearAt": "ほぼ待たずに出るには: 終了{n}分後",
+    "auto": "自動",
+    "byForecast": "(予報)",
+    "p90short": "混雑時 {n}分",
+    "waitN": "待ち {n}分",
+    "carDetail": "車まで10分 + 待ち{wait}分 (混雑時{p90}分)",
+    "subwayDetail": "{st}({lines}号線) · 徒歩{walk}分 + 駅混雑{crowd}分 + 待ち{head}分",
+    "inputsLine": "入出庫記録{n}件を使用(出庫時刻なし{ex}件を除外)"
   },
   "calendar": {
     "title": "混雑カレンダー",
     "intro": "貸館・公演・運営状況データを組み合わせ、日別の混雑度を表示します。",
     "legend": "混雑度",
-    "events": "{n}件のイベント"
+    "events": "{n}件のイベント",
+    "range": "空いている → 混雑",
+    "parts": "行事 +{e} · 週末·祝日 +{w} · 季節 {s} (基本 20)"
   },
   "lost": {
     "title": "遺失物検索",

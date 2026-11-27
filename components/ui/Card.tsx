@@ -1,5 +1,6 @@
 import { Icon, type IconName } from "./Icon";
 
+/** 카드: 테두리 없는 흰 면 + 굵은 제목. 아이콘은 제목 앞에 하나만 */
 export function Card({
   title,
   icon,
@@ -14,11 +15,11 @@ export function Card({
   action?: React.ReactNode;
 }) {
   return (
-    <section className={`card min-w-0 p-4 ${className}`}>
+    <section className={`card min-w-0 p-5 ${className}`}>
       {title && (
-        <div className="mb-2 flex items-center justify-between gap-2">
-          <h2 className="flex items-center gap-1.5 text-sm font-bold text-navy-800">
-            {icon && <Icon name={icon} className="h-4 w-4 text-orange-500" />}
+        <div className="mb-3 flex items-center justify-between gap-2">
+          <h2 className="flex items-center gap-1.5 text-[17px] font-bold tracking-tight text-ink-900">
+            {icon && <Icon name={icon} className="h-5 w-5 text-brand-500" />}
             {title}
           </h2>
           {action}

@@ -20,7 +20,7 @@ export default async function MorePage() {
         {items.map((i) => (
           <li key={i.href}>
             <Link href={i.href} className="card flex flex-col items-center gap-2 p-5 text-center font-semibold">
-              <Icon name={i.icon} className="h-8 w-8 text-orange-500" />
+              <Icon name={i.icon} className="h-8 w-8 text-brand-500" />
               {t(i.key)}
             </Link>
           </li>

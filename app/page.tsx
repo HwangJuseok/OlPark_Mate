@@ -47,13 +47,13 @@ export default async function Home() {
 
   return (
     <div className="space-y-3">
-      <section className="rounded-[var(--radius-card)] bg-navy-900 p-4 text-white">
-        <p className="text-xs font-semibold text-orange-400">
+      <section className="card bg-brand-50 p-5">
+        <p className="text-xs font-semibold text-brand-700">
           {t("home.briefing")} · {today}
         </p>
-        <p className="mt-1 text-[15px] leading-relaxed font-medium">{briefing}</p>
-        <Link href="/chat" className="mt-3 inline-flex items-center gap-1 rounded-full bg-orange-600 px-3 py-1.5 text-sm font-semibold">
-          <Icon name="chat" className="h-4 w-4" /> {t("home.askAi")}
+        <p className="mt-1.5 text-[18px] leading-snug font-bold tracking-tight text-ink-900">{briefing}</p>
+        <Link href="/chat" className="btn-primary mt-4 flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-3 text-[15px]">
+          <Icon name="chat" className="h-5 w-5" /> {t("home.askAi")}
         </Link>
       </section>
 
@@ -62,7 +62,7 @@ export default async function Home() {
           <EventList data={ev.events.length ? ev : { ...ev, events: [], recent: [] }} showRecent={false} />
           {!ev.events.length && up.events.length > 0 && (
             <>
-              <p className="mt-3 mb-1 text-xs font-semibold text-navy-700">{t("home.upcoming")}</p>
+              <p className="mt-3 mb-1 text-xs font-semibold text-ink-700">{t("home.upcoming")}</p>
               <EventList data={up} limit={3} />
             </>
           )}
@@ -84,9 +84,14 @@ export default async function Home() {
           <Card title={t("home.crowd")} icon="people">
             <CrowdGauge day={cd} />
             {city && (
-              <p className="mt-2 rounded-lg bg-navy-50 px-2 py-1 text-xs">
-                LIVE · {city.data.level} · {city.data.min.toLocaleString()}~{city.data.max.toLocaleString()} · {city.data.time.slice(11)}
-              </p>
+              <div className="mt-3 rounded-xl bg-ink-50 p-3">
+                <p className="muted text-xs">{t("home.crowdLiveTitle")}</p>
+                <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-sm font-semibold text-ink-900">
+                  <span className={`pill ${/붐빔/.test(city.data.level) ? "pill-bad" : /보통/.test(city.data.level) ? "pill-warn" : "pill-ok"}`}>{city.data.level}</span>
+                  {t("home.crowdLive", { min: city.data.min.toLocaleString(), max: city.data.max.toLocaleString() })}
+                </p>
+                <p className="muted mt-0.5 text-[11px]">{t("common.observedAt", { time: city.data.time.slice(11) })}</p>
+              </div>
             )}
             <SourceBadge sources={[...crowd.sources, ...(city ? [city.source] : [])]} />
           </Card>
@@ -101,8 +106,8 @@ export default async function Home() {
       <Card title={t("home.quick")}>
         <div className="grid grid-cols-4 gap-2">
           {quick.map((q) => (
-            <Link key={q.href} href={q.href} className="flex flex-col items-center gap-1 rounded-xl bg-navy-50 p-2 text-center text-[11px] font-medium">
-              <Icon name={q.icon} className="h-6 w-6 text-navy-700" />
+            <Link key={q.href} href={q.href} className="flex flex-col items-center gap-1.5 rounded-xl bg-ink-50 px-1 py-3 text-center text-[12px] font-semibold text-ink-800">
+              <Icon name={q.icon} className="h-6 w-6 text-brand-500" />
               {t(`nav.${q.key}`)}
             </Link>
           ))}

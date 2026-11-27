@@ -37,7 +37,7 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
           <div className="flex gap-3">
             {ev.imageUrl && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={ev.imageUrl} alt="" className="h-36 w-28 shrink-0 rounded-lg bg-navy-100 object-cover" />
+              <img src={ev.imageUrl} alt="" className="h-36 w-28 shrink-0 rounded-lg bg-ink-100 object-cover" />
             )}
             <dl className="grid grid-cols-[auto,1fr] gap-x-3 gap-y-1 text-sm">
               <dt className="muted">{t("date")}</dt>
@@ -65,7 +65,7 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
             </dl>
           </div>
           {ev.url && (
-            <a href={ev.url} target="_blank" rel="noreferrer" className="mt-2 inline-block text-sm text-orange-600 underline">
+            <a href={ev.url} target="_blank" rel="noreferrer" className="mt-2 inline-block text-sm text-brand-600 underline">
               {t("tickets")} ↗
             </a>
           )}
@@ -85,8 +85,8 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
           )}
         </Card>
 
-        <Link href={`/exit?venue=${ev.venue ?? "kspodome"}&date=${ev.startDate}`} className="card block p-4 text-center font-semibold text-navy-800">
-          → {t("exitForecast")}
+        <Link href={`/exit?venue=${ev.venue ?? "kspodome"}&date=${ev.startDate}`} className="card block p-4 text-center font-semibold text-ink-800">
+          {t("exitForecast")} ›
         </Link>
       </div>
     </>

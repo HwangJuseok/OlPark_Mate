@@ -45,7 +45,7 @@ export const searchFaq = defineTool({
     const best = ranked[0]?.f;
     const summary = best
       ? `Q. ${best.question}\nA. ${best.answer}`
-      : L(lang, { ko: "관련 FAQ를 찾지 못했습니다.", en: "No matching FAQ found.", ja: "該当するFAQが見つかりませんでした。", zh: "未找到相关常见问题。" });
+      : L(lang, { ko: "관련 FAQ를 찾지 못했어요. 다른 말로 물어봐 주세요.", en: "No matching FAQ found.", ja: "該当するFAQが見つかりませんでした。", zh: "未找到相关常见问题。" });
     return { data: { query, results: ranked.map((r) => ({ ...r.f, score: r.s })) }, sources: [ds.source], summary, card: "faq" };
   },
 });

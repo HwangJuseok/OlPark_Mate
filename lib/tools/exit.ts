@@ -126,7 +126,7 @@ export const predictExitWait = defineTool({
     const vn = lang === "ko" ? pred.venueName : VENUE_MAP[pred.venue].nameEn;
     const syn = pred.basis === "synthetic";
     const summary = L(lang, {
-      ko: `${vn} 공연 종료 ${pred.at.minute}분 뒤 출발 시 예상 대기 약 ${pred.at.p50}분(혼잡 시 ${pred.at.p90}분), ${pred.later.minute}분 뒤면 약 ${pred.later.p50}분. 추천 출발: 종료 ${pred.best.minute}분 뒤.${syn ? " (시연용 합성 데이터 기반)" : ""}`,
+      ko: `${vn} 공연이 끝나고 ${pred.at.minute}분 뒤에 나가면 약 ${pred.at.p50}분 기다려요(혼잡하면 ${pred.at.p90}분). ${pred.later.minute}분 뒤에 나가면 약 ${pred.later.p50}분이에요. 끝나고 ${pred.best.minute}분 뒤에 출발하는 걸 추천해요.${syn ? " (시연용 데이터로 계산했어요)" : ""}`,
       en: `Leaving ${pred.at.minute} min after the show at ${vn}: ~${pred.at.p50} min wait (busy: ${pred.at.p90}); at ${pred.later.minute} min: ~${pred.later.p50} min. Suggested: leave ${pred.best.minute} min after the end.${syn ? " (synthetic demo data)" : ""}`,
       ja: `${vn} 終了${pred.at.minute}分後に出発すると待ち約${pred.at.p50}分(混雑時${pred.at.p90}分)、${pred.later.minute}分後なら約${pred.later.p50}分。おすすめ: 終了${pred.best.minute}分後。${syn ? "(デモ用合成データ)" : ""}`,
       zh: `${vn} 演出结束${pred.at.minute}分钟后出发预计等待约${pred.at.p50}分钟(拥挤时${pred.at.p90}分钟)，${pred.later.minute}分钟后约${pred.later.p50}分钟。建议结束${pred.best.minute}分钟后出发。${syn ? "(演示用合成数据)" : ""}`,
@@ -174,7 +174,7 @@ export const planTripHome = defineTool({
     };
     const stn = (l: Lang) => (l === "ko" ? st.station : st.stationEn);
     const summary = L(lang, {
-      ko: `차: 주차장 출차까지 약 ${carTotal}분(대기 ${pred.at.p50}분, 혼잡 시 ${pred.at.p90}분). 지하철: ${stn(lang)}(${st.lines}호선) 도보 ${st.walkMin}분 + 역 혼잡 ${STATION_DELAY[pred.scale]}분 + 배차 ${HEADWAY_WAIT}분 ≈ ${subwayTotal}분. 추천: ${plan.recommend === "subway" ? "지하철" : "차"}${mode === "car" && plan.recommend === "car" ? "" : ""}.`,
+      ko: `차로 가면 주차장을 빠져나가기까지 약 ${carTotal}분 걸려요(대기 ${pred.at.p50}분, 혼잡하면 ${pred.at.p90}분). 지하철은 ${stn(lang)}(${st.lines}호선)까지 걷기 ${st.walkMin}분, 역 혼잡 ${STATION_DELAY[pred.scale]}분, 배차 ${HEADWAY_WAIT}분으로 약 ${subwayTotal}분이에요. ${plan.recommend === "subway" ? "지하철" : "차"}이 더 빨라요.`,
       en: `Car: ~${carTotal} min until you exit the lot (wait ${pred.at.p50}, busy ${pred.at.p90}). Subway: ${stn(lang)} (Line ${st.lines}) walk ${st.walkMin} + station crowd ${STATION_DELAY[pred.scale]} + headway ${HEADWAY_WAIT} ≈ ${subwayTotal} min. Recommended: ${plan.recommend}.`,
       ja: `車: 駐車場を出るまで約${carTotal}分(待ち${pred.at.p50}分)。地下鉄: ${stn(lang)}(${st.lines}号線) 徒歩${st.walkMin}分+駅混雑${STATION_DELAY[pred.scale]}分+待ち${HEADWAY_WAIT}分 ≈ ${subwayTotal}分。おすすめ: ${plan.recommend === "subway" ? "地下鉄" : "車"}。`,
       zh: `开车: 驶出停车场约${carTotal}分钟(等待${pred.at.p50}分钟)。地铁: ${stn(lang)}(${st.lines}号线) 步行${st.walkMin}分+车站拥挤${STATION_DELAY[pred.scale]}分+候车${HEADWAY_WAIT}分 ≈ ${subwayTotal}分钟。推荐: ${plan.recommend === "subway" ? "地铁" : "开车"}。`,

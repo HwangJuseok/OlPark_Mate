@@ -2,13 +2,13 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "OlPark Agent — 올림픽공원 AI 컨시어지",
+    name: "OlPark Agent — 올림픽공원 AI 도우미",
     short_name: "OlPark",
-    description: "올림픽공원 공공데이터 기반 AI 컨시어지 · 출차 예보 · 붐빔 캘린더",
+    description: "공공데이터로 답하는 올림픽공원 AI 도우미 · 출차 예보 · 붐빔 캘린더",
     start_url: "/",
     display: "standalone",
-    background_color: "#f4f6fa",
-    theme_color: "#0b1f3a",
+    background_color: "#f2f4f6",
+    theme_color: "#0c8541",
     lang: "ko",
     icons: [
       { src: "/icons/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },

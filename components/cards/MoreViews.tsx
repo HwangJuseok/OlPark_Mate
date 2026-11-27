@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import type { BoardPost } from "@/lib/data/types";
 
 export interface CourseData {
@@ -8,16 +9,17 @@ export interface CourseData {
 }
 
 export function CourseView({ data }: { data: CourseData }) {
+  const tc = useTranslations("common");
   return (
     <div>
-      <p className="mb-2 text-sm font-semibold">≈ {data.minutes}′</p>
-      <ol className="relative ml-3 border-l-2 border-orange-100">
+      <p className="mb-2 text-sm font-semibold">{tc("aboutMinutes", { n: data.minutes })}</p>
+      <ol className="relative ml-3 border-l-2 border-brand-100">
         {data.stops.map((s) => (
           <li key={s.order} className="mb-2 ml-3">
-            <span className="absolute -left-[7px] mt-1 h-3 w-3 rounded-full bg-orange-600" aria-hidden />
+            <span className="absolute -left-[7px] mt-1 h-3 w-3 rounded-full bg-brand-500" aria-hidden />
             <p className="text-sm font-semibold">
               {s.name}
-              {s.walkToNext > 0 && <span className="muted ml-1 text-xs font-normal">→ 🚶{s.walkToNext}′</span>}
+              {s.walkToNext > 0 && <span className="muted ml-1 text-xs font-normal">→ 🚶{tc("minutes", { n: s.walkToNext })}</span>}
             </p>
             {(s.highlights.length > 0 || s.lawn) && <p className="muted text-xs">{[...s.highlights, s.lawn].filter(Boolean).join(" · ")}</p>}
             {s.photos && s.photos.length > 0 && (
@@ -37,7 +39,7 @@ export function CourseView({ data }: { data: CourseData }) {
           </li>
         ))}
       </ol>
-      <p className="muted text-[11px]">🚶 walking times are approximate (assumption)</p>
+      <p className="muted text-[11px]">{tc("walkApprox")}</p>
     </div>
   );
 }

@@ -24,7 +24,7 @@ export const searchLostItems = defineTool({
       .map((i) => ({ ...i, item: maskPII(i.item)!, place: maskPII(i.place), detail: maskPII(i.detail?.slice(0, 400)) }))
       .slice(0, 30);
     const summary = L(lang, {
-      ko: `'${query}' → 검색어 [${kws.join(", ") || "전체"}], ${hits.length}건${hits[0] ? ` (최근: ${hits[0].foundDate} ${hits[0].item}, ${hits[0].place ?? ""})` : ""}. 문의: 해당 공원 관리사무소 유실물센터.`,
+      ko: `'${query}'(검색어: ${kws.join(", ") || "전체"})로 ${hits.length}건을 찾았어요.${hits[0] ? ` 가장 최근은 ${hits[0].foundDate} ${hits[0].place ?? ""}에서 주운 ${hits[0].item}이에요.` : ""} 찾으러 갈 때는 해당 공원 관리사무소 유실물센터에 문의해 주세요.`,
       en: `'${query}' → searched as [${kws.join(", ") || "all"}]: ${hits.length} items${hits[0] ? ` (latest: ${hits[0].foundDate} ${hits[0].item} at ${hits[0].place ?? ""})` : ""}. Contact the park lost & found office.`,
       ja: `'${query}' → 検索語 [${kws.join(", ") || "全体"}]、${hits.length}件${hits[0] ? `(最新: ${hits[0].foundDate} ${hits[0].item}、${hits[0].place ?? ""})` : ""}。公園管理事務所の遺失物センターへお問い合わせください。`,
       zh: `'${query}' → 搜索词 [${kws.join(", ") || "全部"}]，共 ${hits.length} 件${hits[0] ? `(最新: ${hits[0].foundDate} ${hits[0].item}，${hits[0].place ?? ""})` : ""}。请联系公园管理处失物招领中心。`,

@@ -18,10 +18,10 @@ export function MoreCards({ card }: { card: ChatCard }) {
           <li key={f.id} className="flex items-center justify-between gap-2 py-1.5">
             <span className="min-w-0">
               <b>{f.place}</b> <span className="muted text-xs">{f.detail}</span>
-              {f.note && <span className="ml-1 text-xs text-orange-600">({f.note})</span>}
+              {f.note && <span className="ml-1 text-xs text-brand-600">({f.note})</span>}
             </span>
             {f.map && (
-              <a href={f.map} target="_blank" rel="noreferrer" className="shrink-0 text-xs text-navy-600 underline">
+              <a href={f.map} target="_blank" rel="noreferrer" className="shrink-0 text-xs text-ink-600 underline">
                 지도 ↗
               </a>
             )}

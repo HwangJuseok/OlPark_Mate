@@ -26,7 +26,7 @@ export default async function LocalPage({ searchParams }: { searchParams: Promis
       <PageTitle title={t("title")} intro={t("intro")} />
       <nav className="-mx-4 mb-3 flex gap-2 overflow-x-auto px-4 pb-1" aria-label={t("title")}>
         {order.map((k) => (
-          <Link key={k} href={`/local?tab=${k}`} aria-current={k === tab ? "page" : undefined} className={`chip shrink-0 px-3 py-1.5 text-sm ${k === tab ? "border-orange-500 bg-orange-600 text-white" : ""}`}>
+          <Link key={k} href={`/local?tab=${k}`} aria-current={k === tab ? "page" : undefined} className={`chip shrink-0 px-3 py-1.5 text-sm ${k === tab ? "border-transparent btn-primary" : ""}`}>
             <Icon name={ICON[k]} className="h-4 w-4" /> {t(k)}
             {k === "skating" && winter ? " ❄" : ""}
           </Link>
@@ -36,7 +36,7 @@ export default async function LocalPage({ searchParams }: { searchParams: Promis
         <form className="mb-3 flex gap-2">
           <input type="hidden" name="tab" value={tab} />
           <input name="q" defaultValue={sp.q} placeholder={tab === "library" ? "도서명/저자" : "종목·강좌명 (예: 수영, 요가)"} className="min-w-0 flex-1 rounded-lg border border-[var(--line)] bg-[var(--card)] px-3 py-2 text-sm" />
-          <button className="rounded-lg bg-navy-800 px-4 text-sm text-white">🔍</button>
+          <button className="btn-primary rounded-lg px-4 text-sm">🔍</button>
         </form>
       )}
       <Card title={t(tab)} icon={ICON[tab]}>

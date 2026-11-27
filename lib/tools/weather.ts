@@ -27,11 +27,11 @@ export const getWeather = defineTool({
         zh: { clear: "晴", cloudy: "多云", rain: "雨", snow: "雪" }[s ?? "cloudy"],
       });
     const summary = !w
-      ? L(lang, { ko: "날씨 정보를 가져오지 못했습니다.", en: "Weather unavailable.", ja: "天気情報を取得できませんでした。", zh: "无法获取天气信息。" })
+      ? L(lang, { ko: "날씨 정보를 가져오지 못했어요. 잠시 뒤에 다시 확인해 주세요.", en: "Weather unavailable.", ja: "天気情報を取得できませんでした。", zh: "无法获取天气信息。" })
       : !day
-        ? L(lang, { ko: `${d} 예보는 아직 제공되지 않습니다(최대 7일).`, en: `No forecast yet for ${d} (7-day max).`, ja: `${d} の予報はまだありません(最大7日)。`, zh: `${d} 暂无预报(最多7天)。` })
+        ? L(lang, { ko: `${d} 예보는 아직 나오지 않았어요. 7일 안의 날씨를 볼 수 있어요.`, en: `No forecast yet for ${d} (7-day max).`, ja: `${d} の予報はまだありません(最大7日)。`, zh: `${d} 暂无预报(最多7天)。` })
         : L(lang, {
-            ko: `${d} ${skyTxt(day.sky)}, ${day.tMin}~${day.tMax}°C, 강수확률 ${day.rainProb ?? "-"}%.${warnings.length ? ` 야외공연 우천 주의: ${warnings.join(", ")}` : ""}`,
+            ko: `${d}은 ${skyTxt(day.sky)}, ${day.tMin}~${day.tMax}°C이고 비 올 확률은 ${day.rainProb ?? "-"}%예요.${warnings.length ? ` 야외 공연은 비에 대비하세요: ${warnings.join(", ")}` : ""}`,
             en: `${d}: ${skyTxt(day.sky)}, ${day.tMin}–${day.tMax}°C, rain ${day.rainProb ?? "-"}%.${warnings.length ? ` Rain warning for outdoor shows: ${warnings.join(", ")}` : ""}`,
             ja: `${d} ${skyTxt(day.sky)}、${day.tMin}〜${day.tMax}°C、降水確率 ${day.rainProb ?? "-"}%。${warnings.length ? ` 野外公演は雨に注意: ${warnings.join(", ")}` : ""}`,
             zh: `${d} ${skyTxt(day.sky)}，${day.tMin}~${day.tMax}°C，降水概率 ${day.rainProb ?? "-"}%。${warnings.length ? ` 户外演出注意降雨: ${warnings.join(", ")}` : ""}`,

@@ -1,12 +1,12 @@
 {
   "common": {
     "appName": "OlPark Agent",
-    "tagline": "AI concierge for Olympic Park, powered by public data",
+    "tagline": "Olympic Park AI assistant, powered by public data",
     "source": "Source",
     "sourcePrefix": "Source: Korea Sports Promotion Co. (KSPO&CO)",
     "status": {
       "live": "Live",
-      "file": "File",
+      "file": "Saved",
       "fixture": "Sample"
     },
     "loading": "Loading…",
@@ -32,14 +32,33 @@
       "busy": "Busy",
       "full": "Full"
     },
-    "occupancyBasis": "Base {cap} cars (2025 peak) · busy ≥{busy}% · full ≥{full}% (calibrated to congestion CSV)",
     "maintenance": "API under maintenance — showing last value",
     "lastValue": "No response — showing last value",
-    "estimatedValue": "Estimate"
+    "estimatedValue": "Estimate",
+    "sourcesTitle": "Data sources",
+    "sourcesIntro": "This screen is built from the public data below. Tap a name to open the original.",
+    "parkingNow": "{n} cars parked now",
+    "parkingMsg": {
+      "smooth": "Plenty of space",
+      "busy": "Getting busy, come early",
+      "full": "Almost full, take transit"
+    },
+    "parkingScale": "{pct}% of the busiest level seen ({cap} cars)",
+    "howCalc": "How this is calculated",
+    "occupancyHow": "100% = the most cars parked at once in 2025 ({cap}). Compared with per-zone congestion records, zones were often busy above {busy}% and full above {full}%. This is an estimate, not official capacity.",
+    "zonesTitle": "Congestion by zone",
+    "zonesTypical": "Typical around {hour}:00 on a {day}",
+    "zonesLast": "No records for this hour, so each zone shows its latest record",
+    "recordRange": "Records {from} ~ {to} ({days} days)",
+    "weekday": "weekday",
+    "weekend": "weekend",
+    "observedAt": "as of {time}",
+    "aboutMinutes": "about {n} min",
+    "walkApprox": "🚶 Walking times are approximate"
   },
   "nav": {
     "home": "Home",
-    "chat": "AI Concierge",
+    "chat": "AI Assistant",
     "exit": "Exit Forecast",
     "calendar": "Crowd Calendar",
     "more": "More",
@@ -61,9 +80,7 @@
     "upcoming": "Upcoming events",
     "noEventsToday": "No events scheduled today",
     "parking": "Parking",
-    "parkingNow": "{n} cars parked now",
     "parkingZones": "Total of East 2 / South 2 / North 2 lots",
-    "congestion": "Parking congestion (latest records)",
     "weather": "Weather",
     "crowd": "Crowd index",
     "crowdLevel": {
@@ -73,10 +90,19 @@
     },
     "quick": "Shortcuts",
     "askAi": "Ask the AI",
-    "notices": "Notices"
+    "notices": "Notices",
+    "recent": "Recent shows",
+    "venueInferred": "* Venue guessed from the title",
+    "crowdToday": "Today's outlook",
+    "crowdParts": "events +{e} · weekend +{w} · season {s}",
+    "crowdLive": "{min}~{max} people in the park now",
+    "crowdLiveTitle": "Live population (Seoul)",
+    "toCalendar": "Open crowd calendar",
+    "hourly": "Hourly forecast",
+    "hourLabel": "{h}h"
   },
   "chat": {
-    "title": "AI Concierge",
+    "title": "AI Assistant",
     "placeholder": "Ask anything about Olympic Park",
     "send": "Send",
     "suggestions": [
@@ -87,7 +113,7 @@
       "Suggest a 1-hour walk",
       "Where are the restrooms?"
     ],
-    "fallback": "Rule-based answer (no AI key)",
+    "fallback": "Quick answer",
     "ai": "AI answer",
     "rateLimited": "Too many requests. Please try again shortly.",
     "disclaimer": "Answers Olympic Park questions only. Based on public data; may differ from reality.",
@@ -115,7 +141,7 @@
     "wait": "Expected wait",
     "now": "Leave right away",
     "later": "Leave in {n} min",
-    "compare": "Now vs in {n} min",
+    "compare": "When to leave for a shorter wait",
     "saving": "Wait {n} min less",
     "p50": "Typical (median)",
     "p90": "Busy (90th pct.)",
@@ -130,22 +156,31 @@
     "minute": "Min after end",
     "waitMin": "Wait (min)",
     "basisSynthetic": "This model is built on synthetic demo data and will be regenerated from the 2.4M real parking records.",
-    "basisReal": "Built on real 2025 parking entry/exit records",
+    "basisReal": "Trained on {n} real entry/exit records",
     "capacity": "Estimated exit capacity {n} cars/min",
-    "group": "Group used: {g} ({n} events)",
+    "group": "Based on {n} similar shows",
     "validation": "Holdout validation: exits per 10 min error {mae} (baseline {base})",
     "assumptions": "Assumptions",
     "recent": "Recent & upcoming shows",
     "custom": "Choose manually",
     "total": "About {n} min total",
     "rec": "Recommended",
-    "clearAt": "To leave with almost no wait: {n} min after the end"
+    "clearAt": "To leave with almost no wait: {n} min after the end",
+    "auto": "Auto",
+    "byForecast": "(forecast)",
+    "p90short": "busy: {n} min",
+    "waitN": "Wait {n} min",
+    "carDetail": "10 min to car + wait {wait} min (busy: {p90})",
+    "subwayDetail": "{st} (Line {lines}) · walk {walk} + station crowd {crowd} + headway {head} min",
+    "inputsLine": "{n} entry/exit records used ({ex} without exit time excluded)"
   },
   "calendar": {
     "title": "Crowd Calendar",
     "intro": "Combines rentals, events and operations data to show how busy each day is.",
     "legend": "Crowd level",
-    "events": "{n} events"
+    "events": "{n} events",
+    "range": "quiet → busy",
+    "parts": "events +{e} · weekend/holiday +{w} · season {s} (base 20)"
   },
   "lost": {
     "title": "Lost & Found",
