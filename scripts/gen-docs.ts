@@ -21,7 +21,10 @@ interface Spec {
 }
 const S: Record<string, Spec> = {
   linked: { verified: "실제 호출(XML) 7,803건 전량", fields: "TITLE, URL, LOCAL_ID, ISSUED_DATE, DESCRIPTION, COLLECTED_DATE, REG_DT", notes: ["DESCRIPTION: `주차대수:331,방문객:1655, 기온:-5.2, 풍향:2.5, 강수량:0.0, 습도:77,휴일:구정 연휴`", "TITLE: `공연명:<공연1>\\n, <공연2>\\n,공연관람객수:5152` (공연명 안 쉼표·줄바꿈)", "**JSON 응답에서는 DESCRIPTION 이 7,803건 모두 null** → XML 로 수집", "호출 제한 5초당 1회(429)", "방문객 = 주차대수×3(평일)·×5(주말·휴일) 100% → 추정치, 미사용", "2025-01-01~12-31 중 957시간 누락(11~12월 926시간)"] },
-  inout: { verified: "문화데이터광장 명세", fields: "TITLE, URL, LOCAL_ID, ISSUED_DATE, DESCRIPTION, SUB_DESCRIPTION, COLLECTED_DATE, REG_DT", notes: ["data.go.kr 15159093 은 LINK → api.kcisa.kr API_CPM_008. 키 `KCISA_KEY_INOUT` 미보유로 미연결"] },
+  inout: { verified: "odcloud 실제 응답 215,528건 전량", fields: "입차일, 입차일시, 출차일시 (예: {\"입차일\":\"2024-07-01\",\"입차일시\":\"2024-07-01 19:45\",\"출차일시\":\"2024-07-01 19:48\"})", notes: ["기간 2024-07-01~31(한 달), 하루 평균 약 6,950건", "출차일시 누락 0건, 24시간 초과 주차 310건", "주차구역 컬럼 없음(설명상 구성 항목과 다름)", "scripts/fetch-inout.ts 로 수집(perPage 1000, 216회 호출)"] },
+  inout2025: { verified: "문화데이터광장 명세", fields: "TITLE, URL, LOCAL_ID, ISSUED_DATE, DESCRIPTION, SUB_DESCRIPTION, COLLECTED_DATE, REG_DT", notes: ["data.go.kr 15159093 은 LINK → api.kcisa.kr API_CPM_008. 키 `KCISA_KEY_INOUT2025` 미보유"] },
+  sportsItems: { verified: "odcloud 실제 응답", fields: "종목코드, 종목명, 시작 종료일, 등록일", notes: ["375건 중 374건 운영 중(종료 9999-12-31)", "'시작 종료일' 한 칸에 '시작~종료' 문자열"] },
+  facilities: { verified: "odcloud 실제 응답", fields: "순번, 구분, 위치, 상세위치, 위도, 경도, 비고", notes: ["161곳: 쓰레기통 106·자판기 22·화장실 15·음수대 7·간이편의점 6·흡연구역 3·식음료판매점 2", "2021-09-24 버전, '코로나19로 사용불가' 등 오래된 비고", "제공: 서울올림픽기념국민체육진흥공단(보조 데이터로 분류)"] },
   parkingLive: { verified: "실제 호출", fields: "요청 apiKey(KSPONCO_PARKING_API_KEY) / 응답 `[{\"parking_sum\":1782}]`", notes: ["파라미터는 `apiKey` 만 동작(`ApiKey`·`apikey` → 401 `{\"error\":\"잘못된 API 키\"}`)", "Content-Type 은 text/html 이지만 본문은 JSON", "문서상 결과코드 0000/9999 는 정상 응답에 없음 → 9999·'점검' 문자열 감지 시 점검중 처리", "동2·남2·북2 합계 1개 값만 제공(주차장별·주차면 수 없음)", "혼잡률(%)은 2025 동시주차 최대(추정) 대비 — data/processed/parking-calibration.json"] },
   parkingCongestion: { verified: "CSV 실제 헤더(odcloud 401)", fields: "일련번호, 주차장아이디, 주차구역, 혼잡도(원활/혼잡/만차), 등록일, 등록시간" },
   eventsEn: { verified: "odcloud 실제 응답", fields: "공연이미지, 공연일자, 공연제목, 상세주소, 일련번호, 조회수" },
@@ -134,8 +137,9 @@ writeFileSync(
 |---|---|---|---|---|---|---|---|---|---|
 ${rows.join("\n")}
 
-## 미확인 (엔드포인트 문서 없음)
-- **종목정보, 편의시설**: 요청에 언급된 데이터이나 \`docs/api-endpoints.md\` 가 저장소에 없고 공공데이터포털 검색으로도 데이터셋을 찾지 못함 → 미연결
+## 엔드포인트 확인 메모
+- 종목정보(15144839)·편의시설(15089799)·입출차(15138735)는 data.go.kr 활용신청 승인 내역의 Swagger 로 확인 후 연결(2026-11-27)
+- 편의시설은 서울올림픽기념국민체육진흥공단 제공이라 보조(X)로 분류
 `
 );
 console.log("docs/datasets/*.md + DATA_STATUS.md written");

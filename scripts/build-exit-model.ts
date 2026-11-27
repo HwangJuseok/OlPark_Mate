@@ -20,16 +20,19 @@ import { dayType } from "../lib/time";
 const BIN = 10;
 const BINS = 144; // 하루 10분 x 144
 const K = 12; // 종료 후 0~120분
-const YEAR = "2025";
+const YEAR = "2025"; // 합성 데이터 생성 연도
+/** 학습 기간 — 실데이터를 읽으면 데이터의 첫날~마지막날로 바뀐다 */
+const PERIOD = { from: `${YEAR}-01-01`, to: `${YEAR}-12-31` };
+const inPeriod = (d: string) => d >= PERIOD.from && d <= PERIOD.to;
 
 /* ───────── 가정값 (docs/model.md 에 그대로 게시) ───────── */
-const A = {
+const A: { startWeekday: string; startWeekend: string; runtimeMin: number; demandTauMin: number; surgeShare: number; holdoutFrom: string; minGroup: number } = {
   startWeekday: "19:30",
   startWeekend: "17:00",
   runtimeMin: 150, // 공연 시작~종료 평균 러닝타임(가정, 인터미션 포함 콘서트 기준)
   demandTauMin: 15, // 종료 후 출차 '희망' 시각의 지수분포 시간상수(가정)
   surgeShare: 0.35, // 출차 급증 판정: 최대 초과출차의 35% 를 처음 넘는 구간 = 종료 시각
-  holdoutFrom: `${YEAR}-10-01`,
+  holdoutFrom: `${YEAR}-10-01`, // 실데이터면 기간의 마지막 25% 로 재설정
   minGroup: 3,
 };
 
@@ -94,7 +97,7 @@ if (linkedRows.length) {
   }
 } else {
   eventSource = "영문 공연정보(공연일자) — 연계 데이터 없음";
-  for (const e of [...loadEvents("data/processed/eventsEn.json"), ...loadEvents("data/processed/events.json")].filter((e) => e.startDate.startsWith(YEAR))) {
+  for (const e of [...loadEvents("data/processed/eventsEn.json"), ...loadEvents("data/processed/events.json")].filter((e) => inPeriod(e.startDate))) {
     const sc: Scale = e.venue && VENUE_MAP[e.venue] ? VENUE_MAP[e.venue].scale : "medium"; // 장소 미상 → 중규모(가정)
     const arr = eventsByDay.get(e.startDate) ?? [];
     if (!arr.some((x) => x.title.toLowerCase().slice(0, 15) === e.title.toLowerCase().slice(0, 15))) arr.push({ ...e, scale: sc });
@@ -232,6 +235,50 @@ function synthesize() {
   }
 }
 
+/* ───────── 실데이터: 공연일 감지 ───────── */
+/**
+ * 실데이터 기간에 맞는 공연 일정이 부족하므로(영문 공연정보 6건, 공연일자는 게시일 의심) 저녁 출차 급증으로 공연일을 감지한다.
+ *  기준선 = 같은 요일유형·10분 구간 출차의 중앙값 / 17:00~23:50 초과출차 최대가 60대 이상이고 기준선의 2배 이상이면 공연일
+ *  공연명: 같은 날짜의 영문 공연정보·연계 데이터가 있으면 붙이고, 없으면 "공연명 미상(출차 급증 감지)"
+ *  규모: 관람객 수 > 공연장 > 초과출차 피크의 3분위(상위 1/3 대규모, 가정)
+ */
+function detectEventDays() {
+  const ds = [...days.entries()].filter(([d]) => inPeriod(d));
+  const med = (a: number[]) => {
+    const x = [...a].sort((p, q) => p - q);
+    return x.length ? x[Math.floor(x.length / 2)] : 0;
+  };
+  const base: Record<DayKind, number[]> = { weekday: [], weekend: [] };
+  for (const dt of ["weekday", "weekend"] as DayKind[]) for (let b = 0; b < BINS; b++) base[dt][b] = med(ds.filter(([d]) => dayType(d) === dt).map(([, x]) => x.exits[b]));
+  const known = new Map<string, DayEvent[]>(eventsByDay);
+  // 기간 내 영문 공연정보·공연정보도 공연명 후보로 합친다 (연계 데이터와 기간이 다를 수 있음)
+  for (const e of [...loadEvents("data/processed/eventsEn.json"), ...loadEvents("data/processed/events.json")].filter((x) => inPeriod(x.startDate))) {
+    const sc: Scale = e.venue && VENUE_MAP[e.venue] ? VENUE_MAP[e.venue].scale : "medium";
+    const arr = known.get(e.startDate) ?? [];
+    if (!arr.some((x) => x.title === e.title)) arr.push({ ...e, scale: sc });
+    known.set(e.startDate, arr);
+  }
+  eventsByDay.clear();
+  const found: { date: string; peak: number }[] = [];
+  const from = binOf("17:00");
+  for (const [date, d] of ds) {
+    const bl = base[dayType(date)];
+    let peak = 0;
+    for (let b = from; b < BINS - 2; b++) if (d.exits[b] - bl[b] > peak && d.exits[b] >= 2 * Math.max(1, bl[b])) peak = d.exits[b] - bl[b];
+    if (peak >= 60) found.push({ date, peak });
+  }
+  const peaks = found.map((f) => f.peak).sort((a, b) => a - b);
+  const t1 = peaks[Math.floor(peaks.length / 3)] ?? 0;
+  const t2 = peaks[Math.floor((peaks.length * 2) / 3)] ?? 0;
+  for (const f of found) {
+    const ks = known.get(f.date) ?? [];
+    const k = ks.length ? { ...ks[0], title: ks.map((x) => x.title).join(" / ") } : undefined;
+    const scale: Scale = k?.audience ? k.scale : k?.venue && VENUE_MAP[k.venue] ? VENUE_MAP[k.venue].scale : f.peak >= t2 ? "large" : f.peak >= t1 ? "medium" : "small";
+    eventsByDay.set(f.date, [{ ...(k ?? {}), title: k?.title ?? "공연명 미상(출차 급증 감지)", scale }]);
+  }
+  eventSource = `실데이터 저녁 출차 급증으로 감지(${found.length}일, 공연명 매칭 ${found.filter((f) => known.has(f.date)).length}일) + 영문 공연정보·연계 데이터`;
+}
+
 /* ───────── 모델 ───────── */
 const pct = (arr: number[], p: number) => {
   if (!arr.length) return 0;
@@ -256,7 +303,7 @@ interface EvSample {
 }
 
 function build(): ExitModel {
-  const all = [...days.entries()].filter(([d]) => d.startsWith(YEAR)).sort(([a], [b]) => a.localeCompare(b));
+  const all = [...days.entries()].filter(([d]) => inPeriod(d)).sort(([a], [b]) => a.localeCompare(b));
   const records = all.reduce((s, [, d]) => s + d.records, 0);
   const missing = all.reduce((s, [, d]) => s + d.missingExit, 0);
 
@@ -421,7 +468,7 @@ function build(): ExitModel {
     curves,
     occupancy,
     occupancyCapacityEst,
-    validation: { holdout: `${A.holdoutFrom}~${YEAR}-12-31`, events: test.length, maeExitsPer10min: Math.round((mae / nT) * 10) / 10, baselineMae: Math.round((base / nT) * 10) / 10, maeClearMin: Math.round(maeClr / nT) },
+    validation: { holdout: `${A.holdoutFrom}~${PERIOD.to}`, events: test.length, maeExitsPer10min: Math.round((mae / nT) * 10) / 10, baselineMae: Math.round((base / nT) * 10) / 10, maeClearMin: Math.round(maeClr / nT) },
     postEvents,
   };
 }
@@ -433,13 +480,22 @@ if (forceSynthetic || !(await loadReal())) {
   if (!forceSynthetic) console.log("실데이터(data/raw/inout.csv|jsonl) 없음 → 합성 데이터로 시연용 모델 생성");
   synthesize();
 }
+if (basis === "real") {
+  const ds = [...days.keys()].filter((d) => days.get(d)!.records > 0).sort();
+  // 기간 앞뒤의 '전날 입차 → 다음날 출차' 잔여만 있는 날 제외
+  PERIOD.from = ds[0];
+  PERIOD.to = ds.at(-1)!;
+  const n = Math.round((Date.parse(PERIOD.to) - Date.parse(PERIOD.from)) / 86400000);
+  A.holdoutFrom = new Date(Date.parse(PERIOD.from) + Math.floor(n * 0.75) * 86400000).toISOString().slice(0, 10);
+  detectEventDays();
+}
 const model = build();
 mkdirSync("data/processed", { recursive: true });
 writeFileSync("data/processed/exit-model.json", JSON.stringify(model));
 
 // 일별 요약 (inout 어댑터용): 실데이터면 processed, 합성이면 fixtures
 const daily = [...days.entries()]
-  .filter(([d]) => d.startsWith(YEAR))
+  .filter(([d]) => inPeriod(d))
   .sort(([a], [b]) => a.localeCompare(b))
   .map(([date, d]) => {
     const ex = Array.from(d.exits);

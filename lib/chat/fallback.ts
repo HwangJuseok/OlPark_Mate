@@ -3,6 +3,7 @@ import { callTool, TOOL_MAP } from "@/lib/tools";
 import type { Lang, ToolResult } from "@/lib/tools/types";
 import { addDays, todayKST } from "@/lib/time";
 import { isOnTopic, looksLikeInjection } from "./guard";
+import { facilityTypeFromText } from "@/lib/tools/facilities";
 import type { ChatReply } from "./types";
 
 /**
@@ -16,7 +17,9 @@ interface Intent {
   args: (q: string, lang: Lang) => Record<string, unknown>;
 }
 
+const NEAR_WORDS = ["KSPO DOME", "체조경기장", "핸드볼", "올림픽홀", "뮤즈라이브", "88마당", "평화의 광장", "평화의광장", "만남의광장", "장미광장", "나홀로나무", "소마미술관", "한얼광장", "가족놀이동산", "몽촌해자", "음악분수", "곰말다리", "들꽃마루", "88호수"];
 const INTENTS: Intent[] = [
+  { tool: "find_facilities", words: /화장실|음수대|물 마실|쓰레기통|자판기|편의점|매점|흡연|담배|toilet|restroom|bathroom|drinking|vending|convenience|smok|trash|トイレ|お手洗い|自販機|売店|喫煙|厕所|洗手间|卫生间|吸烟/i, args: (q, lang) => ({ type: facilityTypeFromText(q) ?? "화장실", near: NEAR_WORDS.find((w) => q.replace(/\s/g, "").toLowerCase().includes(w.replace(/\s/g, "").toLowerCase())), lang }) },
   { tool: "search_lost_items", words: /분실|잃어버|유실|찾고 싶|lost|lose|missing|forgot|なくし|忘れ物|落とし物|丢|遗失|失物/i, args: (q, lang) => ({ query: q, lang }) },
   { tool: "predict_exit_wait", words: /출차|빠져나|기다려|대기|나가는|exit|leave|wait|出庫|待ち|离场|出场|等多久/i, args: (_q, lang) => ({ venue: "kspodome", lang }) },
   { tool: "plan_trip_home", words: /귀가|집에|돌아가|go home|way home|帰り|帰宅|回家/i, args: (_q, lang) => ({ venue: "kspodome", mode: "car", lang }) },

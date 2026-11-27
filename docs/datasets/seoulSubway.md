@@ -3,7 +3,7 @@
 - 출처: https://data.seoul.go.kr/dataList/OA-12764/F/1/datasetView.do
 - 엔드포인트: `http://swopenapi.seoul.go.kr/api/subway/{KEY}/json/realtimeStationArrival/0/10/{STATION}`
 - 키 환경변수: `SEOUL_SUBWAY_API_KEY / SEOUL_OPEN_API_KEY`
-- 점검(2026-11-26): **보조(별도 점검)** · 0건
+- 점검(2026-11-27): **보조(별도 점검)** · 0건
 - 활용: 귀가 플랜(지하철)
 ## 확인한 필드
 (보조 데이터)

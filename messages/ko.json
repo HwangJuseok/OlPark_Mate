@@ -172,7 +172,8 @@
     "courses": "현재 운영 강좌",
     "notices": "공지",
     "capacity": "정원 {n}명",
-    "fee": "{n}원"
+    "fee": "{n}원",
+    "sportsItems": "운영 중 종목 {n}개 (종목정보)"
   },
   "admin": {
     "title": "운영자 대시보드",

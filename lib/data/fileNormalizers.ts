@@ -3,7 +3,7 @@
  * 두 경로 모두 '한글 원본 헤더'를 키로 갖는 행을 준다(odcloud 실제 응답에서 확인: FAQ·영문공연·강좌·월별주차·핫뉴스).
  * odcloud 는 숫자를 number 로, CSV 는 문자열로 주므로 모든 값을 문자열로 정리한 뒤 처리한다.
  */
-import type { BoardPost, CenterEvent, CongestionLevel, CongestionRecord, CourseItem, EventItem, FaqItem, LawnArea } from "./types";
+import type { BoardPost, CenterEvent, CongestionLevel, CongestionRecord, CourseItem, EventItem, Facility, FaqItem, LawnArea, SportsItem } from "./types";
 import { inferVenue } from "./venues";
 
 export type Row = Record<string, unknown>;
@@ -140,6 +140,26 @@ export function normHotNews(rows: Row[]): Normalized<BoardPost & { start?: strin
   return { items, issues: [] };
 }
 
+/* 편의시설: 순번,구분,위치,상세위치,위도,경도,비고 (odcloud 실제 응답, 2021-09-24 버전) */
+export function normFacilities(rows: Row[]): Normalized<Facility> {
+  const items = rows.map((r) => {
+    const lat = Number(r["위도"]);
+    const lon = Number(r["경도"]);
+    return { id: s(r["순번"]), type: s(r["구분"]), place: s(r["위치"]), detail: s(r["상세위치"]) || undefined, lat: Number.isFinite(lat) && lat > 30 ? lat : undefined, lon: Number.isFinite(lon) && lon > 120 ? lon : undefined, note: s(r["비고"]) || undefined };
+  });
+  const covid = items.filter((i) => /코로나/.test(i.note ?? "")).length;
+  return { items, issues: [`2021-09-24 버전(갱신 없음)`, covid ? `'코로나19로 사용불가' 비고 ${covid}건(현재 상태 불명)` : ""].filter(Boolean) };
+}
+
+/* 스포츠센터 종목정보: 종목코드,종목명,시작 종료일,등록일 (odcloud 실제 응답) */
+export function normSportsItems(rows: Row[]): Normalized<SportsItem> {
+  const items = rows.map((r) => {
+    const [a, b] = s(r["시작 종료일"]).split("~");
+    return { code: s(r["종목코드"]), name: s(r["종목명"]), start: date(a), end: s(b).startsWith("9999") ? "9999-12-31" : date(b), ongoing: s(b).startsWith("9999"), date: date(r["등록일"]) };
+  });
+  return { items, issues: ["'시작 종료일'이 '시작~종료' 한 칸에 들어 있음(종료 9999-12-31 = 운영 중)"] };
+}
+
 export const FILE_NORMALIZERS: Record<string, (rows: Row[]) => Normalized<unknown>> = {
   parkingCongestion: normParkingCongestion,
   eventsEn: normEventsEn,
@@ -153,4 +173,6 @@ export const FILE_NORMALIZERS: Record<string, (rows: Row[]) => Normalized<unknow
   ilsanCourses: (r) => normCourses("ilsanCourses", r),
   monthlyParking: normMonthlyParking,
   hotNews: normHotNews,
+  facilities: normFacilities,
+  sportsItems: normSportsItems,
 };

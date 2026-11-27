@@ -172,7 +172,8 @@
     "courses": "現在の講座",
     "notices": "お知らせ",
     "capacity": "定員 {n}名",
-    "fee": "{n}ウォン"
+    "fee": "{n}ウォン",
+    "sportsItems": "運営中の種目 {n}件"
   },
   "admin": {
     "title": "運営者ダッシュボード",

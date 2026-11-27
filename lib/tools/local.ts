@@ -17,6 +17,8 @@ export interface LocalData {
   books?: { id: string; title: string; author?: string; url?: string }[];
   winter?: boolean;
   courseSports?: string[];
+  /** 스포츠센터 종목정보(운영 중 종목명) */
+  sportsItems?: string[];
 }
 
 const curEvents = (items: CenterEvent[], center?: RegExp) =>
@@ -43,11 +45,11 @@ export async function localSports(type: LocalType, q?: string): Promise<{ data: 
       return { data: { ...base, notices: n.items, courses: filterQ(c.items).slice(0, 40), events: curEvents(e.items, /수영/), courseSports: [...new Set(c.items.map((x) => x.sport))].slice(0, 20) }, sources: [n.source, c.source, e.source] };
     }
     case "center": {
-      const [n, c, bc, ic, bn, il, e] = await Promise.all([adapters.sportsCenter.load(), adapters.sportsCourses.load(), adapters.bundangCourses.load(), adapters.ilsanCourses.load(), adapters.bundang.load(), adapters.ilsan.load(), adapters.sportsEvents.load()]);
+      const [n, c, bc, ic, bn, il, e, si] = await Promise.all([adapters.sportsCenter.load(), adapters.sportsCourses.load(), adapters.bundangCourses.load(), adapters.ilsanCourses.load(), adapters.bundang.load(), adapters.ilsan.load(), adapters.sportsEvents.load(), adapters.sportsItems.load()]);
       const courses = filterQ([...c.items, ...bc.items, ...ic.items]);
       return {
-        data: { ...base, notices: [...n.items, ...bn.items.map((p) => ({ ...p, category: "분당" })), ...il.items.map((p) => ({ ...p, category: "일산" }))], courses: courses.slice(0, 60), events: curEvents(e.items, /스포츠센터/), courseSports: [...new Set([...c.items, ...bc.items, ...ic.items].map((x) => x.sport))].slice(0, 30) },
-        sources: [n.source, c.source, bc.source, ic.source, bn.source, il.source, e.source],
+        data: { ...base, notices: [...n.items, ...bn.items.map((p) => ({ ...p, category: "분당" })), ...il.items.map((p) => ({ ...p, category: "일산" }))], courses: courses.slice(0, 60), events: curEvents(e.items, /스포츠센터/), courseSports: [...new Set([...c.items, ...bc.items, ...ic.items].map((x) => x.sport))].slice(0, 30), sportsItems: si.items.filter((x) => x.ongoing).map((x) => x.name) },
+        sources: [n.source, c.source, bc.source, ic.source, bn.source, il.source, e.source, si.source],
       };
     }
     case "soccer": {

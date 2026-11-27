@@ -1,18 +1,20 @@
-# 올림픽공원 입출차정보(전체구역, 2025) (`inout`)
-- 등급 **S** · 제공 한국체육산업개발(주) · 유형 link · 갱신 실시간 · 최종수정일 2026-08-11
-- 출처: https://www.data.go.kr/data/15159093/openapi.do
-- 엔드포인트: `https://api.kcisa.kr/openapi/API_CPM_008/request`
-- 요청: serviceKey, numOfRows, pageNo (XML 권장 — JSON 은 CDATA 필드를 null 로 반환)
-- 키 환경변수: `KCISA_KEY_INOUT` (없으면 KCISA_API_KEY)
-- 점검(2026-11-26): **키 없음** → fixture 폴백 · 365건 · 최신 데이터 2025-12-31 · 키 없음
-- 활용: 공연 후 출차 패턴 분석 (오프라인 집계)
+# 올림픽공원 입출차 정보(2024-07, 215,528건) (`inout`)
+- 등급 **S** · 제공 한국체육산업개발(주) · 유형 file · 최종수정일 2024-07-31
+- 출처: https://www.data.go.kr/data/15138735/fileData.do
+- 실시간: odcloud `https://api.odcloud.kr/api/15138735/v1/{uddi}` (Swagger 로 최신 uddi 선택) — serviceKey(DATA_GO_KR_KEY), page, perPage (응답 {currentCount, data[], matchCount, page, perPage, totalCount})
+- 키 환경변수: `DATA_GO_KR_KEY`
+- 점검(2026-11-27): **file** → file 폴백 · 31건 · 최신 데이터 2024-07-31
+- 활용: 공연 후 출차 패턴·출차 모델 학습(오프라인 집계)
 ## 확인한 필드
-근거: 문화데이터광장 명세
+근거: odcloud 실제 응답 215,528건 전량
 
 ```
-TITLE, URL, LOCAL_ID, ISSUED_DATE, DESCRIPTION, SUB_DESCRIPTION, COLLECTED_DATE, REG_DT
+입차일, 입차일시, 출차일시 (예: {"입차일":"2024-07-01","입차일시":"2024-07-01 19:45","출차일시":"2024-07-01 19:48"})
 ```
 
 ## 응답 특이사항
-- data.go.kr 15159093 은 LINK → api.kcisa.kr API_CPM_008. 키 `KCISA_KEY_INOUT` 미보유로 미연결
+- 기간 2024-07-01~31(한 달), 하루 평균 약 6,950건
+- 출차일시 누락 0건, 24시간 초과 주차 310건
+- 주차구역 컬럼 없음(설명상 구성 항목과 다름)
+- scripts/fetch-inout.ts 로 수집(perPage 1000, 216회 호출)
 어댑터: `lib/data/adapters/inout.ts`

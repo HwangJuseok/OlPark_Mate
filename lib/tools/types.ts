@@ -9,7 +9,7 @@ export interface ToolResult<T = unknown> {
   /** 사람/LLM이 바로 읽을 수 있는 한 줄 요약 (요청 언어) */
   summary: string;
   /** 채팅 카드 렌더링 타입 */
-  card?: "events" | "parking" | "exit" | "trip" | "weather" | "crowd" | "lost" | "faq" | "course" | "notices" | "local" | "ops" | "quality";
+  card?: "events" | "parking" | "exit" | "trip" | "weather" | "crowd" | "lost" | "faq" | "course" | "notices" | "local" | "ops" | "quality" | "facilities";
 }
 
 export interface ToolDef<S extends z.ZodObject = z.ZodObject> {

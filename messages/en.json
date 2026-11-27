@@ -172,7 +172,8 @@
     "courses": "Current classes",
     "notices": "Notices",
     "capacity": "Capacity {n}",
-    "fee": "KRW {n}"
+    "fee": "KRW {n}",
+    "sportsItems": "{n} programs offered"
   },
   "admin": {
     "title": "Operator Dashboard",

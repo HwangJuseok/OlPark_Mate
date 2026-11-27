@@ -1,9 +1,9 @@
 # DATA_STATUS — 활용 데이터 현황
 
 > 자동 생성: `npx tsx --conditions=react-server --env-file=.env scripts/check-apis.ts && npx tsx scripts/gen-docs.ts`
-> 점검 시각: 2026-11-26T23:59:14.741Z · 실제 호출 결과(키 값은 기록하지 않음). 실행 중 상태는 앱 **/developers**, **/admin → 데이터 품질 리포트**.
+> 점검 시각: 2026-11-27T09:28:05.609Z · 실제 호출 결과(키 값은 기록하지 않음). 실행 중 상태는 앱 **/developers**, **/admin → 데이터 품질 리포트**.
 
-**한국체육산업개발 데이터 38종** — live 19 · file 3 · 키 없음 7 · 키오류 6 · 응답없음 1 · 기타 2
+**한국체육산업개발 데이터 40종** — live 20 · file 4 · 키 없음 7 · 키오류 6 · 응답없음 1 · 기타 2
 
 상태 정의
 - **live**: 실시간 API 정상 응답
@@ -17,14 +17,15 @@
 | 등급 | key | 데이터 | 키 환경변수 | 상태 | 폴백 | 건수 | 최신 데이터 | 최종수정일 | 스펙 |
 |---|---|---|---|---|---|---|---|---|---|
 | S | `linked` | 올림픽공원 차량입출차·공연·날씨 연계 데이터 | `KCISA_KEY_LINKED` | **file** | file | 7803 | 2025-07-28 | 2026-09-21 | [스펙](docs/datasets/linked.md) |
-| S | `inout` | 올림픽공원 입출차정보(전체구역, 2025) | `KCISA_KEY_INOUT` | **키 없음** | fixture | 365 | 2025-12-31 | ⚠ 오래됨(최종수정 2026-08-11) | [스펙](docs/datasets/inout.md) |
+| S | `inout` | 올림픽공원 입출차 정보(2024-07, 215,528건) | `DATA_GO_KR_KEY` | **file** | file | 31 | 2024-07-31 | 2024-07-31 | [스펙](docs/datasets/inout.md) |
+| S | `inout2025` | 올림픽공원 입출차정보(전체구역, 2025, 약 240만 건) | `KCISA_KEY_INOUT2025` | **키 없음** | fixture | 0 |  | ⚠ 오래됨(최종수정 2026-08-11) | [스펙](docs/datasets/inout2025.md) |
 | S | `parkingLive` | 실시간 주차현황 | `KSPONCO_PARKING_API_KEY` | **live** | — | 1 |  | 2026-10-13 | [스펙](docs/datasets/parkingLive.md) |
 | S | `parkingCongestion` | 주차장 혼잡도 정보 | `DATA_GO_KR_KEY` | **키오류** | file | 699 | 2026-08-12 | ⚠ 오래됨(최종수정 2026-09-22) | [스펙](docs/datasets/parkingCongestion.md) |
 | S | `eventsEn` | 영문 공연정보 | `DATA_GO_KR_KEY` | **live** | — | 286 | 2026-10-17 | 2026-09-21 | [스펙](docs/datasets/eventsEn.md) |
 | S | `events` | 올림픽공원 공연정보 | `KCISA_KEY_EVENTS` | **live** | — | 164 | 2024-11-01 | 2026-09-21 | [스펙](docs/datasets/events.md) |
 | S | `rentals` | 올림픽공원 대관정보 | `KCISA_KEY_RENTALS` | **live** | — | 717 |  | 2026-11-23 | [스펙](docs/datasets/rentals.md) |
 | S | `operations` | 올림픽공원 운영현황(입장객·주차장) | `KCISA_KEY_OPERATIONS` | **응답 형식 이상** | fixture | 36 | 2025-12-01 | 2026-09-21 | [스펙](docs/datasets/operations.md) |
-| S | `lostItems` | 올림픽공원 및 미사경정공원 유실물 정보 | `KCISA_KEY_LOSTITEMS` | **응답없음** | fixture | 60 | 2026-11-24 | 2026-09-21 | [스펙](docs/datasets/lostItems.md) |
+| S | `lostItems` | 올림픽공원 및 미사경정공원 유실물 정보 | `KCISA_KEY_LOSTITEMS` | **응답없음** | file | 50 | 2024-12-17 | 2026-09-21 | [스펙](docs/datasets/lostItems.md) |
 | A | `faq` | 자주 묻는 질문정보 | `DATA_GO_KR_KEY` | **live** | — | 49 | 2026-08-19 | 2026-09-22 | [스펙](docs/datasets/faq.md) |
 | A | `notices` | 공지사항 | `KCISA_KEY_NOTICES` | **live** | — | 50 | 2021-02-24 | 2026-09-21 | [스펙](docs/datasets/notices.md) |
 | A | `news` | 올팍소식 | `KCISA_KEY_NEWS` | **live** | — | 50 | 2024-12-17 | 2026-09-21 | [스펙](docs/datasets/news.md) |
@@ -53,11 +54,14 @@
 | B | `courses` | 올림픽공원 교육강좌정보 | `KCISA_KEY_COURSES` | **키 없음** | fixture | 7 |  | 2026-09-21 | [스펙](docs/datasets/courses.md) |
 | B | `library` | 올림픽공원(지샘터) 도서정보 | `KCISA_KEY_LIBRARY` | **live** | — | 100 |  | 2026-09-21 | [스펙](docs/datasets/library.md) |
 | B | `monthlyParking` | 월별주차현황 | `DATA_GO_KR_KEY` | **live** | — | 72 | 2025-12-01 | 2025-12-31 | [스펙](docs/datasets/monthlyParking.md) |
+| B | `sportsItems` | 스포츠센터 종목정보 | `DATA_GO_KR_KEY` | **live** | — | 375 | 2025-06-16 | 2025-08-22 | [스펙](docs/datasets/sportsItems.md) |
 | B | `monthlyMembers` | 스포츠센터 월회원 이용현황 | `KCISA_KEY_MONTHLYMEMBERS` | **키 없음** | fixture | 144 | 2015-12-01 | 2026-09-21 | [스펙](docs/datasets/monthlyMembers.md) |
 | X | `kmaForecast` | 기상청 단기예보(동네예보) | `KMA_KEY / DATA_GO_KR_KEY` | **보조(별도 점검)** |  | 0 |  |  | [스펙](docs/datasets/kmaForecast.md) |
+| X | `facilities` | 올림픽공원 편의시설 정보(화장실·음수대 등 좌표) | `DATA_GO_KR_KEY` | **live** | — | 161 |  | 2021-09-24 | [스펙](docs/datasets/facilities.md) |
 | X | `openMeteo` | Open-Meteo 예보(기상청 키 미설정 시 폴백) | `—` | **보조(별도 점검)** |  | 0 |  |  | [스펙](docs/datasets/openMeteo.md) |
 | X | `seoulCity` | 서울시 실시간 도시데이터(올림픽공원 POI127) | `SEOUL_OPEN_API_KEY` | **보조(별도 점검)** |  | 0 |  |  | [스펙](docs/datasets/seoulCity.md) |
 | X | `seoulSubway` | 서울 지하철 실시간 도착정보 | `SEOUL_SUBWAY_API_KEY / SEOUL_OPEN_API_KEY` | **보조(별도 점검)** |  | 0 |  |  | [스펙](docs/datasets/seoulSubway.md) |
 
-## 미확인 (엔드포인트 문서 없음)
-- **종목정보, 편의시설**: 요청에 언급된 데이터이나 `docs/api-endpoints.md` 가 저장소에 없고 공공데이터포털 검색으로도 데이터셋을 찾지 못함 → 미연결
+## 엔드포인트 확인 메모
+- 종목정보(15144839)·편의시설(15089799)·입출차(15138735)는 data.go.kr 활용신청 승인 내역의 Swagger 로 확인 후 연결(2026-11-27)
+- 편의시설은 서울올림픽기념국민체육진흥공단 제공이라 보조(X)로 분류

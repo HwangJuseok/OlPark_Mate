@@ -172,7 +172,8 @@
     "courses": "当前课程",
     "notices": "公告",
     "capacity": "名额 {n} 人",
-    "fee": "{n} 韩元"
+    "fee": "{n} 韩元",
+    "sportsItems": "开设项目 {n} 个"
   },
   "admin": {
     "title": "运营者看板",

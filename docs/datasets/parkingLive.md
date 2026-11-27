@@ -3,7 +3,7 @@
 - 출처: https://www.data.go.kr/data/15168686/openapi.do
 - 엔드포인트: `https://www.ksponco.or.kr/online/main/parkingorsApi.do`
 - 키 환경변수: `KSPONCO_PARKING_API_KEY`
-- 점검(2026-11-26): **live** · 1건
+- 점검(2026-11-27): **live** · 1건
 - 활용: 실시간 주차 안내
 ## 확인한 필드
 근거: 실제 호출

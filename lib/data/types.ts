@@ -233,3 +233,24 @@ export interface EcoPhoto {
   height: number;
   bytes: number;
 }
+
+/** 올림픽공원 편의시설 (data.go.kr 15089799, 국민체육진흥공단) */
+export interface Facility {
+  id: string;
+  type: string; // 구분: 화장실·음수대·쓰레기통·자판기·간이편의점·식음료판매점·흡연구역
+  place: string; // 위치
+  detail?: string; // 상세위치
+  lat?: number;
+  lon?: number;
+  note?: string; // 비고
+}
+
+/** 스포츠센터 종목정보 (data.go.kr 15144839) */
+export interface SportsItem {
+  code: string;
+  name: string;
+  start?: string;
+  end?: string;
+  ongoing: boolean;
+  date?: string;
+}

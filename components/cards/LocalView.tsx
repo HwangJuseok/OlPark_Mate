@@ -66,6 +66,20 @@ export function LocalView({ data, limit = 12 }: { data: LocalData; limit?: numbe
           </ul>
         </div>
       )}
+      {data.sportsItems && data.sportsItems.length > 0 && (
+        <details>
+          <summary className="cursor-pointer text-xs font-semibold">
+            {t("sportsItems", { n: data.sportsItems.length })}
+          </summary>
+          <p className="mt-1 flex flex-wrap gap-1">
+            {data.sportsItems.slice(0, 120).map((n) => (
+              <span key={n} className="chip text-[11px]">
+                {n}
+              </span>
+            ))}
+          </p>
+        </details>
+      )}
       {data.events.length > 0 && (
         <div>
           <p className="text-xs font-semibold">{t("events")}</p>

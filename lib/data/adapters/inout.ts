@@ -1,12 +1,10 @@
 import { createAdapter } from "../adapter";
-import { fetchKcisaPage, type KcisaRecord } from "../kcisa";
-import { datasetInfo } from "../registry";
 
 /**
- * 입출차정보(전체구역, 2025, 약 240만 건) — data.go.kr 15159093 = LINK → api.kcisa.kr/openapi/API_CPM_008/request
- * 키: KCISA_KEY_INOUT (없으면 KCISA_API_KEY). 2026-11-27 기준 .env 에 해당 키가 없어 미연결.
- * 출력 필드(문화데이터광장 명세): TITLE, URL, LOCAL_ID, ISSUED_DATE, DESCRIPTION, SUB_DESCRIPTION, COLLECTED_DATE, REG_DT
- * 런타임은 오프라인 집계(일별 요약)를 제공. live 는 연결 확인(1페이지)만 하고 항목은 파일·fixture 를 쓴다.
+ * 올림픽공원 입출차 정보 — data.go.kr 15138735 (odcloud, DATA_GO_KR_KEY)
+ * 실제 응답: 입차일, 입차일시("2024-07-01 19:45"), 출차일시 — totalCount 215,528 (2024-07-01~31, 출차일시 누락 0, 24시간 초과 310건)
+ * 수집: scripts/fetch-inout.ts → data/raw/inout.csv(git 제외) → scripts/build-exit-model.ts 가 일별 요약을 data/processed/inout.json 에 기록.
+ * 2025년 240만 건은 별도 데이터셋 inout2025 (KCISA API_CPM_008, KCISA_KEY_INOUT2025).
  */
 export interface InoutDay {
   date: string;
@@ -16,9 +14,4 @@ export interface InoutDay {
   peakExitHour?: number;
 }
 
-export const inout = createAdapter<KcisaRecord[], InoutDay>({
-  key: "inout",
-  ttl: 86400,
-  fetchLive: async () => (await fetchKcisaPage("inout", datasetInfo("inout").endpoint!, { numOfRows: 1, revalidate: 86400 })).items,
-  normalize: () => [],
-});
+export const inout = createAdapter<never, InoutDay>({ key: "inout", ttl: 86400 });

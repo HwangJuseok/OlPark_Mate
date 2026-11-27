@@ -19,7 +19,9 @@ function main() {
   const linked = JSON.parse(readFileSync("data/processed/linked.json", "utf8")).items as LinkedRow[];
   const parked = linked.map((r) => r.parked).filter((x): x is number => x !== null);
   const model = existsSync("data/processed/exit-model.json") ? (JSON.parse(readFileSync("data/processed/exit-model.json", "utf8")) as ExitModel) : null;
-  const useInout = model?.basis === "real";
+  // 입출차 실데이터라도 1년 가까이(300일 이상) 덮어야 연중 최대치로 볼 수 있음 — 2024-07 한 달치만 공개된 상태에서는 연계 데이터 사용
+  const inoutDays = model ? Math.round((Date.parse(model.validation.holdout.split("~")[1]) - Date.parse(model.validation.holdout.split("~")[0])) / 86400000 / 0.25) : 0;
+  const useInout = model?.basis === "real" && inoutDays >= 300;
   const linkedMax = Math.max(...parked);
   const linkedP99 = pct(parked, 0.99);
   const capacity = useInout ? model!.occupancyCapacityEst : linkedMax;
@@ -49,7 +51,7 @@ function main() {
   const out = {
     generatedAt: new Date().toISOString(),
     capacityEst: capacity,
-    basis: useInout ? "inout(입출차 실데이터) 동시주차 98분위" : "연계 데이터 '주차대수'(2025 시간대별 주차 중 차량) 연간 최대",
+    basis: useInout ? "inout(입출차 실데이터) 동시주차 98분위" : `연계 데이터 '주차대수'(2025 시간대별 주차 중 차량) 연간 최대${model?.basis === "real" ? " — 입출차 실데이터는 한 달치(2024-07)라 연중 최대로 쓰기 어려움" : ""}`,
     linked: { max: linkedMax, p99: linkedP99, maxAt: linked.find((r) => r.parked === linkedMax)?.ts },
     thresholds: { busyPct: busyAt, fullPct: fullAt, method: ordered ? "혼잡도 CSV 등급별 같은 시각 주차대수 중앙값의 중간점" : "등급별 표본 부족/역전 → 가정값(55%·80%)" },
     congestionJoin: { matched, perLevel: Object.fromEntries(Object.entries(byLevel).map(([k, v]) => [k, { n: v.length, median: med[k], medianPct: med[k] !== null ? toPct(med[k]!) : null }])) },

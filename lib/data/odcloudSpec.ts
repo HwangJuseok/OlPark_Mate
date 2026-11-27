@@ -19,6 +19,9 @@ export const ODCLOUD_DATASETS: Record<string, string> = {
   ilsanCourses: "15114776",
   monthlyParking: "15131671",
   hotNews: "15090715",
+  sportsItems: "15144839",
+  facilities: "15089799",
+  inout: "15138735",
 };
 
 export interface OdcloudSpec {
