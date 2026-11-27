@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-27T10:02:10.232Z",
+  "generatedAt": "2026-11-27T19:17:59.022Z",
   "datasets": {
     "parkingCongestion": {
       "rows": 699,
@@ -110,6 +110,14 @@
         "'코로나19로 사용불가' 비고 1건(현재 상태 불명)"
       ],
       "via": "odcloud 서울올림픽기념국민체육진흥공단_올림픽공원 편의시설 정보_20210924"
+    },
+    "realistic": {
+      "rows": 14,
+      "kept": 14,
+      "issues": [
+        "GLB 없음: KSPO DOME (SKP·DAE만 제공 → 웹용 변환 필요)"
+      ],
+      "via": "odcloud 한국체육산업개발주식회사_올림픽공원 공연장 실감형 콘텐츠_20250324"
     },
     "sportsItems": {
       "rows": 375,

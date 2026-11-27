@@ -45,7 +45,7 @@ const S: Record<string, Spec> = {
   lawn: { verified: "CSV 실제 헤더(odcloud 401)", fields: "순서, 장소, 개방시간, 개방내용, 링크" },
   hotNews: { verified: "odcloud 실제 응답", fields: "등록일, 순번, 시작일, 제목, 종료일, 파일위치, 핫뉴스번호, 홈페이지 주소" },
   ecoPhotos: { verified: "원본 zip(233장) 직접 확인", fields: "파일명 `YYYYMMDD_장소명(번호).jpg` (CP949 한글 파일명)", notes: ["날짜는 모두 2012년 → 등록일로 판단('겨울' 사진이 8월 날짜), 9자리 날짜 오타 3건·구분자 누락 1건", "명소 128개 표기 → 20개 명소로 정규화, 오타 보정(몽촌통성→몽촌토성, 벗꽃→벚꽃)", "WebP 최대 1200px·장당 200KB 이하(134MB → 35MB)"] },
-  realistic: { verified: "원본 zip 직접 확인", fields: "sketchfab(설계용)/source/temp_export.zip → temp_export.dae(COLLADA, SketchUp 22, 475MB, 지오메트리 104,540개, 면 263만 개) + 텍스처", notes: ["trimesh 로 재질 색상별 병합·간소화(35만 면) → gltf-transform KHR_mesh_quantization → 7.9MB GLB", "텍스처는 간소화 후 UV 보존이 어려워 평균색으로 대체"] },
+  realistic: { verified: "odcloud 실제 호출(2026-11-28, DATA_GO_KR_KEY) + KSPO DOME 원본 zip 직접 확인", fields: "API: 구분, 순번, 장소, 파일명, 홈페이지주소, 확장자 (14행) / 원본: sketchfab(설계용)/source/temp_export.zip → temp_export.dae(COLLADA, SketchUp 22, 475MB, 지오메트리 104,540개, 면 263만 개) + 텍스처", notes: ["API 는 3D 파일 목록: KSPO DOME(SKP·DAE), SK핸드볼경기장·우리금융아트홀·88잔디마당·수변무대(SKP·GLB·E57). 파일은 포털 다운로드·한국체육산업개발 홈페이지", "trimesh 로 재질 색상별 병합·간소화(35만 면) → gltf-transform KHR_mesh_quantization → 7.9MB GLB", "텍스처는 간소화 후 UV 보존이 어려워 평균색으로 대체"] },
   skating: { verified: "실제 호출(XML)", fields: `${DC}, spatialCoverage, temporal, person, language, sourceTitle, rights, copyrightOthers, uci, contributor` },
   skatingEvents: { verified: "odcloud 실제 응답", fields: "등록일자, 마감구분, 순번, 스케이트장이벤트일련번호, 이벤트시작일자, 이벤트종료일자, 제목, 파일경로" },
   tennis: { verified: "실제 호출", fields: "키 없이 `{\"error\":\"잘못된 API 키\"}`", notes: ["요청 변수·응답 명세 미공개, 키 `KSPO_TENNIS_API_KEY` 미보유"] },

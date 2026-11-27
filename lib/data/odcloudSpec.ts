@@ -21,6 +21,7 @@ export const ODCLOUD_DATASETS: Record<string, string> = {
   hotNews: "15090715",
   sportsItems: "15144839",
   facilities: "15089799",
+  realistic: "15127487",
   inout: "15138735",
 };
 

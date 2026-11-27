@@ -255,6 +255,16 @@ export interface Facility {
   note?: string; // 비고
 }
 
+/** 공연장 실감형 콘텐츠 파일 목록 (data.go.kr 15127487, odcloud 자동변환) */
+export interface VenueContentFile {
+  order: number; // 순번
+  indoor: boolean; // 구분: 실내/실외
+  venue: string; // 장소: KSPO DOME, SK핸드볼경기장, 우리금융아트홀, 88잔디마당, 수변무대
+  file: string; // 파일명: kspodome_skp.zip
+  format: string; // 확장자: SKP·DAE·GLB·E57
+  url: string; // 홈페이지주소(한국체육산업개발 공연장 안내)
+}
+
 /** 스포츠센터 종목정보 (data.go.kr 15144839) */
 export interface SportsItem {
   code: string;

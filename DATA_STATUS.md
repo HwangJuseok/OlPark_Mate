@@ -1,9 +1,9 @@
 # DATA_STATUS — 활용 데이터 현황
 
 > 자동 생성: `npx tsx --conditions=react-server --env-file=.env scripts/check-apis.ts && npx tsx scripts/gen-docs.ts`
-> 점검 시각: 2026-11-27T14:18:32.831Z · 실제 호출 결과(키 값은 기록하지 않음). 실행 중 상태는 앱 **/developers**, **/admin → 데이터 품질 리포트**.
+> 점검 시각: 2026-11-27T19:19:56.008Z · 실제 호출 결과(키 값은 기록하지 않음). 실행 중 상태는 앱 **/developers**, **/admin → 데이터 품질 리포트**.
 
-**한국체육산업개발 데이터 41종** — live 26 · file 4 · 키 없음 6 · 키오류 0 · 응답없음 0 · 기타 5
+**한국체육산업개발 데이터 41종** — live 26 · file 3 · 키 없음 6 · 키오류 0 · 응답없음 1 · 기타 5
 
 상태 정의
 - **live**: 실시간 API 정상 응답
@@ -27,7 +27,7 @@
 | X | `kopis` | 공연예술통합전산망(KOPIS) 공연정보 — 올림픽공원 | `KOPIS_API_KEY` | **live** | — | 28 | 2027-03-23 |  | [스펙](docs/datasets/kopis.md) |
 | S | `rentals` | 올림픽공원 대관정보 | `KCISA_KEY_RENTALS` | **live** | — | 717 |  | 2026-11-23 | [스펙](docs/datasets/rentals.md) |
 | S | `operations` | 올림픽공원 운영현황(입장객·주차장) | `KCISA_KEY_OPERATIONS` | **응답 형식 이상** | fixture | 36 | 2025-12-01 | 2026-09-21 | [스펙](docs/datasets/operations.md) |
-| S | `lostItems` | 올림픽공원 및 미사경정공원 유실물 정보 | `KCISA_KEY_LOSTITEMS` | **live** | — | 50 | 2024-12-17 | 2026-09-21 | [스펙](docs/datasets/lostItems.md) |
+| S | `lostItems` | 올림픽공원 및 미사경정공원 유실물 정보 | `KCISA_KEY_LOSTITEMS` | **응답없음** | file | 50 | 2024-12-17 | 2026-09-21 | [스펙](docs/datasets/lostItems.md) |
 | A | `faq` | 자주 묻는 질문정보 | `DATA_GO_KR_KEY` | **live** | — | 49 | 2026-08-19 | 2026-09-22 | [스펙](docs/datasets/faq.md) |
 | A | `notices` | 공지사항 | `KCISA_KEY_NOTICES` | **live** | — | 50 | 2021-02-24 | 2026-09-21 | [스펙](docs/datasets/notices.md) |
 | A | `news` | 올팍소식 | `KCISA_KEY_NEWS` | **live** | — | 50 | 2024-12-17 | 2026-09-21 | [스펙](docs/datasets/news.md) |
@@ -39,7 +39,7 @@
 | A | `lawn` | 잔디시설정보 | `DATA_GO_KR_KEY` | **live** | — | 7 |  | 2026-09-21 | [스펙](docs/datasets/lawn.md) |
 | A | `hotNews` | 올림픽공원 핫뉴스 정보 | `DATA_GO_KR_KEY` | **live** | — | 126 | 2026-06-19 | 2026-06-19 | [스펙](docs/datasets/hotNews.md) |
 | A | `ecoPhotos` | 생태공원 갤러리(비정형데이터) | `—` | **file** | file | 233 | 2012-09-11 | 2026-07-13 | [스펙](docs/datasets/ecoPhotos.md) |
-| A | `realistic` | 올림픽공원 공연장 실감형 콘텐츠 | `—` | **file** |  | 1 |  | 2025-03-24 | [스펙](docs/datasets/realistic.md) |
+| A | `realistic` | 올림픽공원 공연장 실감형 콘텐츠 | `DATA_GO_KR_KEY` | **live** | — | 14 |  | 2026-09-22 | [스펙](docs/datasets/realistic.md) |
 | B | `skating` | 올림픽공원 스케이트장 정보 | `KCISA_KEY_SKATING` | **live** | — | 11 | 2026-11-27 | 2026-09-21 | [스펙](docs/datasets/skating.md) |
 | B | `skatingEvents` | 스케이트장 이벤트 정보 | `DATA_GO_KR_KEY` | **live** | — | 23 | 2015-01-10 | 2026-09-21 | [스펙](docs/datasets/skatingEvents.md) |
 | B | `tennis` | 테니스장 예약현황 | `KSPO_TENNIS_API_KEY` | **키 없음** | fixture | 63 | 2026-12-17 | 2025-10-22 | [스펙](docs/datasets/tennis.md) |
@@ -61,8 +61,8 @@
 | X | `kmaForecast` | 기상청 단기예보(동네예보) | `KMA_KEY / DATA_GO_KR_KEY` | **live** | — | 5 | 2026-12-02 |  | [스펙](docs/datasets/kmaForecast.md) |
 | X | `facilities` | 올림픽공원 편의시설 정보(화장실·음수대 등 좌표) | `DATA_GO_KR_KEY` | **live** | — | 161 |  | 2021-09-24 | [스펙](docs/datasets/facilities.md) |
 | X | `openMeteo` | Open-Meteo 예보(기상청 키 미설정 시 폴백) | `—` | **보조(별도 점검)** |  | 0 |  |  | [스펙](docs/datasets/openMeteo.md) |
-| X | `seoulCity` | 서울시 실시간 도시데이터(올림픽공원 POI127) | `SEOUL_OPEN_API_KEY` | **live** | — | 13 | 2026-11-27 |  | [스펙](docs/datasets/seoulCity.md) |
-| X | `seoulSubway` | 서울 지하철 실시간 도착정보 | `SEOUL_SUBWAY_API_KEY / SEOUL_OPEN_API_KEY` | **live** | — | 5 |  |  | [스펙](docs/datasets/seoulSubway.md) |
+| X | `seoulCity` | 서울시 실시간 도시데이터(올림픽공원 POI127) | `SEOUL_OPEN_API_KEY` | **live** | — | 13 | 2026-11-28 |  | [스펙](docs/datasets/seoulCity.md) |
+| X | `seoulSubway` | 서울 지하철 실시간 도착정보 | `SEOUL_SUBWAY_API_KEY / SEOUL_OPEN_API_KEY` | **응답없음** |  | 0 |  |  | [스펙](docs/datasets/seoulSubway.md) |
 
 ## 엔드포인트 확인 메모
 - 종목정보(15144839)·편의시설(15089799)·입출차(15138735)는 data.go.kr 활용신청 승인 내역의 Swagger 로 확인 후 연결(2026-11-27)

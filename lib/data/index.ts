@@ -1,5 +1,6 @@
 import "server-only";
 import { facilities } from "./adapters/facilities";
+import { realistic } from "./adapters/realistic";
 import { sportsItems } from "./adapters/sportsItems";
 import { inout2025 } from "./adapters/inout2025";
 import { perf } from "./adapters/perf";
@@ -79,6 +80,7 @@ export const adapters = {
   monthlyMembers,
   tennis,
   facilities,
+  realistic,
   sportsItems,
   inout2025,
   perf,

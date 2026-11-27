@@ -3,7 +3,7 @@
  * 두 경로 모두 '한글 원본 헤더'를 키로 갖는 행을 준다(odcloud 실제 응답에서 확인: FAQ·영문공연·강좌·월별주차·핫뉴스).
  * odcloud 는 숫자를 number 로, CSV 는 문자열로 주므로 모든 값을 문자열로 정리한 뒤 처리한다.
  */
-import type { BoardPost, CenterEvent, CongestionLevel, CongestionRecord, CourseItem, EventItem, Facility, FaqItem, LawnArea, SportsItem } from "./types";
+import type { BoardPost, CenterEvent, CongestionLevel, CongestionRecord, CourseItem, EventItem, Facility, FaqItem, LawnArea, SportsItem, VenueContentFile } from "./types";
 import { inferVenue } from "./venues";
 
 export type Row = Record<string, unknown>;
@@ -151,6 +151,16 @@ export function normFacilities(rows: Row[]): Normalized<Facility> {
   return { items, issues: [`2021-09-24 버전(갱신 없음)`, covid ? `'코로나19로 사용불가' 비고 ${covid}건(현재 상태 불명)` : ""].filter(Boolean) };
 }
 
+/* 공연장 실감형 콘텐츠: 구분,순번,장소,파일명,홈페이지주소,확장자 — 14행 (odcloud 실제 응답, 2026-11-28) */
+export function normRealistic(rows: Row[]): Normalized<VenueContentFile> {
+  const items = rows
+    .map((r) => ({ order: Number(r["순번"]) || 0, indoor: s(r["구분"]) !== "실외", venue: s(r["장소"]), file: s(r["파일명"]), format: s(r["확장자"]).toUpperCase(), url: s(r["홈페이지주소"]) }))
+    .filter((r) => r.venue && r.file)
+    .sort((a, b) => a.order - b.order);
+  const noGlb = [...new Set(items.map((i) => i.venue))].filter((v) => !items.some((i) => i.venue === v && i.format === "GLB"));
+  return { items, issues: noGlb.length ? [`GLB 없음: ${noGlb.join(", ")} (SKP·DAE만 제공 → 웹용 변환 필요)`] : [] };
+}
+
 /* 스포츠센터 종목정보: 종목코드,종목명,시작 종료일,등록일 (odcloud 실제 응답) */
 export function normSportsItems(rows: Row[]): Normalized<SportsItem> {
   const items = rows.map((r) => {
@@ -174,5 +184,6 @@ export const FILE_NORMALIZERS: Record<string, (rows: Row[]) => Normalized<unknow
   monthlyParking: normMonthlyParking,
   hotNews: normHotNews,
   facilities: normFacilities,
+  realistic: normRealistic,
   sportsItems: normSportsItems,
 };
