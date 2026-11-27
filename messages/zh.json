@@ -263,7 +263,7 @@
   },
   "event": {
     "date": "演出日期",
-    "time": "开始",
+    "time": "演出时间",
     "runtime": "时长",
     "minutes": "{n}分钟",
     "venue": "场馆",
@@ -276,6 +276,12 @@
     "loading3d": "正在加载3D模型…",
     "modelNote": "KSPO&CO's 3D venue content, optimized for the web (475 MB → 7.9 MB, ~13% of faces, simplified colors). Drag to rotate.",
     "noModel": "No 3D content has been published for this venue yet (KSPO DOME only).",
-    "exitForecast": "查看该演出的离场预报"
+    "exitForecast": "查看该演出的离场预报",
+    "cast": "演员",
+    "age": "观看年龄",
+    "price": "票价",
+    "bookAt": "在{name}订票",
+    "officialPage": "奥林匹克公园演出介绍",
+    "kopisNote": "演出时间、票价和订票链接来自韩国演出艺术综合信息网(KOPIS)，请在订票网站再次确认。"
   }
 }

@@ -43,16 +43,17 @@ function seasonFactors(ops: OperationsMonth[]): Record<number, number> {
 }
 
 export async function crowdForDates(dates: string[]): Promise<{ days: CrowdDay[]; sources: SourceMeta[] }> {
-  const [ev, en, rt, ops, mp, up] = await Promise.all([adapters.events.load(), adapters.eventsEn.load(), adapters.rentals.load(), adapters.operations.load(), adapters.monthlyParking.load(), adapters.perf.load()]);
+  const [ev, en, rt, ops, mp, up, kp] = await Promise.all([adapters.events.load(), adapters.eventsEn.load(), adapters.rentals.load(), adapters.operations.load(), adapters.monthlyParking.load(), adapters.perf.load(), adapters.kopis.load()]);
   const fromParking = seasonFromParking(mp.items as { year: number; month: number; place: string; cars: number }[]);
   const sf = fromParking ?? seasonFactors(ops.items);
   const seasonSource = fromParking ? mp.source : ops.source;
   // 대관정보 API 는 날짜가 없어(실제 호출 확인) 날짜가 있는 항목만 사용
-  const all = [...ev.items, ...en.items, ...up.items, ...rt.items].filter((e): e is (EventItem | RentalItem) & { startDate: string } => !!e.startDate);
+  const all = [...ev.items, ...en.items, ...up.items, ...kp.items, ...rt.items].filter((e): e is (EventItem | RentalItem) & { startDate: string } => !!e.startDate);
   const days = dates.map((date) => {
     const todays = all.filter((e) => e.startDate <= date && (e.endDate ?? e.startDate) >= date);
     const uniq = new Map<string, EventItem | RentalItem>();
-    todays.forEach((e) => uniq.set(e.title.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "").slice(0, 20), e)); // 한글 포함 비교
+    // 같은 공연 한 번만: 공연장+기간이 같으면 같은 공연(KOPIS·공연정보 통합은 제목 표기가 다름), 그 외는 제목(한글 포함)
+    todays.forEach((e) => uniq.set(e.venue && e.startDate ? `${e.venue}|${e.startDate}` : e.title.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "").slice(0, 20), e));
     let evScore = 0;
     for (const e of uniq.values()) {
       const v = e.venue ? VENUE_MAP[e.venue] : undefined;

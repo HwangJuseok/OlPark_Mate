@@ -61,6 +61,13 @@ export interface EventItem {
   imageUrl?: string;
   lang: "ko" | "en";
   hits?: number;
+  /** KOPIS 공연 상세 (2026-11-27 실제 응답 확인) */
+  schedule?: string; // dtguidance "금요일(19:00), 토요일(18:00), 일요일(17:00)"
+  price?: string; // pcseguidance
+  cast?: string; // prfcast
+  age?: string; // prfage
+  genre?: string; // genrenm
+  booking?: { name: string; url: string }[]; // relates.relate[]
 }
 
 export interface RentalItem {

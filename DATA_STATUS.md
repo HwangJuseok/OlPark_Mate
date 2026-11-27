@@ -24,6 +24,7 @@
 | S | `eventsEn` | 영문 공연정보 | `DATA_GO_KR_KEY` | **live** | — | 286 | 2026-10-17 | 2026-09-21 | [스펙](docs/datasets/eventsEn.md) |
 | S | `events` | 올림픽공원 공연정보 | `KCISA_KEY_EVENTS` | **live** | — | 164 | 2024-11-01 | 2026-09-21 | [스펙](docs/datasets/events.md) |
 | S | `perf` | 공연정보 통합(올림픽공원 예정 공연) | `KCISA_KEY_PERF` | **미점검** |  |  |  |  | [스펙](docs/datasets/perf.md) |
+| X | `kopis` | 공연예술통합전산망(KOPIS) 공연정보 — 올림픽공원 | `KOPIS_API_KEY` | **미점검** |  |  |  |  | [스펙](docs/datasets/kopis.md) |
 | S | `rentals` | 올림픽공원 대관정보 | `KCISA_KEY_RENTALS` | **live** | — | 717 |  | 2026-11-23 | [스펙](docs/datasets/rentals.md) |
 | S | `operations` | 올림픽공원 운영현황(입장객·주차장) | `KCISA_KEY_OPERATIONS` | **응답 형식 이상** | fixture | 36 | 2025-12-01 | 2026-09-21 | [스펙](docs/datasets/operations.md) |
 | S | `lostItems` | 올림픽공원 및 미사경정공원 유실물 정보 | `KCISA_KEY_LOSTITEMS` | **응답없음** | file | 50 | 2024-12-17 | 2026-09-21 | [스펙](docs/datasets/lostItems.md) |

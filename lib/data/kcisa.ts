@@ -42,7 +42,9 @@ export async function fetchKcisaPage(datasetKey: string, endpoint: string, opts:
       res = await fetch(`${endpoint}?${qs}`, {
         signal: AbortSignal.timeout(opts.timeoutMs ?? 12000),
         headers: opts.xml ? { Accept: "application/xml" } : undefined, // API_CCA_* 는 Accept 로 XML 을 명시해야 전 필드가 온다
-        next: { revalidate: opts.revalidate ?? 3600 },
+        // 큰 페이지(1000건)는 2MB 를 넘어 Next 데이터 캐시에 못 들어가고, 그때 Next 가 키가 든 전체 URL 을 경고 로그로 남긴다(실측)
+        // → 큰 페이지는 Next 캐시를 쓰지 않는다(어댑터 메모리 캐시·저장본으로 충분)
+        ...((opts.numOfRows ?? 100) >= 500 ? { cache: "no-store" as const } : { next: { revalidate: opts.revalidate ?? 3600 } }),
       } as RequestInit);
     } catch {
       throw new ApiError("no-response", "응답 없음(타임아웃)");

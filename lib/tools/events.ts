@@ -15,15 +15,38 @@ export interface EventsData {
   recent: DecoratedEvent[];
 }
 
-/** 공연정보 통합(예정 공연) + 공연정보(국문, 2024-11까지) + 영문 공연정보를 합쳐 기간 내 공연을 반환. 포스터는 영문 공연정보의 공연이미지 사용 */
+/**
+ * 공연정보 통합(예정 공연) + 공연정보(국문, 2024-11까지) + 영문 공연정보 + KOPIS 를 합쳐 기간 내 공연을 반환.
+ * 같은 공연 판단: ① 시작일+제목(문자·숫자만) ② 공연장+시작일+종료일(제목 표기가 기관마다 달라서). KOPIS 는 포스터·시각·가격·예매처를 보탠다.
+ */
 export async function listEvents(from: string, to: string, lang: Lang): Promise<{ data: EventsData; sources: SourceMeta[] }> {
-  const [ko, en, up] = await Promise.all([adapters.events.load(), adapters.eventsEn.load(), adapters.perf.load()]);
+  const [ko, en, up, kp] = await Promise.all([adapters.events.load(), adapters.eventsEn.load(), adapters.perf.load(), adapters.kopis.load()]);
   const merged = new Map<string, EventItem>();
-  const pref = lang === "ko" ? [...en.items, ...ko.items, ...up.items] : [...ko.items, ...up.items, ...en.items]; // 뒤에 오는 것이 우선
+  const alias = new Map<string, string>(); // 제목 키·공연장 키 → 대표 키
+  const pref = lang === "ko" ? [...kp.items, ...en.items, ...ko.items, ...up.items] : [...kp.items, ...ko.items, ...up.items, ...en.items]; // 뒤에 오는 것이 우선(제목·공식 링크)
   for (const e of pref) {
-    const k = `${e.startDate}|${e.title.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "").slice(0, 24)}`; // 한글 포함(유니코드) — \W 는 한글을 지워 다른 공연이 합쳐졌음
+    const byTitle = `${e.startDate}|${e.title.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "").slice(0, 24)}`; // 한글 포함(유니코드) — \W 는 한글을 지워 다른 공연이 합쳐졌음
+    const byVenue = e.venue ? `${e.venue}|${e.startDate}` : null; // 기관마다 종료일 표기가 달라(예: CRUSH 12/26 vs 12/27) 시작일까지만 비교
+    const k = (byVenue && alias.get(byVenue)) ?? alias.get(byTitle) ?? byTitle;
     const prev = merged.get(k);
-    merged.set(k, { ...prev, ...e, imageUrl: e.imageUrl ?? prev?.imageUrl, venue: e.venue ?? prev?.venue, url: e.url ?? prev?.url });
+    merged.set(k, {
+      ...prev,
+      ...e,
+      id: prev?.id ?? e.id,
+      imageUrl: prev?.imageUrl ?? e.imageUrl,
+      venue: e.venue ?? prev?.venue,
+      url: e.url ?? prev?.url,
+      schedule: prev?.schedule ?? e.schedule,
+      price: prev?.price ?? e.price,
+      cast: prev?.cast ?? e.cast,
+      age: prev?.age ?? e.age,
+      genre: prev?.genre ?? e.genre,
+      booking: prev?.booking ?? e.booking,
+      runtimeMin: e.runtimeMin ?? prev?.runtimeMin,
+      endDate: [prev?.endDate, e.endDate].filter(Boolean).sort().at(-1),
+    });
+    alias.set(byTitle, k);
+    if (byVenue) alias.set(byVenue, k);
   }
   const all = [...merged.values()].sort((a, b) => a.startDate.localeCompare(b.startDate));
   const inRange = all.filter((e) => (e.endDate ?? e.startDate) >= from && e.startDate <= to);
@@ -34,7 +57,7 @@ export async function listEvents(from: string, to: string, lang: Lang): Promise<
   };
   return {
     data: { range: { from, to }, events: inRange.map(decorate), recent: recent.map(decorate) },
-    sources: [up.source, ko.source, en.source],
+    sources: [up.source, kp.source, ko.source, en.source],
   };
 }
 
@@ -53,7 +76,7 @@ export const getEvents = defineTool({
     const to = date_to ?? addDays(from, 30);
     const { data, sources } = await listEvents(from, to, lang);
     const n = data.events.length;
-    const first = data.events[0];
+    const first = data.events.find((e) => e.startDate >= from) ?? data.events[0]; // 장기 공연보다 곧 시작하는 공연을 먼저 알림
     const summary =
       n > 0
         ? L(lang, {

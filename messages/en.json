@@ -263,7 +263,7 @@
   },
   "event": {
     "date": "Date",
-    "time": "Starts",
+    "time": "Show times",
     "runtime": "Runtime",
     "minutes": "{n} min",
     "venue": "Venue",
@@ -276,6 +276,12 @@
     "loading3d": "Loading 3D model…",
     "modelNote": "KSPO&CO's 3D venue content, optimized for the web (475 MB → 7.9 MB, ~13% of faces, simplified colors). Drag to rotate.",
     "noModel": "No 3D content has been published for this venue yet (KSPO DOME only).",
-    "exitForecast": "Exit forecast for this show"
+    "exitForecast": "Exit forecast for this show",
+    "cast": "Cast",
+    "age": "Age",
+    "price": "Price",
+    "bookAt": "Book on {name}",
+    "officialPage": "Olympic Park event page",
+    "kopisNote": "Times, prices and ticket links come from KOPIS (Korea Performing Arts Box Office Information System). Please double-check with the ticket site."
   }
 }

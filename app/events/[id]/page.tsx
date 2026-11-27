@@ -39,16 +39,34 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
               // eslint-disable-next-line @next/next/no-img-element
               <img src={ev.imageUrl} alt="" className="h-36 w-28 shrink-0 rounded-lg bg-ink-100 object-cover" />
             )}
-            <dl className="grid grid-cols-[auto,1fr] gap-x-3 gap-y-1 text-sm">
+            <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
               <dt className="muted">{t("date")}</dt>
               <dd>
                 {ev.startDate}
                 {ev.endDate && ev.endDate !== ev.startDate ? ` ~ ${ev.endDate}` : ""}
               </dd>
-              {ev.startTime && (
+              {(ev.schedule || ev.startTime) && (
                 <>
                   <dt className="muted">{t("time")}</dt>
-                  <dd>{ev.startTime}</dd>
+                  <dd>{ev.schedule ?? ev.startTime}</dd>
+                </>
+              )}
+              {ev.cast && (
+                <>
+                  <dt className="muted">{t("cast")}</dt>
+                  <dd>{ev.cast}</dd>
+                </>
+              )}
+              {ev.age && (
+                <>
+                  <dt className="muted">{t("age")}</dt>
+                  <dd>{ev.age}</dd>
+                </>
+              )}
+              {ev.price && (
+                <>
+                  <dt className="muted">{t("price")}</dt>
+                  <dd>{ev.price}</dd>
                 </>
               )}
               {ev.runtimeMin && (
@@ -64,11 +82,21 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
               </dd>
             </dl>
           </div>
-          {ev.url && (
-            <a href={ev.url} target="_blank" rel="noreferrer" className="mt-2 inline-block text-sm text-brand-600 underline">
-              {t("tickets")} ↗
-            </a>
+          {(ev.booking?.length || ev.url) && (
+            <div className="mt-3 flex flex-wrap gap-2">
+              {ev.booking?.map((b) => (
+                <a key={b.url} href={b.url} target="_blank" rel="noreferrer" className="btn-primary rounded-xl px-3 py-2 text-sm">
+                  {t("bookAt", { name: b.name })}
+                </a>
+              ))}
+              {ev.url && (
+                <a href={ev.url} target="_blank" rel="noreferrer" className="rounded-xl bg-ink-50 px-3 py-2 text-sm font-semibold text-ink-800">
+                  {t("officialPage")} ›
+                </a>
+              )}
+            </div>
           )}
+          {(ev.schedule || ev.price || ev.booking) && <p className="muted mt-2 text-[11px]">{t("kopisNote")}</p>}
           <SourceBadge sources={sources} />
           <FixtureNotice sources={sources} />
         </Card>

@@ -11,7 +11,7 @@ async function main() {
   const r = await getEvents.run({ date_from: today, date_to: addDays(today, 30), lang: "ko" });
   const d = r.data as EventsData;
   console.log(r.summary);
-  for (const e of d.events) console.log(`${e.startDate}~${e.endDate ?? ""} | ${e.venueName ?? "?"}${e.venueInferred ? "*" : ""} | ${e.title.slice(0, 40)}`);
+  for (const e of d.events) console.log(`${e.startDate}~${e.endDate ?? ""} | ${e.venueName ?? "?"} | ${e.title.slice(0, 32)} | poster:${e.imageUrl ? "Y" : "-"} time:${e.schedule ?? "-"} price:${e.price ? "Y" : "-"} book:${e.booking?.length ?? 0}`);
   const noVenue = perf.items.filter((e) => !e.venue);
   console.log("venue 미매칭:", noVenue.length, noVenue.slice(0, 5).map((e) => e.title.slice(0, 30)));
 }
