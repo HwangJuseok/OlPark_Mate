@@ -1,6 +1,6 @@
 # 진행 현황과 남은 일 (2026-11-27 기준)
 
-다음에 이어서 작업할 때 이 문서부터 읽으면 됩니다. 결정 이유는 [decisions.md](decisions.md)(D-001~D-027), 데이터 문제는 [data-feedback.md](data-feedback.md), 데이터별 상태는 [../DATA_STATUS.md](../DATA_STATUS.md)에 있습니다.
+다음에 이어서 작업할 때 이 문서부터 읽으면 됩니다. 지금까지의 작업 내역 전체는 [WORKLOG.md](WORKLOG.md)에 있습니다. 결정 이유는 [decisions.md](decisions.md)(D-001~D-027), 데이터 문제는 [data-feedback.md](data-feedback.md), 데이터별 상태는 [../DATA_STATUS.md](../DATA_STATUS.md)에 있습니다.
 
 ## 1. 지금 상태
 
