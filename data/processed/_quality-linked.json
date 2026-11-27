@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-27T09:58:10.524Z",
+  "generatedAt": "2026-11-27T14:15:43.209Z",
   "records": 7803,
   "parsed": 7803,
   "badDate": 0,
@@ -36,6 +36,8 @@
       "recordsInRuns": 111,
       "suspectRuns": 8,
       "suspectRecords": 96,
+      "truncatedSourceDays": 131,
+      "truncatedSourceRows": 1930,
       "detail": [
         {
           "ids": "2149-2153",

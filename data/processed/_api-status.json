@@ -1,30 +1,28 @@
 {
- "checkedAt": "2026-11-27T10:37:23.075Z",
+ "checkedAt": "2026-11-27T14:18:32.831Z",
  "datasets": {
   "linked": {
    "status": "file",
    "fallback": "file",
    "count": 7803,
    "latest": "2025-07-28",
-   "ms": 14,
+   "ms": 13,
    "auth": "kcisa",
    "keySource": "dataset"
   },
   "inout": {
    "status": "file",
    "fallback": "file",
-   "count": 31,
-   "latest": "2024-07-31",
-   "ms": 2,
+   "count": 241,
+   "latest": "2025-12-07",
+   "ms": 1,
    "auth": "dataGoKr"
   },
   "inout2025": {
-   "status": "호출제한",
-   "fallback": "file",
+   "status": "live",
    "count": 1,
    "latest": null,
-   "error": "호출 제한(429)",
-   "ms": 16674,
+   "ms": 370,
    "auth": "kcisa",
    "keySource": "dataset"
   },
@@ -32,36 +30,51 @@
    "status": "live",
    "count": 1,
    "latest": null,
-   "ms": 48,
+   "ms": 689,
    "auth": "parking"
   },
   "parkingCongestion": {
    "status": "live",
    "count": 699,
    "latest": "2026-08-12",
-   "ms": 204,
+   "ms": 212,
    "auth": "dataGoKr"
   },
   "eventsEn": {
    "status": "live",
    "count": 286,
    "latest": "2026-10-17",
-   "ms": 142,
+   "ms": 92,
    "auth": "dataGoKr"
   },
   "events": {
    "status": "live",
    "count": 164,
    "latest": "2024-11-01",
-   "ms": 1824,
+   "ms": 1899,
    "auth": "kcisa",
    "keySource": "dataset"
+  },
+  "perf": {
+   "status": "live",
+   "count": 78,
+   "latest": "2027-02-20",
+   "ms": 11890,
+   "auth": "kcisa",
+   "keySource": "dataset"
+  },
+  "kopis": {
+   "status": "live",
+   "count": 28,
+   "latest": "2027-03-23",
+   "ms": 7025,
+   "auth": null
   },
   "rentals": {
    "status": "live",
    "count": 717,
    "latest": null,
-   "ms": 617,
+   "ms": 277,
    "auth": "kcisa",
    "keySource": "dataset"
   },
@@ -71,17 +84,15 @@
    "count": 36,
    "latest": "2025-12-01",
    "error": "응답에 수치 필드 없음(항목명만 제공)",
-   "ms": 4415,
+   "ms": 391,
    "auth": "kcisa",
    "keySource": "dataset"
   },
   "lostItems": {
-   "status": "응답없음",
-   "fallback": "file",
+   "status": "live",
    "count": 50,
    "latest": "2024-12-17",
-   "error": "응답 없음(타임아웃)",
-   "ms": 15014,
+   "ms": 3200,
    "auth": "kcisa",
    "keySource": "dataset"
   },
@@ -89,14 +100,14 @@
    "status": "live",
    "count": 49,
    "latest": "2026-08-19",
-   "ms": 147,
+   "ms": 139,
    "auth": "dataGoKr"
   },
   "notices": {
    "status": "live",
    "count": 50,
    "latest": "2021-02-24",
-   "ms": 1225,
+   "ms": 253,
    "auth": "kcisa",
    "keySource": "dataset"
   },
@@ -104,7 +115,7 @@
    "status": "live",
    "count": 50,
    "latest": "2024-12-17",
-   "ms": 6142,
+   "ms": 560,
    "auth": "kcisa",
    "keySource": "dataset"
   },
@@ -117,7 +128,7 @@
    "status": "live",
    "count": 182,
    "latest": null,
-   "ms": 118,
+   "ms": 166,
    "auth": "kcisa",
    "keySource": "dataset"
   },
@@ -127,7 +138,7 @@
    "count": 5,
    "latest": null,
    "error": "키 없음",
-   "ms": 1,
+   "ms": 4,
    "auth": "kcisa",
    "keySource": "none"
   },
@@ -135,7 +146,7 @@
    "status": "live",
    "count": 268,
    "latest": null,
-   "ms": 147,
+   "ms": 142,
    "auth": "kcisa",
    "keySource": "dataset"
   },
@@ -143,7 +154,7 @@
    "status": "live",
    "count": 50,
    "latest": "2026-11-27",
-   "ms": 184,
+   "ms": 91,
    "auth": "kcisa",
    "keySource": "dataset"
   },
@@ -151,14 +162,14 @@
    "status": "live",
    "count": 7,
    "latest": null,
-   "ms": 144,
+   "ms": 58,
    "auth": "dataGoKr"
   },
   "hotNews": {
    "status": "live",
    "count": 126,
    "latest": "2026-06-19",
-   "ms": 88,
+   "ms": 85,
    "auth": "dataGoKr"
   },
   "ecoPhotos": {
@@ -166,7 +177,7 @@
    "fallback": "file",
    "count": 233,
    "latest": "2012-09-11",
-   "ms": 0,
+   "ms": 1,
    "auth": null
   },
   "realistic": {
@@ -178,7 +189,7 @@
    "status": "live",
    "count": 11,
    "latest": "2026-11-27",
-   "ms": 92,
+   "ms": 83,
    "auth": "kcisa",
    "keySource": "dataset"
   },
@@ -186,7 +197,7 @@
    "status": "live",
    "count": 23,
    "latest": "2015-01-10",
-   "ms": 242,
+   "ms": 68,
    "auth": "dataGoKr"
   },
   "tennis": {
@@ -195,14 +206,14 @@
    "count": 63,
    "latest": "2026-12-17",
    "error": "키 없음",
-   "ms": 1,
+   "ms": 2,
    "auth": null
   },
   "pool": {
    "status": "live",
    "count": 50,
    "latest": "2026-11-27",
-   "ms": 741,
+   "ms": 113,
    "auth": "kcisa",
    "keySource": "dataset"
   },
@@ -212,16 +223,14 @@
    "count": 281,
    "latest": "2026-12-01",
    "error": "행 수(8238)가 실시간 상한(5000) 초과 → 파일 사용",
-   "ms": 1101,
+   "ms": 888,
    "auth": "dataGoKr"
   },
   "sportsCenter": {
-   "status": "오류",
-   "fallback": "file",
+   "status": "live",
    "count": 50,
    "latest": "2026-11-27",
-   "error": "The operation was aborted due to timeout",
-   "ms": 12003,
+   "ms": 9053,
    "auth": "kcisa",
    "keySource": "dataset"
   },
@@ -229,7 +238,7 @@
    "status": "live",
    "count": 1344,
    "latest": "2026-06-01",
-   "ms": 490,
+   "ms": 636,
    "auth": "dataGoKr"
   },
   "bundang": {
@@ -248,7 +257,7 @@
    "count": 313,
    "latest": "2026-12-01",
    "error": "행 수(13466)가 실시간 상한(5000) 초과 → 파일 사용",
-   "ms": 910,
+   "ms": 737,
    "auth": "dataGoKr"
   },
   "ilsan": {
@@ -267,21 +276,21 @@
    "count": 359,
    "latest": "2026-12-01",
    "error": "행 수(18036)가 실시간 상한(5000) 초과 → 파일 사용",
-   "ms": 859,
+   "ms": 764,
    "auth": "dataGoKr"
   },
   "sportsEvents": {
    "status": "live",
    "count": 301,
    "latest": "2026-06-17",
-   "ms": 96,
+   "ms": 94,
    "auth": "dataGoKr"
   },
   "soccer": {
    "status": "live",
    "count": 50,
    "latest": "2026-11-27",
-   "ms": 581,
+   "ms": 274,
    "auth": "kcisa",
    "keySource": "dataset"
   },
@@ -299,7 +308,7 @@
    "status": "live",
    "count": 100,
    "latest": null,
-   "ms": 2202,
+   "ms": 507,
    "auth": "kcisa",
    "keySource": "dataset"
   },
@@ -307,14 +316,14 @@
    "status": "live",
    "count": 72,
    "latest": "2025-12-01",
-   "ms": 62,
+   "ms": 55,
    "auth": "dataGoKr"
   },
   "sportsItems": {
    "status": "live",
    "count": 375,
    "latest": "2025-06-16",
-   "ms": 74,
+   "ms": 80,
    "auth": "dataGoKr"
   },
   "monthlyMembers": {
@@ -323,22 +332,22 @@
    "count": 144,
    "latest": "2015-12-01",
    "error": "키 없음",
-   "ms": 1,
+   "ms": 2,
    "auth": "kcisa",
    "keySource": "none"
   },
   "kmaForecast": {
    "status": "live",
    "count": 5,
-   "latest": "2026-12-01",
-   "ms": 1158,
+   "latest": "2026-12-02",
+   "ms": 1202,
    "auth": null
   },
   "facilities": {
    "status": "live",
    "count": 161,
    "latest": null,
-   "ms": 76,
+   "ms": 71,
    "auth": "dataGoKr"
   },
   "openMeteo": {
@@ -350,13 +359,13 @@
    "status": "live",
    "count": 13,
    "latest": "2026-11-27",
-   "ms": 205,
+   "ms": 198,
    "auth": null
   },
   "seoulSubway": {
    "status": "live",
    "count": 5,
-   "ms": 1204,
+   "ms": 1195,
    "auth": null
   }
  }

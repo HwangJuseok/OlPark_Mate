@@ -24,6 +24,8 @@ const YEAR = "2025"; // 합성 데이터 생성 연도
 /** 학습 기간 — 실데이터를 읽으면 데이터의 첫날~마지막날로 바뀐다 */
 const PERIOD = { from: `${YEAR}-01-01`, to: `${YEAR}-12-31` };
 const inPeriod = (d: string) => d >= PERIOD.from && d <= PERIOD.to;
+/** 원본이 잘려 기록이 일부만 있는 날(D-026) — 학습·검증·동시주차 계산에서 뺀다 */
+let incompleteDays: string[] = [];
 
 /* ───────── 가정값 (docs/model.md 에 그대로 게시) ───────── */
 const A: { startWeekday: string; startWeekend: string; runtimeMin: number; demandTauMin: number; surgeShare: number; holdoutFrom: string; minGroup: number } = {
@@ -450,7 +452,7 @@ function build(): ExitModel {
   return {
     basis,
     generatedAt: new Date().toISOString(),
-    inputs: { records, excludedMissingExit: missing, days: all.length, eventDays: samples.length, eventsUsed: events.length, source: `${sourceDesc} · 행사: ${eventSource}` },
+    inputs: { records, excludedMissingExit: missing, incompleteDaysExcluded: incompleteDays.length, days: all.length, eventDays: samples.length, eventsUsed: events.length, source: `${sourceDesc} · 행사: ${eventSource}` },
     assumptions: {
       "공연 시작(평일)": A.startWeekday,
       "공연 시작(주말·공휴일)": A.startWeekend,
@@ -483,6 +485,15 @@ if (forceSynthetic || !(await loadReal())) {
   synthesize();
 }
 if (basis === "real") {
+  // 2025 원본은 8·9월이 표본(하루 약 1/4), 11·12월은 7일까지만 있다(행 수가 정확히 65,534건 → 잘림). 하루 입차가 중앙값의 40% 미만인 날은 뺀다.
+  const counts = [...days.values()].map((d) => d.records).filter((n) => n > 0).sort((a, b) => a - b);
+  const medDay = counts[Math.floor(counts.length / 2)];
+  for (const [d, x] of [...days.entries()]) if (x.records < medDay * 0.4) {
+    days.delete(d);
+    incompleteDays.push(d);
+  }
+  incompleteDays = incompleteDays.sort();
+  console.log(`불완전한 날 ${incompleteDays.length}일 제외 (하루 입차 중앙값 ${medDay}건의 40% 미만)`);
   const ds = [...days.keys()].filter((d) => days.get(d)!.records > 0).sort();
   // 기간 앞뒤의 '전날 입차 → 다음날 출차' 잔여만 있는 날 제외
   PERIOD.from = ds[0];
@@ -494,6 +505,8 @@ if (basis === "real") {
 const model = build();
 mkdirSync("data/processed", { recursive: true });
 writeFileSync("data/processed/exit-model.json", JSON.stringify(model));
+// 원본이 잘린 날 목록 → process-linked 가 연계 데이터의 같은 날을 suspect 로 표시 (D-026)
+if (basis === "real") writeFileSync("data/processed/_inout-incomplete-days.json", JSON.stringify({ generatedAt: new Date().toISOString(), rule: "하루 입차가 중앙값의 40% 미만(원본 잘림: 8·9월 표본, 11·12월 8일 이후 없음)", days: incompleteDays }));
 
 // 일별 요약 (inout 어댑터용): 실데이터면 processed, 합성이면 fixtures
 const daily = [...days.entries()]
@@ -524,7 +537,7 @@ const lines = [
   "",
   `- 생성: ${model.generatedAt}`,
   `- 입력: ${model.inputs.source}`,
-  `- 레코드 ${model.inputs.records.toLocaleString()}건 · 출차일시 누락(장기주차) 제외 ${model.inputs.excludedMissingExit.toLocaleString()}건 · 행사일 ${model.inputs.eventDays}일`,
+  `- 레코드 ${model.inputs.records.toLocaleString()}건 · 출차일시 누락(장기주차) 제외 ${model.inputs.excludedMissingExit.toLocaleString()}건 · 원본이 잘린 날 제외 ${incompleteDays.length}일 · 행사일 ${model.inputs.eventDays}일`,
   `- 추정 출구 처리용량: ${model.capacityPerMin}대/분 (행사일 저녁 10분 최대 출차량의 75분위 기준)`,
   `- 추정 동시 주차 최대(98분위): ${model.occupancyCapacityEst.toLocaleString()}대`,
   `- 홀드아웃(${v.holdout}, 행사 ${v.events}건): 10분당 출차 MAE **${v.maeExitsPer10min}대** (기준모델 평균곡선 ${v.baselineMae}대), 90% 출차 완료시각 MAE ${v.maeClearMin}분`,

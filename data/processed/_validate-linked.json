@@ -1,0 +1,91 @@
+{
+ "generatedAt": "2026-11-27T14:13:40.350Z",
+ "inoutRows": 2411225,
+ "inoutNoExit": 0,
+ "pairs": 7803,
+ "overallRatio": 1,
+ "correlation": 1,
+ "months": {
+  "2025-01": {
+   "n": 738,
+   "ratioMedian": 1,
+   "flag": false
+  },
+  "2025-02": {
+   "n": 672,
+   "ratioMedian": 1,
+   "flag": false
+  },
+  "2025-03": {
+   "n": 743,
+   "ratioMedian": 1,
+   "flag": false
+  },
+  "2025-04": {
+   "n": 719,
+   "ratioMedian": 1,
+   "flag": false
+  },
+  "2025-05": {
+   "n": 743,
+   "ratioMedian": 1,
+   "flag": false
+  },
+  "2025-06": {
+   "n": 717,
+   "ratioMedian": 1,
+   "flag": false
+  },
+  "2025-07": {
+   "n": 742,
+   "ratioMedian": 1,
+   "flag": false
+  },
+  "2025-08": {
+   "n": 737,
+   "ratioMedian": 1,
+   "flag": false
+  },
+  "2025-09": {
+   "n": 710,
+   "ratioMedian": 1,
+   "flag": false
+  },
+  "2025-10": {
+   "n": 744,
+   "ratioMedian": 1,
+   "flag": false
+  },
+  "2025-11": {
+   "n": 281,
+   "ratioMedian": 1,
+   "flag": false
+  },
+  "2025-12": {
+   "n": 257,
+   "ratioMedian": 1,
+   "flag": false
+  }
+ },
+ "exitGates": {
+  "동2문출구#1": 336656,
+  "동2문출구#2": 459318,
+  "남2문출구#2": 233634,
+  "북2문출구#1": 296686,
+  "북2문출구#2": 423115,
+  "서1문출구#1": 58793,
+  "남4문출구#1": 104390,
+  "남2문CMB": 9675,
+  "남2문출구#1": 194739,
+  "서2문출구#1": 210005,
+  "남4문CMB": 2087,
+  "동2문CMB": 12385,
+  "남3문출구#1": 54549,
+  "서2문CMB": 4793,
+  "북2문CMB": 9296,
+  "서1문CMB": 1098,
+  "사전정산기#19": 3,
+  "사전정산기#25": 2,
+  "사전정산기#14": 1
+ }
+}

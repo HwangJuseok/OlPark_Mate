@@ -1,0 +1,86 @@
+{
+ "generatedAt": "2026-11-27T14:14:06.311Z",
+ "linkedExactMatch": {
+  "exact": 7803,
+  "total": 7803,
+  "pct": 100
+ },
+ "suspectExactMatch": {
+  "exact": 96,
+  "total": 96
+ },
+ "months": {
+  "2025-01": {
+   "entries": 188895,
+   "noExit": 0,
+   "sameDayExit": 182804,
+   "daytimeMedianParked": 1720
+  },
+  "2025-02": {
+   "entries": 239885,
+   "noExit": 0,
+   "sameDayExit": 233943,
+   "daytimeMedianParked": 2069
+  },
+  "2025-03": {
+   "entries": 268051,
+   "noExit": 0,
+   "sameDayExit": 261735,
+   "daytimeMedianParked": 2016
+  },
+  "2025-04": {
+   "entries": 291217,
+   "noExit": 0,
+   "sameDayExit": 284684,
+   "daytimeMedianParked": 2174
+  },
+  "2025-05": {
+   "entries": 304213,
+   "noExit": 0,
+   "sameDayExit": 297179,
+   "daytimeMedianParked": 2216
+  },
+  "2025-06": {
+   "entries": 280427,
+   "noExit": 0,
+   "sameDayExit": 272849,
+   "daytimeMedianParked": 2168
+  },
+  "2025-07": {
+   "entries": 297554,
+   "noExit": 0,
+   "sameDayExit": 289578,
+   "daytimeMedianParked": 2083
+  },
+  "2025-08": {
+   "entries": 65534,
+   "noExit": 0,
+   "sameDayExit": 63824,
+   "daytimeMedianParked": 499
+  },
+  "2025-09": {
+   "entries": 65534,
+   "noExit": 0,
+   "sameDayExit": 63954,
+   "daytimeMedianParked": 509
+  },
+  "2025-10": {
+   "entries": 278847,
+   "noExit": 0,
+   "sameDayExit": 271588,
+   "daytimeMedianParked": 2137
+  },
+  "2025-11": {
+   "entries": 65534,
+   "noExit": 0,
+   "sameDayExit": 63915,
+   "daytimeMedianParked": 65
+  },
+  "2025-12": {
+   "entries": 65534,
+   "noExit": 0,
+   "sameDayExit": 62676,
+   "daytimeMedianParked": 43
+  }
+ }
+}

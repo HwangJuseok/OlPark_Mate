@@ -5,6 +5,7 @@ import { createAdapter } from "../adapter";
  * 실제 응답: 입차일, 입차일시("2024-07-01 19:45"), 출차일시 — totalCount 215,528 (2024-07-01~31, 출차일시 누락 0, 24시간 초과 310건)
  * 수집: scripts/fetch-inout.ts → data/raw/inout.csv(git 제외) → scripts/build-exit-model.ts 가 일별 요약을 data/processed/inout.json 에 기록.
  * 2025년 240만 건은 별도 데이터셋 inout2025 (KCISA API_CPM_008, KCISA_KEY_INOUT2025).
+ * data/processed/inout.json 은 build-exit-model 이 "학습에 쓴 파일"의 일별 요약으로 덮어쓴다 → 2025 파일이 있으면 2025 일별 요약(잘린 날 제외).
  */
 export interface InoutDay {
   date: string;

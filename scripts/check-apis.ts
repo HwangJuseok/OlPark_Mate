@@ -78,7 +78,7 @@ async function main() {
       continue;
     }
     const t0 = Date.now();
-    const ds = await a.load().catch((e) => ({ items: [], source: { mode: "none", note: String(e) } }) as never);
+    const ds = await a.loadFresh().catch((e) => ({ items: [], source: { mode: "none", note: String(e) } }) as never);
     const st = getStatuses().find((x) => x.key === info.key);
     const hasLive = "fetchLive" in a ? true : undefined;
     let status: string;

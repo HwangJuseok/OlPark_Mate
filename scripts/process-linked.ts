@@ -8,7 +8,7 @@
  * 파싱: '알려진 키 + 콜론'이 나오는 위치에서만 자른다 → 공연명 안의 쉼표는 값으로 보존. 빈 값은 null.
  * 사용: npx tsx scripts/process-linked.ts
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { DATASET_MAP } from "../lib/data/registry";
 import type { LinkedRow } from "../lib/data/types";
 
@@ -131,11 +131,20 @@ function main() {
   // 의심 판정: 여러 날에 걸치거나, 낮(10~17시) 값이 300대 미만인 구간 (밤사이 한두 대씩 줄어드는 자연 변화는 제외)
   const suspectRuns = runs.filter((r) => r[0].date !== r.at(-1)!.date || r.some((x) => x.hour >= 10 && x.hour <= 17 && (x.parked ?? 0) < 300));
   suspectRuns.flat().forEach((r) => (r.suspect = true));
+  // 입출차 원본이 잘린 날(build-exit-model 이 기록) — 연계 '주차대수'가 그 원본에서 계산된 값이라(정확 일치 100%) 같은 날은 모두 의심
+  const incomplete = existsSync("data/processed/_inout-incomplete-days.json") ? new Set<string>(JSON.parse(readFileSync("data/processed/_inout-incomplete-days.json", "utf8")).days) : new Set<string>();
+  let truncatedRows = 0;
+  for (const r of rows) if (incomplete.has(r.date)) {
+    if (!r.suspect) truncatedRows++;
+    r.suspect = true;
+  }
   const idSeq = {
     runsTotal: runs.length,
     recordsInRuns: runs.reduce((a, r) => a + r.length, 0),
     suspectRuns: suspectRuns.length,
     suspectRecords: suspectRuns.reduce((a, r) => a + r.length, 0),
+    truncatedSourceDays: incomplete.size,
+    truncatedSourceRows: truncatedRows,
     detail: runs.map((r) => ({ ids: `${r[0].localId}-${r.at(-1)!.localId}`, from: r[0].ts, to: r.at(-1)!.ts, values: `${r[0].parked}→${r.at(-1)!.parked}`, n: r.length, suspect: suspectRuns.includes(r) })),
   };
   // 월별 낮(10~17시) 중앙값 — 급락 구간 확인용

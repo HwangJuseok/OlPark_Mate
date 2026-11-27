@@ -38,6 +38,8 @@ export interface ExitModel {
   inputs: {
     records: number;
     excludedMissingExit: number;
+    /** 원본이 잘려 기록이 일부만 있는 날(제외) */
+    incompleteDaysExcluded?: number;
     days: number;
     eventDays: number;
     eventsUsed: number;
