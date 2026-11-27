@@ -14,7 +14,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
+      DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
       KCISA_API_KEY: ${{ secrets.KCISA_API_KEY }}
+      KCISA_KEY_LINKED: ${{ secrets.KCISA_KEY_LINKED }}
+      KCISA_KEY_INOUT2025: ${{ secrets.KCISA_KEY_INOUT2025 }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,13 +27,16 @@ jobs:
       - run: npm ci
       - name: Download file datasets (data.go.kr)
         run: node scripts/fetch-filedata.mjs
-      - name: Normalize
+      - name: Normalize (odcloud live → CSV fallback)
         run: npx tsx scripts/process-raw.ts
-      - name: Fetch KCISA bulk data (optional)
-        if: env.KCISA_API_KEY != ''
-        run: npx tsx scripts/fetch-kcisa.ts inout linked
-      - name: Build exit model
-        run: npx tsx scripts/build-exit-model.ts
+      - name: Fetch entry/exit records (data.go.kr odcloud)
+        if: env.DATA_GO_KR_KEY != ''
+        run: npx tsx scripts/fetch-inout.ts
+      - name: Fetch linked data (KCISA, XML)
+        if: env.KCISA_KEY_LINKED != ''
+        run: npx tsx scripts/fetch-linked.ts && npx tsx scripts/process-linked.ts
+      - name: Build exit model & parking calibration
+        run: npx tsx scripts/build-exit-model.ts && npx tsx scripts/calibrate-parking.ts
       - name: Fixtures & docs
         run: npx tsx scripts/make-fixtures.ts && npx tsx scripts/gen-docs.ts
       - name: Build check
