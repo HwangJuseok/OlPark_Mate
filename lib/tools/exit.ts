@@ -15,6 +15,7 @@ export const STATION_WALK: Record<string, { station: string; stationEn: string; 
   kspodome: { station: "올림픽공원역", stationEn: "Olympic Park Stn", lines: "5·9", walkMin: 10 },
   arena: { station: "올림픽공원역", stationEn: "Olympic Park Stn", lines: "5·9", walkMin: 8 },
   olympichall: { station: "몽촌토성역", stationEn: "Mongchontoseong Stn", lines: "8", walkMin: 12 },
+  muselive: { station: "몽촌토성역", stationEn: "Mongchontoseong Stn", lines: "8", walkMin: 12 },
   woori: { station: "몽촌토성역", stationEn: "Mongchontoseong Stn", lines: "8", walkMin: 10 },
   lawn88: { station: "한성백제역", stationEn: "Hanseong Baekje Stn", lines: "9", walkMin: 12 },
   waterstage: { station: "몽촌토성역", stationEn: "Mongchontoseong Stn", lines: "8", walkMin: 10 },
@@ -114,7 +115,7 @@ export const predictExitWait = defineTool({
   description:
     "공연장·공연일·종료 후 경과 분을 받아 주차장 출차 예상 대기시간(p50/p90)과 '지금 vs 25분 뒤' 비교, 추천 출발 시각을 반환합니다. Predicts parking-exit wait after a show at Olympic Park.",
   input: z.object({
-    venue: z.string().default("kspodome").describe("kspodome | arena | olympichall | woori | lawn88 | waterstage (또는 공연장 이름)"),
+    venue: z.string().default("kspodome").describe("kspodome | arena | olympichall | muselive | woori | lawn88 | waterstage (또는 공연장 이름)"),
     event_date: z.string().optional().describe("YYYY-MM-DD"),
     minutes_after_end: z.number().min(0).max(120).optional().describe("종료 후 출발 예정 시각(분)"),
     scale: z.enum(["small", "medium", "large"]).optional(),

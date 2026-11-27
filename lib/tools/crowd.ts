@@ -57,7 +57,9 @@ export async function crowdForDates(dates: string[]): Promise<{ days: CrowdDay[]
     let evScore = 0;
     for (const e of uniq.values()) {
       const v = e.venue ? VENUE_MAP[e.venue] : undefined;
-      evScore += v ? W[v.scale] : W.unknown;
+      // 한 달 넘게 매일 하는 장기 공연(연극·뮤지컬 오픈런)은 하루 관객이 적어 소규모로 센다
+      const long = e.startDate && e.endDate && (Date.parse(e.endDate) - Date.parse(e.startDate)) / 864e5 > 30;
+      evScore += long ? W.small : v ? W[v.scale] : W.unknown;
     }
     evScore = Math.min(60, evScore);
     const weekend = dayType(date) === "weekend" ? W.weekend : 0;

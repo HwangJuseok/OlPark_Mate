@@ -128,7 +128,7 @@ export function createAdapter<Raw, T>(spec: AdapterSpec<Raw, T>) {
     return data;
   }
 
-  return { key: spec.key, info, load };
+  return { key: spec.key, info, load, loadFresh }; // loadFresh: 캐시·저장본을 건너뛰고 실시간으로 받기(스냅샷 스크립트용)
 }
 
 export function getStatuses(): AdapterStatus[] {

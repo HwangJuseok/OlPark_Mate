@@ -9,7 +9,7 @@ import { monthDays, todayKST, weekday } from "@/lib/time";
 export const dynamic = "force-dynamic";
 
 /** 순차(단일 색상, 밝음→어두움) 5단계 — 초록 램프. 값은 텍스트 라벨로도 제공 */
-const RAMP = ["#edfaf2", "#bfeccf", "#7fd9a3", "#18a052", "#0a6b33"];
+const RAMP = [0, 1, 2, 3, 4].map((i) => `var(--heat-${i})`); // 라이트·다크 값은 globals.css
 const step = (s: number) => (s < 30 ? 0 : s < 45 ? 1 : s < 60 ? 2 : s < 75 ? 3 : 4);
 
 const shift = (month: string, n: number) => {
@@ -51,7 +51,7 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
                 title={`${c.date} · ${c.score} · ${c.events.length}`}
                 aria-label={`${c.date} ${t(`home.crowdLevel.${c.level}`)} ${c.score}`}
                 className={`flex aspect-square flex-col items-center justify-center rounded-md ${c.date === today ? "ring-2 ring-brand-500" : ""} ${sel?.date === c.date ? "outline-2 outline-ink-900" : ""}`}
-                style={{ background: RAMP[s], color: s >= 4 ? "#fff" : "#191f28" }}
+                style={{ background: `var(--heat-${s})`, color: `var(--heat-fg-${s})` }}
               >
                 <span className="font-semibold">{Number(c.date.slice(8))}</span>
                 <span className="text-[9px]">{c.score}</span>
@@ -62,7 +62,7 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
         </div>
         <div className="mt-2 flex items-center gap-1 text-[11px]">
           <span className="muted mr-1">{t("calendar.legend")}</span>
-          {RAMP.map((c, i) => <i key={c} className="inline-block h-3 w-6 rounded-sm" style={{ background: c }} title={["<30", "30–44", "45–59", "60–74", "≥75"][i]} />)}
+          {RAMP.map((c, i) => <i key={i} className="inline-block h-3 w-6 rounded-sm" style={{ background: c }} title={["<30", "30–44", "45–59", "60–74", "≥75"][i]} />)}
           <span className="muted ml-1">{t("calendar.range")}</span>
         </div>
         <SourceBadge sources={sources} />

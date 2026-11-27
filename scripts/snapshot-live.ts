@@ -18,7 +18,7 @@ async function main() {
     const info = DATASET_MAP[key];
     if (info?.auth !== "kcisa" && !only.includes(key)) continue; // KCISA 외(KOPIS 등)는 이름을 지정했을 때만
     for (let attempt = 0; attempt < 3; attempt++) {
-      const ds = await a.load();
+      const ds = await a.loadFresh(); // background 모드 어댑터도 저장본이 아닌 실시간으로
       if (ds.source.mode === "live" && ds.items.length) {
         writeFileSync(
           `data/processed/${key}.json`,

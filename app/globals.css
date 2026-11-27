@@ -3,7 +3,8 @@
 /*
  * OlPark 디자인 시스템 (D-020)
  * - 브랜드: 올림픽공원 잔디·숲을 닮은 밝은 초록. 토스(파랑)와 구분되도록 초록을 주색으로 쓴다.
- * - 회색 단계(ink): 본문·보조 텍스트·구분선. 라이트/다크 모드에서 값이 자동으로 바뀐다.
+ * - 회색 단계(ink): 토스 디자인 시스템 회색을 따른다. 라이트 grey50~900(#f9fafb~#191f28), 다크 배경 #17171c·카드 #202027·
+ *   grey100~900(#2c2c35~#ffffff). 라이트/다크는 시스템 설정을 따라 자동으로 바뀐다(D-025).
  * - 대비: 흰 글자를 올리는 버튼색(brand-solid #0c8541)은 4.7:1, 보조 글자(ink-600 #5f6b78)는 연회색 배경에서도 4.9:1 (WCAG AA).
  */
 @theme {
@@ -35,19 +36,25 @@
   --brand-500: #1aab55;
   --brand-600: #0a7a3b;
   --brand-700: #097538;
+  /* 토스 라이트 grey: 100 #f2f4f6 / 200 #e5e8eb / 700 #4e5968 / 800 #333d4b / 900 #191f28
+     보조 글자(600)는 토스 #6b7684 가 연회색 배경에서 4.19:1 이라 한 단계 진한 #5f6b78(4.9:1) 사용 */
   --ink-50: #f2f4f6;
   --ink-100: #e5e8eb;
   --ink-600: #5f6b78;
   --ink-700: #4e5968;
   --ink-800: #333d4b;
   --ink-900: #191f28;
-  --ink-950: #101418;
+  --ink-950: #191f28;
   --ok: #0a7a3b;
   --warn: #b45309;
   --bad: #c4261b;
   --ok-bg: #e6f6ec;
   --warn-bg: #fff4e0;
   --bad-bg: #fdecea;
+
+  /* 붐빔 캘린더 5단계(밝음→진함)와 그 위 글자색 */
+  --heat-0: #edfaf2; --heat-1: #bfeccf; --heat-2: #7fd9a3; --heat-3: #18a052; --heat-4: #0a6b33;
+  --heat-fg-0: #191f28; --heat-fg-1: #191f28; --heat-fg-2: #191f28; --heat-fg-3: #191f28; --heat-fg-4: #ffffff;
 
   --bg: #f2f4f6;
   --fg: #191f28;
@@ -58,19 +65,21 @@
 }
 
 @media (prefers-color-scheme: dark) {
+  /* 토스 다크: 배경 #17171c, 카드(레이어) #202027, grey100 #2c2c35, grey200 #3c3c47, grey600 #9e9ea4, grey700 #c3c3c6, grey800 #e4e4e5, grey900 #ffffff
+     대비(카드 위): 보조 글자 6.1:1, 초록 8.0:1, 빨강 5.8:1 */
   :root:not(.hc) {
-    --brand-50: #11261a;
-    --brand-100: #173823;
+    --brand-50: #13291c;
+    --brand-100: #1a3a26;
     --brand-400: #3ccf78;
-    --brand-500: #2fbf6a;
+    --brand-500: #3ccf78;
     --brand-600: #3ccf78;
     --brand-700: #5ad98c;
-    --ink-50: #24242b;
-    --ink-100: #34343d;
-    --ink-600: #9ea7b3;
-    --ink-700: #b5bcc6;
-    --ink-800: #d1d6db;
-    --ink-900: #eef0f3;
+    --ink-50: #2c2c35;
+    --ink-100: #3c3c47;
+    --ink-600: #9e9ea4;
+    --ink-700: #c3c3c6;
+    --ink-800: #e4e4e5;
+    --ink-900: #ffffff;
     --ink-950: #ffffff;
     --ok: #3ccf78;
     --warn: #f5a524;
@@ -79,11 +88,15 @@
     --warn-bg: #3a2a0c;
     --bad-bg: #3d1714;
 
-    --bg: #101013;
-    --fg: #eef0f3;
-    --card: #1c1c21;
-    --muted: #9ea7b3;
-    --line: #2e2e36;
+    /* 다크: 어두울수록 한산, 밝을수록 붐빔(배경과 대비가 커지는 쪽이 강조) */
+    --heat-0: #2c3a31; --heat-1: #1f5534; --heat-2: #1d7a40; --heat-3: #2fa65c; --heat-4: #5ad98c;
+    --heat-fg-0: #ffffff; --heat-fg-1: #ffffff; --heat-fg-2: #ffffff; --heat-fg-3: #17171c; --heat-fg-4: #17171c;
+
+    --bg: #17171c;
+    --fg: #ffffff;
+    --card: #202027;
+    --muted: #9e9ea4;
+    --line: #2c2c35;
     color-scheme: dark;
   }
 }

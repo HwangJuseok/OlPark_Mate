@@ -16,7 +16,7 @@ import { addDays, todayKST } from "@/lib/time";
  */
 const FACILITY = "FC001247";
 /** 공연장 코드(mt13id 뒤 2자리) → 앱 공연장 id. 벨로드롬·K-아트홀·평화광장 등은 앱 공연장 목록에 없어 미지정 */
-const HALL: Record<string, string> = { "01": "kspodome", "02": "arena", "03": "olympichall", "04": "olympichall", "05": "woori", "07": "lawn88", "08": "waterstage" };
+const HALL: Record<string, string> = { "01": "kspodome", "02": "arena", "03": "olympichall", "04": "muselive", "05": "woori", "07": "lawn88", "08": "waterstage" };
 const parser = new XMLParser({ ignoreAttributes: true, parseTagValue: false, trimValues: true });
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const dot = (s?: string) => (s && /^\d{4}\.\d{2}\.\d{2}$/.test(s) ? s.replace(/\./g, "-") : undefined);
