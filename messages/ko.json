@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "OlPark Agent",
+    "appName": "올팍메이트",
     "tagline": "공공데이터로 답하는 올림픽공원 AI 도우미",
     "source": "출처",
     "sourcePrefix": "출처: 한국체육산업개발",
@@ -99,7 +99,8 @@
     "crowdLiveTitle": "실시간 인구 (서울시)",
     "toCalendar": "붐빔 캘린더 보기",
     "hourly": "시간별 예보",
-    "hourLabel": "{h}시"
+    "hourLabel": "{h}시",
+    "parkExhibits": "지금 공원에서 열리는 전시·행사"
   },
   "chat": {
     "title": "AI 도우미",
@@ -250,7 +251,7 @@
   },
   "developers": {
     "title": "개발자 · MCP",
-    "intro": "OlPark Agent의 데이터 도구는 MCP(Model Context Protocol) 서버로 열려 있어요. Claude, ChatGPT 같은 다른 AI도 같은 공공데이터를 쓸 수 있어요.",
+    "intro": "올팍메이트의 데이터 도구는 MCP(Model Context Protocol) 서버로 열려 있어요. Claude, ChatGPT 같은 다른 AI도 같은 공공데이터를 쓸 수 있어요.",
     "endpoint": "MCP 엔드포인트",
     "setup": "연결 방법",
     "tools": "도구 목록",

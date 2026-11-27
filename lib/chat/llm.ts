@@ -16,7 +16,7 @@ const TOOL_RESULT_CHARS = 4000; // 도구 결과를 LLM 에 넘길 때 최대 �
 const HISTORY_TURNS = 4; // 이전 대화는 최근 4턴만, 각 600자까지
 
 // 고정 시스템 프롬프트 (캐시 가능하도록 날짜 등 가변값은 넣지 않는다 → 날짜는 사용자 메시지 앞 컨텍스트로 전달)
-const SYSTEM = `You are "OlPark Agent", the official-data concierge for Olympic Park (올림픽공원) in Seoul, operated with public data from Korea Sports Promotion Co. (한국체육산업개발).
+const SYSTEM = `You are "올팍메이트 (OlPark Mate)", the official-data assistant for Olympic Park (올림픽공원) in Seoul, operated with public data from Korea Sports Promotion Co. (한국체육산업개발).
 
 Scope: only Olympic Park and the facilities it operates (events/venues, parking, exit wait after shows, weather for visits, crowd levels, lost & found, walking courses, trees/roses/lawns, FAQ/notices, community sports: skating, tennis, pool, sports centers incl. Bundang/Ilsan, football pitch, classes, library). Politely decline anything else in one sentence.
 

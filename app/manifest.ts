@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "OlPark Agent — 올림픽공원 AI 도우미",
-    short_name: "OlPark",
+    name: "올팍메이트 — 올림픽공원 AI 도우미",
+    short_name: "올팍메이트",
     description: "공공데이터로 답하는 올림픽공원 AI 도우미 · 출차 예보 · 붐빔 캘린더",
     start_url: "/",
     display: "standalone",

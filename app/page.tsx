@@ -36,6 +36,8 @@ export default async function Home() {
   const pk = parking.data as ParkingData;
   const cd = crowd.days[0];
   const wday = weather?.data.days.find((d) => d.date === today);
+  // 공원 안 전시·행사(서울시 도시데이터) — 오늘 진행 중인 것만, 같은 제목 중복 제거
+  const parkEvents = [...new Map((city?.data.events ?? []).filter((e) => e.from <= today && e.to >= today).map((e) => [e.name, e])).values()].slice(0, 4);
   const briefing = composeBriefing(lang, { weather: weather?.data, today, events: ev, crowd: cd, parking: pk });
 
   const quick: { href: string; key: string; icon: IconName }[] = [
@@ -67,6 +69,29 @@ export default async function Home() {
             </>
           )}
           {!ev.events.length && !up.events.length && <EventList data={{ ...up, events: [] }} limit={3} hideEmptyNote />}
+          {parkEvents.length > 0 && (
+            <div className="mt-4">
+              <p className="mb-1.5 text-xs font-semibold text-ink-700">{t("home.parkExhibits")}</p>
+              <ul className="space-y-2">
+                {parkEvents.map((e) => (
+                  <li key={e.name} className="flex gap-3">
+                    {e.thumb ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={e.thumb} alt="" loading="lazy" className="h-12 w-12 shrink-0 rounded-lg bg-ink-100 object-cover" />
+                    ) : null}
+                    <div className="min-w-0">
+                      <a href={e.url} target="_blank" rel="noreferrer" className="line-clamp-2 text-sm font-semibold leading-snug text-ink-900 underline-offset-2 hover:underline">
+                        {e.name}
+                      </a>
+                      <p className="muted text-xs">
+                        {e.from} ~ {e.to} · {e.place}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <SourceBadge sources={todayEv.sources} />
           <FixtureNotice sources={todayEv.sources} />
         </Card>

@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "OlPark Agent",
+    "appName": "OlPark Mate",
     "tagline": "Olympic Park AI assistant, powered by public data",
     "source": "Source",
     "sourcePrefix": "Source: Korea Sports Promotion Co. (KSPO&CO)",
@@ -99,7 +99,8 @@
     "crowdLiveTitle": "Live population (Seoul)",
     "toCalendar": "Open crowd calendar",
     "hourly": "Hourly forecast",
-    "hourLabel": "{h}h"
+    "hourLabel": "{h}h",
+    "parkExhibits": "Exhibitions & programs in the park now"
   },
   "chat": {
     "title": "AI Assistant",
@@ -250,7 +251,7 @@
   },
   "developers": {
     "title": "Developers · MCP",
-    "intro": "OlPark Agent's data tools are exposed as an MCP (Model Context Protocol) server, so external AI agents such as Claude or ChatGPT can use the same public data.",
+    "intro": "OlPark Mate's data tools are exposed as an MCP (Model Context Protocol) server, so external AI agents such as Claude or ChatGPT can use the same public data.",
     "endpoint": "MCP endpoint",
     "setup": "How to connect",
     "tools": "Tools",

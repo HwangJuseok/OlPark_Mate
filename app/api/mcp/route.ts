@@ -30,7 +30,7 @@ export async function GET(req: Request) {
   // 브라우저로 열었을 때는 안내 JSON, MCP 클라이언트(SSE 요청)는 트랜스포트로 전달
   if (!(req.headers.get("accept") ?? "").includes("text/event-stream")) {
     return Response.json(
-      { name: "olpark-agent", transport: "streamable-http", endpoint: new URL(req.url).pathname, docs: "/developers" },
+      { name: "olpark-mate", transport: "streamable-http", endpoint: new URL(req.url).pathname, docs: "/developers" },
       { headers: CORS }
     );
   }

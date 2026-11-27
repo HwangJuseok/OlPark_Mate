@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "OlPark Agent",
+    "appName": "OlPark Mate",
     "tagline": "公共データで答えるオリンピック公園AIアシスタント",
     "source": "出典",
     "sourcePrefix": "出典: 韓国体育産業開発",
@@ -99,7 +99,8 @@
     "crowdLiveTitle": "リアルタイム人口(ソウル市)",
     "toCalendar": "混雑カレンダーを見る",
     "hourly": "時間別予報",
-    "hourLabel": "{h}時"
+    "hourLabel": "{h}時",
+    "parkExhibits": "いま公園で開催中の展示・イベント"
   },
   "chat": {
     "title": "AIアシスタント",
@@ -250,7 +251,7 @@
   },
   "developers": {
     "title": "開発者 · MCP",
-    "intro": "OlPark Agentのデータツールは MCP(Model Context Protocol)サーバーとして公開され、Claude・ChatGPT など外部のAIエージェントも同じ公共データを利用できます。",
+    "intro": "OlPark Mateのデータツールは MCP(Model Context Protocol)サーバーとして公開され、Claude・ChatGPT など外部のAIエージェントも同じ公共データを利用できます。",
     "endpoint": "MCPエンドポイント",
     "setup": "接続方法",
     "tools": "ツール一覧",

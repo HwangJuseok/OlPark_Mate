@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "OlPark Agent",
+    "appName": "OlPark Mate",
     "tagline": "用公共数据回答的奥林匹克公园AI助手",
     "source": "来源",
     "sourcePrefix": "来源: 韩国体育产业开发",
@@ -99,7 +99,8 @@
     "crowdLiveTitle": "实时人口(首尔市)",
     "toCalendar": "查看拥挤日历",
     "hourly": "逐时预报",
-    "hourLabel": "{h}点"
+    "hourLabel": "{h}点",
+    "parkExhibits": "公园内正在举办的展览·活动"
   },
   "chat": {
     "title": "AI 助手",
@@ -250,7 +251,7 @@
   },
   "developers": {
     "title": "开发者 · MCP",
-    "intro": "OlPark Agent 的数据工具以 MCP(Model Context Protocol)服务器形式开放，Claude、ChatGPT 等外部 AI 代理也能使用同样的公共数据。",
+    "intro": "OlPark Mate 的数据工具以 MCP(Model Context Protocol)服务器形式开放，Claude、ChatGPT 等外部 AI 代理也能使用同样的公共数据。",
     "endpoint": "MCP 端点",
     "setup": "连接方法",
     "tools": "工具列表",

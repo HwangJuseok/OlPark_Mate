@@ -13,8 +13,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { default: `${t("appName")} — ${t("tagline")}`, template: `%s · ${t("appName")}` },
     description: t("tagline"),
-    applicationName: "OlPark Agent",
-    appleWebApp: { capable: true, title: "OlPark", statusBarStyle: "default" },
+    applicationName: "올팍메이트",
+    appleWebApp: { capable: true, title: "올팍메이트", statusBarStyle: "default" },
     icons: { icon: "/icons/icon.svg", apple: "/icons/icon-192.png" },
   };
 }

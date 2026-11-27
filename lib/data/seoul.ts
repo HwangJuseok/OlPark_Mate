@@ -17,6 +17,8 @@ export interface CityCrowd {
   max: number;
   time: string;
   forecast: { time: string; level: string; min: number; max: number }[];
+  /** 공원 안 전시·행사 (EVENT_STTS: EVENT_NM, EVENT_PERIOD "YYYY-MM-DD~YYYY-MM-DD", EVENT_PLACE, URL, THUMBNAIL) — 2026-11-27 실제 응답 확인 */
+  events: { name: string; from: string; to: string; place: string; url?: string; thumb?: string }[];
 }
 
 let memo: { at: number; v: { data: CityCrowd; source: SourceMeta } | null } | null = null;
@@ -39,6 +41,12 @@ export async function loadCityCrowd() {
       max: Number(p.AREA_PPLTN_MAX),
       time: p.PPLTN_TIME,
       forecast: (p.FCST_PPLTN ?? []).map((f: Record<string, string>) => ({ time: f.FCST_TIME, level: f.FCST_CONGEST_LVL, min: Number(f.FCST_PPLTN_MIN), max: Number(f.FCST_PPLTN_MAX) })),
+      events: ((j.CITYDATA.EVENT_STTS ?? []) as Record<string, string>[])
+        .map((e) => {
+          const [from, to] = (e.EVENT_PERIOD ?? "").split("~").map((x) => x.trim());
+          return { name: e.EVENT_NM, from, to: to || from, place: (e.EVENT_PLACE ?? "").trim(), url: e.URL || undefined, thumb: e.THUMBNAIL || undefined };
+        })
+        .filter((e) => e.name && e.from),
     };
     memo = { at: Date.now(), v: { data, source: { key: info.key, dataset: info.nameKo, provider: info.provider, url: info.url, fetchedAt: new Date().toISOString(), mode: "live" } } };
   } catch {

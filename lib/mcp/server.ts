@@ -9,7 +9,7 @@ import { callTool, TOOLS } from "@/lib/tools";
  */
 export function createMcpServer() {
   const server = new McpServer(
-    { name: "olpark-agent", version: "1.0.0", title: "OlPark Agent — 올림픽공원 공공데이터" },
+    { name: "olpark-mate", version: "1.0.0", title: "올팍메이트 — 올림픽공원 공공데이터" },
     {
       instructions:
         "Olympic Park (Seoul) public-data tools from Korea Sports Promotion Co. (한국체육산업개발). Every result includes `sources` with mode live/file/fixture — mention when data is a fixture (sample) or the exit model is synthetic. Cite '출처: 한국체육산업개발 <dataset>'.",
@@ -38,7 +38,7 @@ export function createMcpServer() {
   server.registerResource(
     "datasets",
     "olpark://datasets",
-    { title: "활용 공공데이터 목록", description: "OlPark Agent 가 연결한 데이터셋 카탈로그", mimeType: "application/json" },
+    { title: "활용 공공데이터 목록", description: "올팍메이트가 연결한 데이터셋 카탈로그", mimeType: "application/json" },
     async (uri) => ({ contents: [{ uri: uri.href, mimeType: "application/json", text: JSON.stringify(DATASETS, null, 1) }] })
   );
 
