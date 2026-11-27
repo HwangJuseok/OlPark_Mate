@@ -1,13 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { VenueModel } from "@/components/events/VenueModel";
+import { SeatExperience } from "@/components/events/SeatExperience";
 import { Card } from "@/components/ui/Card";
 import { PageTitle } from "@/components/ui/PageTitle";
 import { FixtureNotice, SourceBadge } from "@/components/ui/SourceBadge";
 import { datasetInfo } from "@/lib/data/registry";
 import type { SourceMeta } from "@/lib/data/types";
-import { VENUE_VIEWS } from "@/lib/data/venueViews";
 import { VENUE_MAP } from "@/lib/data/venues";
 import { listEvents } from "@/lib/tools/events";
 import type { Lang } from "@/lib/tools/types";
@@ -143,12 +142,7 @@ export default async function EventPage({
         <Card title={t("preview3d")} icon="grid">
           {model ? (
             <>
-              <VenueModel
-                src={model.src}
-                sizeMB={model.sizeMB}
-                title={`${v?.nameKo ?? ""} 3D`}
-                views={ev.venue ? VENUE_VIEWS[ev.venue] : undefined}
-              />
+              <SeatExperience src={model.src} sizeMB={model.sizeMB} />
               <SourceBadge sources={[realisticSource]} />
             </>
           ) : (

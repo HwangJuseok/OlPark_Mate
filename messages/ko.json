@@ -303,7 +303,7 @@
     "unknownVenue": "장소 정보 없음",
     "inferred": "제목으로 짐작",
     "tickets": "예매·상세",
-    "preview3d": "좌석별 시야 미리보기",
+    "preview3d": "내 자리에서 보이는 무대",
     "load3d": "3D 모델 불러오기",
     "size": "약 {mb}MB · Wi-Fi에서 보는 걸 추천해요",
     "loading3d": "3D 모델을 불러오고 있어요…",
@@ -316,18 +316,48 @@
     "officialPage": "올림픽공원 공연 안내",
     "kopisNote": "공연 시간·가격·예매처는 공연예술통합전산망(KOPIS)에서 가져왔어요. 바뀔 수 있으니 예매처에서 다시 확인해 주세요.",
     "detailPage": "공연 상세",
-    "seatPick": "좌석 구역 선택",
-    "stage": "무대(가정)",
+    "stage": "무대",
     "seatDistance": "무대까지 약 {m}m",
-    "stageNote": "설계용 3D 모델이라 무대가 없어, 한쪽 끝에 무대를 둔 일반적인 콘서트 배치를 가정했어요. 공연마다 무대 위치가 다를 수 있어요. 드래그하면 그 자리에서 둘러볼 수 있어요.",
-    "seat": {
-      "overview": "전체 보기",
-      "floor": "플로어",
-      "lowerFront": "1층 정면",
-      "lowerSide": "1층 측면",
-      "upperFront": "2층 정면",
-      "upperSide": "2층 측면",
-      "upperCorner": "2층 무대 옆"
+    "stageNote": "설계용 3D 모델에는 무대가 없어, 한쪽 끝에 무대를 세운 일반적인 콘서트 배치(무대 폭 26m, 대형 화면 22×10m)를 가정했어요. 공연마다 무대 위치와 크기가 다를 수 있어요.",
+    "seatMapTitle": "좌석 배치도에서 내 자리를 골라 보세요",
+    "seatMapLabel": "KSPO DOME 좌석 배치도",
+    "seatMapNote": "구역 번호는 화면용 구분이라 실제 티켓 구역 번호와 다를 수 있어요. 1·2층은 앞·중간·뒤 열을 고를 수 있어요.",
+    "rowPick": "열",
+    "row": {
+      "front": "앞열",
+      "mid": "중간열",
+      "back": "뒷열"
+    },
+    "seeFromSeat": "{seat}에서 보기",
+    "seatViewLabel": "{seat}에서 본 무대 3D 시야",
+    "dragToLook": "끌어서 둘러보기",
+    "view3dError": "3D를 불러오지 못했어요. 새로고침해 주세요.",
+    "calcView": "이 자리에서 보이는 모습을 계산하고 있어요…",
+    "reportVisible": "무대·화면 {p}% 보임",
+    "reportDown": "무대를 {deg}° 내려다봐요",
+    "reportLevel": "무대와 눈높이가 비슷해요",
+    "reportPerson": "가수는 화면 높이의 약 {p}% 크기로 보여요",
+    "reportBlocked": "난간·조명 같은 구조물에 일부 가려요",
+    "verdict": {
+      "close": "아주 가까워요",
+      "good": "잘 보여요",
+      "far": "조금 멀어요",
+      "veryFar": "멀어요",
+      "blocked": "가리는 게 있어요",
+      "sideStage": "무대 옆 자리예요"
+    },
+    "angle": {
+      "front": "무대를 정면에서 봐요",
+      "angled": "무대를 {deg}° 비스듬히 봐요",
+      "side": "무대를 옆에서 봐요({deg}°) — 화면 한쪽이 덜 보일 수 있어요"
+    },
+    "tip": {
+      "close": "표정까지 맨눈으로 보여요.",
+      "good": "무대 전체와 화면이 한눈에 들어와요.",
+      "far": "표정은 대형 화면으로 보게 돼요.",
+      "veryFar": "쌍안경이 있으면 좋아요. 표정은 대형 화면으로 봐요.",
+      "blocked": "자리 앞 구조물을 피하려면 다른 열이나 구역도 비교해 보세요.",
+      "sideStage": "대형 화면이 거의 보이지 않아요. 무대와 양옆 보조 화면을 보게 돼요."
     }
   }
 }

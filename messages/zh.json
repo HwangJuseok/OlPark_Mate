@@ -303,7 +303,7 @@
     "unknownVenue": "Venue unknown",
     "inferred": "inferred from title",
     "tickets": "Tickets & details",
-    "preview3d": "座位视野预览",
+    "preview3d": "从你的座位看舞台",
     "load3d": "加载3D模型",
     "size": "about {mb} MB · Wi-Fi recommended",
     "loading3d": "正在加载3D模型…",
@@ -316,18 +316,48 @@
     "officialPage": "奥林匹克公园演出介绍",
     "kopisNote": "演出时间、票价和订票链接来自韩国演出艺术综合信息网(KOPIS)，请在订票网站再次确认。",
     "detailPage": "演出详情",
-    "seatPick": "选择座位区",
-    "stage": "舞台(假设)",
+    "stage": "舞台",
     "seatDistance": "距舞台约{m}米",
-    "stageNote": "设计用3D模型没有舞台，因此假设为舞台位于一端的常见演唱会布局。不同演出的舞台位置可能不同。拖动可在该座位环顾四周。",
-    "seat": {
-      "overview": "全景",
-      "floor": "内场",
-      "lowerFront": "1层 正面",
-      "lowerSide": "1层 侧面",
-      "upperFront": "2层 正面",
-      "upperSide": "2层 侧面",
-      "upperCorner": "2层 舞台旁"
+    "stageNote": "设计用3D模型没有舞台，因此假设为一端舞台的常见演唱会布局(舞台宽26米，大屏22×10米)。不同演出可能不同。",
+    "seatMapTitle": "在座位图上选择你的座位",
+    "seatMapLabel": "KSPO DOME 座位图",
+    "seatMapNote": "区号为界面用划分，可能与门票区号不同。1、2层可选前、中、后排。",
+    "rowPick": "排",
+    "row": {
+      "front": "前排",
+      "mid": "中排",
+      "back": "后排"
+    },
+    "seeFromSeat": "从{seat}观看",
+    "seatViewLabel": "从{seat}看到的舞台3D视野",
+    "dragToLook": "拖动环顾",
+    "view3dError": "无法加载3D，请刷新。",
+    "calcView": "正在计算该座位的视野…",
+    "reportVisible": "可见舞台·屏幕 {p}%",
+    "reportDown": "俯视舞台 {deg}°",
+    "reportLevel": "舞台与视线高度相近",
+    "reportPerson": "歌手约占画面高度的 {p}%",
+    "reportBlocked": "部分被栏杆或灯光设备遮挡",
+    "verdict": {
+      "close": "非常近",
+      "good": "视野好",
+      "far": "稍远",
+      "veryFar": "较远",
+      "blocked": "有遮挡",
+      "sideStage": "舞台侧面座位"
+    },
+    "angle": {
+      "front": "正面看舞台",
+      "angled": "以{deg}°斜看舞台",
+      "side": "从侧面看({deg}°) — 屏幕一侧可能看不清"
+    },
+    "tip": {
+      "close": "肉眼可看到表情。",
+      "good": "舞台和屏幕一览无余。",
+      "far": "表情要通过大屏幕看。",
+      "veryFar": "建议带望远镜。",
+      "blocked": "可比较其他排或区域。",
+      "sideStage": "几乎看不到主屏幕，需要看舞台和两侧的辅助屏幕。"
     }
   }
 }

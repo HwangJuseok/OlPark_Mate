@@ -303,7 +303,7 @@
     "unknownVenue": "Venue unknown",
     "inferred": "inferred from title",
     "tickets": "Tickets & details",
-    "preview3d": "座席からの見え方",
+    "preview3d": "自分の席から見たステージ",
     "load3d": "3Dモデルを読み込む",
     "size": "about {mb} MB · Wi-Fi recommended",
     "loading3d": "3Dモデルを読み込み中…",
@@ -316,18 +316,48 @@
     "officialPage": "オリンピック公園の公演案内",
     "kopisNote": "公演時間・料金・予約先は公演芸術統合電算網(KOPIS)の情報です。予約サイトで最新情報をご確認ください。",
     "detailPage": "公演詳細",
-    "seatPick": "座席エリアを選択",
-    "stage": "ステージ(仮定)",
+    "stage": "ステージ",
     "seatDistance": "ステージまで約{m}m",
-    "stageNote": "設計用3Dモデルにはステージがないため、片側にステージを置く一般的なコンサート配置を仮定しています。公演ごとに位置は異なります。ドラッグでその席から見回せます。",
-    "seat": {
-      "overview": "全体",
-      "floor": "アリーナ",
-      "lowerFront": "1階 正面",
-      "lowerSide": "1階 サイド",
-      "upperFront": "2階 正面",
-      "upperSide": "2階 サイド",
-      "upperCorner": "2階 ステージ横"
+    "stageNote": "設計用3Dモデルにステージがないため、片側にステージを置く一般的な配置(幅26m、大型画面22×10m)を仮定しました。公演により異なります。",
+    "seatMapTitle": "座席表から席を選んでください",
+    "seatMapLabel": "KSPO DOME 座席表",
+    "seatMapNote": "ブロック番号は画面用の区分で、実際のチケットと異なる場合があります。1・2階は前・中・後列を選べます。",
+    "rowPick": "列",
+    "row": {
+      "front": "前列",
+      "mid": "中列",
+      "back": "後列"
+    },
+    "seeFromSeat": "{seat}から見る",
+    "seatViewLabel": "{seat}から見たステージの3D",
+    "dragToLook": "ドラッグで見回す",
+    "view3dError": "3Dを読み込めませんでした。再読み込みしてください。",
+    "calcView": "この席からの見え方を計算しています…",
+    "reportVisible": "ステージ・画面 {p}% 見える",
+    "reportDown": "ステージを{deg}°見下ろします",
+    "reportLevel": "ステージは目の高さに近いです",
+    "reportPerson": "歌手は画面の高さの約{p}%に見えます",
+    "reportBlocked": "手すりや照明などで一部見えにくいです",
+    "verdict": {
+      "close": "とても近い",
+      "good": "よく見える",
+      "far": "少し遠い",
+      "veryFar": "遠い",
+      "blocked": "見えにくい所あり",
+      "sideStage": "ステージ横の席です"
+    },
+    "angle": {
+      "front": "ステージを正面から見ます",
+      "angled": "ステージを{deg}°斜めから見ます",
+      "side": "横から見ます({deg}°) — 画面の一部が見えにくいかも"
+    },
+    "tip": {
+      "close": "表情まで肉眼で見えます。",
+      "good": "ステージ全体と画面が一度に見えます。",
+      "far": "表情は大型画面で見ることになります。",
+      "veryFar": "双眼鏡があると便利です。",
+      "blocked": "他の列・ブロックも比べてみてください。",
+      "sideStage": "大型画面はほとんど見えません。ステージと左右のサブ画面を見ることになります。"
     }
   }
 }

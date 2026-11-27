@@ -80,3 +80,21 @@ if (process.argv.includes("--center")) {
     console.log(`dir ${a}°: lower seats n=${inDir.length} r_min=${rs.length ? rs[Math.floor(rs.length * 0.02)].toFixed(1) : "-"}`);
   }
 }
+
+// 반경별 좌석 높이 프로필(2m 구간): 의자 꼭짓점 높이의 10·50·90 분위 → 앉는 면 높이 추정
+if (process.argv.includes("--profile")) {
+  const CX = 106.0;
+  const CZ = -72.3;
+  for (const [name, colors] of [
+    ["lower", ["15,91,55", "170,149,6"]],
+    ["upper", ["43,43,43"]],
+  ] as const) {
+    const bins: Record<number, number[]> = {};
+    for (const p of pts) if ((colors as readonly string[]).includes(p.c)) {
+      const r = Math.floor(Math.hypot(p.x - CX, p.z - CZ) / 2) * 2;
+      (bins[r] ??= []).push(p.y);
+    }
+    const q = (a: number[], f: number) => a.sort((x, y) => x - y)[Math.floor(a.length * f)];
+    console.log(name, Object.entries(bins).filter(([, v]) => v.length > 200).map(([r, v]) => `${r}m:${q(v, 0.1).toFixed(1)}/${q(v, 0.5).toFixed(1)}/${q(v, 0.9).toFixed(1)}`).join("  "));
+  }
+}

@@ -303,7 +303,7 @@
     "unknownVenue": "Venue unknown",
     "inferred": "inferred from title",
     "tickets": "Tickets & details",
-    "preview3d": "View from your seat",
+    "preview3d": "Stage view from your seat",
     "load3d": "Load 3D model",
     "size": "about {mb} MB · Wi-Fi recommended",
     "loading3d": "Loading 3D model…",
@@ -316,18 +316,48 @@
     "officialPage": "Olympic Park event page",
     "kopisNote": "Times, prices and ticket links come from KOPIS (Korea Performing Arts Box Office Information System). Please double-check with the ticket site.",
     "detailPage": "Event details",
-    "seatPick": "Choose a seating area",
-    "stage": "Stage (assumed)",
+    "stage": "Stage",
     "seatDistance": "About {m} m to the stage",
-    "stageNote": "The design model has no stage, so a typical end-stage concert layout is assumed. Actual stage positions vary by show. Drag to look around from that seat.",
-    "seat": {
-      "overview": "Overview",
-      "floor": "Floor",
-      "lowerFront": "Lower, facing stage",
-      "lowerSide": "Lower, side",
-      "upperFront": "Upper, facing stage",
-      "upperSide": "Upper, side",
-      "upperCorner": "Upper, near stage"
+    "stageNote": "The design model has no stage, so a typical end-stage layout (26 m wide stage, 22×10 m screen) is assumed. Actual stages vary by show.",
+    "seatMapTitle": "Pick your seat on the map",
+    "seatMapLabel": "KSPO DOME seating map",
+    "seatMapNote": "Section numbers are for this screen and may differ from ticket sections. For tiers 1 and 2, choose front, middle or back rows.",
+    "rowPick": "Row",
+    "row": {
+      "front": "Front",
+      "mid": "Middle",
+      "back": "Back"
+    },
+    "seeFromSeat": "View from {seat}",
+    "seatViewLabel": "3D view of the stage from {seat}",
+    "dragToLook": "Drag to look around",
+    "view3dError": "Could not load 3D. Please refresh.",
+    "calcView": "Calculating the view from this seat…",
+    "reportVisible": "{p}% of stage visible",
+    "reportDown": "Looking down {deg}° at the stage",
+    "reportLevel": "Stage is near eye level",
+    "reportPerson": "A performer appears about {p}% of the screen height",
+    "reportBlocked": "Partly blocked by railings or rigging",
+    "verdict": {
+      "close": "Very close",
+      "good": "Good view",
+      "far": "A bit far",
+      "veryFar": "Far",
+      "blocked": "Partly blocked",
+      "sideStage": "Side-of-stage seat"
+    },
+    "angle": {
+      "front": "You face the stage head-on",
+      "angled": "You see the stage at {deg}°",
+      "side": "Side view ({deg}°) — part of the screen may be hard to see"
+    },
+    "tip": {
+      "close": "You can see expressions with the naked eye.",
+      "good": "The whole stage and screen fit in view.",
+      "far": "You will follow faces on the big screen.",
+      "veryFar": "Binoculars help; follow faces on the big screen.",
+      "blocked": "Compare other rows or sections to avoid obstructions.",
+      "sideStage": "The main screen is barely visible; you will watch the stage and side screens."
     }
   }
 }
