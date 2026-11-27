@@ -36,7 +36,7 @@ export default async function MorePage() {
         <h2 id="settings" className="mb-3 text-[17px] font-bold text-ink-900">
           {tm("settings")}
         </h2>
-        <ContrastSwitch initial={c.get("olpark_hc")?.value === "1"} />
+        <ContrastSwitch initial={c.get("olpark_contrast")?.value === "1"} />
       </section>
     </>
   );

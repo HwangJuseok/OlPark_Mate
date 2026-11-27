@@ -30,7 +30,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const locale = await getLocale();
   const t = await getTranslations();
   const c = await cookies();
-  const cls = [c.get("olpark_lg")?.value === "1" ? "lg" : "", c.get("olpark_dark")?.value === "1" ? "dark" : "", c.get("olpark_hc")?.value === "1" ? "hc" : ""]
+  const cls = [c.get("olpark_lg")?.value === "1" ? "lg" : "", c.get("olpark_dark")?.value === "1" ? "dark" : "", c.get("olpark_contrast")?.value === "1" ? "hc" : ""]
     .filter(Boolean)
     .join(" ");
   return (

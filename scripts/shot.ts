@@ -18,7 +18,7 @@ async function main() {
   // DARK=1: 다크 모드 쿠키, HC=1: 고대비 쿠키
   const host = new URL(BASE).hostname;
   if (process.env.DARK) await ctx.addCookies([{ name: "olpark_dark", value: "1", domain: host, path: "/" }]);
-  if (process.env.HC) await ctx.addCookies([{ name: "olpark_hc", value: "1", domain: host, path: "/" }]);
+  if (process.env.HC) await ctx.addCookies([{ name: "olpark_contrast", value: "1", domain: host, path: "/" }]);
   for (const p of paths) {
     const page = await ctx.newPage();
     await page.goto(BASE + p, { waitUntil: "networkidle" });

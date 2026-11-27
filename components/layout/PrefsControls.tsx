@@ -15,7 +15,8 @@ export function usePrefToggle(cls: "lg" | "dark" | "hc", initial: boolean) {
   const toggle = () => {
     const next = !on;
     document.documentElement.classList.toggle(cls, next);
-    setPrefCookie(`olpark_${cls}`, next ? "1" : "0");
+    // 고대비는 쿠키 이름을 olpark_contrast 로 바꿔 예전에 켜 둔 설정(olpark_hc=1)을 무시 → 모두 꺼진 상태로 시작 (D-028)
+    setPrefCookie(cls === "hc" ? "olpark_contrast" : `olpark_${cls}`, next ? "1" : "0");
     setOn(next);
   };
   return [on, toggle] as const;
