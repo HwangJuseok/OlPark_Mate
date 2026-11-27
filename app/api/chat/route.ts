@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { NextResponse } from "next/server";
-import { ruleBasedReply } from "@/lib/chat/fallback";
+import { canSpend, cacheKey, getCached, putCached } from "@/lib/chat/budget";
+import { isSimpleQuestion, ruleBasedReply } from "@/lib/chat/fallback";
 import { isOnTopic, looksLikeInjection, rateLimit } from "@/lib/chat/guard";
 import { llmReply } from "@/lib/chat/llm";
 import type { ChatTurn } from "@/lib/chat/types";
@@ -20,14 +21,25 @@ export async function POST(req: Request) {
 
   const uiLang = (["ko", "en", "ja", "zh"].includes(body?.lang ?? "") ? body!.lang : "ko") as Lang;
   const lang = detectLang(last.content, uiLang);
+  const firstTurn = history.length === 1;
 
-  // 명백한 주제 이탈·인젝션은 LLM 호출 없이 규칙으로 처리 (비용 절감 + 방어)
-  const useLlm = !!process.env.ANTHROPIC_API_KEY && !looksLikeInjection(last.content) && (isOnTopic(last.content) || history.length > 1);
-  if (useLlm) {
+  // LLM 을 쓰지 않는 경우 (비용 절감 + 방어, D-019):
+  //  - 키 없음 / 인젝션 흔적 / 주제 이탈(첫 질문)
+  //  - 규칙으로 충분한 단순 질문(첫 질문, CHAT_RULES_FIRST=0 이면 끔)
+  //  - 오늘 예산 소진
+  const rulesFirst = process.env.CHAT_RULES_FIRST !== "0" && firstTurn && isSimpleQuestion(last.content);
+  const eligible = !!process.env.ANTHROPIC_API_KEY && !looksLikeInjection(last.content) && (isOnTopic(last.content) || !firstTurn) && !rulesFirst;
+  if (eligible) {
+    const key = firstTurn ? cacheKey(last.content, lang) : null;
+    const cached = key ? getCached(key) : null;
+    if (cached) return NextResponse.json({ ...cached, cached: true });
+    if (!canSpend()) return NextResponse.json({ ...(await ruleBasedReply(last.content, lang)), fallbackReason: "daily budget" });
     try {
-      return NextResponse.json(await llmReply(history, lang));
+      const reply = await llmReply(history, lang);
+      if (key) putCached(key, reply);
+      return NextResponse.json(reply);
     } catch (e) {
-      // 키 오류·한도 초과·장애 시 규칙 기반으로 폴백
+      // 키 오류·크레딧 소진·한도 초과·장애 시 규칙 기반으로 폴백
       const reason = e instanceof Anthropic.APIError ? `anthropic ${e.status}` : "llm error";
       const r = await ruleBasedReply(last.content, lang);
       return NextResponse.json({ ...r, fallbackReason: reason });

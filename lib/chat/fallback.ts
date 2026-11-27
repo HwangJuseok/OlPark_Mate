@@ -51,6 +51,18 @@ const T = {
   faqKo: { ko: "", en: "(Answer from the official Korean FAQ)", ja: "(公式FAQ・韓国語原文)", zh: "(官方常见问题·韩语原文)" },
 } as const;
 
+/**
+ * 규칙으로 충분한 '단순 질문'인지 (D-019 비용 절약: LLM 호출 생략)
+ * 의도 하나에만 걸리고, 짧고(40자 이하), 비교·추천·이유·조건 같은 복합 표현이 없을 때만 true.
+ * 예: "주차 몇 대 남았어?", "오늘 날씨", "화장실 어디" → 규칙 / "공연 끝나고 차랑 지하철 중 뭐가 빨라?" → LLM
+ */
+const COMPLEX = /그리고|하고 |랑|이랑|아니면|중에|비교|어떻게|어떡|왜|추천|괜찮|좋을까|할까|해야|끝나고|다음|vs|\band\b|\bor\b|how|why|recommend|compare|should|better|after|おすすめ|比較|どう|なぜ|後|推荐|比较|怎么|为什么|之后/i;
+export function isSimpleQuestion(q: string) {
+  const s = q.trim();
+  if (s.length > 40 || COMPLEX.test(s)) return false;
+  return INTENTS.filter((i) => i.words.test(s) && TOOL_MAP[i.tool]).length === 1;
+}
+
 export async function ruleBasedReply(q: string, lang: Lang): Promise<ChatReply> {
   const base: Omit<ChatReply, "text"> = { cards: [], sources: [], mode: "rules", tools: [], lang };
   if (looksLikeInjection(q)) return { ...base, text: T.injection[lang] };

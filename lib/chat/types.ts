@@ -19,4 +19,6 @@ export interface ChatReply {
   mode: "ai" | "rules";
   tools: string[];
   lang: Lang;
+  /** LLM 모드일 때 이 답변의 추정 비용(USD) */
+  costUsd?: number;
 }

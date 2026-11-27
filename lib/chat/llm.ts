@@ -3,6 +3,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { callTool, toolJsonSchemas } from "@/lib/tools";
 import type { Lang, ToolResult } from "@/lib/tools/types";
 import { todayKST } from "@/lib/time";
+import { costUsd, recordSpend } from "./budget";
 import type { ChatReply, ChatTurn } from "./types";
 
 /**
@@ -10,7 +11,9 @@ import type { ChatReply, ChatTurn } from "./types";
  * 도구는 MCP 와 동일한 lib/tools 를 그대로 노출한다.
  */
 const MODEL = process.env.ANTHROPIC_MODEL || "claude-haiku-5-5";
-const MAX_ROUNDS = 4;
+const MAX_ROUNDS = 3; // 도구 호출 왕복 상한 (비용 상한, D-019)
+const TOOL_RESULT_CHARS = 4000; // 도구 결과를 LLM 에 넘길 때 최대 글자 수 (카드에는 전체 데이터가 그대로 감)
+const HISTORY_TURNS = 4; // 이전 대화는 최근 4턴만, 각 600자까지
 
 // 고정 시스템 프롬프트 (캐시 가능하도록 날짜 등 가변값은 넣지 않는다 → 날짜는 사용자 메시지 앞 컨텍스트로 전달)
 const SYSTEM = `You are "OlPark Agent", the official-data concierge for Olympic Park (올림픽공원) in Seoul, operated with public data from Korea Sports Promotion Co. (한국체육산업개발).
@@ -39,21 +42,26 @@ export async function llmReply(history: ChatTurn[], lang: Lang): Promise<ChatRep
   }));
   const last = history.at(-1)!;
   const messages: Anthropic.MessageParam[] = [
-    ...history.slice(-8, -1).map((h) => ({ role: h.role, content: h.content }) as Anthropic.MessageParam),
+    ...history.slice(-1 - HISTORY_TURNS, -1).map((h) => ({ role: h.role, content: h.content.slice(0, 600) }) as Anthropic.MessageParam),
     { role: "user", content: `[context] today=${todayKST()} (Asia/Seoul), ui_lang=${lang}\n\n${last.content}` },
   ];
   const results: { tool: string; r: ToolResult }[] = [];
   let text = "";
+  let spent = 0;
 
   for (let round = 0; round < MAX_ROUNDS; round++) {
     const res = await getClient().messages.create({
       model: MODEL,
-      max_tokens: 2048, // 짧은 모바일 답변 + 비용 상한 (docs/ops-plan.md)
+      max_tokens: 1024, // 짧은 모바일 답변 + 비용 상한 (effort low 라 사고 토큰도 적음)
       system: [{ type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } }],
       output_config: { effort: "low" },
       tools,
       messages,
     });
+    const usd = costUsd(res.usage);
+    if (process.env.CHAT_DEBUG) console.log("[llm usage]", JSON.stringify(res.usage));
+    recordSpend(usd);
+    spent += usd;
 
     if (res.stop_reason === "refusal") {
       text = { ko: "이 질문에는 답변할 수 없어요.", en: "I can't help with that.", ja: "そのご質問にはお答えできません。", zh: "无法回答该问题。" }[lang];
@@ -73,7 +81,7 @@ export async function llmReply(history: ChatTurn[], lang: Lang): Promise<ChatRep
           const r = await callTool(u.name, u.input);
           results.push({ tool: u.name, r });
           // LLM 에는 요약 + 데이터(크기 제한) + 출처 모드만 전달
-          const payload = JSON.stringify({ summary: r.summary, sources: r.sources.map((s) => ({ dataset: s.dataset, mode: s.mode })), data: r.data }).slice(0, 12000);
+          const payload = JSON.stringify({ summary: r.summary, sources: r.sources.map((s) => ({ dataset: s.dataset, mode: s.mode })), data: r.data }).slice(0, TOOL_RESULT_CHARS);
           return { type: "tool_result", tool_use_id: u.id, content: payload };
         } catch (e) {
           return { type: "tool_result", tool_use_id: u.id, content: `error: ${e instanceof Error ? e.message : String(e)}`, is_error: true };
@@ -91,5 +99,6 @@ export async function llmReply(history: ChatTurn[], lang: Lang): Promise<ChatRep
     mode: "ai",
     tools: results.map((r) => r.tool),
     lang,
+    costUsd: Math.round(spent * 1e6) / 1e6,
   };
 }
