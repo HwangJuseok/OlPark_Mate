@@ -6,14 +6,14 @@
 올림픽공원 공공데이터를 하나의 데이터 엔진으로 모으고, 이를 **MCP 서버로 개방**해서 다음 다섯 가지를 하나의 웹앱(PWA)으로 제공합니다.
 
 1. **AI 도우미**(ko/en/ja/zh): 공연·주차·날씨·유실물·산책 코스·생활체육 안내. 쓰인 데이터 출처는 화면 맨 아래에 모아 보여 줍니다.
-2. **공연 후 출차 예보**: 입출차 데이터를 공연·날씨와 연계한 통계 모델로 "지금 vs 25분 뒤" 대기시간을 비교하고, 차와 지하철 중 귀가 방법을 추천합니다.
+2. **공연 후 출차 예보**: 2025년 실제 입출차 기록 2,259,594건을 공연·날씨와 연계한 통계 모델로 "지금 vs 25분 뒤" 대기시간을 비교하고, 차와 지하철 중 귀가 방법을 추천합니다(정확도는 아래 [출차 모델 정확도](#출차-모델-정확도)).
 3. **운영자 대시보드**: 행사일 수요 예보(만차 예상, 인력·임시주차장), 운영현황 추이, 사후 리포트, 데이터 품질 리포트.
 4. **주민 모드**: 스케이트장(겨울), 테니스 빈 코트, 수영·스포츠센터(올림픽·분당·일산) 강좌, 축구장, 교육강좌, 도서.
 5. **좌석 시야**: 예매한 자리(층·구역·열·번호)를 넣으면 실제 공연장 3D 모델 위에서 그 자리의 1인칭 시야와 가림 정도(잘 보임~거의 안 보임), 끝무대·돌출무대 비교를 보여 줍니다.
 
-- 배포 URL: `https://<배포 후 기입>.vercel.app` (Vercel 연결 후)
-- MCP: `https://<배포 URL>/api/mcp` (Streamable HTTP, 인증 없음) → 연결 방법은 앱의 **/developers**(운영자 대시보드 안 카드에서 연결, 페이지는 공개)
-- 활용 데이터: **한국체육산업개발 38종**(실시간 live 19종 · 파일 3종 · 키오류→파일 6종 · 키 없음→샘플 7종 등, 실제 호출 점검 결과는 [DATA_STATUS.md](DATA_STATUS.md)) + 보조 4종(기상청, 서울시 도시데이터·지하철, Open-Meteo)
+- **배포 URL: https://opmate.vercel.app** (Vercel, 서울 리전, 실제 키로 동작)
+- MCP: `https://opmate.vercel.app/api/mcp` (Streamable HTTP, 인증 없음) → 연결 방법은 [/developers](https://opmate.vercel.app/developers)(운영자 대시보드 안 카드에서 연결, 페이지는 공개)
+- 활용 데이터: **한국체육산업개발 41종**(실시간 26 · 저장 파일 3 · 행 수 초과→파일 3 · 응답 없음→파일 1 · 응답 형식 이상→샘플 1 · 키 없음→샘플 6 · 미연결 1 = 41종, 2026-11-27 실제 호출 점검 [DATA_STATUS.md](DATA_STATUS.md)) + 다른 기관 6종(KOPIS 공연예술통합전산망, 기상청, 국민체육진흥공단 편의시설, 서울시 도시데이터·지하철, Open-Meteo). 자세한 건 아래 [실제 데이터로 도는지 확인하기](#실제-데이터로-도는지-확인하기)
 - 실감형 콘텐츠: **좌석 시야**(KSPO DOME·핸드볼경기장·우리금융아트홀 3D — 자리별로 무대가 어떻게 보이는지, 공연 상세에도 연결), 생태공원 갤러리 사진 233장(산책 코스·챗봇 카드)
 
 ## 화면
@@ -33,6 +33,41 @@
 | ![주민 모드](screenshots/ko/07-local.png) | ![운영자 대시보드](screenshots/ko/08-admin.png) | ![개발자·MCP](screenshots/ko/09-developers.png) |
 
 유실물·운영자·개발자 화면은 위쪽만 담았습니다. 영문 화면은 [screenshots/en](screenshots/en)에 있습니다.
+
+## 출차 모델 정확도
+
+[docs/model-results.md](docs/model-results.md) 요약입니다. 좋은 점과 한계를 함께 적었습니다.
+
+| 항목 | 값 |
+|---|---|
+| 학습 데이터 | 2025년 실제 입출차 기록 **2,259,594건**(문화데이터광장 API로 수집), 행사일 95일(저녁 출차 급증으로 감지, 공연명 매칭 89일) |
+| 제외한 데이터 | 원본이 잘린 131일(8·9·11·12월이 정확히 65,534행에서 끊김 — [D-026](docs/decisions.md), 데이터 문제로 [docs/data-feedback.md](docs/data-feedback.md)에 보고) |
+| 검증 방법 | 시간 순 홀드아웃(2025-09-13 ~ 12-07, 행사 18건) — 학습에 쓰지 않은 뒤쪽 기간으로 평가 |
+| 10분당 출차 대수 오차(MAE) | **51.6대** — 기준 모델(행사일 평균 곡선) 51.7대와 **거의 같음** |
+| 90% 출차 완료 시각 오차 | 평균 18분 |
+| 추정값 | 출구 처리량 27.3대/분, 동시 주차 최대(98분위) 3,279대 → 주차 혼잡도 기준(혼잡 55% · 만차 69%) |
+
+**한계**: 지금 모델은 기준 모델보다 뚜렷하게 낫지 않습니다. 입출차 기록에 공연별 시작·종료 시각과 관객 수가 없어서, 행사일을 '규모 × 평일/주말 × 날씨' 묶음의 평균 곡선으로 예측하기 때문입니다. 그래서 화면에 '보통(중앙값)'과 '혼잡 시(90%)'를 함께 보여 주고, 예측 근거(비슷한 공연 수, 가정값)를 숨기지 않습니다. 개선 계획: KOPIS 요일별 공연 시작 시각과 공연장 좌석 수를 입력으로 추가([docs/PROGRESS.md](docs/PROGRESS.md) 남은 일).
+
+## 실제 데이터로 도는지 확인하기
+
+키가 없거나 API가 응답하지 않으면 앱은 **저장 파일 → 샘플** 순서로 대신 동작합니다. 대신 쓰고 있는지는 숨기지 않고 바로 확인할 수 있습니다.
+
+1. **배포 사이트는 실제 키로 동작합니다**: https://opmate.vercel.app 에 한국체육산업개발·KOPIS·기상청·서울시 키를 넣어 두었습니다.
+2. **데이터별 지금 상태**: [/developers](https://opmate.vercel.app/developers)의 데이터 표가 요청 시점에 서버에서 확인한 상태(실시간 / 저장본 / 예시)를 보여 줍니다. 운영자 대시보드의 '데이터 품질 리포트'도 같은 정보에 응답 시간과 품질 문제를 더해 보여 줍니다.
+3. **화면마다 출처 표시**: 모든 화면 맨 아래 '데이터 출처'에 쓰인 데이터와 상태 점(초록 = 실시간, 남색 = 저장본, 주황 = 예시)이 나옵니다.
+4. **실제 호출 점검 기록**: [DATA_STATUS.md](DATA_STATUS.md)(`scripts/check-apis.ts`가 실제로 호출한 결과, 키 값은 기록하지 않음).
+
+실시간이 아닌 15종과 이유:
+
+| 상태 | 개수 | 데이터 | 이유 |
+|---|---|---|---|
+| 저장 파일 | 3 | 연계 데이터, 입출차(2024-07), 생태 사진 | 원래 파일 데이터이거나 호출 제한(5초당 1회)으로 미리 수집 |
+| 행 수 초과 → 파일 | 3 | 수영·분당·일산 강좌 | 실시간 응답 상한(5,000행)보다 많음(8천~1만 8천 행) |
+| 응답 없음 → 파일 | 1 | 유실물 | 점검 시 타임아웃(간헐적) |
+| 응답 형식 이상 → 샘플 | 1 | 운영현황 | 응답에 수치 없이 항목명만 옴(데이터 문제로 보고) |
+| 키 없음 → 샘플 | 6 | 장미광장, 분당·일산 스포츠센터, 교육강좌, 스포츠센터 월회원, 테니스장 예약현황 | 키 미발급 — 앞의 5종은 문화데이터광장 API별 키, 테니스장은 별도 키(`KSPO_TENNIS_API_KEY`) |
+| 미연결 | 1 | 공연 포스터 정보 | 포스터는 KOPIS·공연정보 통합으로 대신 가져옴 |
 
 ## 아키텍처
 
@@ -81,7 +116,7 @@ flowchart LR
 `get_events` · `get_parking_status` · `predict_exit_wait` · `plan_trip_home` · `get_weather` · `get_crowd_calendar` · `search_lost_items` · `search_faq` · `get_notices` · `get_park_news` · `suggest_park_course` · `get_local_sports` · `get_ops_forecast` · `get_data_quality_report`
 
 ```bash
-claude mcp add --transport http olpark https://<배포 URL>/api/mcp
+claude mcp add --transport http olpark https://opmate.vercel.app/api/mcp
 ```
 
 ## 실행
@@ -98,9 +133,9 @@ node scripts/fetch-filedata.mjs          # data.go.kr 파일데이터 10종 → 
 npx tsx scripts/process-raw.ts           # 정규화 → data/processed (+ 품질 진단)
 npx tsx scripts/make-fixtures.ts         # 키 승인 전 샘플
 npx tsx scripts/fetch-kcisa.ts inout linked   # (KCISA_API_KEY 필요) 입출차 240만 건 수집
-npx tsx scripts/build-exit-model.ts      # 출차 모델 (실데이터 없으면 표시된 합성 데이터)
+npx tsx scripts/build-exit-model.ts      # 출차 모델 (data/raw/inout2025.csv 실데이터로 학습, 없을 때만 표시된 합성 데이터)
 npx tsx scripts/gen-docs.ts              # docs/datasets, DATA_STATUS.md
-BASE_URL=http://localhost:3123 npx tsx scripts/screenshots.ts   # 스크린샷 + 접근성 점검 + PWA 아이콘
+BASE_URL=http://localhost:3000 npx tsx --env-file=.env scripts/screenshots.ts   # README 스크린샷 + 접근성 점검
 ```
 
 ## 기술 스택 (SPEC 대비 변경점)
@@ -112,7 +147,7 @@ Next.js(App Router) + TypeScript + Tailwind CSS 4, next-intl, Recharts, @modelco
 | `KCISA_API_KEY` 환경변수 추가 | 한국체육산업개발 LINK형 API 19종이 문화데이터광장 키로만 호출됨 ([D-002](docs/decisions.md)) |
 | Open-Meteo 폴백 추가 | 기상청 키가 없어도 날씨·우천 경고 동작 ([D-007](docs/decisions.md)) |
 | i18n URL 접두어 없음 | SPEC 경로(`/chat`, `/exit` 등) 유지, 쿠키로 언어 선택 ([D-004](docs/decisions.md)) |
-| 출차 모델 합성 데이터 시연 | 입출차 원본이 키 승인 대상 → 같은 파이프라인을 표시된 합성 데이터로 구동 ([D-010](docs/decisions.md)) |
+| 출차 모델: 합성 데이터 → 2025 실데이터 | 처음엔 입출차 원본이 키 승인 대상이라 합성 데이터로 시연([D-010](docs/decisions.md)), 키 승인 후 2025년 241만 건으로 재학습([D-026](docs/decisions.md)) |
 
 ## 문서
 - [DATA_STATUS.md](DATA_STATUS.md): 활용 데이터 개수와 상태
@@ -124,7 +159,7 @@ Next.js(App Router) + TypeScript + Tailwind CSS 4, next-intl, Recharts, @modelco
 - [docs/a11y-report.md](docs/a11y-report.md): 접근성 자동 점검 결과
 
 ## 접근성·공익성
-4개 언어, 모바일 우선, 글자 크게·고대비 토글, 본문 바로가기, 키보드 포커스 표시, 차트 표 보기 전환, 색만으로 정보를 전달하지 않음(라벨·범례 병기). axe-core(WCAG 2.1 A/AA) 자동 점검은 16개 화면(ko/en × 8)에서 위반 0건입니다(점검 시점 기준).
+4개 언어, 웹사이트형 레이아웃(좁은 화면은 하단 탭), 글자 크게·다크 모드·고대비 토글, 본문 바로가기, 키보드 포커스 표시, 차트 표 보기 전환, 색만으로 정보를 전달하지 않음(라벨·범례 병기). axe-core(WCAG 2.1 A/AA) 자동 점검은 18개 화면(ko/en × 9)에서 위반 0건입니다(2026-11-28 점검, [docs/a11y-report.md](docs/a11y-report.md)).
 
 ---
 비공식 시연 서비스입니다. 데이터 출처: 한국체육산업개발(주) 공공데이터(공공데이터포털·문화데이터광장), 기상청, 서울특별시, Open-Meteo.

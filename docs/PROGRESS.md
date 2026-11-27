@@ -6,8 +6,9 @@
 
 - **서비스 이름**: 올팍메이트(영·일·중: OlPark Mate). Next.js 16 + 4개 언어(ko/en/ja/zh) + PWA.
 - **로컬 실행**: `npm run build` → `node node_modules/next/dist/bin/next start -p 3000` → http://localhost:3000
-- **원격 저장소**: https://github.com/HwangJuseok/OlPark_Mate (2026-11-28 첫 push, 전체 기록 키 검사 0건). **배포(Vercel)**는 아직.
-- **데이터 연결**: 46개 중 실시간 31 · 저장 파일 4 · 응답 형식 이상 4 · 키 없음 6 · 보조 1 (`data/processed/_api-status.json`, 2026-11-27 점검).
+- **원격 저장소**: https://github.com/HwangJuseok/OlPark_Mate (2026-11-28 첫 push, 전체 기록 키 검사 0건).
+- **배포**: https://opmate.vercel.app (Vercel Hobby, 서울 리전 icn1, 2026-11-28). 환경변수는 `.env` 가져오기 + `ADMIN_PASSWORD`·`CRON_SECRET`. 매일 `/api/cron/refresh`. `git push` 하면 자동 재배포.
+- **데이터 연결**: 47개(한국체육산업개발 41 + 다른 기관 6) 중 실시간 30 · 저장 파일 3 · 행 수 초과→파일 3 · 응답 없음 2(유실물→파일, 지하철 도착) · 응답 형식 이상→샘플 1 · 키 없음→샘플 6 · 미연결 1 · 보조 1 (`data/processed/_api-status.json`, 2026-11-27 점검). 한국체육산업개발 41종만 보면 실시간 26.
 
 ### 화면
 | 화면 | 내용 |
@@ -49,10 +50,10 @@
 
 ## 4. 남은 일 (우선순위)
 
-1. **배포**: Vercel 에서 이 GitHub 저장소 가져오기 → 환경변수 등록(위 표 전부 + `ADMIN_PASSWORD`). GitHub 저장소 Settings > Secrets 에도 같은 키 등록(`refresh-data.yml` 이 매월 데이터 갱신 — 키가 없으면 해당 단계는 건너뜀).
+1. **배포 마무리**: Vercel 배포 완료(https://opmate.vercel.app). 남은 것 — GitHub 저장소 Settings > Secrets 에 같은 키 등록(`refresh-data.yml` 이 매월 저장본 갱신, 키가 없으면 그 단계는 건너뜀), 유실물·주민 모드 첫 응답이 느림(15~25초: 실시간 API 대기 → 저장본 먼저 보여 주기 검토).
 2. **출차 모델 개선**: KOPIS 요일별 시작 시각(`schedule`)과 공연장 좌석 수를 모델 입력으로 넣어 기준 모델보다 나아지게 하기. 지금은 평일 19:30·주말 17:00 가정.
 3. **데이터 재요청**: 2025 입출차 8·9·11·12월 전체 행(data-feedback 7-1). 받으면 `scripts/fetch-inout2025.ts` → `build-exit-model.ts` → `process-linked.ts` → `calibrate-parking.ts` 다시 실행.
-4. **키 없음 6종**(KCISA 활용신청 필요): roseSquare, tennis, bundang, ilsan, courses, monthlyMembers.
+4. **키 없음 6종**: 문화데이터광장 활용신청 5종(roseSquare 장미광장, bundang·ilsan 스포츠센터, courses 교육강좌, monthlyMembers 월회원) + 테니스장 예약현황(`KSPO_TENNIS_API_KEY`, 별도 신청). 받으면 `.env`와 Vercel 환경변수에 넣고 재배포.
 5. **응답 이상 4종**: 운영현황(수치 없음), 수영장·분당·일산 강좌(행 수가 실시간 상한 초과 → 파일 사용). 유실물 API 는 자주 타임아웃(저장본 사용).
 6. **선택 기능**: 정식 브랜드 로고(600×600 각진 정사각형), 운영자 대시보드·주민 모드의 넓은 화면 전용 배치 다듬기.
 7. **운영 점검**: KOPIS 키 연장(2027-11), Anthropic 크레딧 잔액, 월간 데이터 갱신 워크플로 결과.
