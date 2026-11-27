@@ -24,11 +24,14 @@ export function ExitClient({
   today,
   initialVenue,
   initialDate,
+  methodSlot,
 }: {
   events: EventOption[];
   today: string;
   initialVenue?: string;
   initialDate?: string;
+  /** 왼쪽 열 맨 아래에 둘 카드(예측 방법) */
+  methodSlot?: React.ReactNode;
 }) {
   const t = useTranslations("exit");
   const lang = useLocale();
@@ -242,6 +245,7 @@ export function ExitClient({
             </Card>
           </>
         )}
+        {methodSlot}
       </div>
       {res && (
         <div className="min-w-0 space-y-3 lg:space-y-4">

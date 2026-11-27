@@ -10,44 +10,82 @@ import { addDays, todayKST } from "@/lib/time";
 
 export const dynamic = "force-dynamic";
 
-export default async function ExitPage({ searchParams }: { searchParams: Promise<{ venue?: string; date?: string }> }) {
+export default async function ExitPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ venue?: string; date?: string }>;
+}) {
   const sp = await searchParams;
   const t = await getTranslations("exit");
   const lang = (await getLocale()) as Lang;
   const today = todayKST();
-  const [{ data }, model] = await Promise.all([listEvents("2025-01-01", addDays(today, 60), lang), loadExitModel()]);
+  const [{ data }, model] = await Promise.all([
+    listEvents("2025-01-01", addDays(today, 60), lang),
+    loadExitModel(),
+  ]);
   const options: EventOption[] = [...data.events]
     .reverse()
     .slice(0, 80)
-    .map((e) => ({ id: e.id, title: e.title, date: e.startDate, venue: e.venue }));
+    .map((e) => ({
+      id: e.id,
+      title: e.title,
+      date: e.startDate,
+      venue: e.venue,
+    }));
 
   return (
     <>
       <PageTitle title={t("title")} intro={t("intro")} />
-      <ExitClient events={options} today={today} initialVenue={sp.venue && VENUE_MAP[sp.venue] ? sp.venue : undefined} initialDate={/^\d{4}-\d{2}-\d{2}$/.test(sp.date ?? "") ? sp.date : undefined} />
-      {model && (
-        <Card title={t("method")} className="mt-3">
-          <details>
-            <summary className="cursor-pointer text-sm font-semibold">{model.basis === "real" ? t("basisReal", { n: model.inputs.records.toLocaleString() }) : t("basisSynthetic")}</summary>
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-xs leading-relaxed">
-              <li>
-                {t("inputsLine", { n: model.inputs.records.toLocaleString(), ex: model.inputs.excludedMissingExit.toLocaleString() })} · {model.inputs.source}
-              </li>
-              <li>{t("capacity", { n: model.capacityPerMin })}</li>
-              <li>{t("validation", { mae: model.validation.maeExitsPer10min, base: model.validation.baselineMae })} · {model.validation.holdout}</li>
-              <li>
-                {t("assumptions")}:{" "}
-                {Object.entries(model.assumptions)
-                  .map(([k, v]) => `${k} ${v}`)
-                  .join(" · ")}
-              </li>
-              <li>
-                wait(t) = (N·(1−e<sup>−t/τ</sup>) − S(t)) / capacity — N: 종료 후 120분 초과출차, S(t): 누적 실제 출차
-              </li>
-            </ul>
-          </details>
-        </Card>
-      )}
+      <ExitClient
+        methodSlot={
+          model ? (
+            <Card title={t("method")}>
+              <details>
+                <summary className="cursor-pointer text-sm font-semibold">
+                  {model.basis === "real"
+                    ? t("basisReal", {
+                        n: model.inputs.records.toLocaleString(),
+                      })
+                    : t("basisSynthetic")}
+                </summary>
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-xs leading-relaxed">
+                  <li>
+                    {t("inputsLine", {
+                      n: model.inputs.records.toLocaleString(),
+                      ex: model.inputs.excludedMissingExit.toLocaleString(),
+                    })}{" "}
+                    · {model.inputs.source}
+                  </li>
+                  <li>{t("capacity", { n: model.capacityPerMin })}</li>
+                  <li>
+                    {t("validation", {
+                      mae: model.validation.maeExitsPer10min,
+                      base: model.validation.baselineMae,
+                    })}{" "}
+                    · {model.validation.holdout}
+                  </li>
+                  <li>
+                    {t("assumptions")}:{" "}
+                    {Object.entries(model.assumptions)
+                      .map(([k, v]) => `${k} ${v}`)
+                      .join(" · ")}
+                  </li>
+                  <li>
+                    wait(t) = (N·(1−e<sup>−t/τ</sup>) − S(t)) / capacity — N:
+                    종료 후 120분 초과출차, S(t): 누적 실제 출차
+                  </li>
+                </ul>
+              </details>
+            </Card>
+          ) : null
+        }
+        events={options}
+        today={today}
+        initialVenue={sp.venue && VENUE_MAP[sp.venue] ? sp.venue : undefined}
+        initialDate={
+          /^\d{4}-\d{2}-\d{2}$/.test(sp.date ?? "") ? sp.date : undefined
+        }
+      />
     </>
   );
 }

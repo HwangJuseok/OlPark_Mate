@@ -7,7 +7,9 @@ import { FixtureNotice, SourceBadge } from "@/components/ui/SourceBadge";
 import type { ChatReply } from "@/lib/chat/types";
 import { CardRenderer } from "./CardRenderer";
 
-type Msg = { role: "user"; content: string } | { role: "assistant"; content: string; reply?: ChatReply; error?: boolean };
+type Msg =
+  | { role: "user"; content: string }
+  | { role: "assistant"; content: string; reply?: ChatReply; error?: boolean };
 
 export function ChatClient({ initialQuery }: { initialQuery?: string }) {
   const t = useTranslations("chat");
@@ -29,10 +31,16 @@ export function ChatClient({ initialQuery }: { initialQuery?: string }) {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ lang: locale, messages: next.map((m) => ({ role: m.role, content: m.content })) }),
+        body: JSON.stringify({
+          lang: locale,
+          messages: next.map((m) => ({ role: m.role, content: m.content })),
+        }),
       });
       if (res.status === 429) {
-        setMsgs([...next, { role: "assistant", content: t("rateLimited"), error: true }]);
+        setMsgs([
+          ...next,
+          { role: "assistant", content: t("rateLimited"), error: true },
+        ]);
       } else {
         const reply = (await res.json()) as ChatReply;
         setMsgs([...next, { role: "assistant", content: reply.text, reply }]);
@@ -59,34 +67,35 @@ export function ChatClient({ initialQuery }: { initialQuery?: string }) {
 
   const suggestions = t.raw("suggestions") as string[];
 
+  // 입력창은 화면 맨 아래(대화형 메신저처럼). 대화가 짧아도 화면 높이만큼 늘려 입력창을 바닥에 둔다.
   return (
-    <div className="flex flex-col">
+    <div className="flex min-h-[calc(100dvh-15rem)] flex-col lg:min-h-[calc(100dvh-13rem)]">
       <p className="muted mb-3 text-xs">{t("disclaimer")}</p>
-      {msgs.length === 0 && (
-        <div className="mb-4 flex flex-wrap gap-2">
-          {suggestions.map((s) => (
-            <button key={s} type="button" onClick={() => send(s)} className="chip border-ink-100 bg-ink-50 px-3 py-1.5 text-sm text-ink-800">
-              {s}
-            </button>
-          ))}
-        </div>
-      )}
       <ol className="space-y-3" aria-live="polite">
         {msgs.map((m, i) =>
           m.role === "user" ? (
-            <li key={i} className="ml-auto max-w-[85%] rounded-2xl rounded-br-md btn-primary px-3 py-2 text-sm font-normal">
+            <li
+              key={i}
+              className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md btn-primary px-3 py-2 text-sm font-normal"
+            >
               {m.content}
             </li>
           ) : (
             <li key={i} className="max-w-[95%]">
-              <div className={`card rounded-bl-md px-3 py-2 text-sm leading-relaxed whitespace-pre-line ${m.error ? "text-bad" : ""}`}>
+              <div
+                className={`card rounded-bl-md px-3 py-2 text-sm leading-relaxed whitespace-pre-line ${m.error ? "text-bad" : ""}`}
+              >
                 {m.reply && (
-                  <span className={`chip mb-1 ${m.reply.mode === "ai" ? "bg-brand-50 text-brand-600" : "bg-ink-50 text-ink-700"}`}>
+                  <span
+                    className={`chip mb-1 ${m.reply.mode === "ai" ? "bg-brand-50 text-brand-600" : "bg-ink-50 text-ink-700"}`}
+                  >
                     {m.reply.mode === "ai" ? t("ai") : t("fallback")}
                   </span>
                 )}
                 <div>{m.content}</div>
-                {m.reply?.cards.map((c, j) => <CardRenderer key={j} card={c} />)}
+                {m.reply?.cards.map((c, j) => (
+                  <CardRenderer key={j} card={c} />
+                ))}
                 {m.reply && m.reply.sources.length > 0 && (
                   <>
                     <SourceBadge sources={m.reply.sources} />
@@ -100,13 +109,29 @@ export function ChatClient({ initialQuery }: { initialQuery?: string }) {
                 )}
               </div>
             </li>
-          )
+          ),
         )}
         {busy && <li className="muted text-sm">{t("thinking")}</li>}
       </ol>
       <div ref={endRef} />
+      {/* 남는 높이를 채워 추천 질문·입력창을 바닥으로 */}
+      <div className="min-h-4 flex-1" />
+      {msgs.length === 0 && (
+        <div className="mb-3 flex flex-wrap gap-2">
+          {suggestions.map((s) => (
+            <button
+              key={s}
+              type="button"
+              onClick={() => send(s)}
+              className="chip border-ink-100 bg-ink-50 px-3 py-1.5 text-sm text-ink-800"
+            >
+              {s}
+            </button>
+          ))}
+        </div>
+      )}
       <form
-        className="sticky bottom-[calc(env(safe-area-inset-bottom)+4.25rem)] mt-4 flex gap-2 rounded-2xl border border-[var(--line)] bg-[var(--card)] p-2 shadow-lg"
+        className={`sticky bottom-[calc(env(safe-area-inset-bottom)+5.5rem)] z-20 flex gap-2 rounded-2xl border border-[var(--line)] bg-[var(--card)] p-2 shadow-lg lg:bottom-4`}
         onSubmit={(e) => {
           e.preventDefault();
           void send(input);
@@ -123,7 +148,12 @@ export function ChatClient({ initialQuery }: { initialQuery?: string }) {
           maxLength={500}
           className="min-w-0 flex-1 bg-transparent px-2 text-[15px] outline-none"
         />
-        <button type="submit" disabled={busy || !input.trim()} className="grid h-10 w-10 place-items-center btn-primary rounded-xl disabled:opacity-40" aria-label={t("send")}>
+        <button
+          type="submit"
+          disabled={busy || !input.trim()}
+          className="grid h-10 w-10 place-items-center btn-primary rounded-xl disabled:opacity-40"
+          aria-label={t("send")}
+        >
           <Icon name="send" />
         </button>
       </form>
