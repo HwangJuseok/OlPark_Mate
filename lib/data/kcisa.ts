@@ -32,7 +32,7 @@ export interface KcisaPage {
   totalCount: number;
 }
 
-export async function fetchKcisaPage(datasetKey: string, endpoint: string, opts: { numOfRows?: number; pageNo?: number; revalidate?: number; timeoutMs?: number } = {}): Promise<KcisaPage> {
+export async function fetchKcisaPage(datasetKey: string, endpoint: string, opts: { numOfRows?: number; pageNo?: number; revalidate?: number; timeoutMs?: number; xml?: boolean } = {}): Promise<KcisaPage> {
   const key = kcisaKey(datasetKey);
   if (!key) throw new ApiError("no-key", "키 없음");
   const qs = `serviceKey=${encodeURIComponent(key)}&numOfRows=${opts.numOfRows ?? 100}&pageNo=${opts.pageNo ?? 1}`;
@@ -41,6 +41,7 @@ export async function fetchKcisaPage(datasetKey: string, endpoint: string, opts:
     try {
       res = await fetch(`${endpoint}?${qs}`, {
         signal: AbortSignal.timeout(opts.timeoutMs ?? 12000),
+        headers: opts.xml ? { Accept: "application/xml" } : undefined, // API_CCA_* 는 Accept 로 XML 을 명시해야 전 필드가 온다
         next: { revalidate: opts.revalidate ?? 3600 },
       } as RequestInit);
     } catch {

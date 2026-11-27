@@ -18,6 +18,7 @@ jobs:
       KCISA_API_KEY: ${{ secrets.KCISA_API_KEY }}
       KCISA_KEY_LINKED: ${{ secrets.KCISA_KEY_LINKED }}
       KCISA_KEY_INOUT2025: ${{ secrets.KCISA_KEY_INOUT2025 }}
+      KCISA_KEY_PERF: ${{ secrets.KCISA_KEY_PERF }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -35,6 +36,9 @@ jobs:
       - name: Fetch linked data (KCISA, XML)
         if: env.KCISA_KEY_LINKED != ''
         run: npx tsx scripts/fetch-linked.ts && npx tsx scripts/process-linked.ts
+      - name: Snapshot upcoming shows (KCISA API_CCA_144)
+        if: env.KCISA_KEY_PERF != ''
+        run: npx tsx --conditions=react-server scripts/snapshot-live.ts perf
       - name: Build exit model & parking calibration
         run: npx tsx scripts/build-exit-model.ts && npx tsx scripts/calibrate-parking.ts
       - name: Fixtures & docs

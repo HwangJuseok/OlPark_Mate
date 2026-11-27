@@ -15,15 +15,15 @@ export interface EventsData {
   recent: DecoratedEvent[];
 }
 
-/** 공연정보(국문) + 영문 공연정보를 합쳐 기간 내 공연을 반환. 포스터는 영문 공연정보의 공연이미지 사용 */
+/** 공연정보 통합(예정 공연) + 공연정보(국문, 2024-11까지) + 영문 공연정보를 합쳐 기간 내 공연을 반환. 포스터는 영문 공연정보의 공연이미지 사용 */
 export async function listEvents(from: string, to: string, lang: Lang): Promise<{ data: EventsData; sources: SourceMeta[] }> {
-  const [ko, en] = await Promise.all([adapters.events.load(), adapters.eventsEn.load()]);
+  const [ko, en, up] = await Promise.all([adapters.events.load(), adapters.eventsEn.load(), adapters.perf.load()]);
   const merged = new Map<string, EventItem>();
-  const pref = lang === "ko" ? [...en.items, ...ko.items] : [...ko.items, ...en.items]; // 뒤에 오는 것이 우선
+  const pref = lang === "ko" ? [...en.items, ...ko.items, ...up.items] : [...ko.items, ...up.items, ...en.items]; // 뒤에 오는 것이 우선
   for (const e of pref) {
-    const k = `${e.startDate}|${e.title.toLowerCase().replace(/\W/g, "").slice(0, 24)}`;
+    const k = `${e.startDate}|${e.title.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "").slice(0, 24)}`; // 한글 포함(유니코드) — \W 는 한글을 지워 다른 공연이 합쳐졌음
     const prev = merged.get(k);
-    merged.set(k, { ...prev, ...e, imageUrl: e.imageUrl ?? prev?.imageUrl, venue: e.venue ?? prev?.venue });
+    merged.set(k, { ...prev, ...e, imageUrl: e.imageUrl ?? prev?.imageUrl, venue: e.venue ?? prev?.venue, url: e.url ?? prev?.url });
   }
   const all = [...merged.values()].sort((a, b) => a.startDate.localeCompare(b.startDate));
   const inRange = all.filter((e) => (e.endDate ?? e.startDate) >= from && e.startDate <= to);
@@ -34,7 +34,7 @@ export async function listEvents(from: string, to: string, lang: Lang): Promise<
   };
   return {
     data: { range: { from, to }, events: inRange.map(decorate), recent: recent.map(decorate) },
-    sources: [ko.source, en.source],
+    sources: [up.source, ko.source, en.source],
   };
 }
 

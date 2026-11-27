@@ -51,7 +51,7 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
                 title={`${c.date} · ${c.score} · ${c.events.length}`}
                 aria-label={`${c.date} ${t(`home.crowdLevel.${c.level}`)} ${c.score}`}
                 className={`flex aspect-square flex-col items-center justify-center rounded-md ${c.date === today ? "ring-2 ring-brand-500" : ""} ${sel?.date === c.date ? "outline-2 outline-ink-900" : ""}`}
-                style={{ background: RAMP[s], color: s >= 3 ? "#fff" : "#191f28" }}
+                style={{ background: RAMP[s], color: s >= 4 ? "#fff" : "#191f28" }}
               >
                 <span className="font-semibold">{Number(c.date.slice(8))}</span>
                 <span className="text-[9px]">{c.score}</span>

@@ -17,6 +17,8 @@ export interface AdapterSpec<Raw, T> {
   normalize?: (raw: Raw) => T[];
   /** 메모리 캐시 TTL(초) */
   ttl?: number;
+  /** true: 캐시가 없거나 만료돼도 기다리지 않고 저장본(data/processed)을 바로 돌려주고, 실시간 호출은 뒤에서 갱신 (느린 API용) */
+  background?: boolean;
 }
 
 export interface AdapterStatus {
@@ -59,10 +61,20 @@ export function createAdapter<Raw, T>(spec: AdapterSpec<Raw, T>) {
     note,
   });
 
+  let refreshing: Promise<Dataset<T>> | null = null;
+
   async function load(): Promise<Dataset<T>> {
     const hit = memo.get(spec.key);
     if (hit && Date.now() - hit.at < ttl) return hit.data as Dataset<T>;
+    if (!spec.background) return loadFresh();
+    refreshing ??= loadFresh().finally(() => (refreshing = null));
+    if (hit) return hit.data as Dataset<T>; // 만료된 캐시를 먼저 보여 주고 뒤에서 갱신
+    const processed = await readJson<T>(`data/processed/${spec.key}.json`);
+    if (processed && processed.items.length) return { items: processed.items, source: meta("file", processed.fetchedAt ?? new Date().toISOString(), processed.note) };
+    return refreshing; // 저장본도 없으면 기다린다
+  }
 
+  async function loadFresh(): Promise<Dataset<T>> {
     let liveError: string | undefined;
     let errorKind: AdapterStatus["errorKind"];
     let latencyMs: number | undefined;
