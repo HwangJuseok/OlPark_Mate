@@ -27,7 +27,7 @@ export async function datasetStatuses(): Promise<DatasetStatus[]> {
       const a = adapters[info.key as AdapterKey];
       if (a) {
         try {
-          const ds = await a.load();
+          const ds = await a.loadChecked(); // 저장본을 먼저 주는 데이터도 실시간 확인을 기다려(최대 8초) 상태를 정확히
           return { info, mode: ds.items.length ? ds.source.mode : "none", count: ds.items.length, keyConfigured, note: ds.source.note, fetchedAt: ds.source.fetchedAt };
         } catch (e) {
           return { info, mode: "none", count: null, keyConfigured, note: String(e) };
