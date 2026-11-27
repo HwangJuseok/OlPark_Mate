@@ -1,0 +1,36 @@
+{
+  "generatedAt": "2026-11-26T23:55:48.449Z",
+  "capacityEst": 4359,
+  "basis": "연계 데이터 '주차대수'(2025 시간대별 주차 중 차량) 연간 최대",
+  "linked": {
+    "max": 4359,
+    "p99": 3023,
+    "maxAt": "2025-04-06T15:00"
+  },
+  "thresholds": {
+    "busyPct": 35,
+    "fullPct": 44,
+    "method": "혼잡도 CSV 등급별 같은 시각 주차대수 중앙값의 중간점"
+  },
+  "congestionJoin": {
+    "matched": 634,
+    "perLevel": {
+      "smooth": {
+        "n": 186,
+        "median": 1221,
+        "medianPct": 28
+      },
+      "busy": {
+        "n": 218,
+        "median": 1831,
+        "medianPct": 42
+      },
+      "full": {
+        "n": 230,
+        "median": 2045,
+        "medianPct": 47
+      }
+    }
+  },
+  "caveat": "실시간 parking_sum 은 동2·남2·북2 구역 합계이고 연계 '주차대수'는 전체구역 기준일 수 있어 범위가 다를 수 있음(추정)"
+}

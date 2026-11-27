@@ -32,6 +32,7 @@ MCP: @modelcontextprotocol/sdk, Streamable HTTP 엔드포인트 /api/mcp
 키가 아직 승인 안 된 API는 fixture로 먼저 개발하고 DATA_STATUS.md에 상태(live / file / fixture)를 표로 관리.
 모든 정규화 데이터에 source: { dataset, provider, url, fetchedAt } 포함.
 환경변수: DATA_GO_KR_KEY, SEOUL_OPEN_API_KEY, KMA_KEY(data.go.kr 키로 대체 가능), ANTHROPIC_API_KEY. .env.example 제공.
+(2026-11-27 갱신) 문화데이터광장(KCISA) 키는 API마다 따로 발급 → KCISA_KEY_<데이터key 대문자>(예: rentals → KCISA_KEY_RENTALS), 없으면 공통 KCISA_API_KEY, 둘 다 없으면 fixture + DATA_STATUS "키 없음". data.go.kr 파일데이터 자동변환(odcloud)·기상청은 DATA_GO_KR_KEY 하나, 실시간 주차는 KSPONCO_PARKING_API_KEY.
 3.2 데이터셋 목록 (한국체육산업개발)
 
 S급 — 핵심
@@ -54,11 +55,14 @@ faq	자주 묻는 질문정보	https://www.data.go.kr/data/15089962/fileData.do
 notices	공지사항	https://www.data.go.kr/data/15100882/openapi.do
 news	올팍소식	https://www.data.go.kr/data/15100884/openapi.do
 posters	공연 포스터 정보	http://www.culture.go.kr/info/apiGuideB.do
-trees	올림픽공원 수목정보	https://www.data.go.kr/data/15024888/openapi.do
+roses	올림픽공원 장미정보(data.go.kr 명칭 수목정보)	https://www.data.go.kr/data/15024888/openapi.do
 roseSquare	올림픽공원 장미광장	https://www.data.go.kr/data/15056986/openapi.do
 ecoGallery	생태공원 갤러리	https://www.data.go.kr/data/15056581/openapi.do
 photoGallery	포토 갤러리	https://www.data.go.kr/data/15058240/openapi.do
 lawn	잔디시설정보	https://www.data.go.kr/ (15143220 상세페이지)
+hotNews	올림픽공원 핫뉴스 정보	https://www.data.go.kr/data/15090715/fileData.do
+ecoPhotos	생태공원 갤러리(비정형데이터, 사진)	원본 zip(2026-07-13) → public/gallery
+realistic	올림픽공원 공연장 실감형 콘텐츠(3D)	https://www.data.go.kr/data/15127487/fileData.do
 
 B급 — 주민 모드
 
@@ -68,7 +72,7 @@ skatingEvents	스케이트장 이벤트	https://www.data.go.kr/data/15090719/fil
 tennis	테니스장 예약현황	https://www.ksponco.or.kr/online/main/monthlyApi.do
 pool	올림픽수영장 정보	https://www.data.go.kr/data/15059528/openapi.do
 poolCourses	올림픽수영장 강좌정보	https://www.data.go.kr/data/15101610/fileData.do
-sportsCenter	올림픽공원 스포츠센터 정보	https://www.data.go.kr/data/15056513/openapi.do
+sportsCenter	올림픽공원 스포츠센터 정보(공지)	https://www.data.go.kr/data/15056513/openapi.do
 sportsCourses	올림픽스포츠센터 강좌정보	https://www.data.go.kr/data/15110953/fileData.do
 bundang / ilsan	분당·일산 스포츠센터 정보·강좌	15059479, 15118652 / 15059219, 15114776
 sportsEvents	스포츠센터 이벤트	https://www.data.go.kr/data/15098997/fileData.do
@@ -76,6 +80,7 @@ soccer	올팍축구장 정보	https://www.data.go.kr/data/15057697/openapi.do
 courses	올림픽공원 교육강좌정보	https://www.data.go.kr/data/15029122/openapi.do
 library	올림픽공원(지샘터) 도서정보	https://www.data.go.kr/data/15008517/openapi.do
 monthlyMembers	스포츠센터 월회원 이용현황	https://www.data.go.kr/data/15059122/openapi.do
+monthlyParking	월별주차현황	https://www.data.go.kr/data/15131671/fileData.do
 
 타 기관 (공동활용, 보조)
 

@@ -28,6 +28,10 @@ export interface DatasetInfo {
   url: string;
   /** 실제 호출 엔드포인트(확인된 것만) */
   endpoint?: string;
+  /** 인증 방식: kcisa(KCISA_KEY_<KEY>→KCISA_API_KEY) / dataGoKr(DATA_GO_KR_KEY) / parking(KSPONCO_PARKING_API_KEY) */
+  auth?: "kcisa" | "dataGoKr" | "parking";
+  /** data.go.kr 파일데이터 자동변환 API(odcloud) 데이터 ID */
+  odcloud?: string;
   kind: "api" | "file" | "link";
   /** live 호출에 필요한 환경변수 (없으면 공개 API) */
   envKey?: string | string[];
@@ -44,6 +48,9 @@ export interface DatasetInfo {
 export interface EventItem {
   id: string;
   title: string;
+  /** 공연정보 API temporalCoverage(시작 시각), extent(러닝타임) */
+  startTime?: string;
+  runtimeMin?: number;
   venue?: string;
   /** venue 를 제목 키워드로 추정했는지 */
   venueInferred?: boolean;
@@ -60,7 +67,9 @@ export interface RentalItem {
   id: string;
   title: string;
   venue?: string;
-  startDate: string;
+  /** 대관정보 API 응답에는 날짜가 없음(실제 호출 확인) → 제목의 연도만 */
+  year?: number;
+  startDate?: string;
   endDate?: string;
 }
 
@@ -92,6 +101,8 @@ export interface OperationsMonth {
 export interface LostItem {
   id: string;
   item: string;
+  /** 습득물 공고 본문(텍스트, 개인정보 마스킹) */
+  detail?: string;
   qty?: string;
   place?: string;
   foundDate: string;
@@ -99,17 +110,23 @@ export interface LostItem {
   status?: string;
 }
 
-export interface LinkedHour {
+/** 연계 데이터 시간 단위 행 (scripts/process-linked.ts) */
+export interface LinkedRow {
+  ts: string; // YYYY-MM-DDTHH:00 (KST)
   date: string;
   hour: number;
-  carsIn?: number;
-  carsOut?: number;
-  eventTitle?: string;
-  venue?: string;
-  tempC?: number;
-  rainMm?: number;
-  humidity?: number;
+  parked: number | null; // 주차대수(시간대별 주차 중 차량 수로 판단)
+  visitors: number | null; // 방문객 — 주차대수×3/×5 추정치, 사용하지 않음
+  tempC: number | null;
+  windRaw: number | null; // '풍향' 라벨, 값 범위 0~8.4 로 풍속(m/s)과 유사 → 해석 보류
+  rainMm: number | null;
+  humidity: number | null;
+  holiday: string | null;
+  events: string[];
+  audience: number | null;
 }
+/** @deprecated LinkedRow 사용 */
+export type LinkedHour = LinkedRow;
 
 export interface FaqItem {
   id: string;
@@ -198,4 +215,21 @@ export interface MemberStat {
   year: number;
   month: number;
   members?: number;
+}
+
+/** 생태공원 갤러리 비정형데이터(사진) 메타 */
+export interface EcoPhoto {
+  id: string;
+  file: string; // /gallery/<id>.webp
+  originalName: string; // 복원된 한글 파일명
+  date?: string; // 파일명 날짜(YYYY-MM-DD) — 등록일로 보임
+  dateRaw: string;
+  dateValid: boolean;
+  title: string; // 파일명의 장소·설명 부분
+  spot: string; // 정규화된 공원 명소
+  season: "spring" | "summer" | "autumn" | "winter" | null;
+  seasonFrom: "keyword" | "month" | null;
+  width: number;
+  height: number;
+  bytes: number;
 }

@@ -1,5 +1,7 @@
 import { z } from "zod";
 import { adapters } from "@/lib/data";
+import { getStatuses } from "@/lib/data/adapter";
+import { lastGoodParking, type ParkingLiveEx } from "@/lib/data/adapters/parkingLive";
 import type { CongestionLevel, CongestionRecord } from "@/lib/data/types";
 import { dayType, hourKST, todayKST } from "@/lib/time";
 import { LangSchema } from "./events";
@@ -18,6 +20,13 @@ export interface ZoneProfile {
 export interface ParkingData {
   liveTotal: number | null;
   liveScope: string;
+  /** 추정 혼잡률(%) — 분모는 2025 동시주차 최대(추정), 임계값은 혼잡도 CSV 대조 */
+  occupancyPct?: number;
+  level?: CongestionLevel;
+  capacityEst?: number;
+  thresholds?: { busyPct: number; fullPct: number };
+  state?: ParkingLiveEx["state"];
+  observedAt?: string;
   zones: ZoneProfile[];
   /** 전체 구역 기준 지금 시간대 '만차' 비율(과거 기록) */
   fullShareNow: number | null;
@@ -59,8 +68,26 @@ export const getParkingStatus = defineTool({
     const hour = hourKST();
     const dt = dayType(todayKST());
     const prof = congestionProfile(cong.items, dt, hour);
-    const liveTotal = live.items[0]?.total ?? null;
-    const data: ParkingData = { liveTotal, liveScope: live.items[0]?.scope ?? "동2·남2·북2", hour, dayType: dt, ...prof };
+    let cur: ParkingLiveEx | null = live.source.mode === "live" ? ((live.items[0] as ParkingLiveEx) ?? null) : null;
+    if (!cur) {
+      const st = getStatuses().find((x) => x.key === "parkingLive");
+      cur = lastGoodParking(st?.errorKind === "maintenance" ? "maintenance" : "stale");
+    }
+    const liveTotal = cur?.total ?? null;
+    const data: ParkingData = {
+      liveTotal,
+      liveScope: cur?.scope ?? "동2·남2·북2",
+      occupancyPct: cur?.occupancyPct,
+      level: cur?.level,
+      capacityEst: cur?.capacityEst,
+      thresholds: cur?.thresholds,
+      state: cur?.state,
+      observedAt: cur?.observedAt,
+      hour,
+      dayType: dt,
+      ...prof,
+    };
+    const occ = data.occupancyPct !== undefined ? data.occupancyPct : null;
     const pct = prof.fullShareNow === null ? null : Math.round(prof.fullShareNow * 100);
     if (pct === null) {
       const summary = L(lang, {
@@ -72,8 +99,8 @@ export const getParkingStatus = defineTool({
       return { data, sources: [live.source, cong.source], summary, card: "parking" as const };
     }
     const summary = L(lang, {
-      ko: `현재 주차 ${liveTotal ?? "?"}대(동2·남2·북2 합계, 실시간). 과거 혼잡도 기록상 이 시간대(${hour}시, ${dt === "weekend" ? "주말" : "평일"}) 만차 비율 ${pct ?? "-"}%.`,
-      en: `${liveTotal ?? "?"} cars parked now (East2/South2/North2, live). Historically ${pct ?? "-"}% of lot records are 'full' at ${hour}:00 on ${dt}s.`,
+      ko: `현재 주차 ${liveTotal ?? "?"}대(동2·남2·북2 합계${data.state === "maintenance" ? ", 점검중·마지막 값" : data.state === "stale" ? ", 마지막 값" : ", 실시간"})${occ !== null ? `, 추정 혼잡률 약 ${occ}%` : ""}. 과거 혼잡도 기록상 이 시간대(${hour}시, ${dt === "weekend" ? "주말" : "평일"}) 만차 비율 ${pct ?? "-"}%.`,
+      en: `${liveTotal ?? "?"} cars parked now (East2/South2/North2${data.state === "ok" ? ", live" : ", last known"})${occ !== null ? `, est. occupancy ~${occ}%` : ""}. Historically ${pct ?? "-"}% of lot records are 'full' at ${hour}:00 on ${dt}s.`,
       ja: `現在 ${liveTotal ?? "?"}台 駐車中(東2・南2・北2、リアルタイム)。過去記録ではこの時間帯(${hour}時)の満車割合 ${pct ?? "-"}%。`,
       zh: `当前停车 ${liveTotal ?? "?"} 辆(东2·南2·北2，实时)。历史记录显示该时段(${hour}点)满车比例 ${pct ?? "-"}%。`,
     });

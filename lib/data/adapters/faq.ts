@@ -1,6 +1,8 @@
-import { createAdapter } from "../adapter";
+import { odcloudAdapter } from "../odcloudAdapter";
 import type { FaqItem } from "../types";
 
-/* 파일데이터(CSV) 기반: data/raw/faq.csv → scripts/process-raw.ts → data/processed/faq.json */
-/** 자주 묻는 질문 — 헤더: 순번,일련번호,카테고리,제목,내용,등록일 */
-export const faq = createAdapter<never, FaqItem>({ key: "faq", ttl: 86400 });
+/**
+ * data.go.kr 파일데이터 'faq' — 실시간: odcloud 자동변환 API(DATA_GO_KR_KEY, page/perPage/serviceKey)
+ * 폴백: data/processed/faq.json (scripts/process-raw.ts, CSV 원본) → data/fixtures. 필드·검증 결과: docs/datasets/faq.md
+ */
+export const faq = odcloudAdapter<FaqItem>("faq");

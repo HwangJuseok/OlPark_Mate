@@ -1,6 +1,8 @@
-import { createAdapter } from "../adapter";
+import { odcloudAdapter } from "../odcloudAdapter";
 import type { CongestionRecord } from "../types";
 
-/* 파일데이터(CSV) 기반: data/raw/parkingCongestion.csv → scripts/process-raw.ts → data/processed/parkingCongestion.json */
-/** 주차장 혼잡도 — 헤더: 일련번호,주차장아이디,주차구역,혼잡도,등록일,등록시간 (월간) */
-export const parkingCongestion = createAdapter<never, CongestionRecord>({ key: "parkingCongestion", ttl: 86400 });
+/**
+ * data.go.kr 파일데이터 'parkingCongestion' — 실시간: odcloud 자동변환 API(DATA_GO_KR_KEY, page/perPage/serviceKey)
+ * 폴백: data/processed/parkingCongestion.json (scripts/process-raw.ts, CSV 원본) → data/fixtures. 필드·검증 결과: docs/datasets/parkingCongestion.md
+ */
+export const parkingCongestion = odcloudAdapter<CongestionRecord>("parkingCongestion");

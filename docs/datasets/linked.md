@@ -1,20 +1,23 @@
 # 올림픽공원 차량입출차·공연·날씨 연계 데이터 (`linked`)
-- 등급: **S** · 제공: 한국체육산업개발(주) · 유형: link · 갱신주기: 실시간 · 최종 수정일: 2026-09-21
+- 등급 **S** · 제공 한국체육산업개발(주) · 유형 link · 갱신 실시간 · 최종수정일 2026-09-21
 - 출처: https://www.data.go.kr/data/15164822/openapi.do
 - 엔드포인트: `https://api.kcisa.kr/openapi/API_CPM_009/request`
-- 스펙 확인 페이지: https://www.culture.go.kr/data/openapi/openapiView.do?id=675
-- 요청 인자: serviceKey(필수), numOfRows, pageNo
-- 현재 상태: **fixture** (KCISA_API_KEY 입력 시 live)
+- 요청: serviceKey, numOfRows, pageNo (XML 권장 — JSON 은 CDATA 필드를 null 로 반환)
+- 키 환경변수: `KCISA_KEY_LINKED` (없으면 KCISA_API_KEY)
+- 점검(2026-11-26): **file** → file 폴백 · 7803건 · 최신 데이터 2025-07-28
 - 활용: 출차·수요 예측 모델 학습
 ## 확인한 필드
-확인 근거: 문화데이터광장 상세
+근거: 실제 호출(XML) 7,803건 전량
+
 ```
 TITLE, URL, LOCAL_ID, ISSUED_DATE, DESCRIPTION, COLLECTED_DATE, REG_DT
 ```
 
-## 정규화 매핑
-DESCRIPTION 내부 항목 → LinkedHour{date,hour,carsIn,carsOut,eventTitle,tempC,rainMm,humidity}
-
-## 미확인(키 승인 후 검증 필요)
-DESCRIPTION 안의 세부 항목(일자·시간대·차량대수·기온·습도·풍향 등, data.go.kr 설명 기준) 표기 형식. 키 승인 후 실제 응답으로 파서 확정 필요.
+## 응답 특이사항
+- DESCRIPTION: `주차대수:331,방문객:1655, 기온:-5.2, 풍향:2.5, 강수량:0.0, 습도:77,휴일:구정 연휴`
+- TITLE: `공연명:<공연1>\n, <공연2>\n,공연관람객수:5152` (공연명 안 쉼표·줄바꿈)
+- **JSON 응답에서는 DESCRIPTION 이 7,803건 모두 null** → XML 로 수집
+- 호출 제한 5초당 1회(429)
+- 방문객 = 주차대수×3(평일)·×5(주말·휴일) 100% → 추정치, 미사용
+- 2025-01-01~12-31 중 957시간 누락(11~12월 926시간)
 어댑터: `lib/data/adapters/linked.ts`

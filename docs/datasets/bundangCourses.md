@@ -1,16 +1,19 @@
 # 분당스포츠센터 강좌정보 (`bundangCourses`)
-- 등급: **B** · 제공: 한국체육산업개발(주) · 유형: file · 갱신주기: 연간 · 최종 수정일: 2026-11-25
+- 등급 **B** · 제공 한국체육산업개발(주) · 유형 file · 갱신 연간 · 최종수정일 2026-11-25
 - 출처: https://www.data.go.kr/data/15118652/fileData.do
-- 현재 상태: **file** (data.go.kr 파일데이터 원본 가공)
+- 실시간: odcloud `https://api.odcloud.kr/api/15118652/v1/{uddi}` (Swagger 로 최신 uddi 선택) — serviceKey(DATA_GO_KR_KEY), page, perPage (응답 {currentCount, data[], matchCount, page, perPage, totalCount})
+- 키 환경변수: `DATA_GO_KR_KEY`
+- 점검(2026-11-26): **키오류** → file 폴백 · 313건 · 최신 데이터 2026-12-01 · 키오류(401: 유효하지 않은 인증키 — 해당 데이터 활용신청 필요)
 - 활용: 주민 모드(분당 강좌)
 ## 확인한 필드
-확인 근거: CSV 실제 헤더
+근거: CSV 실제 헤더(odcloud 401)
+
 ```
 일련번호, 강좌번호, 시작월일, 종목, 강좌명, 시작종료시간, 정원, 요일, 강습반, 금액, 시작일, 종료일
 ```
 
-## 품질 진단 (원본 13466행 → 313건)
+## 품질 진단 (원본 13466행 → 313건, odcloud 실패(키오류(401)) → CSV(data/raw))
 - 강좌명에 장식 문자(★) 포함
 - 금액 공란 존재
-- 전체 13466행 중 종료일 9999-12-31(현재 운영) 313행만 저장
+- 전체 13466행 중 종료일 9999-12-31(현재 운영) 313행만 사용
 어댑터: `lib/data/adapters/bundangCourses.ts`

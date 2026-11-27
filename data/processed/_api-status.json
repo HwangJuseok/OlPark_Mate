@@ -1,0 +1,340 @@
+{
+ "checkedAt": "2026-11-26T23:59:14.741Z",
+ "datasets": {
+  "linked": {
+   "status": "file",
+   "fallback": "file",
+   "count": 7803,
+   "latest": "2025-07-28",
+   "ms": 12,
+   "auth": "kcisa",
+   "keySource": "dataset"
+  },
+  "inout": {
+   "status": "키 없음",
+   "fallback": "fixture",
+   "count": 365,
+   "latest": "2025-12-31",
+   "error": "키 없음",
+   "ms": 2,
+   "auth": "kcisa",
+   "keySource": "none"
+  },
+  "parkingLive": {
+   "status": "live",
+   "count": 1,
+   "latest": null,
+   "ms": 86,
+   "auth": "parking"
+  },
+  "parkingCongestion": {
+   "status": "키오류",
+   "fallback": "file",
+   "count": 699,
+   "latest": "2026-08-12",
+   "error": "키오류(401: 유효하지 않은 인증키 — 해당 데이터 활용신청 필요)",
+   "ms": 143,
+   "auth": "dataGoKr"
+  },
+  "eventsEn": {
+   "status": "live",
+   "count": 286,
+   "latest": "2026-10-17",
+   "ms": 101,
+   "auth": "dataGoKr"
+  },
+  "events": {
+   "status": "live",
+   "count": 164,
+   "latest": "2024-11-01",
+   "ms": 2916,
+   "auth": "kcisa",
+   "keySource": "dataset"
+  },
+  "rentals": {
+   "status": "live",
+   "count": 717,
+   "latest": null,
+   "ms": 472,
+   "auth": "kcisa",
+   "keySource": "dataset"
+  },
+  "operations": {
+   "status": "응답 형식 이상",
+   "fallback": "fixture",
+   "count": 36,
+   "latest": "2025-12-01",
+   "error": "응답에 수치 필드 없음(항목명만 제공)",
+   "ms": 5014,
+   "auth": "kcisa",
+   "keySource": "dataset"
+  },
+  "lostItems": {
+   "status": "응답없음",
+   "fallback": "fixture",
+   "count": 60,
+   "latest": "2026-11-24",
+   "error": "응답 없음(HTTP 504)",
+   "ms": 20049,
+   "auth": "kcisa",
+   "keySource": "dataset"
+  },
+  "faq": {
+   "status": "live",
+   "count": 49,
+   "latest": "2026-08-19",
+   "ms": 114,
+   "auth": "dataGoKr"
+  },
+  "notices": {
+   "status": "live",
+   "count": 50,
+   "latest": "2021-02-24",
+   "ms": 1274,
+   "auth": "kcisa",
+   "keySource": "dataset"
+  },
+  "news": {
+   "status": "live",
+   "count": 50,
+   "latest": "2024-12-17",
+   "ms": 5964,
+   "auth": "kcisa",
+   "keySource": "dataset"
+  },
+  "posters": {
+   "status": "어댑터 없음",
+   "auth": "kcisa",
+   "count": 0
+  },
+  "roses": {
+   "status": "live",
+   "count": 182,
+   "latest": null,
+   "ms": 258,
+   "auth": "kcisa",
+   "keySource": "dataset"
+  },
+  "roseSquare": {
+   "status": "키 없음",
+   "fallback": "fixture",
+   "count": 5,
+   "latest": null,
+   "error": "키 없음",
+   "ms": 1,
+   "auth": "kcisa",
+   "keySource": "none"
+  },
+  "ecoGallery": {
+   "status": "live",
+   "count": 268,
+   "latest": null,
+   "ms": 239,
+   "auth": "kcisa",
+   "keySource": "dataset"
+  },
+  "photoGallery": {
+   "status": "live",
+   "count": 50,
+   "latest": "2026-11-27",
+   "ms": 191,
+   "auth": "kcisa",
+   "keySource": "dataset"
+  },
+  "lawn": {
+   "status": "키오류",
+   "fallback": "file",
+   "count": 7,
+   "latest": null,
+   "error": "키오류(401: 유효하지 않은 인증키 — 해당 데이터 활용신청 필요)",
+   "ms": 61,
+   "auth": "dataGoKr"
+  },
+  "hotNews": {
+   "status": "live",
+   "count": 126,
+   "latest": "2026-06-19",
+   "ms": 93,
+   "auth": "dataGoKr"
+  },
+  "ecoPhotos": {
+   "status": "file",
+   "fallback": "file",
+   "count": 233,
+   "latest": "2012-09-11",
+   "ms": 1,
+   "auth": null
+  },
+  "realistic": {
+   "status": "file",
+   "auth": null,
+   "count": 1
+  },
+  "skating": {
+   "status": "live",
+   "count": 11,
+   "latest": "2026-11-27",
+   "ms": 120,
+   "auth": "kcisa",
+   "keySource": "dataset"
+  },
+  "skatingEvents": {
+   "status": "live",
+   "count": 23,
+   "latest": "2015-01-10",
+   "ms": 71,
+   "auth": "dataGoKr"
+  },
+  "tennis": {
+   "status": "키 없음",
+   "fallback": "fixture",
+   "count": 63,
+   "latest": "2026-12-17",
+   "error": "키 없음",
+   "ms": 1,
+   "auth": null
+  },
+  "pool": {
+   "status": "live",
+   "count": 50,
+   "latest": "2026-11-27",
+   "ms": 802,
+   "auth": "kcisa",
+   "keySource": "dataset"
+  },
+  "poolCourses": {
+   "status": "키오류",
+   "fallback": "file",
+   "count": 281,
+   "latest": "2026-12-01",
+   "error": "키오류(401: 유효하지 않은 인증키 — 해당 데이터 활용신청 필요)",
+   "ms": 37,
+   "auth": "dataGoKr"
+  },
+  "sportsCenter": {
+   "status": "live",
+   "count": 50,
+   "latest": "2026-11-27",
+   "ms": 12974,
+   "auth": "kcisa",
+   "keySource": "dataset"
+  },
+  "sportsCourses": {
+   "status": "live",
+   "count": 1344,
+   "latest": "2026-06-01",
+   "ms": 496,
+   "auth": "dataGoKr"
+  },
+  "bundang": {
+   "status": "키 없음",
+   "fallback": "fixture",
+   "count": 5,
+   "latest": "2026-11-25",
+   "error": "키 없음",
+   "ms": 1,
+   "auth": "kcisa",
+   "keySource": "none"
+  },
+  "bundangCourses": {
+   "status": "키오류",
+   "fallback": "file",
+   "count": 313,
+   "latest": "2026-12-01",
+   "error": "키오류(401: 유효하지 않은 인증키 — 해당 데이터 활용신청 필요)",
+   "ms": 43,
+   "auth": "dataGoKr"
+  },
+  "ilsan": {
+   "status": "키 없음",
+   "fallback": "fixture",
+   "count": 5,
+   "latest": "2026-11-25",
+   "error": "키 없음",
+   "ms": 2,
+   "auth": "kcisa",
+   "keySource": "none"
+  },
+  "ilsanCourses": {
+   "status": "키오류",
+   "fallback": "file",
+   "count": 359,
+   "latest": "2026-12-01",
+   "error": "키오류(401: 유효하지 않은 인증키 — 해당 데이터 활용신청 필요)",
+   "ms": 66,
+   "auth": "dataGoKr"
+  },
+  "sportsEvents": {
+   "status": "키오류",
+   "fallback": "file",
+   "count": 301,
+   "latest": "2026-06-17",
+   "error": "키오류(401: 유효하지 않은 인증키 — 해당 데이터 활용신청 필요)",
+   "ms": 44,
+   "auth": "dataGoKr"
+  },
+  "soccer": {
+   "status": "live",
+   "count": 50,
+   "latest": "2026-11-27",
+   "ms": 536,
+   "auth": "kcisa",
+   "keySource": "dataset"
+  },
+  "courses": {
+   "status": "키 없음",
+   "fallback": "fixture",
+   "count": 7,
+   "latest": null,
+   "error": "키 없음",
+   "ms": 2,
+   "auth": "kcisa",
+   "keySource": "none"
+  },
+  "library": {
+   "status": "live",
+   "count": 100,
+   "latest": null,
+   "ms": 3015,
+   "auth": "kcisa",
+   "keySource": "dataset"
+  },
+  "monthlyParking": {
+   "status": "live",
+   "count": 72,
+   "latest": "2025-12-01",
+   "ms": 83,
+   "auth": "dataGoKr"
+  },
+  "monthlyMembers": {
+   "status": "키 없음",
+   "fallback": "fixture",
+   "count": 144,
+   "latest": "2015-12-01",
+   "error": "키 없음",
+   "ms": 1,
+   "auth": "kcisa",
+   "keySource": "none"
+  },
+  "kmaForecast": {
+   "status": "보조(별도 점검)",
+   "auth": null,
+   "count": 0
+  },
+  "openMeteo": {
+   "status": "보조(별도 점검)",
+   "auth": null,
+   "count": 0
+  },
+  "seoulCity": {
+   "status": "보조(별도 점검)",
+   "auth": null,
+   "count": 0
+  },
+  "seoulSubway": {
+   "status": "보조(별도 점검)",
+   "auth": null,
+   "count": 0
+  }
+ }
+}

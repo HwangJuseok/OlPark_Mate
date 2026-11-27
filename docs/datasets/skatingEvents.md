@@ -1,14 +1,17 @@
 # 스케이트장 이벤트 정보 (`skatingEvents`)
-- 등급: **B** · 제공: 한국체육산업개발(주) · 유형: file · 갱신주기: 1회성 · 최종 수정일: 2026-09-21
+- 등급 **B** · 제공 한국체육산업개발(주) · 유형 file · 갱신 1회성 · 최종수정일 2026-09-21
 - 출처: https://www.data.go.kr/data/15090719/fileData.do
-- 현재 상태: **file** (data.go.kr 파일데이터 원본 가공)
+- 실시간: odcloud `https://api.odcloud.kr/api/15090719/v1/{uddi}` (Swagger 로 최신 uddi 선택) — serviceKey(DATA_GO_KR_KEY), page, perPage (응답 {currentCount, data[], matchCount, page, perPage, totalCount})
+- 키 환경변수: `DATA_GO_KR_KEY`
+- 점검(2026-11-26): **live** · 23건 · 최신 데이터 2015-01-10
 - 활용: 주민 모드(겨울)
 ## 확인한 필드
-확인 근거: CSV 실제 헤더
+근거: odcloud 실제 응답
+
 ```
-순번, 스케이트장이벤트일련번호, 제목, 이벤트시작일자, 이벤트종료일자, 마감구분, 파일경로, 등록일자
+등록일자, 마감구분, 순번, 스케이트장이벤트일련번호, 이벤트시작일자, 이벤트종료일자, 제목, 파일경로
 ```
 
-## 품질 진단 (원본 23행 → 23건)
-- 2012~2015년 데이터(1회성) — 현재 운영 여부는 스케이트장 공지 API로 확인 필요
+## 품질 진단 (원본 23행 → 23건, odcloud 한국체육산업개발주식회사_스케이트장 이벤트 정보_20220922)
+- 2012~2015년 데이터(1회성)
 어댑터: `lib/data/adapters/skatingEvents.ts`

@@ -1,6 +1,8 @@
-import { createAdapter } from "../adapter";
+import { odcloudAdapter } from "../odcloudAdapter";
 import type { CenterEvent } from "../types";
 
-/* 파일데이터(CSV) 기반: data/raw/sportsEvents.csv → scripts/process-raw.ts → data/processed/sportsEvents.json */
-/** 스포츠센터 이벤트 — 헤더: 일련번호,이벤트 일련번호,스포츠센터,제목,홈페이지링크,시작일,종료일,첨부링크,등록일 */
-export const sportsEvents = createAdapter<never, CenterEvent>({ key: "sportsEvents", ttl: 86400 });
+/**
+ * data.go.kr 파일데이터 'sportsEvents' — 실시간: odcloud 자동변환 API(DATA_GO_KR_KEY, page/perPage/serviceKey)
+ * 폴백: data/processed/sportsEvents.json (scripts/process-raw.ts, CSV 원본) → data/fixtures. 필드·검증 결과: docs/datasets/sportsEvents.md
+ */
+export const sportsEvents = odcloudAdapter<CenterEvent>("sportsEvents");

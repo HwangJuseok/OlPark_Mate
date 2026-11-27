@@ -1,6 +1,8 @@
-import { createAdapter } from "../adapter";
+import { odcloudAdapter } from "../odcloudAdapter";
 import type { CourseItem } from "../types";
 
-/* 파일데이터(CSV) 기반: data/raw/ilsanCourses.csv → scripts/process-raw.ts → data/processed/ilsanCourses.json */
-/** 강좌정보 (센터별 헤더가 서로 다름 → scripts/process-raw.ts 에서 각각 매핑) */
-export const ilsanCourses = createAdapter<never, CourseItem>({ key: "ilsanCourses", ttl: 86400 });
+/**
+ * data.go.kr 파일데이터 'ilsanCourses' — 실시간: odcloud 자동변환 API(DATA_GO_KR_KEY, page/perPage/serviceKey)
+ * 폴백: data/processed/ilsanCourses.json (scripts/process-raw.ts, CSV 원본) → data/fixtures. 필드·검증 결과: docs/datasets/ilsanCourses.md
+ */
+export const ilsanCourses = odcloudAdapter<CourseItem>("ilsanCourses", { maxRows: 5000 });

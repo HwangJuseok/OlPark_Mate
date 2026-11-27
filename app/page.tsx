@@ -21,7 +21,7 @@ export default async function Home() {
   const lang = (await getLocale()) as Lang;
   const t = await getTranslations();
   const today = todayKST();
-  const [todayEv, upcoming, parking, weather, crowd, notices, city] = await Promise.all([
+  const [todayEv, upcoming, parking, weather, crowd, notices, city, hot] = await Promise.all([
     getEvents.run({ date_from: today, date_to: today, lang }),
     getEvents.run({ date_from: addDays(today, 1), date_to: addDays(today, 45), lang }),
     getParkingStatus.run({ lang }),
@@ -29,6 +29,7 @@ export default async function Home() {
     crowdForDates([today]),
     adapters.notices.load(),
     loadCityCrowd(),
+    adapters.hotNews.load(),
   ]);
   const ev = todayEv.data as EventsData;
   const up = upcoming.data as EventsData;
@@ -93,8 +94,8 @@ export default async function Home() {
       </div>
 
       <Card title={t("home.notices")} icon="info">
-        <PostList items={notices.items} limit={4} />
-        <SourceBadge sources={[notices.source]} />
+        <PostList items={[...hot.items.slice(0, 2), ...notices.items].slice(0, 5)} limit={5} />
+        <SourceBadge sources={[hot.source, notices.source]} />
       </Card>
 
       <Card title={t("home.quick")}>

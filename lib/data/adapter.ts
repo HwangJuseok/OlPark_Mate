@@ -1,6 +1,7 @@
 import "server-only";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { ApiError, type ApiErrorKind } from "./keys";
 import { datasetInfo, hasEnv } from "./registry";
 import type { DataMode, Dataset, SourceMeta } from "./types";
 
@@ -24,6 +25,7 @@ export interface AdapterStatus {
   count: number;
   checkedAt: string;
   liveError?: string;
+  errorKind?: ApiErrorKind | "other";
   latencyMs?: number;
 }
 
@@ -62,6 +64,7 @@ export function createAdapter<Raw, T>(spec: AdapterSpec<Raw, T>) {
     if (hit && Date.now() - hit.at < ttl) return hit.data as Dataset<T>;
 
     let liveError: string | undefined;
+    let errorKind: AdapterStatus["errorKind"];
     let latencyMs: number | undefined;
     if (spec.fetchLive && spec.normalize && hasEnv(info)) {
       const t0 = Date.now();
@@ -74,12 +77,15 @@ export function createAdapter<Raw, T>(spec: AdapterSpec<Raw, T>) {
           return remember(data, { latencyMs });
         }
         liveError = "empty response";
+        errorKind = "bad-response";
       } catch (e) {
         latencyMs = Date.now() - t0;
         liveError = e instanceof Error ? e.message : String(e);
+        errorKind = e instanceof ApiError ? e.kind : "other";
       }
     } else if (spec.fetchLive && !hasEnv(info)) {
-      liveError = "API key not configured";
+      liveError = "키 없음";
+      errorKind = "no-key";
     }
 
     const processed = await readJson<T>(`data/processed/${spec.key}.json`);
@@ -88,17 +94,17 @@ export function createAdapter<Raw, T>(spec: AdapterSpec<Raw, T>) {
         items: processed.items,
         source: meta("file", processed.fetchedAt ?? new Date().toISOString(), processed.note),
       };
-      return remember(data, { liveError, latencyMs });
+      return remember(data, { liveError, errorKind, latencyMs });
     }
     const fixture = await readJson<T>(`data/fixtures/${spec.key}.json`);
     const data: Dataset<T> = {
       items: fixture?.items ?? [],
       source: meta("fixture", fixture?.fetchedAt ?? new Date().toISOString(), fixture?.note),
     };
-    return remember(data, { liveError, latencyMs });
+    return remember(data, { liveError, errorKind, latencyMs });
   }
 
-  function remember(data: Dataset<T>, extra: { liveError?: string; latencyMs?: number }) {
+  function remember(data: Dataset<T>, extra: { liveError?: string; errorKind?: AdapterStatus["errorKind"]; latencyMs?: number }) {
     memo.set(spec.key, { at: Date.now(), data });
     statuses.set(spec.key, {
       key: spec.key,

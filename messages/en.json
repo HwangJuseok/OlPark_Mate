@@ -24,7 +24,18 @@
     "open": "Open",
     "today": "Today",
     "detail": "Details",
-    "footer": "Built on KSPO&CO public data · Unofficial demo"
+    "footer": "Built on KSPO&CO public data · Unofficial demo",
+    "estOccupancy": "Est. occupancy",
+    "estimate": "Estimate",
+    "level": {
+      "smooth": "Smooth",
+      "busy": "Busy",
+      "full": "Full"
+    },
+    "occupancyBasis": "Base {cap} cars (2025 peak) · busy ≥{busy}% · full ≥{full}% (calibrated to congestion CSV)",
+    "maintenance": "API under maintenance — showing last value",
+    "lastValue": "No response — showing last value",
+    "estimatedValue": "Estimate"
   },
   "nav": {
     "home": "Home",
@@ -196,7 +207,10 @@
     "stale": "Stale",
     "apiStatus": "API",
     "issues": "Issues",
-    "missingExit": "Excluded {n} records with missing exit time ({p}%)"
+    "missingExit": "Excluded {n} records with missing exit time ({p}%)",
+    "monthlyParking": "Monthly parked cars — Olympic Park (measured)",
+    "hourlyParked": "Average cars parked by hour (2025 linked data)",
+    "visitorsEstimated": "'Visitors' in the linked data equal parked cars ×3 (weekdays) / ×5 (weekends) — an estimate, so it is not shown or used."
   },
   "developers": {
     "title": "Developers · MCP",
@@ -209,5 +223,22 @@
   },
   "more": {
     "title": "More"
+  },
+  "event": {
+    "date": "Date",
+    "time": "Starts",
+    "runtime": "Runtime",
+    "minutes": "{n} min",
+    "venue": "Venue",
+    "unknownVenue": "Venue unknown",
+    "inferred": "inferred from title",
+    "tickets": "Tickets & details",
+    "preview3d": "Venue 3D preview",
+    "load3d": "Load 3D model",
+    "size": "about {mb} MB · Wi-Fi recommended",
+    "loading3d": "Loading 3D model…",
+    "modelNote": "KSPO&CO's 3D venue content, optimized for the web (475 MB → 7.9 MB, ~13% of faces, simplified colors). Drag to rotate.",
+    "noModel": "No 3D content has been published for this venue yet (KSPO DOME only).",
+    "exitForecast": "Exit forecast for this show"
   }
 }

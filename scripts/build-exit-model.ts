@@ -12,8 +12,8 @@
  */
 import { createReadStream, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createInterface } from "node:readline";
-import type { EventItem } from "../lib/data/types";
-import { VENUE_MAP } from "../lib/data/venues";
+import type { EventItem, LinkedRow } from "../lib/data/types";
+import { VENUE_MAP, inferVenue } from "../lib/data/venues";
 import type { DayKind, ExitCurve, ExitModel, PostEvent, Scale, Weather } from "../lib/model/types";
 import { dayType } from "../lib/time";
 
@@ -67,19 +67,51 @@ function addRecord(entry?: string, exit?: string) {
 }
 
 /* ───────── 행사 일정 ───────── */
-const loadEvents = (p: string): EventItem[] => (existsSync(p) ? JSON.parse(readFileSync(p, "utf8")).items : []);
-const events = [...loadEvents("data/processed/eventsEn.json"), ...loadEvents("data/processed/events.json")].filter((e) => e.startDate.startsWith(YEAR));
-const eventsByDay = new Map<string, EventItem[]>();
-for (const e of events) {
-  const arr = eventsByDay.get(e.startDate) ?? [];
-  if (!arr.some((x) => x.title.toLowerCase().slice(0, 15) === e.title.toLowerCase().slice(0, 15))) arr.push(e);
-  eventsByDay.set(e.startDate, arr);
+/** 행사일 1건 (같은 날 여러 공연은 합쳐 1건) */
+interface DayEvent extends Partial<EventItem> {
+  title: string;
+  scale: Scale;
+  audience?: number;
+  /** 연계 데이터에서 공연명이 붙은 마지막 시각+1h (분) — 종료시각 보조 추정 */
+  windowEndMin?: number;
 }
-const scaleOf = (e: EventItem): Scale => (e.venue && VENUE_MAP[e.venue] ? VENUE_MAP[e.venue].scale : "medium"); // 장소 미상 → 중규모(가정)
+const loadEvents = (p: string): EventItem[] => (existsSync(p) ? JSON.parse(readFileSync(p, "utf8")).items : []);
+const eventsByDay = new Map<string, DayEvent[]>();
+let eventSource = "";
+/** 관람객 수 → 규모 (가정: 1만 명 이상 대규모, 3천 명 이상 중규모) */
+const scaleFromAudience = (n: number): Scale => (n >= 10000 ? "large" : n >= 3000 ? "medium" : "small");
+const linkedRows: LinkedRow[] = existsSync("data/processed/linked.json") ? JSON.parse(readFileSync("data/processed/linked.json", "utf8")).items : [];
+if (linkedRows.length) {
+  // 연계 데이터(실데이터)는 '공연명·관람객수·공연 시간대·강수' 결합용으로만 사용 (주차대수·방문객 추정치는 사용 안 함)
+  eventSource = "연계 데이터(공연명·공연관람객수·공연 시간대, 2025 실데이터)";
+  const byDate = new Map<string, LinkedRow[]>();
+  linkedRows.filter((r) => r.events.length).forEach((r) => (byDate.get(r.date) ?? byDate.set(r.date, []).get(r.date)!).push(r));
+  for (const [date, rs] of byDate) {
+    const audience = Math.max(...rs.map((r) => r.audience ?? 0));
+    const titles = [...new Set(rs.flatMap((r) => r.events))];
+    const v = titles.map((t) => inferVenue(t)).find(Boolean);
+    eventsByDay.set(date, [{ title: titles.join(" / "), scale: scaleFromAudience(audience), audience, venue: v?.id, windowEndMin: (Math.max(...rs.map((r) => r.hour)) + 1) * 60 }]);
+  }
+} else {
+  eventSource = "영문 공연정보(공연일자) — 연계 데이터 없음";
+  for (const e of [...loadEvents("data/processed/eventsEn.json"), ...loadEvents("data/processed/events.json")].filter((e) => e.startDate.startsWith(YEAR))) {
+    const sc: Scale = e.venue && VENUE_MAP[e.venue] ? VENUE_MAP[e.venue].scale : "medium"; // 장소 미상 → 중규모(가정)
+    const arr = eventsByDay.get(e.startDate) ?? [];
+    if (!arr.some((x) => x.title.toLowerCase().slice(0, 15) === e.title.toLowerCase().slice(0, 15))) arr.push({ ...e, scale: sc });
+    eventsByDay.set(e.startDate, arr);
+  }
+}
+const events = [...eventsByDay.values()].flat();
+const scaleOf = (e: DayEvent): Scale => e.scale;
 const SCALE_RANK: Record<Scale, number> = { small: 0, medium: 1, large: 2 };
 
 /* ───────── 날씨(일별 비 여부) ───────── */
 const rainDays = new Set<string>();
+{
+  const sum = new Map<string, number>();
+  linkedRows.forEach((r) => sum.set(r.date, (sum.get(r.date) ?? 0) + (r.rainMm ?? 0)));
+  for (const [d, mm] of sum) if (mm >= 1) rainDays.add(d);
+}
 
 /* ───────── 1) 실데이터 로드 ───────── */
 let basis: ExitModel["basis"] = "real";
@@ -129,7 +161,7 @@ async function loadReal(): Promise<boolean> {
 /* ───────── 3) 합성 데이터 (실데이터 없을 때만) ───────── */
 function synthesize() {
   basis = "synthetic";
-  sourceDesc = "합성(synthetic) — 2025년 365일, 영문 공연정보(실데이터) 일정 기반, 연 약 240만 건 규모로 보정";
+  sourceDesc = "합성(synthetic) 입출차 — 2025년 365일, 연 약 240만 건 규모로 보정 (입출차 원본은 KCISA_KEY_INOUT 필요)";
   let seed = 2025;
   const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
   const gauss = () => Math.sqrt(-2 * Math.log(rnd() + 1e-12)) * Math.cos(2 * Math.PI * rnd());
@@ -145,7 +177,7 @@ function synthesize() {
     const date = new Date(t).toISOString().slice(0, 10);
     const dt = dayType(date);
     const month = +date.slice(5, 7);
-    const rainy = rnd() < (month === 7 ? 0.45 : month >= 6 && month <= 8 ? 0.3 : 0.12);
+    const rainy = linkedRows.length ? rainDays.has(date) : rnd() < (month === 7 ? 0.45 : month >= 6 && month <= 8 ? 0.3 : 0.12);
     if (rainy) rainDays.add(date);
     const season = [0.7, 0.75, 0.9, 1.15, 1.3, 1.15, 0.95, 0.95, 1.1, 1.3, 1.05, 0.8][month - 1];
     const base = (dt === "weekend" ? 8300 : 5600) * season * (rainy ? 0.75 : 1);
@@ -174,9 +206,10 @@ function synthesize() {
     const todays = eventsByDay.get(date) ?? [];
     for (const ev of todays.length ? [todays.reduce((x, y) => (SCALE_RANK[scaleOf(y)] > SCALE_RANK[scaleOf(x)] ? y : x))] : []) {
       const sc = scaleOf(ev);
-      const N = Math.round({ large: 2600, medium: 1300, small: 450 }[sc] * (rainy ? 1.15 : 1) * (0.85 + rnd() * 0.3));
-      const start = dt === "weekend" ? 17 * 60 : 19 * 60 + 30;
-      const end = start + A.runtimeMin + Math.round(gauss() * 10);
+      // 차량 수: 관람객 수가 있으면 관람객×0.22(가정: 승용차 이용·동승 반영), 없으면 규모별 가정값
+      const N = Math.round((ev.audience ? ev.audience * 0.22 : { large: 2600, medium: 1300, small: 450 }[sc]) * (rainy ? 1.15 : 1) * (0.85 + rnd() * 0.3));
+      const end = ev.windowEndMin ?? (dt === "weekend" ? 17 * 60 : 19 * 60 + 30) + A.runtimeMin;
+      const start = end - A.runtimeMin + Math.round(gauss() * 10);
       const want: number[] = [];
       for (let i = 0; i < N; i++) {
         const em = start - 150 + Math.floor(Math.sqrt(rnd()) * 160);
@@ -217,7 +250,7 @@ interface EvSample {
   dayType: DayKind;
   weather: Weather;
   endBin: number;
-  endMethod: "surge" | "assumed";
+  endMethod: "surge" | "linked-window" | "assumed";
   exc: number[];
   occ: number[];
 }
@@ -263,6 +296,11 @@ function build(): ExitModel {
     const sd = Math.sqrt(exc.reduce((s, v) => s + v * v, 0) / BINS);
     let endBin = binOf(dt === "weekend" ? A.startWeekend : A.startWeekday) + Math.round(A.runtimeMin / BIN);
     let endMethod: EvSample["endMethod"] = "assumed";
+    const wEnd = evs[0]?.windowEndMin;
+    if (wEnd) {
+      endBin = Math.min(BINS - 2, Math.floor(wEnd / BIN) - 6); // 공연명이 붙은 마지막 시각+1h 의 1시간 전을 종료로 가정
+      endMethod = "linked-window";
+    }
     if (mx > 3 * sd && mx > 20) {
       endBin = winFrom + win.findIndex((v) => v >= A.surgeShare * mx);
       endMethod = "surge";
@@ -363,7 +401,7 @@ function build(): ExitModel {
   return {
     basis,
     generatedAt: new Date().toISOString(),
-    inputs: { records, excludedMissingExit: missing, days: all.length, eventDays: samples.length, eventsUsed: events.length, source: sourceDesc },
+    inputs: { records, excludedMissingExit: missing, days: all.length, eventDays: samples.length, eventsUsed: events.length, source: `${sourceDesc} · 행사: ${eventSource}` },
     assumptions: {
       "공연 시작(평일)": A.startWeekday,
       "공연 시작(주말·공휴일)": A.startWeekend,
@@ -371,6 +409,9 @@ function build(): ExitModel {
       "출차 희망 시간상수 τ(분)": A.demandTauMin,
       "종료시각 역추정 기준": `기준선 대비 초과출차가 최대치의 ${A.surgeShare * 100}%를 처음 넘는 10분 구간`,
       "장소 미상 공연의 규모": "medium",
+      "관람객→규모": "1만 명 이상 대규모 / 3천 명 이상 중규모 / 그 외 소규모",
+      "관람객→차량(합성)": "관람객 × 0.22",
+      "비 오는 날": "연계 데이터 일 강수합 ≥ 1mm",
       "공연장별 규모": "lib/data/venues.ts (가정)",
       "검증 홀드아웃": `${A.holdoutFrom} 이후`,
       "그룹 최소 표본": A.minGroup,

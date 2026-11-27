@@ -32,7 +32,9 @@ export function EventList({ data, limit = 4, showRecent = true, hideEmptyNote = 
               </div>
             )}
             <div className="min-w-0">
-              <p className="line-clamp-2 text-sm font-semibold leading-snug">{e.title}</p>
+              <Link href={`/events/${encodeURIComponent(e.id)}`} className="line-clamp-2 text-sm font-semibold leading-snug underline-offset-2 hover:underline">
+                {e.title}
+              </Link>
               <p className="muted text-xs">
                 {e.startDate}
                 {e.endDate && e.endDate !== e.startDate ? ` ~ ${e.endDate}` : ""}
@@ -61,6 +63,27 @@ export function ParkingView({ data }: { data: ParkingData }) {
         {data.liveTotal !== null ? tc("cars", { n: data.liveTotal.toLocaleString() }) : "—"}
       </p>
       <p className="muted text-xs">{t("parkingZones")}</p>
+      {data.occupancyPct !== undefined && data.level && (
+        <div className="mt-2">
+          <div className="flex items-center justify-between text-xs">
+            <span>
+              {tc("estOccupancy")} <b>{data.occupancyPct}%</b> · {tc(`level.${data.level}`)}
+            </span>
+            <span className="chip text-[10px]">{tc("estimate")}</span>
+          </div>
+          <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-navy-100" role="meter" aria-label={tc("estOccupancy")} aria-valuenow={data.occupancyPct} aria-valuemin={0} aria-valuemax={100}>
+            <div className={`h-full rounded-full ${LEVEL_COLOR[data.level]}`} style={{ width: `${Math.min(100, data.occupancyPct)}%` }} />
+          </div>
+          <p className="muted mt-0.5 text-[10px]">
+            {tc("occupancyBasis", { cap: (data.capacityEst ?? 0).toLocaleString(), busy: data.thresholds?.busyPct ?? 0, full: data.thresholds?.fullPct ?? 0 })}
+          </p>
+        </div>
+      )}
+      {data.state && data.state !== "ok" && (
+        <p className="mt-1 rounded bg-orange-50 px-2 py-0.5 text-xs text-orange-600">
+          {data.state === "maintenance" ? tc("maintenance") : tc("lastValue")} · {data.observedAt?.slice(11, 16)} UTC
+        </p>
+      )}
       <p className="mt-3 mb-1 text-xs font-semibold">
         {t("congestion")} · {data.hour}:00 ({data.dayType})
       </p>

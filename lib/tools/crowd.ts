@@ -22,6 +22,17 @@ export interface CrowdDay {
 
 const W = { large: 35, medium: 20, small: 10, unknown: 15, weekend: 15, seasonK: 30 };
 
+/** 계절성: 월별주차현황(data.go.kr 실측, 올림픽공원) 우선, 없으면 운영현황 입장객 */
+function seasonFromParking(rows: { year: number; month: number; place: string; cars: number }[]): Record<number, number> | null {
+  const park = rows.filter((r) => r.place.includes("올림픽") && r.cars > 0);
+  if (park.length < 12) return null;
+  const by: Record<number, number[]> = {};
+  park.forEach((r) => (by[r.month] ??= []).push(r.cars));
+  const avg = Object.fromEntries(Object.entries(by).map(([m, v]) => [m, v.reduce((a, b) => a + b, 0) / v.length]));
+  const mean = Object.values(avg).reduce((a, b) => a + b, 0) / Object.values(avg).length;
+  return Object.fromEntries(Object.entries(avg).map(([m, v]) => [Number(m), v / mean]));
+}
+
 function seasonFactors(ops: OperationsMonth[]): Record<number, number> {
   const park = ops.filter((o) => o.site === "올림픽공원" && o.visitors);
   const byMonth: Record<number, number[]> = {};
@@ -32,9 +43,12 @@ function seasonFactors(ops: OperationsMonth[]): Record<number, number> {
 }
 
 export async function crowdForDates(dates: string[]): Promise<{ days: CrowdDay[]; sources: SourceMeta[] }> {
-  const [ev, en, rt, ops] = await Promise.all([adapters.events.load(), adapters.eventsEn.load(), adapters.rentals.load(), adapters.operations.load()]);
-  const sf = seasonFactors(ops.items);
-  const all: (EventItem | RentalItem)[] = [...ev.items, ...en.items, ...rt.items];
+  const [ev, en, rt, ops, mp] = await Promise.all([adapters.events.load(), adapters.eventsEn.load(), adapters.rentals.load(), adapters.operations.load(), adapters.monthlyParking.load()]);
+  const fromParking = seasonFromParking(mp.items as { year: number; month: number; place: string; cars: number }[]);
+  const sf = fromParking ?? seasonFactors(ops.items);
+  const seasonSource = fromParking ? mp.source : ops.source;
+  // 대관정보 API 는 날짜가 없어(실제 호출 확인) 날짜가 있는 항목만 사용
+  const all = [...ev.items, ...en.items, ...rt.items].filter((e): e is (EventItem | RentalItem) & { startDate: string } => !!e.startDate);
   const days = dates.map((date) => {
     const todays = all.filter((e) => e.startDate <= date && (e.endDate ?? e.startDate) >= date);
     const uniq = new Map<string, EventItem | RentalItem>();
@@ -56,7 +70,7 @@ export async function crowdForDates(dates: string[]): Promise<{ days: CrowdDay[]
       parts: { events: evScore, weekend, season },
     };
   });
-  return { days, sources: [ev.source, en.source, rt.source, ops.source] };
+  return { days, sources: [ev.source, en.source, rt.source, seasonSource] };
 }
 
 export const getCrowdCalendar = defineTool({

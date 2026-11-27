@@ -50,3 +50,8 @@ next-env.d.ts
 # 입출차 원본(대용량)은 커밋하지 않음 — 집계 결과만 커밋 (docs/decisions.md D-006)
 /data/raw/inout*
 /data/raw/linked*
+
+# 비정형·실감형 원본(대용량, 재배포 대상 아님) — 가공 결과(public/gallery, public/models)만 커밋
+/data/raw/eco-gallery/
+/data/raw/realistic/
+/data/raw/*.zip

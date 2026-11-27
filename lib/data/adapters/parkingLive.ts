@@ -1,28 +1,79 @@
-import { createAdapter, fetchWithTimeout } from "../adapter";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { createAdapter } from "../adapter";
+import { ApiError, parkingKey } from "../keys";
 import type { ParkingLive } from "../types";
 
 /**
- * 실시간 주차현황 — 한국체육산업개발 홈페이지 pubData/64 에 게시된 공개 엔드포인트.
- * 확인된 스펙: 변수명 apiKey, 출력값 parking_sum(주차대수). 실제 응답 예: [{"parking_sum":1622}]
- * 범위: 동2문/남2문/북2문 주차구역 합계 (data.go.kr 15168686 설명)
+ * 실시간 주차현황 — https://www.ksponco.or.kr/online/main/parkingorsApi.do?apiKey={KSPONCO_PARKING_API_KEY}
+ * 실제 호출로 확인(2026-11-27):
+ *  - 파라미터 이름은 **apiKey** 만 동작 (ApiKey·apikey → 401 {"error":"잘못된 API 키"})
+ *  - 정상 응답: HTTP 200, 본문 JSON `[{"parking_sum":1782}]` (Content-Type 은 text/html)
+ *  - 문서상 결과코드 0000(정상)/9999(점검중)는 정상 응답 본문에 없음 → 9999·"점검" 문자열이 오면 점검중으로 처리
+ *  - 출력은 동2·남2·북2 구역 합계 1개뿐 (주차장별 수치·주차면 수 미제공)
+ * 캐시: 2분(기관 서버 부담 최소화). 실패·점검 시 마지막 정상값 + 상태 표시.
  */
 const ENDPOINT = "https://www.ksponco.or.kr/online/main/parkingorsApi.do";
-// 공식 홈페이지에 공개 게시된 키. 기관이 키를 바꾸면 KSPO_PARKING_API_KEY 로 덮어쓴다.
-const PUBLIC_KEY = "REDACTED";
+const TTL_SEC = 120;
 
-type Raw = { parking_sum?: number | string }[];
+export interface ParkingLiveEx extends ParkingLive {
+  observedAt: string;
+  state: "ok" | "maintenance" | "stale";
+  occupancyPct?: number;
+  level?: "smooth" | "busy" | "full";
+  capacityEst?: number;
+  thresholds?: { busyPct: number; fullPct: number };
+}
 
-export const parkingLive = createAdapter<Raw, ParkingLive>({
+let lastGood: { value: number; at: string } | null = null;
+
+function calibration(): { capacityEst: number; thresholds: { busyPct: number; fullPct: number } } | null {
+  try {
+    return JSON.parse(readFileSync(path.join(/* turbopackIgnore: true */ process.cwd(), "data/processed/parking-calibration.json"), "utf8"));
+  } catch {
+    return null;
+  }
+}
+
+export function withOccupancy(total: number, observedAt: string, state: ParkingLiveEx["state"]): ParkingLiveEx {
+  const cal = calibration();
+  const base: ParkingLiveEx = { total, scope: "동2·남2·북2 주차구역", observedAt, state };
+  if (!cal) return base;
+  const occupancyPct = Math.round((total / cal.capacityEst) * 100);
+  const level = occupancyPct >= cal.thresholds.fullPct ? "full" : occupancyPct >= cal.thresholds.busyPct ? "busy" : "smooth";
+  return { ...base, occupancyPct, level, capacityEst: cal.capacityEst, thresholds: cal.thresholds };
+}
+
+type Raw = { parking_sum?: number | string; resultCode?: string; error?: string }[] | { resultCode?: string; error?: string };
+
+export const parkingLive = createAdapter<Raw, ParkingLiveEx>({
   key: "parkingLive",
-  ttl: 60,
+  ttl: TTL_SEC,
   fetchLive: async () => {
-    const key = process.env.KSPO_PARKING_API_KEY || PUBLIC_KEY;
-    const res = await fetchWithTimeout(`${ENDPOINT}?apiKey=${encodeURIComponent(key)}`, { revalidate: 60, timeoutMs: 6000 });
-    return (await res.json()) as Raw;
+    const key = parkingKey();
+    if (!key) throw new ApiError("no-key", "키 없음");
+    let res: Response;
+    try {
+      res = await fetch(`${ENDPOINT}?apiKey=${encodeURIComponent(key)}`, { signal: AbortSignal.timeout(6000), next: { revalidate: TTL_SEC } } as RequestInit);
+    } catch {
+      throw new ApiError("no-response", "응답 없음");
+    }
+    const text = await res.text();
+    if (res.status === 401) throw new ApiError("key-error", "키오류(401)");
+    if (/9999|점검/.test(text)) throw new ApiError("maintenance", "서비스 점검중(9999)");
+    if (!res.ok) throw new ApiError("no-response", `HTTP ${res.status}`);
+    return JSON.parse(text) as Raw;
   },
-  normalize: (raw) =>
-    (Array.isArray(raw) ? raw : [])
-      .map((r) => Number(r.parking_sum))
-      .filter((n) => Number.isFinite(n))
-      .map((total) => ({ total, scope: "동2·남2·북2 주차구역" })),
+  normalize: (raw) => {
+    const arr = Array.isArray(raw) ? raw : [];
+    const n = Number(arr[0]?.parking_sum);
+    if (!Number.isFinite(n)) return [];
+    lastGood = { value: n, at: new Date().toISOString() };
+    return [withOccupancy(n, lastGood.at, "ok")];
+  },
 });
+
+/** 실패·점검 시 마지막 정상값을 돌려준다 (같은 인스턴스 메모리) */
+export function lastGoodParking(state: "maintenance" | "stale"): ParkingLiveEx | null {
+  return lastGood ? withOccupancy(lastGood.value, lastGood.at, state) : null;
+}

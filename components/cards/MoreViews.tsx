@@ -4,7 +4,7 @@ import type { BoardPost } from "@/lib/data/types";
 
 export interface CourseData {
   minutes: number;
-  stops: { order: number; id: string; name: string; walkToNext: number; highlights: string[]; lawn?: string }[];
+  stops: { order: number; id: string; name: string; walkToNext: number; highlights: string[]; lawn?: string; photos?: { src: string; title: string; season: string | null; inSeason: boolean }[] }[];
 }
 
 export function CourseView({ data }: { data: CourseData }) {
@@ -20,6 +20,20 @@ export function CourseView({ data }: { data: CourseData }) {
               {s.walkToNext > 0 && <span className="muted ml-1 text-xs font-normal">→ 🚶{s.walkToNext}′</span>}
             </p>
             {(s.highlights.length > 0 || s.lawn) && <p className="muted text-xs">{[...s.highlights, s.lawn].filter(Boolean).join(" · ")}</p>}
+            {s.photos && s.photos.length > 0 && (
+              <div className="mt-1 flex gap-1.5">
+                {s.photos.map((p) => (
+                  <figure key={p.src} className="w-28 shrink-0">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={p.src} alt={p.title} loading="lazy" className="h-20 w-28 rounded-md object-cover" />
+                    <figcaption className="muted truncate text-[10px]">
+                      {p.title}
+                      {p.inSeason ? " ✓" : ""}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            )}
           </li>
         ))}
       </ol>

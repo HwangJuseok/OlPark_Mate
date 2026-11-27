@@ -1,6 +1,8 @@
-import { createAdapter } from "../adapter";
+import { odcloudAdapter } from "../odcloudAdapter";
 import type { LawnArea } from "../types";
 
-/* 파일데이터(CSV) 기반: data/raw/lawn.csv → scripts/process-raw.ts → data/processed/lawn.json */
-/** 잔디시설정보 — 헤더: 순서,장소,개방시간,개방내용,링크 */
-export const lawn = createAdapter<never, LawnArea>({ key: "lawn", ttl: 86400 });
+/**
+ * data.go.kr 파일데이터 'lawn' — 실시간: odcloud 자동변환 API(DATA_GO_KR_KEY, page/perPage/serviceKey)
+ * 폴백: data/processed/lawn.json (scripts/process-raw.ts, CSV 원본) → data/fixtures. 필드·검증 결과: docs/datasets/lawn.md
+ */
+export const lawn = odcloudAdapter<LawnArea>("lawn");

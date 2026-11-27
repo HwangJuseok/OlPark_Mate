@@ -19,12 +19,12 @@ export interface EventOption {
   venue?: string;
 }
 
-export function ExitClient({ events, today }: { events: EventOption[]; today: string }) {
+export function ExitClient({ events, today, initialVenue, initialDate }: { events: EventOption[]; today: string; initialVenue?: string; initialDate?: string }) {
   const t = useTranslations("exit");
   const lang = useLocale();
   const [eventId, setEventId] = useState<string>("");
-  const [venue, setVenue] = useState("kspodome");
-  const [date, setDate] = useState(today);
+  const [venue, setVenue] = useState(initialVenue ?? "kspodome");
+  const [date, setDate] = useState(initialDate ?? today);
   const [scale, setScale] = useState<"" | "small" | "medium" | "large">("");
   const [weather, setWeather] = useState<"" | "clear" | "rain">("");
   const [minute, setMinute] = useState(10);

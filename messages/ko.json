@@ -24,7 +24,18 @@
     "open": "열기",
     "today": "오늘",
     "detail": "자세히",
-    "footer": "한국체육산업개발(주) 공공데이터 활용 · 비공식 시연 서비스"
+    "footer": "한국체육산업개발(주) 공공데이터 활용 · 비공식 시연 서비스",
+    "estOccupancy": "추정 혼잡률",
+    "estimate": "추정",
+    "level": {
+      "smooth": "원활",
+      "busy": "혼잡",
+      "full": "만차"
+    },
+    "occupancyBasis": "분모 {cap}대(2025 동시주차 최대) · 혼잡 {busy}%↑ · 만차 {full}%↑ (혼잡도 CSV 대조)",
+    "maintenance": "API 점검중 — 마지막 값 표시",
+    "lastValue": "응답 없음 — 마지막 값 표시",
+    "estimatedValue": "추정치"
   },
   "nav": {
     "home": "홈",
@@ -196,7 +207,10 @@
     "stale": "갱신 지연",
     "apiStatus": "API",
     "issues": "품질 이슈",
-    "missingExit": "입출차 출차일시 누락(장기주차) {n}건 ({p}%) 제외"
+    "missingExit": "입출차 출차일시 누락(장기주차) {n}건 ({p}%) 제외",
+    "monthlyParking": "월별 주차대수 — 올림픽공원(월별주차현황, 실측)",
+    "hourlyParked": "시간대별 평균 주차 중 차량(2025 연계 데이터)",
+    "visitorsEstimated": "연계 데이터의 '방문객'은 주차대수×3(평일)·×5(주말·휴일)로 계산된 추정치로 확인되어 표시·모델에 사용하지 않습니다."
   },
   "developers": {
     "title": "개발자 · MCP",
@@ -209,5 +223,22 @@
   },
   "more": {
     "title": "더보기"
+  },
+  "event": {
+    "date": "공연일",
+    "time": "시작",
+    "runtime": "러닝타임",
+    "minutes": "{n}분",
+    "venue": "공연장",
+    "unknownVenue": "장소 미상",
+    "inferred": "제목으로 추정",
+    "tickets": "예매·상세",
+    "preview3d": "공연장 3D 미리보기",
+    "load3d": "3D 모델 불러오기",
+    "size": "약 {mb}MB · Wi-Fi 권장",
+    "loading3d": "3D 모델을 불러오는 중…",
+    "modelNote": "한국체육산업개발 실감형 콘텐츠(설계용 3D)를 웹용으로 경량화했습니다(475MB → 7.9MB, 면 수 약 13% · 색상 단순화). 드래그해 돌려 보세요.",
+    "noModel": "이 공연장의 3D 콘텐츠는 아직 공개되지 않았습니다. (현재 KSPO DOME만 제공)",
+    "exitForecast": "이 공연 출차 예보 보기"
   }
 }

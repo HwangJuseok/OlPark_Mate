@@ -1,20 +1,18 @@
 # 올림픽공원 운영현황(입장객·주차장) (`operations`)
-- 등급: **S** · 제공: 한국체육산업개발(주) · 유형: link · 갱신주기: 실시간 · 최종 수정일: 2026-09-21
+- 등급 **S** · 제공 한국체육산업개발(주) · 유형 link · 갱신 실시간 · 최종수정일 2026-09-21
 - 출처: https://www.data.go.kr/data/3074924/openapi.do
 - 엔드포인트: `https://api.kcisa.kr/openapi/service/rest/meta12/getKSCD0801`
-- 스펙 확인 페이지: https://www.culture.go.kr/data/openapi/openapiView.do?id=351
-- 요청 인자: serviceKey(필수), numOfRows, pageNo
-- 현재 상태: **fixture** (KCISA_API_KEY 입력 시 live)
+- 요청: serviceKey, numOfRows, pageNo (XML 권장 — JSON 은 CDATA 필드를 null 로 반환)
+- 키 환경변수: `KCISA_KEY_OPERATIONS` (없으면 KCISA_API_KEY)
+- 점검(2026-11-26): **응답 형식 이상** → fixture 폴백 · 36건 · 최신 데이터 2025-12-01 · 응답에 수치 필드 없음(항목명만 제공)
 - 활용: 연간·월별 방문 패턴
 ## 확인한 필드
-확인 근거: 문화데이터광장 상세
+근거: 실제 호출(XML)
+
 ```
 title, alternativeTitle, creator, regDate, collectionDb, subjectCategory, subjectKeyword, extent, description, spatialCoverage, temporal, person, language, sourceTitle, referenceIdentifier, rights, copyrightOthers, url, contributor
 ```
 
-## 정규화 매핑
-연·월, 입장객 수, 주차(출입차량) 수 추출
-
-## 미확인(키 승인 후 검증 필요)
-입장객·주차 수치가 들어있는 필드와 형식 (설명: 연·월별 주차 수 및 입장객 수)
+## 응답 특이사항
+- totalCount 123,808. '올림픽공원 입장객 1월' 같은 항목명만 있고 **수치 필드 없음** → 계절성은 월별주차현황 사용
 어댑터: `lib/data/adapters/operations.ts`

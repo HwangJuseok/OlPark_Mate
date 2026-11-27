@@ -20,8 +20,8 @@ export const searchLostItems = defineTool({
     const kws = toKoreanKeywords(query).filter((k) => !["분실", "공연"].includes(k));
     const hits = ds.items
       .filter((i) => !date_from || i.foundDate >= date_from)
-      .filter((i) => (kws.length ? kws.some((k) => i.item.includes(k) || (i.place ?? "").includes(k)) : true))
-      .map((i) => ({ ...i, item: maskPII(i.item)!, place: maskPII(i.place) }))
+      .filter((i) => (kws.length ? kws.some((k) => i.item.includes(k) || (i.place ?? "").includes(k) || (i.detail ?? "").includes(k)) : true))
+      .map((i) => ({ ...i, item: maskPII(i.item)!, place: maskPII(i.place), detail: maskPII(i.detail?.slice(0, 400)) }))
       .slice(0, 30);
     const summary = L(lang, {
       ko: `'${query}' → 검색어 [${kws.join(", ") || "전체"}], ${hits.length}건${hits[0] ? ` (최근: ${hits[0].foundDate} ${hits[0].item}, ${hits[0].place ?? ""})` : ""}. 문의: 해당 공원 관리사무소 유실물센터.`,

@@ -1,6 +1,6 @@
 # 접근성 자동 점검 (axe-core, WCAG 2.1 A/AA)
 
-- 대상: http://localhost:3123 · 모바일 390×844 · 2026-11-26T22:51:39.306Z
+- 대상: http://localhost:3123 · 모바일 390×844 · 2026-11-27T09:08:48.090Z
 
 | 언어 | 화면 | 위반 규칙 수 | 상세 |
 |---|---|---|---|
@@ -12,6 +12,7 @@
 | ko | /local?tab=pool&q=%EC%88%98%EC%98%81 | 0 | — |
 | ko | /admin?date=2025-11-24 | 0 | — |
 | ko | /developers | 0 | — |
+| ko | /events/B046-8006 | 0 | — |
 | en | / | 0 | — |
 | en | /chat | 0 | — |
 | en | /exit | 0 | — |
@@ -20,3 +21,4 @@
 | en | /local?tab=pool&q=%EC%88%98%EC%98%81 | 0 | — |
 | en | /admin?date=2025-11-24 | 0 | — |
 | en | /developers | 0 | — |
+| en | /events/B046-8006 | 0 | — |

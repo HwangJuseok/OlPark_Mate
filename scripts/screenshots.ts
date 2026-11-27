@@ -20,6 +20,7 @@ const PAGES: { name: string; path: string; chat?: string }[] = [
   { name: "06-local", path: "/local?tab=pool&q=%EC%88%98%EC%98%81" },
   { name: "07-admin", path: "/admin?date=2025-11-24" },
   { name: "08-developers", path: "/developers" },
+  { name: "09-event", path: "/events/B046-8006" },
 ];
 const CHAT_Q: Record<string, string> = { ko: "공연 끝나고 차로 가면 얼마나 기다려?", en: "How long is the wait to drive out after a concert?" };
 

@@ -59,12 +59,19 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
 
   const model = await loadExitModel();
   const date = sp.date && /^\d{4}-\d{2}-\d{2}$/.test(sp.date) ? sp.date : todayKST();
-  const [fc, ops, inout, quality] = await Promise.all([opsForecast(date, lang), adapters.operations.load(), adapters.inout.load(), getDataQualityReport.run({ lang })]);
+  const [fc, ops, inout, quality, mp, lk] = await Promise.all([opsForecast(date, lang), adapters.operations.load(), adapters.inout.load(), getDataQualityReport.run({ lang }), adapters.monthlyParking.load(), adapters.linked.load()]);
   const f = fc.data;
   const q = quality.data as Awaited<ReturnType<typeof getDataQualityReport.run>>["data"] & {
     rows: { key: string; tier: string; name: string; mode: string; count: number | null; modified?: string; lagDays: number | null; stale: boolean; liveError?: string; latencyMs?: number; issues: string[] }[];
     missingExit: { records: number; excludedMissingExit: number; share: number; basis: string } | null;
   };
+  const mpRows = (mp.items as { year: number; month: number; place: string; cars: number }[]).filter((r) => r.place.includes("올림픽"));
+  const parkMonths = mpRows.map((r) => ({ x: `${String(r.year).slice(2)}.${String(r.month).padStart(2, "0")}`, v: r.cars }));
+  const lkRows = lk.items as { hour: number; parked: number | null; date: string }[];
+  const hourly = Array.from({ length: 24 }, (_, h) => {
+    const v = lkRows.filter((r) => r.hour === h && r.parked !== null).map((r) => r.parked!);
+    return { x: `${h}`, v: v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : 0 };
+  });
   const months = ops.items
     .filter((o) => o.site === "올림픽공원" && o.visitors)
     .slice(-24)
@@ -136,7 +143,14 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
 
         {/* 2. 운영현황 추이 */}
         <Card title={t("trends")} icon="people">
-          <p className="text-xs font-semibold">{t("visitors")}</p>
+          <p className="text-xs font-semibold">{t("monthlyParking")}</p>
+          <MonthlyBars data={parkMonths} label={t("monthlyParking")} />
+          <SourceBadge sources={[mp.source]} />
+          <p className="mt-3 text-xs font-semibold">{t("hourlyParked")}</p>
+          <MonthlyBars data={hourly} label={t("hourlyParked")} />
+          <p className="muted text-[11px]">{t("visitorsEstimated")}</p>
+          <SourceBadge sources={[lk.source]} />
+          <p className="mt-3 text-xs font-semibold">{t("visitors")}</p>
           <MonthlyBars data={months} label={t("visitors")} />
           <SourceBadge sources={[ops.source]} />
           <FixtureNotice sources={[ops.source]} />

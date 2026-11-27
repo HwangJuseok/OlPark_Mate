@@ -1,0 +1,113 @@
+{
+  "generatedAt": "2026-11-26T23:41:01.164Z",
+  "records": 7803,
+  "parsed": 7803,
+  "badDate": 0,
+  "duplicateTimestamps": 0,
+  "range": {
+    "first": "2025-01-01",
+    "last": "2025-12-31",
+    "days": 365
+  },
+  "check1_visitorsRatio": {
+    "pairs": 7803,
+    "exactlyTimes3": 5224,
+    "ratioDistribution": {
+      "×5": 2579,
+      "×3": 5224
+    },
+    "byDayKind": {
+      "휴일표기": {
+        "×5": 432
+      },
+      "평일": {
+        "×3": 5224
+      },
+      "주말": {
+        "×5": 2147
+      }
+    },
+    "integerShare": 100,
+    "visitorsEstimated": true
+  },
+  "check2_parkedSequence": {
+    "constantDays": 0,
+    "monotoneIncreasingDays": 0,
+    "plusOneRunsOf5h": 0,
+    "longestIncreasingRunHours": 17,
+    "medianDistinctValuesPerDay": 23,
+    "examples": []
+  },
+  "check3_missingHours": {
+    "expectedHours": 8760,
+    "present": 7803,
+    "missingHours": 957,
+    "fullyMissingDays": 7,
+    "daysWithGaps": 61,
+    "byMonth": {
+      "2025-01": 6,
+      "2025-03": 1,
+      "2025-04": 1,
+      "2025-05": 1,
+      "2025-06": 3,
+      "2025-07": 2,
+      "2025-08": 7,
+      "2025-09": 10,
+      "2025-11": 439,
+      "2025-12": 487
+    },
+    "worst": [
+      {
+        "date": "2025-11-22",
+        "hours": 24
+      },
+      {
+        "date": "2025-11-29",
+        "hours": 24
+      },
+      {
+        "date": "2025-11-30",
+        "hours": 24
+      },
+      {
+        "date": "2025-12-21",
+        "hours": 24
+      },
+      {
+        "date": "2025-12-25",
+        "hours": 24
+      },
+      {
+        "date": "2025-12-27",
+        "hours": 24
+      },
+      {
+        "date": "2025-12-28",
+        "hours": 24
+      },
+      {
+        "date": "2025-11-23",
+        "hours": 23
+      },
+      {
+        "date": "2025-11-27",
+        "hours": 23
+      },
+      {
+        "date": "2025-12-17",
+        "hours": 23
+      }
+    ]
+  },
+  "other": {
+    "eventHours": 773,
+    "eventDays": 136,
+    "audienceWithoutEvent": 0,
+    "rainHours": 642,
+    "rainNull": 6692,
+    "windRawRange": [
+      0,
+      8.4
+    ]
+  }
+}

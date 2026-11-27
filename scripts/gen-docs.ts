@@ -1,139 +1,141 @@
 /**
  * docs/datasets/<key>.md 와 DATA_STATUS.md 생성.
- * 필드 목록은 모두 직접 확인한 값:
- *   - 파일데이터: data/raw/*.csv 실제 헤더 (+ data.go.kr '데이터 항목(컬럼) 정보')
- *   - LINK형 API: 문화데이터광장 상세페이지 '출력 값 상세표' (data.go.kr → selectApiLinkUrl.do 로 연결된 페이지)
+ *  - 필드: 실제 호출 응답(2026-11-27 점검) · 실제 CSV 헤더 · 문화데이터광장/data.go.kr 명세에서 확인한 값만 기록
+ *  - 상태: data/processed/_api-status.json (scripts/check-apis.ts 결과, 키 값 없음)
+ * 키 값은 절대 기록하지 않는다(환경변수 이름만).
  * 사용: npx tsx scripts/gen-docs.ts
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { DATASETS } from "../lib/data/registry";
+import type { DatasetInfo } from "../lib/data/types";
 
-const DC_BASE = "title, alternativeTitle, creator, regDate, collectionDb, subjectCategory, subjectKeyword, extent, description";
-const DC_TAIL = "person, language, sourceTitle, rights, copyrightOthers, uci, contributor";
-const KCISA_REQ = "serviceKey(필수), numOfRows, pageNo";
+const DC = "title, alternativeTitle, creator, regDate, collectionDb, subjectCategory, subjectKeyword, extent, description";
+const KCISA_REQ = "serviceKey, numOfRows, pageNo (XML 권장 — JSON 은 CDATA 필드를 null 로 반환)";
+const ODC_REQ = "serviceKey(DATA_GO_KR_KEY), page, perPage (응답 {currentCount, data[], matchCount, page, perPage, totalCount})";
 
 interface Spec {
-  verifiedFrom: string;
+  verified: string;
   fields: string;
-  mapping?: string;
-  unverified?: string;
-  culturePage?: string;
+  notes?: string[];
 }
-
-const C = (id: number) => `https://www.culture.go.kr/data/openapi/openapiView.do?id=${id}`;
-
-const SPECS: Record<string, Spec> = {
-  linked: { verifiedFrom: "문화데이터광장 상세", culturePage: C(675), fields: "TITLE, URL, LOCAL_ID, ISSUED_DATE, DESCRIPTION, COLLECTED_DATE, REG_DT", mapping: "DESCRIPTION 내부 항목 → LinkedHour{date,hour,carsIn,carsOut,eventTitle,tempC,rainMm,humidity}", unverified: "DESCRIPTION 안의 세부 항목(일자·시간대·차량대수·기온·습도·풍향 등, data.go.kr 설명 기준) 표기 형식. 키 승인 후 실제 응답으로 파서 확정 필요." },
-  inout: { verifiedFrom: "문화데이터광장 상세 + data.go.kr 설명", culturePage: C(659), fields: "TITLE, URL, LOCAL_ID, ISSUED_DATE, DESCRIPTION, SUB_DESCRIPTION, COLLECTED_DATE, REG_DT (설명상 구성: 입차일시, 출차일시, 입차일, 주차구역)", mapping: "scripts/fetch-kcisa.ts 로 전체 수집 → scripts/build-exit-model.ts 에서 (입차일시, 출차일시, 주차구역) 사용", unverified: "입차일시/출차일시가 DESCRIPTION·SUB_DESCRIPTION 중 어디에 어떤 형식으로 들어가는지. 장기주차는 출차일시 누락(설명에 명시)." },
-  parkingLive: { verifiedFrom: "한국체육산업개발 pubData/64 + 실제 호출", fields: "요청: apiKey / 응답: parking_sum (예: [{\"parking_sum\":1622}])", mapping: "parking_sum → ParkingLive.total (동2·남2·북2 합계)" },
-  parkingCongestion: { verifiedFrom: "CSV 실제 헤더", fields: "일련번호, 주차장아이디, 주차구역, 혼잡도(원활/혼잡/만차), 등록일, 등록시간", mapping: "혼잡도 → smooth/busy/full, 등록시간 → hour 만 사용 (분:초 품질 이슈)" },
-  eventsEn: { verifiedFrom: "CSV 실제 헤더", fields: "일련번호, 공연제목, 조회수, 상세주소, 공연이미지, 공연일자", mapping: "공연제목→title, 공연일자→startDate, 공연이미지→imageUrl, 상세주소→url (공연장 컬럼 없음 → 제목 키워드로 추정)" },
-  events: { verifiedFrom: "문화데이터광장 상세", culturePage: C(96), fields: `${DC_BASE}, spatial, temporalCoverage, ${DC_TAIL}`, mapping: "title→제목, spatial→공연장, temporalCoverage→기간", unverified: "temporalCoverage 날짜 표기 형식" },
-  rentals: { verifiedFrom: "문화데이터광장 상세", culturePage: C(353), fields: `${DC_BASE}, spatial, temporalCoverage, person, language, sourceTitle, referenceIdentifier, rights, copyrightOthers, url, contributor`, mapping: "title→행사명, spatial→장소, temporalCoverage→기간", unverified: "temporalCoverage 날짜 표기 형식" },
-  operations: { verifiedFrom: "문화데이터광장 상세", culturePage: C(351), fields: `${DC_BASE}, spatialCoverage, temporal, person, language, sourceTitle, referenceIdentifier, rights, copyrightOthers, url, contributor`, mapping: "연·월, 입장객 수, 주차(출입차량) 수 추출", unverified: "입장객·주차 수치가 들어있는 필드와 형식 (설명: 연·월별 주차 수 및 입장객 수)" },
-  lostItems: { verifiedFrom: "문화데이터광장 상세 + data.go.kr 설명", culturePage: C(420), fields: `${DC_BASE}, spatialCoverage, temporal, ${DC_TAIL}`, mapping: "title→품명, extent→수량, spatialCoverage→습득장소, regDate→접수일자 (개인정보 마스킹)", unverified: "품명/수량/습득장소의 필드 매핑(설명 기준 추정) — 키 승인 후 검증" },
-  faq: { verifiedFrom: "CSV 실제 헤더 + 컬럼정의(영문명 rnum, FAQ_SEQ_N, category, SBJT, TXT, MDF_D)", fields: "순번, 일련번호, 카테고리, 제목, 내용, 등록일", mapping: "제목→question, 내용→answer" },
-  notices: { verifiedFrom: "문화데이터광장 상세", culturePage: C(116), fields: `${DC_BASE}, spatialCoverage, temporal, ${DC_TAIL}` },
-  news: { verifiedFrom: "문화데이터광장 상세", culturePage: C(120), fields: `${DC_BASE}, spatialCoverage, temporal, ${DC_TAIL}` },
-  posters: { verifiedFrom: "data.go.kr 목록(문화포털 API 가이드 링크)", fields: "문화포털(culture.go.kr) API 가이드 페이지로 연결 — 상세 스펙 미확인", unverified: "엔드포인트·필드 전체" },
-  trees: { verifiedFrom: "문화데이터광장 상세", culturePage: C(357), fields: `${DC_BASE}, subDescription, spatial, temporalCoverage, person, language, reference, referenceIdentifier, rights, copyrightOthers, url, contributor` },
-  roseSquare: { verifiedFrom: "문화데이터광장 상세", culturePage: C(126), fields: `${DC_BASE}, spatial, temporalCoverage, person, language, reference, rights, copyrightOthers, uci, contributor` },
-  ecoGallery: { verifiedFrom: "문화데이터광장 상세", culturePage: C(111), fields: `${DC_BASE}, spatial, temporalCoverage, person, language, reference, rights, copyrightOthers, uci, contributor` },
-  photoGallery: { verifiedFrom: "문화데이터광장 상세", culturePage: C(112), fields: `${DC_BASE}, spatialCoverage, temporal, ${DC_TAIL}` },
-  lawn: { verifiedFrom: "CSV 실제 헤더", fields: "순서, 장소, 개방시간, 개방내용, 링크", mapping: "개방내용 'MM-DD ~ MM-DD' → openFrom/openTo" },
-  skating: { verifiedFrom: "문화데이터광장 상세", culturePage: C(123), fields: `${DC_BASE}, spatialCoverage, temporal, ${DC_TAIL}` },
-  skatingEvents: { verifiedFrom: "CSV 실제 헤더", fields: "순번, 스케이트장이벤트일련번호, 제목, 이벤트시작일자, 이벤트종료일자, 마감구분, 파일경로, 등록일자" },
-  tennis: { verifiedFrom: "한국체육산업개발 pubData/59·60 + 실제 호출", fields: "엔드포인트 monthlyApi.do — 키 없이 호출 시 {\"error\":\"잘못된 API 키\"}", unverified: "요청 변수명·응답 필드 (공개 키·명세 미게시)" },
-  pool: { verifiedFrom: "문화데이터광장 상세", culturePage: C(121), fields: `${DC_BASE}, spatialCoverage, temporal, ${DC_TAIL}` },
-  poolCourses: { verifiedFrom: "CSV 실제 헤더 + 컬럼정의(영문명 rnum,title,startmonth,lessoncode,lessonname,time,number,day,study_obj,gene_pay,date,url)", fields: "일련번호, 강좌번호, 강좌서브번호, 시작월, 강좌코드명, 강좌명, 시작종료시간, 정원, 요일, 강습반, 강좌금액, 시작종료일자, 링크주소" },
-  sportsCenter: { verifiedFrom: "문화데이터광장 상세", culturePage: C(124), fields: `${DC_BASE}, spatialCoverage, temporal, ${DC_TAIL}` },
-  sportsCourses: { verifiedFrom: "CSV 실제 헤더", fields: "일련번호, 강좌일련번호, 강좌서브일련번호, 수강월, 종목, 강좌명, 수강시간, 정원, 수강요일, 수강대상, 수강금액, 수강시작일, 수강종료일" },
-  bundang: { verifiedFrom: "문화데이터광장 상세", culturePage: C(117), fields: `${DC_BASE}, spatialCoverage, temporal, ${DC_TAIL}` },
-  bundangCourses: { verifiedFrom: "CSV 실제 헤더", fields: "일련번호, 강좌번호, 시작월일, 종목, 강좌명, 시작종료시간, 정원, 요일, 강습반, 금액, 시작일, 종료일" },
-  ilsan: { verifiedFrom: "문화데이터광장 상세", culturePage: C(122), fields: `${DC_BASE}, spatialCoverage, temporal, ${DC_TAIL}` },
-  ilsanCourses: { verifiedFrom: "CSV 실제 헤더", fields: "일련번호, 강좌번호, 강좌서브번호, 시작월, 강좌코드명, 강좌명, 시작종료시간, 정원, 요일, 강습반, 강좌금액, 시작종료일자, 링크주소" },
-  sportsEvents: { verifiedFrom: "CSV 실제 헤더", fields: "일련번호, 이벤트 일련번호, 스포츠센터, 제목, 홈페이지링크, 시작일, 종료일, 첨부링크, 등록일" },
-  soccer: { verifiedFrom: "문화데이터광장 상세", culturePage: C(128), fields: `${DC_BASE}, spatialCoverage, temporal, ${DC_TAIL}` },
-  courses: { verifiedFrom: "문화데이터광장 상세", culturePage: C(398), fields: "title, creator, regDate, collectionDb, subjectCategory, description, charge, temporalCoverage, person, language, sourceTitle, url" },
-  library: { verifiedFrom: "문화데이터광장 상세", culturePage: C(405), fields: "title, alternativeTitle, creator, regDate, issuedDate, collectionDb, subject, subjectCategory, subjectKeyword, format, medium, language, sourceTitle, referenceIdentifier, localId, rights, uci, description, subDescription, url, contributor" },
-  monthlyMembers: { verifiedFrom: "문화데이터광장 상세", culturePage: C(352), fields: `${DC_BASE}, spatialCoverage, temporal, person, language, sourceTitle, referenceIdentifier, rights, copyrightOthers, url, contributor` },
+const S: Record<string, Spec> = {
+  linked: { verified: "실제 호출(XML) 7,803건 전량", fields: "TITLE, URL, LOCAL_ID, ISSUED_DATE, DESCRIPTION, COLLECTED_DATE, REG_DT", notes: ["DESCRIPTION: `주차대수:331,방문객:1655, 기온:-5.2, 풍향:2.5, 강수량:0.0, 습도:77,휴일:구정 연휴`", "TITLE: `공연명:<공연1>\\n, <공연2>\\n,공연관람객수:5152` (공연명 안 쉼표·줄바꿈)", "**JSON 응답에서는 DESCRIPTION 이 7,803건 모두 null** → XML 로 수집", "호출 제한 5초당 1회(429)", "방문객 = 주차대수×3(평일)·×5(주말·휴일) 100% → 추정치, 미사용", "2025-01-01~12-31 중 957시간 누락(11~12월 926시간)"] },
+  inout: { verified: "문화데이터광장 명세", fields: "TITLE, URL, LOCAL_ID, ISSUED_DATE, DESCRIPTION, SUB_DESCRIPTION, COLLECTED_DATE, REG_DT", notes: ["data.go.kr 15159093 은 LINK → api.kcisa.kr API_CPM_008. 키 `KCISA_KEY_INOUT` 미보유로 미연결"] },
+  parkingLive: { verified: "실제 호출", fields: "요청 apiKey(KSPONCO_PARKING_API_KEY) / 응답 `[{\"parking_sum\":1782}]`", notes: ["파라미터는 `apiKey` 만 동작(`ApiKey`·`apikey` → 401 `{\"error\":\"잘못된 API 키\"}`)", "Content-Type 은 text/html 이지만 본문은 JSON", "문서상 결과코드 0000/9999 는 정상 응답에 없음 → 9999·'점검' 문자열 감지 시 점검중 처리", "동2·남2·북2 합계 1개 값만 제공(주차장별·주차면 수 없음)", "혼잡률(%)은 2025 동시주차 최대(추정) 대비 — data/processed/parking-calibration.json"] },
+  parkingCongestion: { verified: "CSV 실제 헤더(odcloud 401)", fields: "일련번호, 주차장아이디, 주차구역, 혼잡도(원활/혼잡/만차), 등록일, 등록시간" },
+  eventsEn: { verified: "odcloud 실제 응답", fields: "공연이미지, 공연일자, 공연제목, 상세주소, 일련번호, 조회수" },
+  events: { verified: "실제 호출(XML)", fields: `${DC}, spatial, temporalCoverage, person, language, sourceTitle, rights, copyrightOthers, uci, contributor`, notes: ["totalCount 2,502, 대부분 2010~2015년 공연 기록", "날짜 전용 필드 없음: temporalCoverage(시작 시각 또는 날짜 문구)·본문에서 추출", "extent=러닝타임(\"60분\", \"4시간 30분\"), spatial=장소, regDate=적재 시각(2025-01-02 일괄)"] },
+  rentals: { verified: "실제 호출(XML)", fields: `${DC}, spatial, temporalCoverage, person, language, sourceTitle, referenceIdentifier, rights, copyrightOthers, url, contributor`, notes: ["totalCount 717. 값이 있는 필드는 title·spatial·url 뿐, **날짜 필드 전부 비어 있음** → 캘린더 미사용"] },
+  operations: { verified: "실제 호출(XML)", fields: `${DC}, spatialCoverage, temporal, person, language, sourceTitle, referenceIdentifier, rights, copyrightOthers, url, contributor`, notes: ["totalCount 123,808. '올림픽공원 입장객 1월' 같은 항목명만 있고 **수치 필드 없음** → 계절성은 월별주차현황 사용"] },
+  lostItems: { verified: "실제 호출(XML)", fields: `${DC}, spatialCoverage, temporal, person, language, sourceTitle, rights, copyrightOthers, uci, contributor`, notes: ["totalCount 57,376. 개별 물품이 아닌 '습득물 공고' 게시글(본문 HTML 표에 물품 목록)", "게이트웨이 504 간헐 발생"] },
+  faq: { verified: "odcloud 실제 응답", fields: "내용, 등록일, 순번, 일련번호, 제목, 카테고리" },
+  notices: { verified: "실제 호출(XML)", fields: `${DC}, spatialCoverage, temporal, person, language, sourceTitle, rights, copyrightOthers, uci, contributor`, notes: ["description 에 HTML, 큰따옴표가 `<DQ>` 로 치환된 사례"] },
+  news: { verified: "실제 호출(XML)", fields: `${DC}, spatialCoverage, temporal, person, language, sourceTitle, rights, copyrightOthers, uci, contributor` },
+  posters: { verified: "data.go.kr 목록 링크", fields: "링크(culture.go.kr/info/apiGuideB.do)가 404 오류 페이지", notes: ["공연 카드 이미지는 영문 공연정보의 공연이미지로 대체"] },
+  roses: { verified: "실제 호출(XML, KCISA_KEY_ROSES)", fields: `${DC}, subDescription, spatial, temporalCoverage, person, language, reference, referenceIdentifier, rights, copyrightOthers, url, contributor`, notes: ["data.go.kr 명칭은 '수목정보'지만 응답은 장미 품종(collectionDb '올림픽공원 장미정보', 182건)", "같은 키로 장미광장(KSCrose) 호출 시 401"] },
+  roseSquare: { verified: "문화데이터광장 명세", fields: `${DC}, spatial, temporalCoverage, person, language, reference, rights, copyrightOthers, uci, contributor`, notes: ["키 `KCISA_KEY_ROSESQUARE` 미보유"] },
+  ecoGallery: { verified: "실제 호출(XML)", fields: `${DC}, spatial, temporalCoverage, person, language, reference, rights, copyrightOthers, uci, contributor`, notes: ["totalCount 268, 사진 제목만 있고 이미지 URL 없음 → 사진은 비정형데이터(ecoPhotos) 사용"] },
+  photoGallery: { verified: "실제 호출(XML)", fields: `${DC}, spatialCoverage, temporal, person, language, sourceTitle, rights, copyrightOthers, uci, contributor` },
+  lawn: { verified: "CSV 실제 헤더(odcloud 401)", fields: "순서, 장소, 개방시간, 개방내용, 링크" },
+  hotNews: { verified: "odcloud 실제 응답", fields: "등록일, 순번, 시작일, 제목, 종료일, 파일위치, 핫뉴스번호, 홈페이지 주소" },
+  ecoPhotos: { verified: "원본 zip(233장) 직접 확인", fields: "파일명 `YYYYMMDD_장소명(번호).jpg` (CP949 한글 파일명)", notes: ["날짜는 모두 2012년 → 등록일로 판단('겨울' 사진이 8월 날짜), 9자리 날짜 오타 3건·구분자 누락 1건", "명소 128개 표기 → 20개 명소로 정규화, 오타 보정(몽촌통성→몽촌토성, 벗꽃→벚꽃)", "WebP 최대 1200px·장당 200KB 이하(134MB → 35MB)"] },
+  realistic: { verified: "원본 zip 직접 확인", fields: "sketchfab(설계용)/source/temp_export.zip → temp_export.dae(COLLADA, SketchUp 22, 475MB, 지오메트리 104,540개, 면 263만 개) + 텍스처", notes: ["trimesh 로 재질 색상별 병합·간소화(35만 면) → gltf-transform KHR_mesh_quantization → 7.9MB GLB", "텍스처는 간소화 후 UV 보존이 어려워 평균색으로 대체"] },
+  skating: { verified: "실제 호출(XML)", fields: `${DC}, spatialCoverage, temporal, person, language, sourceTitle, rights, copyrightOthers, uci, contributor` },
+  skatingEvents: { verified: "odcloud 실제 응답", fields: "등록일자, 마감구분, 순번, 스케이트장이벤트일련번호, 이벤트시작일자, 이벤트종료일자, 제목, 파일경로" },
+  tennis: { verified: "실제 호출", fields: "키 없이 `{\"error\":\"잘못된 API 키\"}`", notes: ["요청 변수·응답 명세 미공개, 키 `KSPO_TENNIS_API_KEY` 미보유"] },
+  pool: { verified: "실제 호출(XML)", fields: `${DC}, spatialCoverage, temporal, person, language, sourceTitle, rights, copyrightOthers, uci, contributor` },
+  poolCourses: { verified: "CSV 실제 헤더(odcloud 401)", fields: "일련번호, 강좌번호, 강좌서브번호, 시작월, 강좌코드명, 강좌명, 시작종료시간, 정원, 요일, 강습반, 강좌금액, 시작종료일자, 링크주소" },
+  sportsCenter: { verified: "실제 호출(XML)", fields: `${DC}, spatialCoverage, temporal, person, language, sourceTitle, rights, copyrightOthers, uci, contributor`, notes: ["게이트웨이 504 간헐 발생"] },
+  sportsCourses: { verified: "odcloud 실제 응답", fields: "강좌명, 강좌서브일련번호, 강좌일련번호, 수강금액, 수강대상, 수강시간, 수강시작일, 수강요일, 수강월, 수강종료일, 일련번호, 정원, 종목" },
+  bundang: { verified: "문화데이터광장 명세", fields: `${DC}, spatialCoverage, temporal, ...` },
+  bundangCourses: { verified: "CSV 실제 헤더(odcloud 401)", fields: "일련번호, 강좌번호, 시작월일, 종목, 강좌명, 시작종료시간, 정원, 요일, 강습반, 금액, 시작일, 종료일" },
+  ilsan: { verified: "문화데이터광장 명세", fields: `${DC}, spatialCoverage, temporal, ...` },
+  ilsanCourses: { verified: "CSV 실제 헤더(odcloud 401)", fields: "일련번호, 강좌번호, 강좌서브번호, 시작월, 강좌코드명, 강좌명, 시작종료시간, 정원, 요일, 강습반, 강좌금액, 시작종료일자, 링크주소" },
+  sportsEvents: { verified: "CSV 실제 헤더(odcloud 401)", fields: "일련번호, 이벤트 일련번호, 스포츠센터, 제목, 홈페이지링크, 시작일, 종료일, 첨부링크, 등록일" },
+  soccer: { verified: "실제 호출(XML)", fields: `${DC}, spatialCoverage, temporal, person, language, sourceTitle, rights, copyrightOthers, uci, contributor` },
+  courses: { verified: "문화데이터광장 명세", fields: "title, creator, regDate, collectionDb, subjectCategory, description, charge, temporalCoverage, person, language, sourceTitle, url" },
+  library: { verified: "실제 호출(XML)", fields: "title, alternativeTitle, creator, regDate, issuedDate, collectionDb, subject, subjectCategory, subjectKeyword, format, medium, language, sourceTitle, referenceIdentifier, localId, rights, uci, description, subDescription, url, contributor" },
+  monthlyParking: { verified: "odcloud 실제 응답", fields: "연도, 월, 주차대수, 주차장소", notes: ["예: `{\"연도\":2023,\"월\":\"01월\",\"주차대수\":55937,\"주차장소\":\"올림픽공원\"}` (72행, 2023~2025)"] },
+  monthlyMembers: { verified: "문화데이터광장 명세", fields: `${DC}, spatialCoverage, temporal, ...` },
 };
 
+const api = existsSync("data/processed/_api-status.json") ? JSON.parse(readFileSync("data/processed/_api-status.json", "utf8")) : { datasets: {} };
 const quality = existsSync("data/processed/_quality-file.json") ? JSON.parse(readFileSync("data/processed/_quality-file.json", "utf8")).datasets : {};
+const STALE_DAYS: Record<string, number> = { 실시간: 90, 월간: 45, 반기: 200, 연간: 400 };
+const today = new Date().toISOString().slice(0, 10);
 
-function statusOf(key: string): { status: string; why: string } {
-  const d = DATASETS.find((x) => x.key === key)!;
-  if (existsSync(`data/processed/${key}.json`)) return { status: "file", why: "data.go.kr 파일데이터 원본 가공" };
-  if (key === "parkingLive") return { status: "live", why: "공개 키로 실시간 호출" };
-  if (d.envKey) {
-    const fx = existsSync(`data/fixtures/${key}.json`);
-    return { status: fx ? "fixture" : "—", why: `${[d.envKey].flat().join(" 또는 ")} 입력 시 live` };
-  }
-  return { status: "live", why: "" };
+function keyEnv(d: DatasetInfo) {
+  if (d.auth === "kcisa") return `KCISA_KEY_${d.key.toUpperCase()}`;
+  if (d.auth === "dataGoKr") return "DATA_GO_KR_KEY";
+  if (d.auth === "parking") return "KSPONCO_PARKING_API_KEY";
+  if (d.envKey) return [d.envKey].flat().join(" / ");
+  return "—";
+}
+function stale(d: DatasetInfo) {
+  if (!d.modified || !d.cycle || !STALE_DAYS[d.cycle]) return false;
+  return (Date.parse(today) - Date.parse(d.modified)) / 86400000 > STALE_DAYS[d.cycle];
 }
 
 mkdirSync("docs/datasets", { recursive: true });
 for (const d of DATASETS) {
-  const sp = SPECS[d.key];
+  const sp = S[d.key];
+  const st = api.datasets?.[d.key];
   const q = quality[d.key];
-  const st = statusOf(d.key);
-  const md = [
+  const lines = [
     `# ${d.nameKo} (\`${d.key}\`)`,
     "",
-    `- 등급: **${d.tier}** · 제공: ${d.provider} · 유형: ${d.kind}${d.cycle ? ` · 갱신주기: ${d.cycle}` : ""}${d.modified ? ` · 최종 수정일: ${d.modified}` : ""}`,
+    `- 등급 **${d.tier}** · 제공 ${d.provider} · 유형 ${d.kind}${d.cycle ? ` · 갱신 ${d.cycle}` : ""}${d.modified ? ` · 최종수정일 ${d.modified}` : ""}`,
     `- 출처: ${d.url}`,
     d.endpoint ? `- 엔드포인트: \`${d.endpoint}\`` : "",
-    sp?.culturePage ? `- 스펙 확인 페이지: ${sp.culturePage}` : "",
-    d.endpoint?.includes("kcisa") ? `- 요청 인자: ${KCISA_REQ}` : "",
-    `- 현재 상태: **${st.status}** ${st.why ? `(${st.why})` : ""}`,
+    d.odcloud ? `- 실시간: odcloud \`https://api.odcloud.kr/api/${d.odcloud}/v1/{uddi}\` (Swagger 로 최신 uddi 선택) — ${ODC_REQ}` : "",
+    d.auth === "kcisa" ? `- 요청: ${KCISA_REQ}` : "",
+    `- 키 환경변수: \`${keyEnv(d)}\`${d.auth === "kcisa" ? " (없으면 KCISA_API_KEY)" : ""}`,
+    st ? `- 점검(${api.checkedAt?.slice(0, 10)}): **${st.status}**${st.fallback ? ` → ${st.fallback} 폴백` : ""} · ${st.count ?? 0}건${st.latest ? ` · 최신 데이터 ${st.latest}` : ""}${st.error ? ` · ${st.error}` : ""}` : "",
     `- 활용: ${d.usage}`,
     "",
     "## 확인한 필드",
-    sp ? `확인 근거: ${sp.verifiedFrom}` : "",
-    "",
-    sp ? "```\n" + sp.fields + "\n```" : "(타 기관 데이터 — 9단계에서 확인)",
-    sp?.mapping ? `\n## 정규화 매핑\n${sp.mapping}` : "",
-    sp?.unverified ? `\n## 미확인(키 승인 후 검증 필요)\n${sp.unverified}` : "",
-    q ? `\n## 품질 진단 (원본 ${q.rows}행 → ${q.kept}건)\n${q.issues.map((i: string) => `- ${i}`).join("\n")}` : "",
+    sp ? `근거: ${sp.verified}\n\n\`\`\`\n${sp.fields}\n\`\`\`` : "(보조 데이터)",
+    sp?.notes?.length ? `\n## 응답 특이사항\n${sp.notes.map((n) => `- ${n}`).join("\n")}` : "",
+    q ? `\n## 품질 진단 (원본 ${q.rows}행 → ${q.kept}건, ${q.via})\n${q.issues.map((i: string) => `- ${i}`).join("\n")}` : "",
     "",
     `어댑터: \`lib/data/adapters/${d.key}.ts\``,
-    "",
-  ]
-    .filter((l) => l !== "")
-    .join("\n");
-  writeFileSync(path.join("docs/datasets", `${d.key}.md`), md + "\n");
+  ].filter((l) => l !== "");
+  writeFileSync(path.join("docs/datasets", `${d.key}.md`), lines.join("\n") + "\n");
 }
 
 const kspo = DATASETS.filter((d) => d.tier !== "X");
+const statusOf = (d: DatasetInfo) => api.datasets?.[d.key]?.status ?? "미점검";
+const cnt = (pred: (s: string) => boolean) => kspo.filter((d) => pred(statusOf(d))).length;
 const rows = DATASETS.map((d) => {
-  const st = statusOf(d.key);
-  return `| ${d.tier} | \`${d.key}\` | ${d.nameKo} | ${d.kind} | **${st.status}** | ${st.why} | [상세](docs/datasets/${d.key}.md) |`;
+  const st = api.datasets?.[d.key] ?? {};
+  const old = stale(d) ? `⚠ 오래됨(최종수정 ${d.modified})` : d.modified ?? "";
+  return `| ${d.tier} | \`${d.key}\` | ${d.nameKo} | \`${keyEnv(d)}\` | **${st.status ?? "미점검"}** | ${st.fallback ?? (st.status === "live" ? "—" : "")} | ${st.count ?? ""} | ${st.latest ?? ""} | ${old} | [스펙](docs/datasets/${d.key}.md) |`;
 });
-const count = (s: string) => kspo.filter((d) => statusOf(d.key).status === s).length;
 writeFileSync(
   "DATA_STATUS.md",
   `# DATA_STATUS — 활용 데이터 현황
 
-> 자동 생성: \`npx tsx scripts/gen-docs.ts\` (생성 시각 ${new Date().toISOString()})
-> 런타임 실제 상태(키 입력 여부·API 응답)는 앱의 **/developers** 와 **/admin → 데이터 품질 리포트**에서 실시간으로 확인할 수 있습니다.
+> 자동 생성: \`npx tsx --conditions=react-server --env-file=.env scripts/check-apis.ts && npx tsx scripts/gen-docs.ts\`
+> 점검 시각: ${api.checkedAt ?? "-"} · 실제 호출 결과(키 값은 기록하지 않음). 실행 중 상태는 앱 **/developers**, **/admin → 데이터 품질 리포트**.
 
-**한국체육산업개발 데이터 ${kspo.length}종 연결** — live ${count("live")} · file ${count("file")} · fixture ${count("fixture")} · 미연결 ${count("—")}
-(타 기관 보조 데이터 ${DATASETS.length - kspo.length}종 별도)
+**한국체육산업개발 데이터 ${kspo.length}종** — live ${cnt((s) => s === "live")} · file ${cnt((s) => s === "file")} · 키 없음 ${cnt((s) => s === "키 없음")} · 키오류 ${cnt((s) => s === "키오류")} · 응답없음 ${cnt((s) => s === "응답없음")} · 기타 ${cnt((s) => !["live", "file", "키 없음", "키오류", "응답없음"].includes(s))}
 
 상태 정의
-- **live**: 실시간 API 호출 (실패 시 자동으로 file → fixture 폴백)
-- **file**: data.go.kr 파일데이터 원본(\`data/raw\`)을 가공한 \`data/processed/<key>.json\`
-- **fixture**: 키 승인 전 샘플(\`data/fixtures/<key>.json\`). 화면에 '샘플' 배지 표시. 키 입력 시 코드 변경 없이 live 로 전환
+- **live**: 실시간 API 정상 응답
+- **file**: data.go.kr 파일 원본·수집 스크립트로 만든 \`data/processed/<key>.json\` (연계 데이터는 5초당 1회 제한으로 스크립트 수집)
+- **키 없음**: 환경변수 미설정 → fixture(샘플, 화면에 '샘플' 배지)로 폴백
+- **키오류**: 키 거부(401). data.go.kr 의 경우 해당 데이터 활용신청이 안 된 상태 → file 폴백
+- **응답없음**: 타임아웃·5xx(504 간헐) → 캐시 → file/fixture 폴백
+- **응답 형식 이상**: 응답은 오나 쓸 수 있는 값이 없음(예: 운영현황 수치 없음)
+- **오래됨**: 상세페이지 최종수정일이 갱신주기를 넘김 (실시간 90일·월간 45일·반기 200일·연간 400일)
 
-| 등급 | key | 데이터 | 유형 | 상태 | 비고 | 스펙 |
-|---|---|---|---|---|---|---|
+| 등급 | key | 데이터 | 키 환경변수 | 상태 | 폴백 | 건수 | 최신 데이터 | 최종수정일 | 스펙 |
+|---|---|---|---|---|---|---|---|---|---|
 ${rows.join("\n")}
 
-## 키 승인 후 할 일
-1. \`.env.local\`(또는 Vercel 환경변수)에 \`KCISA_API_KEY\` 입력 → fixture 19종이 자동으로 live 전환
-2. \`npx tsx scripts/fetch-kcisa.ts inout linked\` 로 입출차 240만 건·연계 데이터 수집 → \`npx tsx scripts/build-exit-model.ts\` 로 출차 모델 재생성
-3. \`npx tsx scripts/gen-docs.ts\` 로 이 문서 갱신
+## 미확인 (엔드포인트 문서 없음)
+- **종목정보, 편의시설**: 요청에 언급된 데이터이나 \`docs/api-endpoints.md\` 가 저장소에 없고 공공데이터포털 검색으로도 데이터셋을 찾지 못함 → 미연결
 `
 );
 console.log("docs/datasets/*.md + DATA_STATUS.md written");

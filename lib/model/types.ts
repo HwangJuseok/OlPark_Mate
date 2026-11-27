@@ -24,7 +24,7 @@ export interface PostEvent {
   dayType: DayKind;
   weather: Weather;
   estEnd: string; // HH:MM (출차 급증 시점에서 역추정)
-  endMethod: "surge" | "assumed";
+  endMethod: "surge" | "linked-window" | "assumed";
   actual: number[];
   predicted: number[];
   mae: number;

@@ -3,13 +3,15 @@ import { ExitClient, type EventOption } from "@/components/exit/ExitClient";
 import { Card } from "@/components/ui/Card";
 import { PageTitle } from "@/components/ui/PageTitle";
 import { loadExitModel } from "@/lib/model/load";
+import { VENUE_MAP } from "@/lib/data/venues";
 import { listEvents } from "@/lib/tools/events";
 import type { Lang } from "@/lib/tools/types";
 import { addDays, todayKST } from "@/lib/time";
 
 export const dynamic = "force-dynamic";
 
-export default async function ExitPage() {
+export default async function ExitPage({ searchParams }: { searchParams: Promise<{ venue?: string; date?: string }> }) {
+  const sp = await searchParams;
   const t = await getTranslations("exit");
   const lang = (await getLocale()) as Lang;
   const today = todayKST();
@@ -22,7 +24,7 @@ export default async function ExitPage() {
   return (
     <>
       <PageTitle title={t("title")} intro={t("intro")} />
-      <ExitClient events={options} today={today} />
+      <ExitClient events={options} today={today} initialVenue={sp.venue && VENUE_MAP[sp.venue] ? sp.venue : undefined} initialDate={/^\d{4}-\d{2}-\d{2}$/.test(sp.date ?? "") ? sp.date : undefined} />
       {model && (
         <Card title={t("method")} className="mt-3">
           <details>

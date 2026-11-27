@@ -9,8 +9,11 @@ import { sportsCenter } from "./adapters/sportsCenter";
 import { bundang } from "./adapters/bundang";
 import { ilsan } from "./adapters/ilsan";
 import { soccer } from "./adapters/soccer";
-import { trees } from "./adapters/trees";
+import { roses } from "./adapters/roses";
 import { roseSquare } from "./adapters/roseSquare";
+import { monthlyParking } from "./adapters/monthlyParking";
+import { hotNews } from "./adapters/hotNews";
+import { ecoPhotos } from "./adapters/ecoPhotos";
 import { ecoGallery } from "./adapters/ecoGallery";
 import { library } from "./adapters/library";
 import { courses } from "./adapters/courses";
@@ -60,8 +63,11 @@ export const adapters = {
   bundang,
   ilsan,
   soccer,
-  trees,
+  roses,
   roseSquare,
+  monthlyParking,
+  hotNews,
+  ecoPhotos,
   ecoGallery,
   library,
   courses,
