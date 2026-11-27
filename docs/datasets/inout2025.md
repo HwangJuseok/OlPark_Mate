@@ -4,7 +4,7 @@
 - 엔드포인트: `https://api.kcisa.kr/openapi/API_CPM_008/request`
 - 요청: serviceKey, numOfRows, pageNo (XML 권장 — JSON 은 CDATA 필드를 null 로 반환)
 - 키 환경변수: `KCISA_KEY_INOUT2025` (없으면 KCISA_API_KEY)
-- 점검(2026-11-27): **live** · 1건
+- 점검(2026-11-27): **호출제한** → file 폴백 · 1건 · 호출 제한(429)
 - 활용: 출차 모델 연간 학습(키 승인 시)
 ## 확인한 필드
 근거: 문화데이터광장 명세

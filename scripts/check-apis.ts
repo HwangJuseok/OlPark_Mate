@@ -37,10 +37,41 @@ function latestDate(items: unknown[]): string | null {
   return best || null;
 }
 
+/** 보조 API(서울시·기상청) — 앱과 같은 로더로 실제 호출 */
+const AUX: Record<string, () => Promise<{ status: string; count: number; latest?: string | null; error?: string }>> = {
+  async seoulCity() {
+    if (!process.env.SEOUL_OPEN_API_KEY) return { status: "키 없음", count: 0 };
+    const { loadCityCrowd } = await import("../lib/data/seoul");
+    const r = await loadCityCrowd();
+    return r ? { status: "live", count: 1 + r.data.forecast.length, latest: r.data.time.slice(0, 10) } : { status: "응답없음", count: 0 };
+  },
+  async seoulSubway() {
+    if (!process.env.SEOUL_SUBWAY_API_KEY && !process.env.SEOUL_OPEN_API_KEY) return { status: "키 없음", count: 0 };
+    await import("../lib/data/seoul");
+    const { callTool } = await import("../lib/tools");
+    const r = await callTool("plan_trip_home", { venue: "kspodome", mode: "subway", lang: "ko" });
+    const n = (r.data as { plan: { subway: { realtime?: unknown[] } } }).plan.subway.realtime?.length ?? 0;
+    return { status: n ? "live" : "응답없음", count: n };
+  },
+  async kmaForecast() {
+    if (!process.env.KMA_KEY && !process.env.DATA_GO_KR_KEY) return { status: "키 없음", count: 0 };
+    const { fetchKma } = await import("../lib/data/kma");
+    const w = await fetchKma();
+    return { status: "live", count: w.days.length, latest: w.days.at(-1)?.date ?? null };
+  },
+};
+
 async function main() {
   const out: Record<string, unknown> = {};
   for (const info of DATASETS) {
     const a = adapters[info.key as keyof typeof adapters];
+    if (!a && AUX[info.key]) {
+      const t0 = Date.now();
+      const r = await AUX[info.key]().catch((e) => ({ status: "오류", count: 0, error: redact(String(e)) }));
+      out[info.key] = { ...r, ms: Date.now() - t0, auth: info.auth ?? null };
+      console.log(info.key.padEnd(18), String(r.status).padEnd(10), r.count, r.error ?? "");
+      continue;
+    }
     if (!a) {
       const staticFile = info.key === "realistic" ? existsSync("public/models/kspodome.glb") : false;
       out[info.key] = { status: staticFile ? "file" : info.tier === "X" ? "보조(별도 점검)" : "어댑터 없음", auth: info.auth ?? null, count: staticFile ? 1 : 0 };

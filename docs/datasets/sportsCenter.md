@@ -4,7 +4,7 @@
 - 엔드포인트: `https://api.kcisa.kr/openapi/service/rest/meta/KSCless`
 - 요청: serviceKey, numOfRows, pageNo (XML 권장 — JSON 은 CDATA 필드를 null 로 반환)
 - 키 환경변수: `KCISA_KEY_SPORTSCENTER` (없으면 KCISA_API_KEY)
-- 점검(2026-11-27): **live** · 50건 · 최신 데이터 2026-11-27
+- 점검(2026-11-27): **오류** → file 폴백 · 50건 · 최신 데이터 2026-11-27 · The operation was aborted due to timeout
 - 활용: 주민 모드
 ## 확인한 필드
 근거: 실제 호출(XML)

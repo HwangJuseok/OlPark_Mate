@@ -48,16 +48,41 @@ export async function loadCityCrowd() {
 }
 
 /**
- * 서울 지하철 실시간 도착정보 (OA-12764) — 실시간 지하철 전용 인증키 필요 (SEOUL_SUBWAY_API_KEY, 없으면 SEOUL_OPEN_API_KEY 시도)
- * 확인: 상세페이지 안내 — recptnDt(도착정보 생성 시각) 기준 보정 필요. 샘플키로는 응답 확인 불가(ERROR-336).
- * 미확인: 응답 배열·필드명(realtimeArrivalList, trainLineNm, arvlMsg2 로 가정) → 키 입력 후 검증, 실패 시 표시 생략.
+ * 서울 지하철 실시간 도착정보 (OA-12764) — 실시간 지하철 전용 인증키 (SEOUL_SUBWAY_API_KEY, 없으면 SEOUL_OPEN_API_KEY 시도)
+ * 실제 호출 확인(2026-11-27): realtimeArrivalList[] { subwayId(1005/1008/1009), updnLine(상행·하행), trainLineNm("개화행 - 한성백제방면"),
+ *   arvlMsg2("3분 40초 후 (중앙보훈병원)" / "전역 출발" / "OO 진입"), barvlDt(초), recptnDt(생성 시각) }
+ *   데이터 없음: { status:500, code:"INFO-200" } (realtimeArrivalList 없음)
+ * 역명은 API 표기를 그대로 써야 함: "올림픽공원"=9호선만, 5호선은 "올림픽공원(한국체대)", 8호선은 "몽촌토성(평화의문)" ("몽촌토성"은 INFO-200)
  */
+const API_STATIONS: Record<string, string[]> = {
+  올림픽공원역: ["올림픽공원(한국체대)", "올림픽공원"],
+  몽촌토성역: ["몽촌토성(평화의문)"],
+  한성백제역: ["한성백제"],
+};
+const LINE: Record<string, string> = { "1005": "5호선", "1008": "8호선", "1009": "9호선" };
+
 registerSubwayProvider(async (station: string) => {
   const key = process.env.SEOUL_SUBWAY_API_KEY || process.env.SEOUL_OPEN_API_KEY;
   if (!key) return null;
-  const name = station.replace(/역$/, "");
-  const url = `http://swopenapi.seoul.go.kr/api/subway/${encodeURIComponent(key)}/json/realtimeStationArrival/0/8/${encodeURIComponent(name)}`;
-  const j = await (await fetchWithTimeout(url, { revalidate: 30, timeoutMs: 5000 })).json();
-  const list = (j?.realtimeArrivalList ?? []) as Record<string, string>[];
-  return list.slice(0, 6).map((r) => ({ line: r.trainLineNm ?? r.subwayId ?? "", msg: r.arvlMsg2 ?? r.arvlMsg3 ?? "" })).filter((x) => x.msg);
+  const names = API_STATIONS[station] ?? [station.replace(/역$/, "")];
+  const lists = await Promise.all(
+    names.map(async (name) => {
+      const url = `http://swopenapi.seoul.go.kr/api/subway/${encodeURIComponent(key)}/json/realtimeStationArrival/0/8/${encodeURIComponent(name)}`;
+      const j = await (await fetchWithTimeout(url, { revalidate: 30, timeoutMs: 5000 })).json().catch(() => null);
+      return (j?.realtimeArrivalList ?? []) as Record<string, string>[];
+    })
+  );
+  // 노선·방향별 가장 빠른 열차 1대씩 (최대 6개)
+  const seen = new Set<string>();
+  return lists
+    .flat()
+    .sort((a, b) => Number(a.barvlDt || 9999) - Number(b.barvlDt || 9999))
+    .filter((r) => {
+      const k = `${r.subwayId}|${r.updnLine}|${(r.trainLineNm ?? "").split(" - ")[1] ?? ""}`;
+      if (seen.has(k) || !r.arvlMsg2) return false;
+      seen.add(k);
+      return true;
+    })
+    .slice(0, 6)
+    .map((r) => ({ line: `${LINE[r.subwayId] ?? ""} ${r.trainLineNm ?? ""}`.trim(), msg: r.arvlMsg2 }));
 });
