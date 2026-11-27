@@ -12,7 +12,8 @@
 
 - 배포 URL: `https://<배포 후 기입>.vercel.app` (Vercel 연결 후)
 - MCP: `https://<배포 URL>/api/mcp` (Streamable HTTP, 인증 없음) → 연결 방법은 앱의 **/developers**
-- 활용 데이터: **한국체육산업개발 34종**(live 1 · file 10 · fixture 23, 상세 [DATA_STATUS.md](DATA_STATUS.md)) + 보조 4종(기상청, 서울시 도시데이터·지하철, Open-Meteo)
+- 활용 데이터: **한국체육산업개발 38종**(실시간 live 19종 · 파일 3종 · 키오류→파일 6종 · 키 없음→샘플 7종 등, 실제 호출 점검 결과는 [DATA_STATUS.md](DATA_STATUS.md)) + 보조 4종(기상청, 서울시 도시데이터·지하철, Open-Meteo)
+- 실감형 콘텐츠: KSPO DOME 3D 미리보기(공연 상세 화면), 생태공원 갤러리 사진 233장(산책 코스·챗봇 카드)
 
 ## 화면
 
