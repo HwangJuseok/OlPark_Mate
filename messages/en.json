@@ -194,7 +194,16 @@
     "results": "{n} items",
     "translated": "Searched as: {q}",
     "contact": "Contact: Olympic Park management office",
-    "privacy": "Personal information is masked."
+    "privacy": "Personal information is masked.",
+    "colDate": "Received",
+    "colItem": "Item",
+    "colPlace": "Found at",
+    "colHow": "How to verify",
+    "colCenter": "Kept at",
+    "contacted": "Owner contacted",
+    "entries": "{n} items",
+    "notices": "Notices",
+    "moreNotices": "{n} notices without a list"
   },
   "local": {
     "title": "Residents",

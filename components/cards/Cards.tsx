@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { Icon } from "@/components/ui/Icon";
+import type { LostEntry } from "@/lib/data/lostParse";
 import type { FaqItem, LostItem } from "@/lib/data/types";
 import type { WeatherDay, WeatherHour } from "@/lib/data/weather";
 import type { CrowdDay } from "@/lib/tools/crowd";
@@ -400,6 +401,61 @@ export function LostList({ items }: { items: LostItem[] }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+/** 유실물: 공고 본문의 표를 물건 단위로 — 넓은 화면은 표, 좁은 화면은 한 줄 카드 */
+export function LostEntries({ entries, compact = false }: { entries: LostEntry[]; compact?: boolean }) {
+  const t = useTranslations("lost");
+  if (!entries.length) return null;
+  return (
+    <div>
+      <table className={`w-full text-left text-sm ${compact ? "hidden" : "hidden md:table"}`}>
+        <thead>
+          <tr className="muted border-b border-[var(--line)] text-xs">
+            <th className="py-2 pr-3 font-semibold">{t("colDate")}</th>
+            <th className="py-2 pr-3 font-semibold">{t("colItem")}</th>
+            <th className="py-2 pr-3 font-semibold">{t("colPlace")}</th>
+            <th className="py-2 pr-3 font-semibold">{t("colHow")}</th>
+            <th className="py-2 font-semibold">{t("colCenter")}</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-[var(--line)]">
+          {entries.map((e, i) => (
+            <tr key={i} className="align-top">
+              <td className="py-2 pr-3 whitespace-nowrap text-ink-700">{e.date}</td>
+              <td className="py-2 pr-3 font-semibold text-ink-900">
+                {e.item}
+                {e.qty && e.qty > 1 ? <span className="muted font-normal"> ×{e.qty}</span> : null}
+                {e.contacted && <span className="pill pill-ok ml-1.5 !py-0 !text-[11px]">{t("contacted")}</span>}
+              </td>
+              <td className="py-2 pr-3 text-ink-800">{e.place ?? "—"}</td>
+              <td className="muted py-2 pr-3 text-xs">{e.how ?? "—"}</td>
+              <td className="py-2 text-xs whitespace-nowrap text-ink-700">{e.center ?? "—"}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <ul className={`divide-y divide-[var(--line)] ${compact ? "" : "md:hidden"}`}>
+        {entries.map((e, i) => (
+          <li key={i} className="py-2.5">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span className="font-semibold text-ink-900">
+                {e.item}
+                {e.qty && e.qty > 1 ? <span className="muted font-normal"> ×{e.qty}</span> : null}
+              </span>
+              {e.contacted && <span className="pill pill-ok !py-0 !text-[11px]">{t("contacted")}</span>}
+              <span className="muted ml-auto text-xs">{e.date}</span>
+            </div>
+            <p className="mt-0.5 text-[13px] text-ink-800">
+              {e.place ?? "—"}
+              {e.center ? <span className="muted"> · {e.center}</span> : null}
+            </p>
+            {e.how && <p className="muted text-xs">{e.how}</p>}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 

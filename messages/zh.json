@@ -194,7 +194,16 @@
     "results": "{n} 件",
     "translated": "搜索词转换: {q}",
     "contact": "咨询: 奥林匹克公园管理处",
-    "privacy": "个人信息已打码显示。"
+    "privacy": "个人信息已打码显示。",
+    "colDate": "登记日",
+    "colItem": "物品",
+    "colPlace": "拾获地点",
+    "colHow": "确认方式",
+    "colCenter": "保管处",
+    "contacted": "已联系失主",
+    "entries": "{n}件物品",
+    "notices": "公告",
+    "moreNotices": "无列表的公告 {n}条"
   },
   "local": {
     "title": "居民模式",

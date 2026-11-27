@@ -1,7 +1,8 @@
 "use client";
 
-import { CrowdGauge, EventList, FaqList, LostList, ParkingView, WeatherView } from "@/components/cards/Cards";
+import { CrowdGauge, EventList, FaqList, LostEntries, LostList, ParkingView, WeatherView } from "@/components/cards/Cards";
 import type { ChatCard } from "@/lib/chat/types";
+import type { LostEntry } from "@/lib/data/lostParse";
 import type { FaqItem, LostItem } from "@/lib/data/types";
 import type { CrowdDay } from "@/lib/tools/crowd";
 import type { EventsData } from "@/lib/tools/events";
@@ -25,7 +26,13 @@ export function CardRenderer({ card }: { card: ChatCard }) {
       return top ? box(<CrowdGauge day={top} />) : null;
     }
     case "lost":
-      return box(<LostList items={((d.items as LostItem[]) ?? []).slice(0, 6)} />);
+      return box(
+        (d.entries as LostEntry[] | undefined)?.length ? (
+          <LostEntries entries={(d.entries as LostEntry[]).slice(0, 6)} compact />
+        ) : (
+          <LostList items={((d.items as LostItem[]) ?? []).slice(0, 6)} />
+        )
+      );
     case "faq":
       return box(<FaqList items={((d.results as FaqItem[]) ?? []).slice(0, 2)} />);
     default:

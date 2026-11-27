@@ -194,7 +194,16 @@
     "results": "{n}件",
     "translated": "検索語の変換: {q}",
     "contact": "お問い合わせ: オリンピック公園管理事務所",
-    "privacy": "個人情報はマスキングして表示されます。"
+    "privacy": "個人情報はマスキングして表示されます。",
+    "colDate": "受付日",
+    "colItem": "品名",
+    "colPlace": "拾得場所",
+    "colHow": "確認方法",
+    "colCenter": "保管",
+    "contacted": "持ち主に連絡済み",
+    "entries": "{n}点",
+    "notices": "お知らせ",
+    "moreNotices": "一覧のないお知らせ {n}件"
   },
   "local": {
     "title": "住民モード",

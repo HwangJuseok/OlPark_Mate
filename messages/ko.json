@@ -194,7 +194,16 @@
     "results": "{n}건",
     "translated": "이렇게 바꿔서 찾았어요: {q}",
     "contact": "유실물 문의: 올림픽공원 관리사무소",
-    "privacy": "이름·연락처 같은 개인정보는 가려서 보여 줘요."
+    "privacy": "이름·연락처 같은 개인정보는 가려서 보여 줘요.",
+    "colDate": "접수일",
+    "colItem": "물건",
+    "colPlace": "주운 곳",
+    "colHow": "확인 방법",
+    "colCenter": "보관",
+    "contacted": "주인 연락됨",
+    "entries": "물건 {n}개",
+    "notices": "공고·안내",
+    "moreNotices": "표가 없는 공고 {n}건"
   },
   "local": {
     "title": "주민 모드",
