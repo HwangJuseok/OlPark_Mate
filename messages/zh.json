@@ -303,11 +303,10 @@
     "unknownVenue": "Venue unknown",
     "inferred": "inferred from title",
     "tickets": "Tickets & details",
-    "preview3d": "场馆3D预览",
+    "preview3d": "座位视野预览",
     "load3d": "加载3D模型",
     "size": "about {mb} MB · Wi-Fi recommended",
     "loading3d": "正在加载3D模型…",
-    "modelNote": "KSPO&CO's 3D venue content, optimized for the web (475 MB → 7.9 MB, ~13% of faces, simplified colors). Drag to rotate.",
     "noModel": "No 3D content has been published for this venue yet (KSPO DOME only).",
     "exitForecast": "查看该演出的离场预报",
     "cast": "演员",
@@ -316,6 +315,19 @@
     "bookAt": "在{name}订票",
     "officialPage": "奥林匹克公园演出介绍",
     "kopisNote": "演出时间、票价和订票链接来自韩国演出艺术综合信息网(KOPIS)，请在订票网站再次确认。",
-    "detailPage": "演出详情"
+    "detailPage": "演出详情",
+    "seatPick": "选择座位区",
+    "stage": "舞台(假设)",
+    "seatDistance": "距舞台约{m}米",
+    "stageNote": "设计用3D模型没有舞台，因此假设为舞台位于一端的常见演唱会布局。不同演出的舞台位置可能不同。拖动可在该座位环顾四周。",
+    "seat": {
+      "overview": "全景",
+      "floor": "内场",
+      "lowerFront": "1层 正面",
+      "lowerSide": "1层 侧面",
+      "upperFront": "2层 正面",
+      "upperSide": "2层 侧面",
+      "upperCorner": "2层 舞台旁"
+    }
   }
 }

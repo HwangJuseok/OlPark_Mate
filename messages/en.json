@@ -303,11 +303,10 @@
     "unknownVenue": "Venue unknown",
     "inferred": "inferred from title",
     "tickets": "Tickets & details",
-    "preview3d": "Venue 3D preview",
+    "preview3d": "View from your seat",
     "load3d": "Load 3D model",
     "size": "about {mb} MB · Wi-Fi recommended",
     "loading3d": "Loading 3D model…",
-    "modelNote": "KSPO&CO's 3D venue content, optimized for the web (475 MB → 7.9 MB, ~13% of faces, simplified colors). Drag to rotate.",
     "noModel": "No 3D content has been published for this venue yet (KSPO DOME only).",
     "exitForecast": "Exit forecast for this show",
     "cast": "Cast",
@@ -316,6 +315,19 @@
     "bookAt": "Book on {name}",
     "officialPage": "Olympic Park event page",
     "kopisNote": "Times, prices and ticket links come from KOPIS (Korea Performing Arts Box Office Information System). Please double-check with the ticket site.",
-    "detailPage": "Event details"
+    "detailPage": "Event details",
+    "seatPick": "Choose a seating area",
+    "stage": "Stage (assumed)",
+    "seatDistance": "About {m} m to the stage",
+    "stageNote": "The design model has no stage, so a typical end-stage concert layout is assumed. Actual stage positions vary by show. Drag to look around from that seat.",
+    "seat": {
+      "overview": "Overview",
+      "floor": "Floor",
+      "lowerFront": "Lower, facing stage",
+      "lowerSide": "Lower, side",
+      "upperFront": "Upper, facing stage",
+      "upperSide": "Upper, side",
+      "upperCorner": "Upper, near stage"
+    }
   }
 }

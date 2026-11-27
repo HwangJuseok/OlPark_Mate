@@ -303,11 +303,10 @@
     "unknownVenue": "장소 정보 없음",
     "inferred": "제목으로 짐작",
     "tickets": "예매·상세",
-    "preview3d": "공연장 3D 미리보기",
+    "preview3d": "좌석별 시야 미리보기",
     "load3d": "3D 모델 불러오기",
     "size": "약 {mb}MB · Wi-Fi에서 보는 걸 추천해요",
     "loading3d": "3D 모델을 불러오고 있어요…",
-    "modelNote": "한국체육산업개발 실감형 콘텐츠(설계용 3D)를 웹에서 볼 수 있게 가볍게 줄였어요(475MB → 7.9MB). 드래그해서 돌려 보세요.",
     "noModel": "이 공연장은 3D 콘텐츠를 준비하고 있어요. 지금은 KSPO DOME을 볼 수 있어요.",
     "exitForecast": "이 공연 출차 예보 보기",
     "cast": "출연",
@@ -316,6 +315,19 @@
     "bookAt": "{name}에서 예매하기",
     "officialPage": "올림픽공원 공연 안내",
     "kopisNote": "공연 시간·가격·예매처는 공연예술통합전산망(KOPIS)에서 가져왔어요. 바뀔 수 있으니 예매처에서 다시 확인해 주세요.",
-    "detailPage": "공연 상세"
+    "detailPage": "공연 상세",
+    "seatPick": "좌석 구역 선택",
+    "stage": "무대(가정)",
+    "seatDistance": "무대까지 약 {m}m",
+    "stageNote": "설계용 3D 모델이라 무대가 없어, 한쪽 끝에 무대를 둔 일반적인 콘서트 배치를 가정했어요. 공연마다 무대 위치가 다를 수 있어요. 드래그하면 그 자리에서 둘러볼 수 있어요.",
+    "seat": {
+      "overview": "전체 보기",
+      "floor": "플로어",
+      "lowerFront": "1층 정면",
+      "lowerSide": "1층 측면",
+      "upperFront": "2층 정면",
+      "upperSide": "2층 측면",
+      "upperCorner": "2층 무대 옆"
+    }
   }
 }

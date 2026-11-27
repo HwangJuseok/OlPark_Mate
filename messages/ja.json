@@ -303,11 +303,10 @@
     "unknownVenue": "Venue unknown",
     "inferred": "inferred from title",
     "tickets": "Tickets & details",
-    "preview3d": "会場3Dプレビュー",
+    "preview3d": "座席からの見え方",
     "load3d": "3Dモデルを読み込む",
     "size": "about {mb} MB · Wi-Fi recommended",
     "loading3d": "3Dモデルを読み込み中…",
-    "modelNote": "KSPO&CO's 3D venue content, optimized for the web (475 MB → 7.9 MB, ~13% of faces, simplified colors). Drag to rotate.",
     "noModel": "No 3D content has been published for this venue yet (KSPO DOME only).",
     "exitForecast": "この公演の出庫予報",
     "cast": "出演",
@@ -316,6 +315,19 @@
     "bookAt": "{name}で予約",
     "officialPage": "オリンピック公園の公演案内",
     "kopisNote": "公演時間・料金・予約先は公演芸術統合電算網(KOPIS)の情報です。予約サイトで最新情報をご確認ください。",
-    "detailPage": "公演詳細"
+    "detailPage": "公演詳細",
+    "seatPick": "座席エリアを選択",
+    "stage": "ステージ(仮定)",
+    "seatDistance": "ステージまで約{m}m",
+    "stageNote": "設計用3Dモデルにはステージがないため、片側にステージを置く一般的なコンサート配置を仮定しています。公演ごとに位置は異なります。ドラッグでその席から見回せます。",
+    "seat": {
+      "overview": "全体",
+      "floor": "アリーナ",
+      "lowerFront": "1階 正面",
+      "lowerSide": "1階 サイド",
+      "upperFront": "2階 正面",
+      "upperSide": "2階 サイド",
+      "upperCorner": "2階 ステージ横"
+    }
   }
 }

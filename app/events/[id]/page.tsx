@@ -7,6 +7,7 @@ import { PageTitle } from "@/components/ui/PageTitle";
 import { FixtureNotice, SourceBadge } from "@/components/ui/SourceBadge";
 import { datasetInfo } from "@/lib/data/registry";
 import type { SourceMeta } from "@/lib/data/types";
+import { VENUE_VIEWS } from "@/lib/data/venueViews";
 import { VENUE_MAP } from "@/lib/data/venues";
 import { listEvents } from "@/lib/tools/events";
 import type { Lang } from "@/lib/tools/types";
@@ -15,19 +16,38 @@ import { addDays, todayKST } from "@/lib/time";
 export const dynamic = "force-dynamic";
 
 /** 실감형 3D 모델이 있는 공연장 (현재 KSPO DOME = 올림픽 체조경기장) */
-const MODELS: Record<string, { src: string; sizeMB: number }> = { kspodome: { src: "/models/kspodome.glb", sizeMB: 7.9 } };
+const MODELS: Record<string, { src: string; sizeMB: number }> = {
+  kspodome: { src: "/models/kspodome.glb", sizeMB: 7.9 },
+};
 
-export default async function EventPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function EventPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
   const { id } = await params;
   const lang = (await getLocale()) as Lang;
   const t = await getTranslations("event");
-  const { data, sources } = await listEvents("2010-01-01", addDays(todayKST(), 365), lang);
-  const ev = [...data.events, ...data.recent].find((e) => e.id === decodeURIComponent(id));
+  const { data, sources } = await listEvents(
+    "2010-01-01",
+    addDays(todayKST(), 365),
+    lang,
+  );
+  const ev = [...data.events, ...data.recent].find(
+    (e) => e.id === decodeURIComponent(id),
+  );
   if (!ev) notFound();
   const v = ev.venue ? VENUE_MAP[ev.venue] : undefined;
   const model = ev.venue ? MODELS[ev.venue] : undefined;
   const info = datasetInfo("realistic");
-  const realisticSource: SourceMeta = { key: info.key, dataset: info.nameKo, provider: info.provider, url: info.url, fetchedAt: "2025-03-24", mode: "file" };
+  const realisticSource: SourceMeta = {
+    key: info.key,
+    dataset: info.nameKo,
+    provider: info.provider,
+    url: info.url,
+    fetchedAt: "2025-03-24",
+    mode: "file",
+  };
 
   return (
     <>
@@ -37,13 +57,19 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
           <div className="flex gap-3">
             {ev.imageUrl && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={ev.imageUrl} alt="" className="h-36 w-28 shrink-0 rounded-lg bg-ink-100 object-cover" />
+              <img
+                src={ev.imageUrl}
+                alt=""
+                className="h-36 w-28 shrink-0 rounded-lg bg-ink-100 object-cover"
+              />
             )}
             <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
               <dt className="muted">{t("date")}</dt>
               <dd>
                 {ev.startDate}
-                {ev.endDate && ev.endDate !== ev.startDate ? ` ~ ${ev.endDate}` : ""}
+                {ev.endDate && ev.endDate !== ev.startDate
+                  ? ` ~ ${ev.endDate}`
+                  : ""}
               </dd>
               {(ev.schedule || ev.startTime) && (
                 <>
@@ -85,18 +111,31 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
           {(ev.booking?.length || ev.url) && (
             <div className="mt-3 flex flex-wrap gap-2">
               {ev.booking?.map((b) => (
-                <a key={b.url} href={b.url} target="_blank" rel="noreferrer" className="btn-primary rounded-xl px-3 py-2 text-sm">
+                <a
+                  key={b.url}
+                  href={b.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-primary rounded-xl px-3 py-2 text-sm"
+                >
                   {t("bookAt", { name: b.name })}
                 </a>
               ))}
               {ev.url && (
-                <a href={ev.url} target="_blank" rel="noreferrer" className="rounded-xl bg-ink-50 px-3 py-2 text-sm font-semibold text-ink-800">
+                <a
+                  href={ev.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-xl bg-ink-50 px-3 py-2 text-sm font-semibold text-ink-800"
+                >
                   {t("officialPage")} ›
                 </a>
               )}
             </div>
           )}
-          {(ev.schedule || ev.price || ev.booking) && <p className="muted mt-2 text-[11px]">{t("kopisNote")}</p>}
+          {(ev.schedule || ev.price || ev.booking) && (
+            <p className="muted mt-2 text-[11px]">{t("kopisNote")}</p>
+          )}
           <SourceBadge sources={sources} />
           <FixtureNotice sources={sources} />
         </Card>
@@ -104,8 +143,12 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
         <Card title={t("preview3d")} icon="grid">
           {model ? (
             <>
-              <VenueModel src={model.src} sizeMB={model.sizeMB} title={`${v?.nameKo ?? ""} 3D`} />
-              <p className="muted mt-2 text-xs">{t("modelNote")}</p>
+              <VenueModel
+                src={model.src}
+                sizeMB={model.sizeMB}
+                title={`${v?.nameKo ?? ""} 3D`}
+                views={ev.venue ? VENUE_VIEWS[ev.venue] : undefined}
+              />
               <SourceBadge sources={[realisticSource]} />
             </>
           ) : (
@@ -113,7 +156,10 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
           )}
         </Card>
 
-        <Link href={`/exit?venue=${ev.venue ?? "kspodome"}&date=${ev.startDate}`} className="card block p-4 text-center font-semibold text-ink-800">
+        <Link
+          href={`/exit?venue=${ev.venue ?? "kspodome"}&date=${ev.startDate}`}
+          className="card block p-4 text-center font-semibold text-ink-800"
+        >
           {t("exitForecast")} ›
         </Link>
       </div>
