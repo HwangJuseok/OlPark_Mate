@@ -6,7 +6,7 @@
 
 - **서비스 이름**: 올팍메이트(영·일·중: OlPark Mate). Next.js 16 + 4개 언어(ko/en/ja/zh) + PWA.
 - **로컬 실행**: `npm run build` → `node node_modules/next/dist/bin/next start -p 3000` → http://localhost:3000
-- **원격 저장소·배포**: 아직 없음(`git remote` 비어 있음). GitHub 연결·Vercel 배포는 사용자가 나중에 하기로 함.
+- **원격 저장소**: https://github.com/HwangJuseok/OlPark_Mate (2026-11-28 첫 push, 전체 기록 키 검사 0건). **배포(Vercel)**는 아직.
 - **데이터 연결**: 46개 중 실시간 31 · 저장 파일 4 · 응답 형식 이상 4 · 키 없음 6 · 보조 1 (`data/processed/_api-status.json`, 2026-11-27 점검).
 
 ### 화면
@@ -48,7 +48,7 @@
 
 ## 4. 남은 일 (우선순위)
 
-1. **배포**: GitHub 원격 연결 → Vercel 연결 → 환경변수 등록(위 표 전부 + `ADMIN_PASSWORD`). GitHub Actions secrets 에도 같은 키(`refresh-data.yml` 이 매월 데이터 갱신).
+1. **배포**: Vercel 에서 이 GitHub 저장소 가져오기 → 환경변수 등록(위 표 전부 + `ADMIN_PASSWORD`). GitHub 저장소 Settings > Secrets 에도 같은 키 등록(`refresh-data.yml` 이 매월 데이터 갱신 — 키가 없으면 해당 단계는 건너뜀).
 2. **출차 모델 개선**: KOPIS 요일별 시작 시각(`schedule`)과 공연장 좌석 수를 모델 입력으로 넣어 기준 모델보다 나아지게 하기. 지금은 평일 19:30·주말 17:00 가정.
 3. **데이터 재요청**: 2025 입출차 8·9·11·12월 전체 행(data-feedback 7-1). 받으면 `scripts/fetch-inout2025.ts` → `build-exit-model.ts` → `process-linked.ts` → `calibrate-parking.ts` 다시 실행.
 4. **키 없음 6종**(KCISA 활용신청 필요): roseSquare, tennis, bundang, ilsan, courses, monthlyMembers.
