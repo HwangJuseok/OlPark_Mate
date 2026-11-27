@@ -12,7 +12,7 @@ import { PageSources, SourcesProvider } from "@/components/ui/SourceBadge";
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("common");
   return {
-    title: { default: `${t("appName")} — ${t("tagline")}`, template: `%s · ${t("appName")}` },
+    title: { default: t("appName"), template: `%s · ${t("appName")}` },
     description: t("tagline"),
     applicationName: "올팍메이트",
     appleWebApp: { capable: true, title: "올팍메이트", statusBarStyle: "default" },
