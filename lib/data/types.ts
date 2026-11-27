@@ -255,6 +255,22 @@ export interface Facility {
   note?: string; // 비고
 }
 
+/** 공원 근처 체육시설 — 국민체육진흥공단 전국체육시설 정보(송파구, 정상운영) */
+export interface NearbyFacility {
+  id: string; // faci_cd
+  name: string; // faci_nm
+  type: string; // ftype_nm (테니스장·체력단련장·수영장…)
+  kind: string; // faci_gb_nm: 공공 / 신고 / 등록
+  inout?: string; // inout_gbn_nm: 실내/실외
+  addr?: string; // faci_road_addr || faci_addr
+  tel?: string; // faci_tel_no
+  homepage?: string; // faci_homepage
+  lat: number;
+  lon: number;
+  distanceKm: number; // 올림픽공원 가운데(편의시설 161곳 좌표 평균)에서 직선거리
+  inPark: boolean; // 올림픽공원 안(nation_yn=Y 이거나 공원 범위 안)
+}
+
 /** 공연장 실감형 콘텐츠 파일 목록 (data.go.kr 15127487, odcloud 자동변환) */
 export interface VenueContentFile {
   order: number; // 순번

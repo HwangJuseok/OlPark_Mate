@@ -54,6 +54,7 @@ const BACKGROUND_KEYS = new Set([
   "sportsCourses",
   "sportsEvents",
   "sportsItems",
+  "nearbyFacilities",
 ]);
 
 /** 응답을 보낸 뒤에도 실시간 갱신이 끝날 때까지 서버리스 함수를 살려 둔다(Vercel waitUntil). 요청 밖(스크립트)에선 무시 */

@@ -242,7 +242,15 @@
     "notices": "Notices",
     "capacity": "Capacity {n}",
     "fee": "KRW {n}",
-    "sportsItems": "{n} programs offered"
+    "sportsItems": "{n} programs offered",
+    "nearby": "Nearby facilities",
+    "nearbyIntro": "Sports facilities in operation within 4 km of the park center (KSPO national sports facility data, Songpa-gu), nearest first.",
+    "nearbyInPark": "Public facilities in the park ({n})",
+    "nearbyPublic": "Public facilities near the park ({n})",
+    "nearbyPrivate": "Private facilities nearby ({n}, by type)",
+    "nearbyTennis": "Public tennis courts nearby (real locations)",
+    "km": "{n} km",
+    "map": "Map"
   },
   "admin": {
     "title": "Operator Dashboard",

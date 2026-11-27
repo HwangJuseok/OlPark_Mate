@@ -242,7 +242,15 @@
     "notices": "公告",
     "capacity": "名额 {n} 人",
     "fee": "{n} 韩元",
-    "sportsItems": "开设项目 {n} 个"
+    "sportsItems": "开设项目 {n} 个",
+    "nearby": "附近体育设施",
+    "nearbyIntro": "距奥林匹克公园中心4公里内、正在运营的体育设施(国民体育振兴公团 全国体育设施信息，松坡区)，按距离排序。",
+    "nearbyInPark": "公园内公共体育设施 {n}处",
+    "nearbyPublic": "公园外附近公共体育设施 {n}处",
+    "nearbyPrivate": "附近民营体育设施 {n}处(按类型)",
+    "nearbyTennis": "附近公共网球场(实际位置·联系方式)",
+    "km": "{n}公里",
+    "map": "地图"
   },
   "admin": {
     "title": "运营者看板",

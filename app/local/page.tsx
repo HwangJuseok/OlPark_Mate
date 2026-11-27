@@ -10,7 +10,7 @@ import { todayKST } from "@/lib/time";
 
 export const dynamic = "force-dynamic";
 
-const ICON: Record<LocalType, IconName> = { skating: "skate", tennis: "ball", pool: "swim", center: "people", soccer: "ball", course: "music", library: "book" };
+const ICON: Record<LocalType, IconName> = { skating: "skate", tennis: "ball", pool: "swim", center: "people", soccer: "ball", course: "music", library: "book", nearby: "search" };
 
 export default async function LocalPage({ searchParams }: { searchParams: Promise<{ tab?: string; q?: string }> }) {
   const t = await getTranslations("local");

@@ -242,7 +242,15 @@
     "notices": "お知らせ",
     "capacity": "定員 {n}名",
     "fee": "{n}ウォン",
-    "sportsItems": "運営中の種目 {n}件"
+    "sportsItems": "運営中の種目 {n}件",
+    "nearby": "近くの体育施設",
+    "nearbyIntro": "オリンピック公園の中心から4km以内で運営中の体育施設です(国民体育振興公団 全国体育施設情報、松坡区)。近い順です。",
+    "nearbyInPark": "公園内の公共体育施設 {n}か所",
+    "nearbyPublic": "公園外の近くの公共体育施設 {n}か所",
+    "nearbyPrivate": "近くの民間体育施設 {n}か所(種類別)",
+    "nearbyTennis": "近くの公共テニスコート(実際の場所・連絡先)",
+    "km": "{n}km",
+    "map": "地図"
   },
   "admin": {
     "title": "運営者ダッシュボード",

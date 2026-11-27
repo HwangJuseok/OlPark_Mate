@@ -242,7 +242,15 @@
     "notices": "공지",
     "capacity": "정원 {n}명",
     "fee": "{n}원",
-    "sportsItems": "운영 중인 종목 {n}개"
+    "sportsItems": "운영 중인 종목 {n}개",
+    "nearby": "근처 체육시설",
+    "nearbyIntro": "올림픽공원 가운데에서 4km 안, 지금 운영 중인 체육시설이에요(국민체육진흥공단 전국체육시설 정보, 송파구). 가까운 순이에요.",
+    "nearbyInPark": "공원 안 공공 체육시설 {n}곳",
+    "nearbyPublic": "공원 밖 가까운 공공 체육시설 {n}곳",
+    "nearbyPrivate": "근처 민간 체육시설 {n}곳 (종류별)",
+    "nearbyTennis": "근처 공공 테니스장 (실제 위치·연락처)",
+    "km": "{n}km",
+    "map": "지도"
   },
   "admin": {
     "title": "운영자 대시보드",
