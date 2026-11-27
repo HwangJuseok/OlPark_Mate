@@ -16,6 +16,10 @@ export interface LostEntry {
   how?: string; // 본인 확인 방법
   contacted?: boolean; // '연락완료' 등 — 주인과 연락됨
   center?: string; // 보관 안내센터
+  /** 검색 도구가 덧붙이는 공고 정보 */
+  park?: string;
+  postTitle?: string;
+  postDate?: string;
 }
 
 const HOW_START = /(상호명|색상|성함|이름|형태|브랜드|모델|특징|내용물|외관|기종)/;

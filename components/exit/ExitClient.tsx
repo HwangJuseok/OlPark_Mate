@@ -104,8 +104,8 @@ export function ExitClient({
     "w-full rounded-lg border border-[var(--line)] bg-[var(--card)] px-2 py-2 text-sm";
   // 넓은 화면: 왼쪽 [조건·비교·그래프], 오른쪽 [차 vs 지하철·기다리는 동안 산책 코스]
   return (
-    <div className="grid gap-3 lg:grid-cols-[3fr_2fr] lg:items-start lg:gap-4">
-      <div className="min-w-0 space-y-3 lg:space-y-4">
+    <div className="grid gap-3 lg:grid-cols-[3fr_2fr] lg:gap-4">
+      <div className="flex min-w-0 flex-col gap-3 lg:gap-4">
         <Card>
           <label className="mb-1 block text-xs font-semibold" htmlFor="ev">
             {t("selectEvent")}
@@ -245,7 +245,10 @@ export function ExitClient({
             </Card>
           </>
         )}
-        {methodSlot}
+        {/* 예측 방법 카드가 왼쪽 열의 남는 높이를 채운다(오른쪽 산책 코스가 더 길 때 빈 공간 방지) */}
+        {methodSlot && (
+          <div className="lg:flex-1 [&>section]:h-full">{methodSlot}</div>
+        )}
       </div>
       {res && (
         <div className="min-w-0 space-y-3 lg:space-y-4">

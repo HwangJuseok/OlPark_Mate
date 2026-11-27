@@ -100,9 +100,12 @@ export function TripView({ plan }: { plan: TripPlan }) {
         }),
       )}
       {/* 계산 방법 한 줄 설명 (가정값 포함) */}
-      <p className="rounded-xl bg-ink-50 px-3 py-2 text-xs leading-relaxed text-ink-700">
-        {t("tripHow")}
-      </p>
+      <div className="space-y-1 rounded-xl bg-ink-50 px-3 py-2.5 text-xs leading-relaxed text-ink-700">
+        <p className="font-semibold text-ink-800">{t("tripHowIntro")}</p>
+        <p>🚗 {t("tripHowCar")}</p>
+        <p>🚇 {t("tripHowSubway")}</p>
+        <p className="muted">{t("tripHowNote")}</p>
+      </div>
       {plan.subway.realtime?.length ? (
         <div>
           <button

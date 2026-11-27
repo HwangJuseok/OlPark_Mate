@@ -177,10 +177,13 @@
     "carDetail": "10 min to car + wait {wait} min (busy: {p90})",
     "subwayDetail": "{st} (Line {lines}) · walk {walk} + station crowd {crowd} + headway {head} min",
     "inputsLine": "{n} entry/exit records used ({ex} without exit time excluded)",
-    "tripHow": "Based on leaving 10 min after the show. Car = 10 min walk to the car + predicted exit wait (from 2025 entry/exit records). Subway = walk to the station + station crowding (2/5/12 min by show size) + 4 min headway. Walking, crowding and headway are assumptions; the shorter option is recommended.",
     "showRealtime": "Show live subway arrivals",
     "hideRealtime": "Hide live arrivals",
-    "realtimeNote": "Live arrivals from Seoul City. Not used in the estimate above."
+    "realtimeNote": "Live arrivals from Seoul City. Not used in the estimate above.",
+    "tripHowIntro": "Based on leaving 10 min after the show.",
+    "tripHowCar": "Car = 10 min walk to the car + predicted exit wait (from 2025 entry/exit records)",
+    "tripHowSubway": "Subway = walk to the station + station crowding (2/5/12 min by show size) + 4 min headway",
+    "tripHowNote": "Walking, crowding and headway are assumptions; the shorter option is recommended."
   },
   "calendar": {
     "title": "Crowd Calendar",
@@ -209,7 +212,18 @@
     "contacted": "Owner contacted",
     "entries": "{n} items",
     "notices": "Notices",
-    "moreNotices": "{n} notices without a list"
+    "moreNotices": "{n} notices without a list",
+    "colStatus": "Status",
+    "waiting": "In storage",
+    "qty": "Qty",
+    "qtyN": "{n}",
+    "park": "Park",
+    "post": "Original notice",
+    "howTip": "To claim it, verify with: {how}",
+    "keepNote": "Per the notices, found items are usually kept for 6 months, then disposed of or handed to the police. For older items, check with the info center first.",
+    "contactTip": "Contact the {center}.",
+    "openDetail": "View details",
+    "expired": "Storage period over"
   },
   "local": {
     "title": "Residents",

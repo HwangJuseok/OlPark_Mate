@@ -22,8 +22,8 @@ export const searchLostItems = defineTool({
     const match = (...texts: (string | undefined)[]) => (kws.length ? kws.some((k) => texts.some((t) => (t ?? "").includes(k))) : true);
     const recent = ds.items.filter((i) => !date_from || i.foundDate >= date_from);
     // 공고 본문의 표를 물건 단위로 쪼갠다(lostParse). 검색어는 물건·장소·확인 방법에 적용.
-    const entries: (LostEntry & { park: string })[] = recent
-      .flatMap((i) => parseLostEntries(i.detail).map((e) => ({ ...e, park: i.park })))
+    const entries: (LostEntry & { park: string; postTitle: string; postDate: string })[] = recent
+      .flatMap((i) => parseLostEntries(i.detail).map((e) => ({ ...e, park: i.park, postTitle: maskPII(i.item)!, postDate: i.foundDate })))
       .filter((e) => (!date_from || e.date >= date_from) && match(e.item, e.place, e.how))
       .map((e) => ({ ...e, item: maskPII(e.item)!, place: maskPII(e.place), how: maskPII(e.how) }))
       .sort((a, b) => b.date.localeCompare(a.date))

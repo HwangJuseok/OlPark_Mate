@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
+import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import type { LostEntry } from "@/lib/data/lostParse";
 import type { FaqItem, LostItem } from "@/lib/data/types";
@@ -404,58 +405,213 @@ export function LostList({ items }: { items: LostItem[] }) {
   );
 }
 
-/** 유실물: 공고 본문의 표를 물건 단위로 — 넓은 화면은 표, 좁은 화면은 한 줄 카드 */
-export function LostEntries({ entries, compact = false }: { entries: LostEntry[]; compact?: boolean }) {
+/** 유실물: 공고 본문의 표를 물건 단위로 — 넓은 화면은 한 줄 표(상태 칸 따로), 좁은 화면은 한 줄 카드. 누르면 상세 창 */
+export function LostEntries({
+  entries,
+  compact = false,
+}: {
+  entries: LostEntry[];
+  compact?: boolean;
+}) {
   const t = useTranslations("lost");
+  const [open, setOpen] = useState<LostEntry | null>(null);
+  const [now] = useState(() => Date.now()); // 처음 그릴 때 한 번만 읽는다(렌더링 순수성)
   if (!entries.length) return null;
+  // 공고 기준 6개월 보관 → 지났으면 '보관 기간 지남'(처분·경찰서 이관 가능), 아니면 '보관 중'
+  const expired = (e: LostEntry) =>
+    (now - Date.parse(`${e.date}T00:00:00+09:00`)) / 864e5 > 183;
+  const status = (e: LostEntry) =>
+    e.contacted ? (
+      <span className="pill pill-ok !py-0 !text-[11px] whitespace-nowrap">
+        {t("contacted")}
+      </span>
+    ) : expired(e) ? (
+      <span className="pill !py-0 !text-[11px] whitespace-nowrap bg-ink-50 text-ink-600">
+        {t("expired")}
+      </span>
+    ) : (
+      <span className="pill pill-warn !py-0 !text-[11px] whitespace-nowrap">
+        {t("waiting")}
+      </span>
+    );
+  const onKey = (e: React.KeyboardEvent, x: LostEntry) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      setOpen(x);
+    }
+  };
   return (
     <div>
-      <table className={`w-full text-left text-sm ${compact ? "hidden" : "hidden md:table"}`}>
+      <table
+        className={`w-full table-fixed text-left text-sm ${compact ? "hidden" : "hidden md:table"}`}
+      >
+        <colgroup>
+          <col className="w-[7.5rem]" />
+          <col className="w-[22%]" />
+          <col className="w-[20%]" />
+          <col />
+          <col className="w-[10rem]" />
+          <col className="w-[6.5rem]" />
+        </colgroup>
         <thead>
           <tr className="muted border-b border-[var(--line)] text-xs">
             <th className="py-2 pr-3 font-semibold">{t("colDate")}</th>
             <th className="py-2 pr-3 font-semibold">{t("colItem")}</th>
             <th className="py-2 pr-3 font-semibold">{t("colPlace")}</th>
             <th className="py-2 pr-3 font-semibold">{t("colHow")}</th>
-            <th className="py-2 font-semibold">{t("colCenter")}</th>
+            <th className="py-2 pr-3 font-semibold">{t("colCenter")}</th>
+            <th className="py-2 font-semibold">{t("colStatus")}</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-[var(--line)]">
           {entries.map((e, i) => (
-            <tr key={i} className="align-top">
-              <td className="py-2 pr-3 whitespace-nowrap text-ink-700">{e.date}</td>
-              <td className="py-2 pr-3 font-semibold text-ink-900">
+            <tr
+              key={i}
+              tabIndex={0}
+              role="button"
+              aria-label={`${e.item} ${t("openDetail")}`}
+              onClick={() => setOpen(e)}
+              onKeyDown={(k) => onKey(k, e)}
+              className="cursor-pointer hover:bg-ink-50 focus-visible:bg-ink-50"
+            >
+              <td className="truncate py-2.5 pr-3 text-ink-700">{e.date}</td>
+              <td className="truncate py-2.5 pr-3 font-semibold text-ink-900">
                 {e.item}
-                {e.qty && e.qty > 1 ? <span className="muted font-normal"> ×{e.qty}</span> : null}
-                {e.contacted && <span className="pill pill-ok ml-1.5 !py-0 !text-[11px]">{t("contacted")}</span>}
+                {e.qty && e.qty > 1 ? (
+                  <span className="muted font-normal"> ×{e.qty}</span>
+                ) : null}
               </td>
-              <td className="py-2 pr-3 text-ink-800">{e.place ?? "—"}</td>
-              <td className="muted py-2 pr-3 text-xs">{e.how ?? "—"}</td>
-              <td className="py-2 text-xs whitespace-nowrap text-ink-700">{e.center ?? "—"}</td>
+              <td className="truncate py-2.5 pr-3 text-ink-800">
+                {e.place ?? "—"}
+              </td>
+              <td className="muted truncate py-2.5 pr-3 text-xs">
+                {e.how ?? "—"}
+              </td>
+              <td className="truncate py-2.5 pr-3 text-xs text-ink-700">
+                {e.center ?? "—"}
+              </td>
+              <td className="py-2.5">{status(e)}</td>
             </tr>
           ))}
         </tbody>
       </table>
-      <ul className={`divide-y divide-[var(--line)] ${compact ? "" : "md:hidden"}`}>
+      <ul
+        className={`divide-y divide-[var(--line)] ${compact ? "" : "md:hidden"}`}
+      >
         {entries.map((e, i) => (
-          <li key={i} className="py-2.5">
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-              <span className="font-semibold text-ink-900">
-                {e.item}
-                {e.qty && e.qty > 1 ? <span className="muted font-normal"> ×{e.qty}</span> : null}
+          <li key={i}>
+            <button
+              type="button"
+              onClick={() => setOpen(e)}
+              className="flex w-full items-center gap-3 py-2.5 text-left"
+            >
+              <span className="min-w-0 flex-1">
+                <span className="block truncate font-semibold text-ink-900">
+                  {e.item}
+                  {e.qty && e.qty > 1 ? (
+                    <span className="muted font-normal"> ×{e.qty}</span>
+                  ) : null}
+                </span>
+                <span className="muted block truncate text-xs">
+                  {e.date} · {e.place ?? "—"}
+                </span>
               </span>
-              {e.contacted && <span className="pill pill-ok !py-0 !text-[11px]">{t("contacted")}</span>}
-              <span className="muted ml-auto text-xs">{e.date}</span>
-            </div>
-            <p className="mt-0.5 text-[13px] text-ink-800">
-              {e.place ?? "—"}
-              {e.center ? <span className="muted"> · {e.center}</span> : null}
-            </p>
-            {e.how && <p className="muted text-xs">{e.how}</p>}
+              {status(e)}
+              <span aria-hidden className="muted">
+                ›
+              </span>
+            </button>
           </li>
         ))}
       </ul>
+      {open && (
+        <LostDetail
+          entry={open}
+          expired={expired(open)}
+          onClose={() => setOpen(null)}
+        />
+      )}
     </div>
+  );
+}
+
+/** 유실물 상세 창(모달). Esc·바깥 누르기·닫기 버튼으로 닫힌다 */
+function LostDetail({
+  entry: e,
+  expired,
+  onClose,
+}: {
+  entry: LostEntry;
+  expired: boolean;
+  onClose: () => void;
+}) {
+  const t = useTranslations("lost");
+  const tc = useTranslations("common");
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const d = ref.current;
+    if (d && !d.open) d.showModal();
+  }, []);
+  const row = (label: string, value?: React.ReactNode) =>
+    value ? (
+      <div className="flex gap-3 py-2">
+        <dt className="muted w-24 shrink-0 text-sm">{label}</dt>
+        <dd className="min-w-0 text-sm text-ink-900">{value}</dd>
+      </div>
+    ) : null;
+  return (
+    <dialog
+      ref={ref}
+      onClose={onClose}
+      onClick={(ev) => {
+        if (ev.target === ref.current) ref.current?.close();
+      }}
+      aria-labelledby="lost-detail-title"
+      className="m-auto w-[min(32rem,calc(100vw-2rem))] rounded-3xl bg-[var(--card)] p-0 text-[var(--fg)] shadow-2xl backdrop:bg-black/40"
+    >
+      <div className="p-6">
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <p className="muted text-xs">{e.date}</p>
+            <h2
+              id="lost-detail-title"
+              className="mt-0.5 text-[22px] font-bold tracking-tight text-ink-900"
+            >
+              {e.item}
+            </h2>
+          </div>
+          {e.contacted ? (
+            <span className="pill pill-ok shrink-0">{t("contacted")}</span>
+          ) : expired ? (
+            <span className="pill shrink-0 bg-ink-50 text-ink-600">{t("expired")}</span>
+          ) : (
+            <span className="pill pill-warn shrink-0">{t("waiting")}</span>
+          )}
+        </div>
+        <dl className="mt-4 divide-y divide-[var(--line)]">
+          {row(t("colDate"), e.date)}
+          {row(t("qty"), e.qty ? t("qtyN", { n: e.qty }) : undefined)}
+          {row(t("colPlace"), e.place)}
+          {row(t("colHow"), e.how)}
+          {row(t("colCenter"), e.center)}
+          {row(t("park"), e.park)}
+          {row(
+            t("post"),
+            e.postTitle ? `${e.postTitle} (${e.postDate ?? ""})` : undefined,
+          )}
+        </dl>
+        <div className="mt-4 space-y-2 rounded-2xl bg-ink-50 p-4 text-[13px] leading-relaxed text-ink-800">
+          {e.how && <p>{t("howTip", { how: e.how })}</p>}
+          {e.center && <p>{t("contactTip", { center: e.center })}</p>}
+          <p className="muted text-xs">{t("keepNote")}</p>
+        </div>
+        <form method="dialog" className="mt-5">
+          <button className="btn-primary w-full rounded-xl py-3 text-[15px]">
+            {tc("close")}
+          </button>
+        </form>
+      </div>
+    </dialog>
   );
 }
 

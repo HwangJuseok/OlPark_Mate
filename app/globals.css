@@ -55,9 +55,9 @@
   --warn-bg: #fff4e0;
   --bad-bg: #fdecea;
 
-  /* 붐빔 캘린더 5단계(밝음→진함)와 그 위 글자색 */
-  --heat-0: #edfaf2; --heat-1: #bfeccf; --heat-2: #7fd9a3; --heat-3: #18a052; --heat-4: #0a6b33;
-  --heat-fg-0: #191f28; --heat-fg-1: #191f28; --heat-fg-2: #191f28; --heat-fg-3: #191f28; --heat-fg-4: #ffffff;
+  /* 붐빔 캘린더 5단계(밝음→진함). 글자는 모든 칸에서 같은 색(#191f28, 대비 5.6~15.4:1)으로 통일 (D-033) */
+  --heat-0: #edfaf2; --heat-1: #c6efd5; --heat-2: #8fdfae; --heat-3: #4ccb80; --heat-4: #22ab5c;
+  --heat-fg-0: #191f28; --heat-fg-1: #191f28; --heat-fg-2: #191f28; --heat-fg-3: #191f28; --heat-fg-4: #191f28;
 
   /* 데이터 출처 상태 점: 실시간 밝은 초록 / 저장본 짙은 남색 (D-031) */
   --dot-live: #22c55e;
@@ -95,9 +95,9 @@ html.dark:not(.hc) {
   --warn-bg: #3a2a0c;
   --bad-bg: #3d1714;
 
-  /* 다크: 어두울수록 한산, 밝을수록 붐빔(배경과 대비가 커지는 쪽이 강조) */
-  --heat-0: #2c3a31; --heat-1: #1f5534; --heat-2: #1d7a40; --heat-3: #2fa65c; --heat-4: #5ad98c;
-  --heat-fg-0: #ffffff; --heat-fg-1: #ffffff; --heat-fg-2: #ffffff; --heat-fg-3: #17171c; --heat-fg-4: #17171c;
+  /* 다크: 어두운 초록 → 진한 초록, 글자는 모든 칸 흰색(대비 4.7~13.5:1)으로 통일 */
+  --heat-0: #273129; --heat-1: #1e4329; --heat-2: #1c5832; --heat-3: #1b6e3b; --heat-4: #1a8446;
+  --heat-fg-0: #ffffff; --heat-fg-1: #ffffff; --heat-fg-2: #ffffff; --heat-fg-3: #ffffff; --heat-fg-4: #ffffff;
 
   --dot-live: #3ccf78;
   --dot-saved: #8fa8e0; /* 다크 배경에서 보이도록 같은 남색 계열을 밝게 */

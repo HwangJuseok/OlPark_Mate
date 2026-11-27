@@ -96,11 +96,8 @@ export default async function CalendarPage({
                 <span className="text-[15px] leading-none font-bold sm:text-[19px]">
                   {Number(c.date.slice(8))}
                 </span>
-                <span className="text-[11px] leading-none font-semibold sm:text-[13px]">
-                  {c.score}
-                </span>
                 {c.events.length > 0 && (
-                  <span className="mt-0.5 rounded-full bg-[var(--card)] px-1.5 text-[10px] leading-4 font-semibold text-ink-900 sm:text-[11px]">
+                  <span className="mt-0.5 text-[11px] leading-4 font-semibold sm:text-[12px]">
                     <span className="sm:hidden">●{c.events.length}</span>
                     <span className="hidden sm:inline">
                       {t("calendar.events", { n: c.events.length })}

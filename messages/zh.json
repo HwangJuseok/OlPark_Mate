@@ -177,10 +177,13 @@
     "carDetail": "到车10分钟 + 等待{wait}分钟 (拥挤时{p90}分钟)",
     "subwayDetail": "{st}({lines}号线) · 步行{walk}分 + 车站拥挤{crowd}分 + 候车{head}分",
     "inputsLine": "使用出入车记录{n}条(排除无出场时间{ex}条)",
-    "tripHow": "以演出结束10分钟后出发为准。开车 = 走到车旁10分钟 + 预计出场等待(基于2025年出入车记录)。地铁 = 步行到站 + 车站拥挤(按演出规模2/5/12分钟) + 候车4分钟。步行、拥挤、候车为假设值，推荐用时更短的方式。",
     "showRealtime": "查看地铁实时到站",
     "hideRealtime": "收起实时到站",
-    "realtimeNote": "首尔市实时到站信息，未计入上面的估算。"
+    "realtimeNote": "首尔市实时到站信息，未计入上面的估算。",
+    "tripHowIntro": "以演出结束10分钟后出发为准。",
+    "tripHowCar": "开车 = 走到车旁10分钟 + 预计出场等待(基于2025年出入车记录)",
+    "tripHowSubway": "地铁 = 步行到站 + 车站拥挤(按演出规模2/5/12分钟) + 候车4分钟",
+    "tripHowNote": "步行、拥挤、候车为假设值，推荐用时更短的方式。"
   },
   "calendar": {
     "title": "拥挤日历",
@@ -209,7 +212,18 @@
     "contacted": "已联系失主",
     "entries": "{n}件物品",
     "notices": "公告",
-    "moreNotices": "无列表的公告 {n}条"
+    "moreNotices": "无列表的公告 {n}条",
+    "colStatus": "状态",
+    "waiting": "保管中",
+    "qty": "数量",
+    "qtyN": "{n}件",
+    "park": "公园",
+    "post": "原公告",
+    "howTip": "认领时请通过以下方式确认: {how}",
+    "keepNote": "根据公告，拾获物通常保管6个月后处理或移交警察局。较早的物品请先向咨询中心确认。",
+    "contactTip": "请联系{center}。",
+    "openDetail": "查看详情",
+    "expired": "已过保管期"
   },
   "local": {
     "title": "居民模式",

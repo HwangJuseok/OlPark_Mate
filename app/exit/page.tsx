@@ -40,7 +40,7 @@ export default async function ExitPage({
         methodSlot={
           model ? (
             <Card title={t("method")}>
-              <details>
+              <details open>
                 <summary className="cursor-pointer text-sm font-semibold">
                   {model.basis === "real"
                     ? t("basisReal", {
