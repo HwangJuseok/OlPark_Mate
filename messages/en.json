@@ -280,7 +280,9 @@
     "missingExit": "Excluded {n} records with missing exit time ({p}%)",
     "monthlyParking": "Monthly parked cars — Olympic Park (measured)",
     "hourlyParked": "Average cars parked by hour (2025 linked data)",
-    "visitorsEstimated": "'Visitors' in the linked data equal parked cars ×3 (weekdays) / ×5 (weekends) — an estimate, so it is not shown or used."
+    "visitorsEstimated": "'Visitors' in the linked data equal parked cars ×3 (weekdays) / ×5 (weekends) — an estimate, so it is not shown or used.",
+    "devDesc": "How to connect external AI (Claude, ChatGPT, etc.) to the OlPark Mate MCP server and public APIs. This guide stays open without a password so outside developers can read it.",
+    "devOpen": "Open developer · MCP guide"
   },
   "developers": {
     "title": "Developers · MCP",

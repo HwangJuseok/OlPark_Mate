@@ -36,6 +36,7 @@ async function logout() {
 
 export default async function AdminPage({ searchParams }: { searchParams: Promise<{ date?: string; e?: string }> }) {
   const t = await getTranslations("admin");
+  const tn = await getTranslations("nav");
   const lang = (await getLocale()) as Lang;
   const sp = await searchParams;
   const authed = (await cookies()).get(COOKIE)?.value === token();
@@ -215,6 +216,14 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
               </tbody>
             </table>
           </div>
+        </Card>
+
+        {/* 5. 개발자 · MCP — 더보기 메뉴에서 옮겨 옴. 페이지(/developers)는 외부 개발자용 안내라 비밀번호 없이 열림 */}
+        <Card title={tn("developers")} icon="code">
+          <p className="text-sm text-ink-800">{t("devDesc")}</p>
+          <Link href="/developers" className="btn-primary mt-3 inline-block rounded-lg px-4 py-2 text-sm font-semibold">
+            {t("devOpen")} ›
+          </Link>
         </Card>
       </div>
     </>
