@@ -1,4 +1,5 @@
 import { LEXICON } from "@/lib/lexicon";
+import { mentionsPlace } from "@/lib/data/placeNames";
 
 /** IP당 분당 요청 제한 (서버리스 인스턴스 메모리 기준 — 단순·무료. 인스턴스별로 독립 집계됨) */
 const hits = new Map<string, number[]>();
@@ -22,11 +23,18 @@ const PARK_WORDS = [
   "공연", "콘서트", "뮤지컬", "예매", "티켓", "좌석", "내한", "팬미팅", "팬콘", "concert", "musical", "ticket", "show", "コンサート", "公演", "チケット", "演唱会", "演出", "门票",
 ];
 
-/** 주제 이탈 판단: 공원 관련 단어·사전 키워드가 하나도 없으면 off-topic */
+/** 공원 관련 질문인가: 공원 단어 · 공연장·시설·출입문 이름(lib/data/placeNames.ts, 4개 언어) · 사전 키워드 중 하나라도 있으면 */
 export function isOnTopic(q: string) {
   const s = q.toLowerCase();
   if (PARK_WORDS.some((w) => s.includes(w))) return true;
+  if (mentionsPlace(q)) return true;
   return Object.entries(LEXICON).some(([ko, alts]) => s.includes(ko) || alts.some((a) => s.includes(a.toLowerCase())));
+}
+
+/** 공원과 무관한 게 '분명한' 요청(코드·숙제·번역·레시피·투자 등)만 거절 대상. 공원 단어가 없을 뿐인 애매한 질문은 LLM 으로 보낸다 */
+const CLEARLY_OTHER = /(코드|코딩|프로그래밍|숙제|과제|번역해|레시피|요리법|주식|코인|비트코인|시를 써|에세이|\bcode\b|coding|python|javascript|homework|translate|recipe|stock price|bitcoin|crypto|write (a|an) (poem|essay|story)|コード|プログラミング|宿題|翻訳して|レシピ|株価|代码|编程|作业|翻译|食谱|菜谱|股票|比特币)/i;
+export function isClearlyOffTopic(q: string) {
+  return !isOnTopic(q) && CLEARLY_OTHER.test(q);
 }
 
 /** 프롬프트 인젝션 흔적 (규칙 폴백에서 차단, LLM 모드에서는 시스템 프롬프트로 방어 + 기록) */

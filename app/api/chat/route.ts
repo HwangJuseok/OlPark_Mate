@@ -2,7 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { NextResponse } from "next/server";
 import { canSpend, cacheKey, getCached, putCached } from "@/lib/chat/budget";
 import { ruleBasedReply } from "@/lib/chat/fallback";
-import { isOnTopic, looksLikeInjection, rateLimit } from "@/lib/chat/guard";
+import { isClearlyOffTopic, looksLikeInjection, rateLimit } from "@/lib/chat/guard";
 import { routeFor } from "@/lib/chat/routing";
 import { llmReply } from "@/lib/chat/llm";
 import type { ChatTurn } from "@/lib/chat/types";
@@ -29,7 +29,7 @@ export async function POST(req: Request) {
   //  - 규칙으로 충분한 단순 질문(첫 질문, CHAT_RULES_FIRST=0 이면 끔)
   //  - 오늘 예산 소진
   // 경로 선택은 lib/chat/routing.ts(평가 scripts/eval-chat.ts 와 같은 함수)
-  const canLlm = !!process.env.ANTHROPIC_API_KEY && !looksLikeInjection(last.content) && (isOnTopic(last.content) || !firstTurn);
+  const canLlm = !!process.env.ANTHROPIC_API_KEY && !looksLikeInjection(last.content) && (!isClearlyOffTopic(last.content) || !firstTurn);
   let eligible = canLlm && routeFor(last.content, firstTurn) === "llm";
   let rulesReply = null as Awaited<ReturnType<typeof ruleBasedReply>> | null;
   if (!eligible) {

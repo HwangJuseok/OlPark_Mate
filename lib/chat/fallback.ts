@@ -2,7 +2,7 @@ import "server-only";
 import { callTool, TOOL_MAP } from "@/lib/tools";
 import type { Lang, ToolResult } from "@/lib/tools/types";
 import { addDays, todayKST } from "@/lib/time";
-import { isOnTopic, looksLikeInjection } from "./guard";
+import { isClearlyOffTopic, looksLikeInjection } from "./guard";
 import { facilityTypeFromText } from "@/lib/tools/facilities";
 import type { ChatReply } from "./types";
 
@@ -150,7 +150,7 @@ export async function ruleBasedReply(q: string, lang: Lang): Promise<ChatReply> 
     const faq = await callTool("search_faq", { query: q, lang });
     const hit = (faq.data as { results: unknown[] }).results.length > 0;
     if (hit) results.push({ tool: "search_faq", r: faq });
-    else if (!isOnTopic(q)) return { ...base, text: T.offTopic[lang] };
+    else if (isClearlyOffTopic(q)) return { ...base, text: T.offTopic[lang] };
     else return { ...base, text: T.noAnswer[lang], sources: faq.sources, tools: ["search_faq"] };
   }
   const text = results
