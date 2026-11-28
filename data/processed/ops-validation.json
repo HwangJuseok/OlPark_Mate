@@ -1,0 +1,557 @@
+{
+ "generatedAt": "2026-11-28T20:56:53.765Z",
+ "command": "`npx tsx scripts/validate-ops.ts`",
+ "capacity": 2559,
+ "main": {
+  "thr": 0.69,
+  "n": {
+   "train": 243,
+   "holdout": 61,
+   "fullTrain": 189,
+   "fullHoldout": 40
+  },
+  "cvBrier": {
+   "L2(λ=0.01)": 0.224,
+   "L2(λ=0.1)": 0.216,
+   "L2(λ=1)": 0.196,
+   "L2(λ=10)": 0.186,
+   "Firth": 0.223,
+   "rule": 0.199,
+   "base": 0.192
+  },
+  "chosen": "L2(λ=10)",
+  "holdout": {
+   "L2(λ=10)": {
+    "brier": 0.232,
+    "auc": 0.542
+   },
+   "rule": {
+    "brier": 0.238,
+    "auc": 0.486
+   },
+   "base": {
+    "brier": 0.244,
+    "auc": 0.448
+   }
+  },
+  "brierTests": [
+   {
+    "base": "base",
+    "diff": 0.012,
+    "lo": -0.007,
+    "hi": 0.034,
+    "p": 0.233,
+    "pHolm": 0.466
+   },
+   {
+    "base": "rule",
+    "diff": 0.006,
+    "lo": -0.014,
+    "hi": 0.027,
+    "p": 0.561,
+    "pHolm": 0.561
+   }
+  ],
+  "aucTests": [
+   {
+    "base": "base",
+    "diff": 0.094,
+    "lo": -0.072,
+    "hi": 0.265,
+    "p": 0.288,
+    "pHolm": 0.575
+   },
+   {
+    "base": "rule",
+    "diff": 0.057,
+    "lo": -0.123,
+    "hi": 0.234,
+    "p": 0.533,
+    "pHolm": 0.575
+   }
+  ],
+  "calibration": [
+   {
+    "bin": "0.0–0.2",
+    "n": 0,
+    "meanP": null,
+    "observed": null
+   },
+   {
+    "bin": "0.2–0.4",
+    "n": 0,
+    "meanP": null,
+    "observed": null
+   },
+   {
+    "bin": "0.4–0.6",
+    "n": 3,
+    "meanP": 0.528,
+    "observed": 0.333
+   },
+   {
+    "bin": "0.6–0.8",
+    "n": 25,
+    "meanP": 0.716,
+    "observed": 0.64
+   },
+   {
+    "bin": "0.8–1.0",
+    "n": 33,
+    "meanP": 0.821,
+    "observed": 0.697
+   }
+  ]
+ },
+ "sensitivity": [
+  {
+   "thr": 0.65,
+   "n": {
+    "train": 243,
+    "holdout": 61,
+    "fullTrain": 192,
+    "fullHoldout": 40
+   },
+   "cvBrier": {
+    "L2(λ=0.01)": 0.215,
+    "L2(λ=0.1)": 0.208,
+    "L2(λ=1)": 0.186,
+    "L2(λ=10)": 0.177,
+    "Firth": 0.221,
+    "rule": 0.188,
+    "base": 0.183
+   },
+   "chosen": "L2(λ=10)",
+   "holdout": {
+    "L2(λ=10)": {
+     "brier": 0.236,
+     "auc": 0.54
+    },
+    "rule": {
+     "brier": 0.233,
+     "auc": 0.601
+    },
+    "base": {
+     "brier": 0.248,
+     "auc": 0.448
+    }
+   },
+   "brierTests": [
+    {
+     "base": "base",
+     "diff": 0.012,
+     "lo": -0.007,
+     "hi": 0.033,
+     "p": 0.243,
+     "pHolm": 0.485
+    },
+    {
+     "base": "rule",
+     "diff": -0.003,
+     "lo": -0.026,
+     "hi": 0.02,
+     "p": 0.782,
+     "pHolm": 0.782
+    }
+   ],
+   "aucTests": [
+    {
+     "base": "base",
+     "diff": 0.092,
+     "lo": -0.074,
+     "hi": 0.264,
+     "p": 0.298,
+     "pHolm": 0.596
+    },
+    {
+     "base": "rule",
+     "diff": -0.061,
+     "lo": -0.239,
+     "hi": 0.116,
+     "p": 0.493,
+     "pHolm": 0.596
+    }
+   ],
+   "calibration": [
+    {
+     "bin": "0.0–0.2",
+     "n": 0,
+     "meanP": null,
+     "observed": null
+    },
+    {
+     "bin": "0.2–0.4",
+     "n": 0,
+     "meanP": null,
+     "observed": null
+    },
+    {
+     "bin": "0.4–0.6",
+     "n": 3,
+     "meanP": 0.545,
+     "observed": 0.333
+    },
+    {
+     "bin": "0.6–0.8",
+     "n": 24,
+     "meanP": 0.724,
+     "observed": 0.625
+    },
+    {
+     "bin": "0.8–1.0",
+     "n": 34,
+     "meanP": 0.834,
+     "observed": 0.706
+    }
+   ]
+  },
+  {
+   "thr": 0.73,
+   "n": {
+    "train": 243,
+    "holdout": 61,
+    "fullTrain": 188,
+    "fullHoldout": 38
+   },
+   "cvBrier": {
+    "L2(λ=0.01)": 0.224,
+    "L2(λ=0.1)": 0.217,
+    "L2(λ=1)": 0.201,
+    "L2(λ=10)": 0.19,
+    "Firth": 0.224,
+    "rule": 0.201,
+    "base": 0.196
+   },
+   "chosen": "L2(λ=10)",
+   "holdout": {
+    "L2(λ=10)": {
+     "brier": 0.252,
+     "auc": 0.506
+    },
+    "rule": {
+     "brier": 0.257,
+     "auc": 0.445
+    },
+    "base": {
+     "brier": 0.263,
+     "auc": 0.406
+    }
+   },
+   "brierTests": [
+    {
+     "base": "base",
+     "diff": 0.011,
+     "lo": -0.009,
+     "hi": 0.032,
+     "p": 0.311,
+     "pHolm": 0.621
+    },
+    {
+     "base": "rule",
+     "diff": 0.005,
+     "lo": -0.015,
+     "hi": 0.026,
+     "p": 0.62,
+     "pHolm": 0.621
+    }
+   ],
+   "aucTests": [
+    {
+     "base": "base",
+     "diff": 0.101,
+     "lo": -0.061,
+     "hi": 0.266,
+     "p": 0.231,
+     "pHolm": 0.461
+    },
+    {
+     "base": "rule",
+     "diff": 0.061,
+     "lo": -0.114,
+     "hi": 0.235,
+     "p": 0.49,
+     "pHolm": 0.49
+    }
+   ],
+   "calibration": [
+    {
+     "bin": "0.0–0.2",
+     "n": 0,
+     "meanP": null,
+     "observed": null
+    },
+    {
+     "bin": "0.2–0.4",
+     "n": 0,
+     "meanP": null,
+     "observed": null
+    },
+    {
+     "bin": "0.4–0.6",
+     "n": 3,
+     "meanP": 0.529,
+     "observed": 0.333
+    },
+    {
+     "bin": "0.6–0.8",
+     "n": 47,
+     "meanP": 0.752,
+     "observed": 0.681
+    },
+    {
+     "bin": "0.8–1.0",
+     "n": 11,
+     "meanP": 0.852,
+     "observed": 0.455
+    }
+   ]
+  }
+ ],
+ "controls": {
+  "negative": {
+   "thr": 0.69,
+   "n": {
+    "train": 243,
+    "holdout": 61,
+    "fullTrain": 189,
+    "fullHoldout": 40
+   },
+   "cvBrier": {
+    "L2(λ=0.01)": 0.224,
+    "L2(λ=0.1)": 0.216,
+    "L2(λ=1)": 0.196,
+    "L2(λ=10)": 0.186,
+    "Firth": 0.223,
+    "rule": 0.199,
+    "base": 0.192
+   },
+   "chosen": "L2(λ=10)",
+   "holdout": {
+    "L2(λ=10)": {
+     "brier": 0.245,
+     "auc": 0.479
+    },
+    "rule": {
+     "brier": 0.231,
+     "auc": 0.558
+    },
+    "base": {
+     "brier": 0.236,
+     "auc": 0.593
+    }
+   },
+   "brierTests": [
+    {
+     "base": "base",
+     "diff": -0.009,
+     "lo": -0.026,
+     "hi": 0.009,
+     "p": 0.33,
+     "pHolm": 0.5
+    },
+    {
+     "base": "rule",
+     "diff": -0.014,
+     "lo": -0.036,
+     "hi": 0.01,
+     "p": 0.25,
+     "pHolm": 0.5
+    }
+   ],
+   "aucTests": [
+    {
+     "base": "base",
+     "diff": -0.114,
+     "lo": -0.276,
+     "hi": 0.042,
+     "p": 0.153,
+     "pHolm": 0.305
+    },
+    {
+     "base": "rule",
+     "diff": -0.079,
+     "lo": -0.27,
+     "hi": 0.112,
+     "p": 0.419,
+     "pHolm": 0.419
+    }
+   ],
+   "calibration": [
+    {
+     "bin": "0.0–0.2",
+     "n": 0,
+     "meanP": null,
+     "observed": null
+    },
+    {
+     "bin": "0.2–0.4",
+     "n": 0,
+     "meanP": null,
+     "observed": null
+    },
+    {
+     "bin": "0.4–0.6",
+     "n": 3,
+     "meanP": 0.528,
+     "observed": 0.667
+    },
+    {
+     "bin": "0.6–0.8",
+     "n": 25,
+     "meanP": 0.716,
+     "observed": 0.76
+    },
+    {
+     "bin": "0.8–1.0",
+     "n": 33,
+     "meanP": 0.821,
+     "observed": 0.576
+    }
+   ]
+  },
+  "positive": {
+   "thr": 0.69,
+   "n": {
+    "train": 243,
+    "holdout": 61,
+    "fullTrain": 189,
+    "fullHoldout": 40
+   },
+   "cvBrier": {
+    "L2(λ=0.01)": 0.007,
+    "L2(λ=0.1)": 0.009,
+    "L2(λ=1)": 0.009,
+    "L2(λ=10)": 0.029,
+    "Firth": 0.027,
+    "rule": 0.199,
+    "base": 0.192
+   },
+   "chosen": "L2(λ=0.01)",
+   "holdout": {
+    "L2(λ=0.01)": {
+     "brier": 0.001,
+     "auc": 1
+    },
+    "rule": {
+     "brier": 0.238,
+     "auc": 0.486
+    },
+    "base": {
+     "brier": 0.244,
+     "auc": 0.448
+    }
+   },
+   "brierTests": [
+    {
+     "base": "base",
+     "diff": 0.243,
+     "lo": 0.177,
+     "hi": 0.312,
+     "p": 0,
+     "pHolm": 0
+    },
+    {
+     "base": "rule",
+     "diff": 0.237,
+     "lo": 0.177,
+     "hi": 0.298,
+     "p": 0,
+     "pHolm": 0
+    }
+   ],
+   "aucTests": [
+    {
+     "base": "base",
+     "diff": 0.552,
+     "lo": 0.422,
+     "hi": 0.678,
+     "p": 0,
+     "pHolm": 0
+    },
+    {
+     "base": "rule",
+     "diff": 0.514,
+     "lo": 0.384,
+     "hi": 0.642,
+     "p": 0,
+     "pHolm": 0
+    }
+   ],
+   "calibration": [
+    {
+     "bin": "0.0–0.2",
+     "n": 21,
+     "meanP": 0,
+     "observed": 0
+    },
+    {
+     "bin": "0.2–0.4",
+     "n": 0,
+     "meanP": null,
+     "observed": null
+    },
+    {
+     "bin": "0.4–0.6",
+     "n": 0,
+     "meanP": null,
+     "observed": null
+    },
+    {
+     "bin": "0.6–0.8",
+     "n": 1,
+     "meanP": 0.756,
+     "observed": 1
+    },
+    {
+     "bin": "0.8–1.0",
+     "n": 39,
+     "meanP": 0.998,
+     "observed": 1
+    }
+   ]
+  }
+ },
+ "exit": {
+  "n": 18,
+  "errT": {
+   "P": 475.1,
+   "mean": 473.3,
+   "prior": 479.2
+  },
+  "tests": [
+   {
+    "base": "mean",
+    "diff": -1.7,
+    "lo": -58.8,
+    "hi": 60.1,
+    "p": 0.975,
+    "pHolm": 1
+   },
+   {
+    "base": "prior",
+    "diff": 4.1,
+    "lo": -95.6,
+    "hi": 101.7,
+    "p": 0.9,
+    "pHolm": 1
+   }
+  ],
+  "peakErrMin": {
+   "group": 29.4,
+   "mean": 28.3
+  },
+  "peakTest": {
+   "diff": -1.1,
+   "lo": -5.6,
+   "hi": 3.3,
+   "p": 0.722
+  },
+  "coef": [
+   811.368,
+   -2.415,
+   163.717,
+   228.11,
+   3.738
+  ]
+ }
+}
