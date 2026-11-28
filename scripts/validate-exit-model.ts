@@ -3,7 +3,7 @@
  * 입력: data/processed/exit-samples.json(2025, build-exit-model 이 내보낸 행사 표본: train/holdout)
  *       data/processed/exit-samples-2024.json(2024-07 원본에서 같은 방법으로 감지: build-exit-model --input=data/raw/inout.csv --samples-only=…)
  * 홀드아웃(2025-09-13~)은 평가에만 쓴다: 모든 방법은 학습 표본(train)만 보고 예측한다.
- * 출력: data/processed/exit-validation.json, docs/model-validation.md
+ * 출력: data/processed/exit-validation.json, docs/exit-curve-validation.md (종합은 docs/model-validation.md — scripts/build-validation-summary.ts)
  * 사용: npx tsx scripts/validate-exit-model.ts
  */
 import { readFileSync, writeFileSync } from "node:fs";
@@ -408,7 +408,7 @@ const md = [
   "- 기준 c 는 좌석 수를 아는 행사(KOPIS)만 좌석 비례이고, 모르면 채택 모델과 같은 값이 된다.",
   "",
 ];
-writeFileSync("docs/model-validation.md", md.join("\n"));
+writeFileSync("docs/exit-curve-validation.md", md.join("\n"));
 console.log(
   JSON.stringify(
     {

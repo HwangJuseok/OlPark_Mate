@@ -1104,7 +1104,7 @@ async function main() {
     )
       .map(([k, x]) => `${k} ${x}`)
       .join(" · ")})`,
-    "- 검증 확장(기준 모델 3개 · 행사 단위 부트스트랩 4,000회 · Holm 보정 · 2024-07 외부 검증): [model-validation.md](model-validation.md) — `scripts/validate-exit-model.ts`",
+    "- 검증 확장(기준 모델 3개 · 행사 단위 부트스트랩 4,000회 · Holm 보정 · 2024-07 외부 검증): [exit-curve-validation.md](exit-curve-validation.md) — `scripts/validate-exit-model.ts` (종합: [model-validation.md](model-validation.md))",
     "",
     "| 그룹 | n | 0분 대기 p50/p90 | 30분 뒤 | 60분 뒤 |",
     "|---|---|---|---|---|",
