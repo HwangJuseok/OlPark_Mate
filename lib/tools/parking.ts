@@ -171,10 +171,10 @@ export const getParkingStatus = defineTool({
       prof.fullShareNow === null ? null : Math.round(prof.fullShareNow * 100);
     if (pct === null) {
       const summary = L(lang, {
-        ko: `지금 ${liveTotal ?? "?"}대가 주차 중이에요(동2·남2·북2 합계, 실시간). 이 시간대(${hour}시) 혼잡도 기록이 없어 최근 기록으로 보여 줘요.`,
-        en: `${liveTotal ?? "?"} cars parked now (East2/South2/North2, live). No congestion records exist for ${hour}:00, so the latest record per lot is shown.`,
-        ja: `現在 ${liveTotal ?? "?"}台 駐車中(リアルタイム)。この時間帯(${hour}時)の混雑記録がないため、最新記録を表示します。`,
-        zh: `当前停车 ${liveTotal ?? "?"} 辆(实时)。该时段(${hour}点)无拥挤度记录，显示各停车场最新记录。`,
+        ko: `${liveTotal == null ? "지금 실시간 주차 대수는 받을 수 없어요(동2·남2·북2 합계 기준)." : `지금 ${liveTotal}대가 주차 중이에요(동2·남2·북2 합계, 실시간).`} 이 시간대(${hour}시) 혼잡도 기록이 없어 최근 기록으로 보여 줘요.`,
+        en: `${liveTotal == null ? "Live parking count is not available right now (East2/South2/North2 total)." : `${liveTotal} cars parked now (East2/South2/North2, live).`} No congestion records exist for ${hour}:00, so the latest record per lot is shown.`,
+        ja: `${liveTotal == null ? "現在、リアルタイムの駐車台数は取得できません。" : `現在 ${liveTotal}台 駐車中(リアルタイム)。`}この時間帯(${hour}時)の混雑記録がないため、最新記録を表示します。`,
+        zh: `${liveTotal == null ? "目前无法获取实时停车数量。" : `当前停车 ${liveTotal} 辆(实时)。`}该时段(${hour}点)无拥挤度记录，显示各停车场最新记录。`,
       });
       return {
         data,
@@ -184,10 +184,10 @@ export const getParkingStatus = defineTool({
       };
     }
     const summary = L(lang, {
-      ko: `지금 ${liveTotal ?? "?"}대가 주차 중이에요(동2·남2·북2 합계${data.state === "maintenance" ? ", 점검 중이라 마지막 값" : data.state === "stale" ? ", 마지막 값" : ", 실시간"})${occ !== null ? `. 가장 붐볐던 때의 약 ${occ}% 수준이에요(추정)` : ""}. ${dt === "weekend" ? "주말" : "평일"} ${hour}시 무렵에는 구역의 ${pct ?? "-"}%가 만차였어요.`,
-      en: `${liveTotal ?? "?"} cars parked now (East2/South2/North2${data.state === "ok" ? ", live" : ", last known"})${occ !== null ? `, est. occupancy ~${occ}%` : ""}. Historically ${pct ?? "-"}% of lot records are 'full' at ${hour}:00 on ${dt}s.`,
-      ja: `現在 ${liveTotal ?? "?"}台 駐車中(東2・南2・北2、リアルタイム)。過去記録ではこの時間帯(${hour}時)の満車割合 ${pct ?? "-"}%。`,
-      zh: `当前停车 ${liveTotal ?? "?"} 辆(东2·南2·北2，实时)。历史记录显示该时段(${hour}点)满车比例 ${pct ?? "-"}%。`,
+      ko: `${liveTotal == null ? "지금 실시간 주차 대수는 받을 수 없어요" : `지금 ${liveTotal}대가 주차 중이에요`}(동2·남2·북2 합계${data.state === "maintenance" ? ", 점검 중이라 마지막 값" : data.state === "stale" ? ", 마지막 값" : ", 실시간"})${occ !== null ? `. 가장 붐볐던 때의 약 ${occ}% 수준이에요(추정)` : ""}. ${dt === "weekend" ? "주말" : "평일"} ${hour}시 무렵에는 구역의 ${pct ?? "-"}%가 만차였어요.`,
+      en: `${liveTotal == null ? "Live parking count unavailable" : `${liveTotal} cars parked now`} (East2/South2/North2${data.state === "ok" ? ", live" : ", last known"})${occ !== null ? `, est. occupancy ~${occ}%` : ""}. Historically ${pct ?? "-"}% of lot records are 'full' at ${hour}:00 on ${dt}s.`,
+      ja: `${liveTotal == null ? "現在、リアルタイムの駐車台数は取得できません" : `現在 ${liveTotal}台 駐車中`}(東2・南2・北2)。過去記録ではこの時間帯(${hour}時)の満車割合 ${pct ?? "-"}%。`,
+      zh: `${liveTotal == null ? "目前无法获取实时停车数量" : `当前停车 ${liveTotal} 辆`}(东2·南2·北2)。历史记录显示该时段(${hour}点)满车比例 ${pct ?? "-"}%。`,
     });
     return { data, sources, summary: summary + recText(lang), card: "parking" };
   },

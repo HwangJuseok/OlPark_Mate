@@ -1,7 +1,8 @@
 /**
  * AI 도우미 정확도 평가 — eval/chat/questions.jsonl(40문항: en 15 · ja 10 · zh 10 · ko 5, 함정 5)
  * 재현: 실시간 API 를 끄고(OLPARK_OFFLINE=1, 저장본·고정 예보 eval/chat/weather.json) '지금'을 2026-11-29 15:00 KST 로 고정한다.
- * 두 경로: LLM(Claude tool use, lib/chat/llm.ts) · 규칙 기반 폴백(lib/chat/fallback.ts). LLM 비용 상한 --budget(기본 $0.50)을 넘으면 LLM 경로를 멈춘다.
+ * 세 경로: LLM(Claude tool use, lib/chat/llm.ts) · 규칙 기반(lib/chat/fallback.ts) · 실제 배포 라우팅(/api/chat 과 같은 lib/chat/routing.ts 로 고르고,
+ *   규칙이 확신하지 못하면(uncertain) LLM 으로 넘김 — 키·예산이 있는 배포 상태). LLM 비용 상한 --budget(기본 $0.50)을 넘으면 LLM 호출을 멈춘다.
  * 자동 판정:
  *  - 정답: 문항의 must 정규식이 답에 모두 나오면 맞음. 함정 문항은 '없다/모른다' 표현이 나오면 맞음
  *  - 기대 도구 호출: 기대 도구 중 하나라도 불렀으면 맞음(기대 도구가 없는 문항은 도구를 안 불러도 맞음)
@@ -10,7 +11,7 @@
  *  - 언어 일치: 답의 글자 구성으로 언어를 판정해 질문 언어와 비교
  *  - 자동 판정이 애매한 문항(정답 실패인데 기대 도구를 불렀고 출처가 있음)은 '검토 필요'로 따로 적는다
  * 출력: eval/chat/results-<path>.json, docs/chat-eval.md
- * 사용: npx tsx --conditions=react-server --env-file=.env scripts/eval-chat.ts [--budget=0.5] [--only=rules|llm]
+ * 사용: npx tsx --conditions=react-server --env-file=.env scripts/eval-chat.ts [--budget=0.5] [--only=rules|llm|deployed]
  */
 import { readFileSync, writeFileSync } from "node:fs";
 
@@ -83,23 +84,36 @@ function unverifiedNumbers(answer: string, corpus: string): string[] {
 async function main() {
   const { ruleBasedReply } = await import("../lib/chat/fallback");
   const { llmReply } = await import("../lib/chat/llm");
+  const { routeFor } = await import("../lib/chat/routing");
   const { todayKST } = await import("../lib/time");
-  const paths = (ONLY ? [ONLY] : ["rules", "llm"]) as ("rules" | "llm")[];
+  const paths = (ONLY ? [ONLY] : ["rules", "llm", "deployed"]) as ("rules" | "llm" | "deployed")[];
   const report: Record<string, unknown> = {};
   for (const p of paths) {
     let spent = 0;
     const rows = [];
     for (const q of QS) {
-      if (p === "llm" && spent >= BUDGET) {
+      if (p !== "rules" && spent >= BUDGET) {
         rows.push({ id: q.id, skipped: "budget" });
         continue;
       }
       let r;
+      let route: "rules" | "llm" | "rules→llm" = p === "llm" ? "llm" : "rules";
       try {
-        r =
-          p === "llm"
-            ? await llmReply([{ role: "user", content: q.q }], q.lang)
-            : await ruleBasedReply(q.q, q.lang);
+        if (p === "llm") r = await llmReply([{ role: "user", content: q.q }], q.lang);
+        else if (p === "rules") r = await ruleBasedReply(q.q, q.lang);
+        else {
+          // 실제 배포 라우팅(app/api/chat/route.ts 와 같은 판단, 첫 질문·키와 예산 있음)
+          if (routeFor(q.q, true, true) === "llm") {
+            route = "llm";
+            r = await llmReply([{ role: "user", content: q.q }], q.lang);
+          } else {
+            r = await ruleBasedReply(q.q, q.lang);
+            if (r.uncertain) {
+              route = "rules→llm";
+              r = await llmReply([{ role: "user", content: q.q }], q.lang);
+            }
+          }
+        }
       } catch (e) {
         rows.push({
           id: q.id,
@@ -139,6 +153,7 @@ async function main() {
         review: !correct && toolOk && hasSource,
         tools: r.tools,
         mode: r.mode,
+        route,
         costUsd: r.costUsd ?? 0,
         q: q.q,
         truth: q.truth,
@@ -208,11 +223,16 @@ function writeReport() {
       )
       .join(" · ");
     const skipped = d.rows.filter((r) => r.skipped).length;
+    const routes = (d.rows as { route?: string }[]).map((r) => r.route).filter(Boolean) as string[];
+    const routeLine = name.startsWith("실제 배포")
+      ? `- 경로: 규칙으로 답함 ${routes.filter((x) => x === "rules").length}문항 · 처음부터 LLM ${routes.filter((x) => x === "llm").length}문항 · 규칙이 확신하지 못해 LLM으로 넘김 ${routes.filter((x) => x === "rules→llm").length}문항(${(d.rows as { id: string; route?: string }[]).filter((r) => r.route === "rules→llm").map((r) => r.id).join(", ") || "-"}) · 규칙으로 답한 문항: ${(d.rows as { id: string; route?: string }[]).filter((r) => r.route === "rules").map((r) => r.id).join(", ") || "-"}`
+      : "";
     const errors = d.rows.filter((r) => r.error).length;
     return [
       `### ${name}`,
       "",
       `- 답한 문항 ${rs.length}/${d.rows.length}${skipped ? ` (예산 상한으로 건너뜀 ${skipped})` : ""}${errors ? ` (오류 ${errors})` : ""} · 비용 $${d.spentUsd}`,
+      ...(routeLine ? [routeLine] : []),
       "",
       "| 지표 | 값 |",
       "|---|---|",
@@ -247,9 +267,14 @@ function writeReport() {
     `\`scripts/eval-chat.ts\` 출력(${new Date().toISOString()}). 문항: [eval/chat/questions.jsonl](../eval/chat/questions.jsonl) — 40문항(영어 15·일본어 10·중국어 10·한국어 5, 함정 5). 외국인 공연 관람객이 물을 만한 질문(공연·주차·귀가·역에서 가는 길·유실물·날씨·산책)이다.`,
     "",
     "- **재현 조건**: 실시간 API 끔(저장본만), '지금' = 2026-11-29 15:00 KST, 예보는 `eval/chat/weather.json`으로 고정. 정답 기준은 이 저장본에서 확인한 사실이다(문항의 `truth`).",
-    "- **판정**: 정답은 문항별 정규식, 함정은 '없다/모른다' 표현으로 자동 판정한다(첫 실행 뒤 판정기만 두 번 고쳤다: 일본어 부정 'ません' 추가, 도구 요약문을 수치 확인 대상에 포함 — 챗봇은 고치지 않았다). 첫 평가 뒤 도구가 바뀌었다. \`plan_trip_home\` 설명에 '계단 없는 길'을 넣었고, 출차 대기를 출구 도착 기준으로 바꿨고, 운영 예보·출처 줄 표기를 고쳤다. 그래서 **문항과 판정기는 그대로 두고 2026-11-29에 세 번째로 다시 돌린 결과다**. 평가에 쓴 LLM 비용은 세 번 합계 약 $0.075다. 자동 판정이 애매하거나 확인 안 된 수치가 나온 답은 아래 표에 모았다. **사람이 아직 판정하지 않았다.**",
-    "- LLM 경로는 운영과 같은 `llmReply`(Claude Haiku 5.5, tool use)를 그대로 부른다. 운영에서는 단순한 질문을 규칙으로 먼저 답하지만, 여기서는 두 경로를 각각 끝까지 돌렸다.",
+    "- **판정**: 정답은 문항별 정규식, 함정은 '없다/모른다' 표현으로 자동 판정한다(첫 실행 뒤 판정기만 두 번 고쳤다: 일본어 부정 'ません' 추가, 도구 요약문을 수치 확인 대상에 포함 — 챗봇은 고치지 않았다). 첫 평가 뒤 도구가 바뀌었다. \`plan_trip_home\` 설명에 '계단 없는 길'을 넣었고, 출차 대기를 출구 도착 기준으로 바꿨고, 운영 예보·출처 줄 표기를 고쳤다. 그래서 **문항과 판정기는 그대로 두고 2026-11-29에 다시 돌린 결과다**(이 실행은 규칙 경로 수정 뒤 네 번째 실행이다). 자동 판정이 애매하거나 확인 안 된 수치가 나온 답은 아래 표에 모았다. **사람이 아직 판정하지 않았다.**",
+    "- **세 경로**: **실제 배포 라우팅**이 대표 수치다. `/api/chat`과 같은 `lib/chat/routing.ts`로 경로를 고르고, 규칙이 확신하지 못하면 LLM으로 넘기는 것까지 같다. 키와 예산이 있는 배포 상태를 가정한다. 그 밖에 LLM 경로(`llmReply`, Claude Haiku 5.5)와 규칙 경로(`ruleBasedReply`, 키·예산이 없을 때 쓰는 경로)를 각각 끝까지 돌렸다.",
+    "- **규칙 경로 수정(2026-11-29)**: 첫 실행에서 규칙 경로는 함정 문항에 지어낸 답을 냈다. 그래서 고쳤다.",
+    "  - 날짜·고유명사·'정확히'·주차장별 빈자리·특정 시점 유실물·비교·접근성 질문은 규칙으로 먼저 답하지 않는다.",
+    "  - 규칙이 확신하지 못하면(질문의 이름·날짜·시점이 데이터에 없음) '데이터에 없음 + 공식 안내 링크'로 답하고 LLM으로 넘긴다.",
+    "  - 문항과 판정기는 바꾸지 않았다.",
     "",
+    ...sec("실제 배포 라우팅 (대표 수치)", load("deployed")),
     ...sec("LLM 경로 (Claude tool use)", load("llm")),
     ...sec("규칙 기반 폴백 경로 (LLM 없이)", load("rules")),
   ];

@@ -1,8 +1,9 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { NextResponse } from "next/server";
 import { canSpend, cacheKey, getCached, putCached } from "@/lib/chat/budget";
-import { isSimpleQuestion, ruleBasedReply } from "@/lib/chat/fallback";
+import { ruleBasedReply } from "@/lib/chat/fallback";
 import { isOnTopic, looksLikeInjection, rateLimit } from "@/lib/chat/guard";
+import { routeFor } from "@/lib/chat/routing";
 import { llmReply } from "@/lib/chat/llm";
 import type { ChatTurn } from "@/lib/chat/types";
 import { detectLang } from "@/lib/lexicon";
@@ -27,13 +28,20 @@ export async function POST(req: Request) {
   //  - 키 없음 / 인젝션 흔적 / 주제 이탈(첫 질문)
   //  - 규칙으로 충분한 단순 질문(첫 질문, CHAT_RULES_FIRST=0 이면 끔)
   //  - 오늘 예산 소진
-  const rulesFirst = process.env.CHAT_RULES_FIRST !== "0" && firstTurn && isSimpleQuestion(last.content);
-  const eligible = !!process.env.ANTHROPIC_API_KEY && !looksLikeInjection(last.content) && (isOnTopic(last.content) || !firstTurn) && !rulesFirst;
+  // 경로 선택은 lib/chat/routing.ts(평가 scripts/eval-chat.ts 와 같은 함수)
+  const canLlm = !!process.env.ANTHROPIC_API_KEY && !looksLikeInjection(last.content) && (isOnTopic(last.content) || !firstTurn);
+  let eligible = canLlm && routeFor(last.content, firstTurn) === "llm";
+  let rulesReply = null as Awaited<ReturnType<typeof ruleBasedReply>> | null;
+  if (!eligible) {
+    rulesReply = await ruleBasedReply(last.content, lang);
+    // 규칙이 확신하지 못하면(데이터에 없음) LLM 을 쓸 수 있을 때 LLM 으로 넘긴다. 예산이 없으면 규칙 답(공식 안내 링크)을 그대로
+    if (rulesReply.uncertain && canLlm) eligible = true;
+  }
   if (eligible) {
     const key = firstTurn ? cacheKey(last.content, lang) : null;
     const cached = key ? getCached(key) : null;
     if (cached) return NextResponse.json({ ...cached, cached: true });
-    if (!canSpend()) return NextResponse.json({ ...(await ruleBasedReply(last.content, lang)), fallbackReason: "daily budget" });
+    if (!canSpend()) return NextResponse.json({ ...(rulesReply ?? (await ruleBasedReply(last.content, lang))), fallbackReason: "daily budget" });
     try {
       const reply = await llmReply(history, lang);
       if (key) putCached(key, reply);
@@ -45,5 +53,5 @@ export async function POST(req: Request) {
       return NextResponse.json({ ...r, fallbackReason: reason });
     }
   }
-  return NextResponse.json(await ruleBasedReply(last.content, lang));
+  return NextResponse.json(rulesReply ?? (await ruleBasedReply(last.content, lang)));
 }

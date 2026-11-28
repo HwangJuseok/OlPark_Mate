@@ -23,4 +23,6 @@ export interface ChatReply {
   costUsd?: number;
   /** 부른 도구들의 요약문(평가에서 답의 수치를 확인할 때 씀 — scripts/eval-chat.ts) */
   toolSummaries?: string[];
+  /** 규칙 경로가 확신하지 못함(데이터에 없음) — /api/chat 은 LLM 을 쓸 수 있으면 LLM 으로 넘긴다 */
+  uncertain?: boolean;
 }

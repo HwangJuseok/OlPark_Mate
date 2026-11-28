@@ -7,9 +7,11 @@ import { facilityTypeFromText } from "@/lib/tools/facilities";
 import type { ChatReply } from "./types";
 
 /**
- * ANTHROPIC_API_KEY 가 없을 때의 규칙 기반 컨시어지.
+ * 규칙 기반 컨시어지 — 배포에서는 '명확히 한 의도에만 맞는 단순 질문'에 먼저 쓰고(isSimpleQuestion), 키·예산이 없을 때 대신 쓴다.
  * 의도 분류(다국어 키워드) → 같은 도구 레이어 호출 → 도구 요약문으로 답변 + 카드.
  * 의도가 없으면 FAQ 검색, 그래도 없고 공원과 무관하면 정중히 거절.
+ * 확신할 수 없는 경우(질문의 이름·날짜·물건이 데이터에 없음, 주차장별 빈자리처럼 없는 항목)는 지어내지 않고
+ * "데이터에 없음 + 공식 안내"로 답하고 uncertain=true 를 단다 → /api/chat 은 LLM 을 쓸 수 있으면 LLM 으로 넘긴다.
  */
 interface Intent {
   tool: string;
@@ -49,17 +51,53 @@ const T = {
   injection: { ko: "그 요청은 처리할 수 없어요. 올림픽공원에 관한 질문을 해 주세요.", en: "I can't do that. Please ask about Olympic Park.", ja: "そのご依頼には対応できません。オリンピック公園についてご質問ください。", zh: "无法处理该请求，请询问与奥林匹克公园相关的问题。" },
   noAnswer: { ko: "정확한 답을 찾지 못했어요. 아래 FAQ나 올림픽공원 고객안내(02-2180-3564~5)로 문의해 주세요.", en: "I couldn't find an exact answer. Please check the FAQ or call the Olympic Park visitor center (+82-2-2180-3564).", ja: "正確な回答が見つかりませんでした。FAQ またはオリンピック公園案内(02-2180-3564)へお問い合わせください。", zh: "未找到确切答案。请查看常见问题或致电奥林匹克公园咨询处(02-2180-3564)。" },
   faqKo: { ko: "", en: "(Answer from the official Korean FAQ)", ja: "(公式FAQ・韓国語原文)", zh: "(官方常见问题·韩语原文)" },
+  noData: {
+    ko: "그 내용은 제가 가진 데이터에 없어요. 공식 안내를 확인해 주세요: https://www.ksponco.or.kr/olympicpark/ (고객안내 02-2180-3564~5)",
+    en: "That is not in the data I have, so I can't answer it reliably. Please check the official site: https://www.ksponco.or.kr/olympicpark/ (visitor center +82-2-2180-3564).",
+    ja: "その内容は手元のデータにありません。公式案内をご確認ください: https://www.ksponco.or.kr/olympicpark/ (案内 02-2180-3564)",
+    zh: "我手上的数据中没有这项信息。请查看官方网站: https://www.ksponco.or.kr/olympicpark/ (咨询 02-2180-3564)",
+  },
 } as const;
+
+/** 질문에 날짜가 명시되었으면 그 날짜(연도 없으면 오늘 이후 가장 가까운 해) */
+const EN_MONTH = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+export function explicitDate(q: string, today = todayKST()): string | null {
+  const ty = +today.slice(0, 4);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  let y: number | null = null, m: number | null = null, d: number | null = null;
+  const iso = q.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (iso) [y, m, d] = [+iso[1], +iso[2], +iso[3]];
+  const cjk = q.match(/(?:(\d{4})\s*(?:년|年)\s*)?(\d{1,2})\s*(?:월|月)\s*(\d{1,2})\s*(?:일|日|号|號)/);
+  if (!iso && cjk) [y, m, d] = [cjk[1] ? +cjk[1] : null, +cjk[2], +cjk[3]];
+  const en = q.match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s+(\d{4}))?/i);
+  if (!iso && !cjk && en) [y, m, d] = [en[3] ? +en[3] : null, EN_MONTH.indexOf(en[1].toLowerCase()) + 1, +en[2]];
+  if (!m && /christmas eve|크리스마스 이브|クリスマスイブ|平安夜/i.test(q)) [m, d] = [12, 24];
+  if (!m || !d || m > 12 || d > 31) return null;
+  let yy = y ?? ty;
+  if (!y && `${yy}-${pad(m)}-${pad(d)}` < today) yy++;
+  return `${yy}-${pad(m)}-${pad(d)}`;
+}
+/** 질문의 고유명사 후보(라틴 대문자 단어) 중 공원·공연장 일반어가 아닌 것 */
+const COMMON_NAMES = /^(I|KSPO|DOME|Olympic|Park|Hall|Arena|Live|Muse|Woori|Ticketlink|Seoul|Korea|Korean|OlPark|Mate|What|When|Where|Which|Who|How|Is|Are|Can|Do|Does|Will|Should|The|A|An|Any|Has|Have|There|Today|Tonight|Tomorrow|Christmas|Eve|Line|Stn|Station|Gate|P\d+|[A-Z])$/;
+export function namedEntities(q: string) {
+  return [...q.matchAll(/\b[A-Z][A-Za-z0-9&]+\b/g)].map((m) => m[0]).filter((w) => !COMMON_NAMES.test(w) && !EN_MONTH.includes(w.slice(0, 3).toLowerCase()));
+}
+const EXACT = /정확히|딱 몇|exact(ly)?|precise|正確|ぴったり|准确|确切/i;
+const PER_LOT = /\d\s*문|[동서남북]\s*\d|\bP\d|gate|빈\s*자리|free (spaces|spots)|空き|空位|车位/i;
+const WHEN_WORDS: [RegExp, number][] = [[/어제|yesterday|昨日|昨天/i, 1], [/오늘|today|今日|今天/i, 0]];
 
 /**
  * 규칙으로 충분한 '단순 질문'인지 (D-019 비용 절약: LLM 호출 생략)
  * 의도 하나에만 걸리고, 짧고(40자 이하), 비교·추천·이유·조건 같은 복합 표현이 없을 때만 true.
  * 예: "주차 몇 대 남았어?", "오늘 날씨", "화장실 어디" → 규칙 / "공연 끝나고 차랑 지하철 중 뭐가 빨라?" → LLM
  */
-const COMPLEX = /그리고|하고 |랑|이랑|아니면|중에|비교|어떻게|어떡|왜|추천|괜찮|좋을까|할까|해야|끝나고|다음|vs|\band\b|\bor\b|how|why|recommend|compare|should|better|after|おすすめ|比較|どう|なぜ|後|推荐|比较|怎么|为什么|之后/i;
+const COMPLEX = /그리고|하고 |랑|이랑|아니면|중에|비교|어떻게|어떡|왜|추천|괜찮|좋을까|할까|해야|끝나고|다음|빠르|느리|계단|엘리베이터|휠체어|유모차|vs|\band\b|\bor\b|how|why|recommend|compare|should|better|after|faster|than|step-free|wheelchair|elevator|おすすめ|比較|どう|なぜ|後|早い|速い|車いす|エレベーター|段差|推荐|比较|怎么|为什么|之后|后|比|快|还是|电梯|无障碍|轮椅/i;
 export function isSimpleQuestion(q: string) {
   const s = q.trim();
   if (s.length > 40 || COMPLEX.test(s)) return false;
+  // 날짜·고유명사·'정확히'·주차장별 빈자리·특정 시점의 유실물처럼 데이터 확인이 필요한 질문은 규칙으로 먼저 답하지 않는다
+  if (explicitDate(s) || namedEntities(s).length || EXACT.test(s) || PER_LOT.test(s)) return false;
+  if (WHEN_WORDS.some(([w]) => w.test(s)) && /분실|잃어버|유실|lost|なくし|忘れ物|落とし物|丢|遗失|失物/i.test(s)) return false;
   return INTENTS.filter((i) => i.words.test(s) && TOOL_MAP[i.tool]).length === 1;
 }
 
@@ -67,7 +105,10 @@ export async function ruleBasedReply(q: string, lang: Lang): Promise<ChatReply> 
   const base: Omit<ChatReply, "text"> = { cards: [], sources: [], mode: "rules", tools: [], lang };
   if (looksLikeInjection(q)) return { ...base, text: T.injection[lang] };
 
+  const noData = (tools: string[] = [], sources: ChatReply["sources"] = []): ChatReply => ({ ...base, text: T.noData[lang], tools, sources, uncertain: true });
   let matched = INTENTS.filter((i) => i.words.test(q) && TOOL_MAP[i.tool]);
+  // 주차장별 빈자리·정확한 수치는 데이터에 없다(세 구역 합계만) — 합계를 그 답처럼 내놓지 않는다
+  if (matched.some((m) => m.tool === "get_parking_status") && (PER_LOT.test(q) || EXACT.test(q))) return noData();
   // "주차 혼잡"처럼 주차 질문이면 붐빔 캘린더는 제외, 출차 질문이면 주차 현황 제외
   if (matched.some((m) => m.tool === "get_parking_status")) matched = matched.filter((m) => m.tool !== "get_crowd_calendar");
   if (matched.some((m) => m.tool === "predict_exit_wait" || m.tool === "plan_trip_home")) matched = matched.filter((m) => m.tool !== "get_parking_status" && m.tool !== "get_events");
@@ -76,9 +117,28 @@ export async function ruleBasedReply(q: string, lang: Lang): Promise<ChatReply> 
   const results: { tool: string; r: ToolResult }[] = [];
   for (const m of matched) {
     try {
-      results.push({ tool: m.tool, r: await callTool(m.tool, m.args(q, lang)) });
+      const date = m.tool === "get_events" ? explicitDate(q) : null;
+      const args = date ? { date_from: date, date_to: date, lang } : m.args(q, lang);
+      results.push({ tool: m.tool, r: await callTool(m.tool, args) });
     } catch {
       /* 개별 도구 실패는 무시하고 다음 */
+    }
+  }
+  // 확신 검사: 질문의 이름·날짜·시점이 도구 결과에 없으면 지어내지 않는다
+  for (const { tool, r } of results) {
+    const blob = JSON.stringify(r.data ?? {}) + r.summary;
+    if (tool === "get_events") {
+      const ents = namedEntities(q).filter((w) => !blob.toLowerCase().includes(w.toLowerCase()));
+      const n = (r.data as { events?: unknown[] } | undefined)?.events?.length ?? 0;
+      if (ents.length || (explicitDate(q) && n === 0)) return noData([tool], r.sources);
+    }
+    if (tool === "search_lost_items") {
+      const when = WHEN_WORDS.find(([w]) => w.test(q));
+      if (when) {
+        const since = addDays(todayKST(), -when[1]);
+        const items = ((r.data as { entries?: { date?: string }[] } | undefined)?.entries ?? []).filter((x) => (x.date ?? "") >= since);
+        if (!items.length) return noData([tool], r.sources);
+      }
     }
   }
   // 의도가 없거나 결과가 비면 FAQ

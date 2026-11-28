@@ -156,29 +156,31 @@ export const getEvents = defineTool({
       ),
     );
     const next = occ[0];
-    const todays =
-      from <= today && today <= to
-        ? data.events
-            .filter(
-              (e) =>
-                e.startDate <= today &&
-                (e.endDate ?? e.startDate) >= today &&
-                (!e.schedule || performsOn(e.schedule, today)),
-            )
-            .map((e) => ({
-              e,
-              time: e.schedule ? startTimesOn(e.schedule, today).join("·") : "",
-            }))
-            .sort((a, b) => (a.time || "99").localeCompare(b.time || "99"))
-        : [];
+    // 하루만 물었으면 그날, 아니면 기간 안에 오늘이 있으면 오늘의 공연을 모두 나열한다
+    const focus = from === to ? from : from <= today && today <= to ? today : null;
+    const todays = focus
+      ? data.events
+          .filter(
+            (e) =>
+              e.startDate <= focus &&
+              (e.endDate ?? e.startDate) >= focus &&
+              (!e.schedule || performsOn(e.schedule, focus)),
+          )
+          .map((e) => ({
+            e,
+            time: e.schedule ? startTimesOn(e.schedule, focus).join("·") : "",
+          }))
+          .sort((a, b) => (a.time || "99").localeCompare(b.time || "99"))
+      : [];
     const one = (e: (typeof data.events)[number], time?: string) =>
       `${title(e)}${e.venueName ? ` @ ${e.venueName}` : ""}${time ? ` ${time}` : ""}`;
+    const isToday = focus === today;
     const todayTxt = todays.length
       ? L(lang, {
-          ko: ` 오늘: ${todays.map((x) => one(x.e, x.time)).join(" / ")}.`,
-          en: ` Today: ${todays.map((x) => one(x.e, x.time)).join(" / ")}.`,
-          ja: ` 今日: ${todays.map((x) => one(x.e, x.time)).join(" / ")}。`,
-          zh: ` 今天: ${todays.map((x) => one(x.e, x.time)).join(" / ")}。`,
+          ko: ` ${isToday ? "오늘" : focus}: ${todays.map((x) => one(x.e, x.time)).join(" / ")}.`,
+          en: ` ${isToday ? "Today" : `On ${focus}`}: ${todays.map((x) => one(x.e, x.time)).join(" / ")}.`,
+          ja: ` ${isToday ? "今日" : focus}: ${todays.map((x) => one(x.e, x.time)).join(" / ")}。`,
+          zh: ` ${isToday ? "今天" : focus}: ${todays.map((x) => one(x.e, x.time)).join(" / ")}。`,
         })
       : "";
     const nextTxt = next
