@@ -125,66 +125,83 @@ function PublicLots({
 }) {
   const tc = useTranslations("common");
   const today = new Date().toISOString().slice(0, 10);
+  const [all, setAll] = useState(false);
+  const SHOW = 6;
   const list = (
-    <ul className="mt-2 divide-y divide-[var(--line)]">
-      {lots.map((l) => (
-        <li key={l.id} className="flex items-center justify-between gap-3 py-2">
-          <span className="min-w-0 text-sm">
-            <span className="font-semibold text-ink-900">{l.name}</span>
-            {l.free !== undefined && (
-              <span
-                className={`ml-1.5 text-xs font-bold ${l.free > 0 ? "text-ok" : "text-bad"}`}
-              >
-                {tc("pub.free", {
-                  free: l.free.toLocaleString(),
-                  total: l.total.toLocaleString(),
-                })}
-              </span>
-            )}
-            <span className="muted block text-xs">
-              {[
-                l.distanceKm !== undefined
-                  ? tc("pub.km", { n: l.distanceKm })
-                  : l.addr,
-                l.free === undefined
-                  ? tc("pub.spaces", { n: l.total.toLocaleString() })
-                  : undefined,
-                l.feeWon && l.feeMin
-                  ? tc("pub.fee", {
-                      min: l.feeMin,
-                      won: l.feeWon.toLocaleString(),
-                    })
-                  : !l.paid
-                    ? tc("pub.freeOfCharge")
-                    : undefined,
-                l.updatedAt
-                  ? tc("pub.asOf", {
-                      t:
-                        l.updatedAt.slice(0, 10) === today
-                          ? l.updatedAt.slice(11, 16)
-                          : l.updatedAt.slice(5, 16),
-                    })
-                  : undefined,
-              ]
-                .filter(Boolean)
-                .join(" · ")}
-            </span>
-          </span>
-          <a
-            href={
-              l.lat !== undefined && l.lon !== undefined
-                ? `https://map.kakao.com/link/map/${encodeURIComponent(l.name)},${l.lat},${l.lon}`
-                : `https://map.kakao.com/link/search/${encodeURIComponent(l.addr)}`
-            }
-            target="_blank"
-            rel="noopener noreferrer"
-            className="chip shrink-0 text-[11px]"
+    <>
+      <ul className="mt-2 divide-y divide-[var(--line)]">
+        {(all ? lots : lots.slice(0, SHOW)).map((l) => (
+          <li
+            key={l.id}
+            className="flex items-center justify-between gap-3 py-2"
           >
-            {tc("pub.map")} ↗
-          </a>
-        </li>
-      ))}
-    </ul>
+            <span className="min-w-0 text-sm">
+              <span className="font-semibold text-ink-900">{l.name}</span>
+              {l.free !== undefined && (
+                <span
+                  className={`ml-1.5 text-xs font-bold ${l.free > 0 ? "text-ok" : "text-bad"}`}
+                >
+                  {tc("pub.free", {
+                    free: l.free.toLocaleString(),
+                    total: l.total.toLocaleString(),
+                  })}
+                </span>
+              )}
+              <span className="muted block text-xs">
+                {[
+                  l.distanceKm !== undefined
+                    ? tc("pub.km", { n: l.distanceKm })
+                    : l.addr,
+                  l.free === undefined
+                    ? tc("pub.spaces", { n: l.total.toLocaleString() })
+                    : undefined,
+                  l.feeWon && l.feeMin
+                    ? tc("pub.fee", {
+                        min: l.feeMin,
+                        won: l.feeWon.toLocaleString(),
+                      })
+                    : !l.paid
+                      ? tc("pub.freeOfCharge")
+                      : undefined,
+                  l.updatedAt
+                    ? tc("pub.asOf", {
+                        t:
+                          l.updatedAt.slice(0, 10) === today
+                            ? l.updatedAt.slice(11, 16)
+                            : l.updatedAt.slice(5, 16),
+                      })
+                    : undefined,
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </span>
+            </span>
+            <a
+              href={
+                l.lat !== undefined && l.lon !== undefined
+                  ? `https://map.kakao.com/link/map/${encodeURIComponent(l.name)},${l.lat},${l.lon}`
+                  : `https://map.kakao.com/link/search/${encodeURIComponent(l.addr)}`
+              }
+              target="_blank"
+              rel="noopener noreferrer"
+              className="chip shrink-0 text-[11px]"
+            >
+              {tc("pub.map")} ↗
+            </a>
+          </li>
+        ))}
+      </ul>
+      {lots.length > SHOW && (
+        <button
+          type="button"
+          onClick={() => setAll((v) => !v)}
+          aria-expanded={all}
+          className="mt-1 w-full rounded-lg py-2 text-center text-[13px] font-semibold text-brand-700 hover:bg-brand-50"
+        >
+          {all ? tc("pub.less") : tc("pub.more", { n: lots.length - SHOW })}
+        </button>
+      )}
+    </>
   );
   return busy ? (
     <div className="mt-4 rounded-xl border border-[var(--line)] p-3">

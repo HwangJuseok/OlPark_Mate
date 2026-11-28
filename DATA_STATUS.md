@@ -1,9 +1,9 @@
 # DATA_STATUS — 활용 데이터 현황
 
 > 자동 생성: `npx tsx --conditions=react-server --env-file=.env scripts/check-apis.ts && npx tsx scripts/gen-docs.ts`
-> 점검 시각: 2026-11-28T02:06:48.170Z · 실제 호출 결과(키 값은 기록하지 않음). 실행 중 상태는 앱 **/developers**, **/admin → 데이터 품질 리포트**.
+> 점검 시각: 2026-11-28T02:16:51.783Z · 실제 호출 결과(키 값은 기록하지 않음). 실행 중 상태는 앱 **/developers**, **/admin → 데이터 품질 리포트**.
 
-**한국체육산업개발 데이터 41종** — live 29 · file 3 · 키 없음 1 · 키오류 0 · 응답없음 2 · 기타 6
+**한국체육산업개발 데이터 41종** — live 29 · file 3 · 키 없음 1 · 키오류 0 · 응답없음 1 · 기타 7
 
 상태 정의
 - **live**: 실시간 API 정상 응답
@@ -23,7 +23,7 @@
 | S | `parkingCongestion` | 주차장 혼잡도 정보 | `DATA_GO_KR_KEY` | **live** | — | 699 | 2026-08-12 | ⚠ 오래됨(최종수정 2026-09-22) | [스펙](docs/datasets/parkingCongestion.md) |
 | S | `eventsEn` | 영문 공연정보 | `DATA_GO_KR_KEY` | **live** | — | 286 | 2026-10-17 | 2026-09-21 | [스펙](docs/datasets/eventsEn.md) |
 | S | `events` | 올림픽공원 공연정보 | `KCISA_KEY_EVENTS` | **live** | — | 164 | 2024-11-01 | 2026-09-21 | [스펙](docs/datasets/events.md) |
-| S | `perf` | 공연정보 통합(올림픽공원 예정 공연) | `KCISA_KEY_PERF` | **응답없음** | file | 78 | 2027-02-20 |  | [스펙](docs/datasets/perf.md) |
+| S | `perf` | 공연정보 통합(올림픽공원 예정 공연) | `KCISA_KEY_PERF` | **live** | — | 78 | 2027-02-20 |  | [스펙](docs/datasets/perf.md) |
 | X | `kopis` | 공연예술통합전산망(KOPIS) 공연정보 — 올림픽공원 | `KOPIS_API_KEY` | **live** | — | 28 | 2027-03-23 |  | [스펙](docs/datasets/kopis.md) |
 | S | `rentals` | 올림픽공원 대관정보 | `KCISA_KEY_RENTALS` | **live** | — | 717 |  | 2026-11-23 | [스펙](docs/datasets/rentals.md) |
 | S | `operations` | 올림픽공원 운영현황(입장객·주차장) | `KCISA_KEY_OPERATIONS` | **응답 형식 이상** | fixture | 36 | 2025-12-01 | 2026-09-21 | [스펙](docs/datasets/operations.md) |
@@ -45,7 +45,7 @@
 | B | `tennis` | 테니스장 예약현황 | `KSPO_TENNIS_API_KEY` | **키 없음** | fixture | 63 | 2026-12-17 | 2025-10-22 | [스펙](docs/datasets/tennis.md) |
 | B | `pool` | 올림픽수영장 정보 | `KCISA_KEY_POOL` | **live** | — | 50 | 2026-11-28 | 2026-09-21 | [스펙](docs/datasets/pool.md) |
 | B | `poolCourses` | 올림픽수영장 강좌정보 | `DATA_GO_KR_KEY` | **응답 형식 이상** | file | 281 | 2026-12-01 | 2026-11-24 | [스펙](docs/datasets/poolCourses.md) |
-| B | `sportsCenter` | 올림픽공원 스포츠센터 정보 | `KCISA_KEY_SPORTSCENTER` | **live** | — | 50 | 2026-11-28 | 2026-09-21 | [스펙](docs/datasets/sportsCenter.md) |
+| B | `sportsCenter` | 올림픽공원 스포츠센터 정보 | `KCISA_KEY_SPORTSCENTER` | **오류** | file | 50 | 2026-11-28 | 2026-09-21 | [스펙](docs/datasets/sportsCenter.md) |
 | B | `sportsCourses` | 올림픽스포츠센터 강좌정보 | `DATA_GO_KR_KEY` | **live** | — | 1344 | 2026-06-01 | 2026-09-21 | [스펙](docs/datasets/sportsCourses.md) |
 | B | `bundang` | 분당올림픽스포츠센터 정보 | `KCISA_KEY_BUNDANG` | **live** | — | 50 | 2023-01-05 | 2026-09-21 | [스펙](docs/datasets/bundang.md) |
 | B | `bundangCourses` | 분당스포츠센터 강좌정보 | `DATA_GO_KR_KEY` | **응답 형식 이상** | file | 313 | 2026-12-01 | 2026-11-25 | [스펙](docs/datasets/bundangCourses.md) |
@@ -63,7 +63,7 @@
 | X | `nearbyFacilities` | 전국체육시설 정보(송파구 — 공원 근처 체육시설) | `DATA_GO_KR_KEY` | **live** | — | 908 |  | 2026-11-28 | [스펙](docs/datasets/nearbyFacilities.md) |
 | X | `openMeteo` | Open-Meteo 예보(기상청 키 미설정 시 폴백) | `—` | **보조(별도 점검)** |  | 0 |  |  | [스펙](docs/datasets/openMeteo.md) |
 | X | `seoulCity` | 서울시 실시간 도시데이터(올림픽공원 POI127) | `SEOUL_OPEN_API_KEY` | **live** | — | 13 | 2026-11-28 |  | [스펙](docs/datasets/seoulCity.md) |
-| X | `publicParking` | 서울시 공영주차장 안내·실시간 주차대수(공원 근처) | `SEOUL_OPEN_API_KEY` | **live** | — | 7 |  | 2026-11-28 | [스펙](docs/datasets/publicParking.md) |
+| X | `publicParking` | 서울시 공영주차장 안내·실시간 주차대수 + 송파구 주차장정보(공원 근처) | `SEOUL_OPEN_API_KEY` | **live** | — | 16 |  | 2026-11-28 | [스펙](docs/datasets/publicParking.md) |
 | X | `seoulSubway` | 서울 지하철 실시간 도착정보 | `SEOUL_SUBWAY_API_KEY / SEOUL_OPEN_API_KEY` | **live** | — | 5 |  |  | [스펙](docs/datasets/seoulSubway.md) |
 
 ## 엔드포인트 확인 메모

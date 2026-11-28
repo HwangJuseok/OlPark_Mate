@@ -1,3 +1,4 @@
+import parkingFiles from "@/data/processed/parkingFiles.json";
 import { createAdapter } from "../adapter";
 import { ApiError } from "../keys";
 import type { PublicParkingLot } from "../types";
@@ -10,15 +11,29 @@ import { distanceKm } from "./nearbyFacilities";
  *    WD_OPER_BGNG_TM·WD_OPER_END_TM·WE_OPER_BGNG_TM·WE_OPER_END_TM(HHMM), PRK_CRG·PRK_HM(기본 요금·분), ADD_CRG·ADD_UNIT_TM_MNT,
  *    DLY_MAX_CRG, LAT·LOT(좌표 — 888곳 중 766곳이 0)
  *  - GetParkingInfo: 실시간 주차 대수 122곳. PKLT_CD, TPKCT, NOW_PRK_VHCL_CNT, NOW_PRK_VHCL_UPDT_TM
+ *  - 구청 주차장정보 파일(data/processed/parkingFiles.json, scripts/process-parking-files.ts): 송파구 21곳, 모두 좌표 있음.
+ *    서울시 API 에서 좌표가 0 이던 구영 주차장의 거리를 여기서 채우고, API 에 없거나 1면으로만 나오던 주차장(위례성길 83면 등)을 더한다.
  * 고르는 법:
- *  1) 좌표가 있으면 공원 가운데에서 3km 안(현재 잠실역·신천유수지·천호역 등, 모두 실시간 대수 있음)
+ *  1) 좌표가 있으면 공원 가운데에서 3km 안(서울시 API·구 파일)
  *  2) 좌표가 없으면 공원과 맞닿은 동(방이·오륜·둔촌·성내동)의 노외 주차장만 — 거리를 지어내지 않고 주소만 보여 준다
- *  공통: 노상 주차장·20면 미만(거주자 우선 1면 등)은 뺀다.
+ *  공통: 20면 미만은 뺀다(서울시 API 의 노상 '1면' 행·거주자 우선 주차 등). 같은 주차장은 이름(구/시 표시 제외)이나 동·번지로 하나로 합친다.
  */
 const BASE = "http://openapi.seoul.go.kr:8088";
 const MAX_KM = 3;
 const NEXT_DONGS = /(송파구 (방이동|오륜동))|(강동구 (둔촌동|성내동))/;
 const MIN_SPACES = 20;
+
+type FileLot = (typeof parkingFiles.items)[number];
+const bare = (name: string) =>
+  name.replace(/\s*\((구|시)\)$/, "").replace(/\s+/g, "");
+/** "송파구 송파동 128-0" → "송파동 128" (번지 비교용) */
+const lotNo = (addr: string) => {
+  const m = addr.match(/(\S+동)\s*(\d+)(?:-(\d+))?/);
+  return m
+    ? `${m[1]} ${m[2]}${m[3] && m[3] !== "0" ? `-${m[3]}` : ""}`
+    : undefined;
+};
+const round1 = (d: number) => Math.round(d * 10) / 10;
 
 type Row = Record<string, string | number | undefined>;
 const str = (v: unknown) =>
@@ -72,7 +87,7 @@ export const publicParking = createAdapter<
       if (!id || seen.has(id)) continue;
       seen.add(id);
       const total = Number(r.TPKCT) || 0;
-      if (str(r.PKLT_KND_NM) === "노상 주차장" || total < MIN_SPACES) continue;
+      if (total < MIN_SPACES) continue;
       const lat = Number(r.LAT);
       const lon = Number(r.LOT);
       const hasXY = lat > 0 && lon > 0;
@@ -91,7 +106,7 @@ export const publicParking = createAdapter<
           ? Math.max(0, (Number(l!.TPKCT) || total) - parked)
           : undefined,
         updatedAt: l ? str(l.NOW_PRK_VHCL_UPDT_TM) : undefined,
-        distanceKm: d === undefined ? undefined : Math.round(d * 10) / 10,
+        distanceKm: d === undefined ? undefined : round1(d),
         lat: hasXY ? lat : undefined,
         lon: hasXY ? lon : undefined,
         paid: str(r.CHGD_FREE_NM) !== "무료",
@@ -107,19 +122,57 @@ export const publicParking = createAdapter<
         tel: str(r.TELNO),
       });
     }
-    // 공원과 맞닿은 동(거리 없음): 공원 주소와 같은 방이동·오륜동 → 강동구 둔촌·성내동, 같은 동 안에서는 큰 주차장 먼저.
-    // 그다음 3km 안(가까운 순)
+    // 구 파일: 같은 주차장이면 좌표·거리를 채우고, 없으면 3km 안의 것을 더한다
+    for (const f of parkingFiles.items as FileLot[]) {
+      if (f.total < MIN_SPACES) continue;
+      const d = distanceKm(f.lat, f.lon);
+      const same = out.find(
+        (l) =>
+          bare(l.name) === bare(f.name) ||
+          (lotNo(l.addr) !== undefined && lotNo(l.addr) === lotNo(f.addr)),
+      );
+      if (same) {
+        if (same.distanceKm === undefined)
+          Object.assign(same, {
+            lat: f.lat,
+            lon: f.lon,
+            distanceKm: round1(d),
+          });
+        continue;
+      }
+      if (d > MAX_KM) continue;
+      out.push({
+        id: f.id,
+        name: f.name,
+        addr: f.addr,
+        total: f.total,
+        distanceKm: round1(d),
+        lat: f.lat,
+        lon: f.lon,
+        paid: f.paid,
+        feeWon: f.feeWon,
+        feeMin: f.feeMin,
+        weekday: f.weekday,
+        weekend: f.weekend,
+        tel: f.tel,
+      });
+    }
+    // 1.5km 안(거리 앎) → 공원과 같은 방이·오륜동(거리 모름) → 나머지 거리순 → 강동구 맞닿은 동(거리 모름). 같은 묶음 안에서는 가까운 순·큰 주차장 먼저
     const rank = (l: PublicParkingLot) =>
       l.distanceKm !== undefined
-        ? 2
-        : /송파구 (방이동|오륜동)/.test(l.addr)
+        ? l.distanceKm <= 1.5
           ? 0
-          : 1;
-    return out.sort(
-      (a, b) =>
-        rank(a) - rank(b) ||
-        (a.distanceKm ?? 0) - (b.distanceKm ?? 0) ||
-        b.total - a.total,
-    );
+          : 2
+        : /송파구 (방이동|오륜동)/.test(l.addr)
+          ? 1
+          : 3;
+    return out
+      .filter((l) => l.distanceKm === undefined || l.distanceKm <= MAX_KM)
+      .sort(
+        (a, b) =>
+          rank(a) - rank(b) ||
+          (a.distanceKm ?? 0) - (b.distanceKm ?? 0) ||
+          b.total - a.total,
+      );
   },
 });

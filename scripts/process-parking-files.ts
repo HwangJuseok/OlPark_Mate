@@ -1,0 +1,84 @@
+/**
+ * 구청 주차장정보(공공데이터포털 파일, 전국주차장정보표준데이터 형식) → data/processed/parkingFiles.json
+ * 서울시 공영주차장 API(GetParkInfo)는 구영 주차장 대부분이 좌표 0 이라, 좌표가 있는 구 파일로 거리를 채운다.
+ *   - 입력: data/raw/parking-*.csv (UTF-8, BOM 있음). 지금: 서울특별시_송파구_주차장정보.csv(21곳, 데이터기준일자 2026-04-23)
+ *   - 헤더(실제 파일 그대로): 주차장관리번호, 주차장명, 주차장유형(노상/노외/부설), 소재지도로명주소, 소재지지번주소, 주차구획수,
+ *     평일운영시작시각·종료시각, 토요일운영시작시각·종료시각, 요금정보(유료/무료), 주차기본시간, 주차기본요금, 전화번호, 위도, 경도, 데이터기준일자
+ * 사용: npx tsx scripts/process-parking-files.ts
+ */
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+
+function parseCsv(text: string): string[][] {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let cell = "";
+  let q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) {
+      if (ch === '"' && text[i + 1] === '"') {
+        cell += '"';
+        i++;
+      } else if (ch === '"') q = false;
+      else cell += ch;
+    } else if (ch === '"') q = true;
+    else if (ch === ",") {
+      row.push(cell);
+      cell = "";
+    } else if (ch === "\n" || ch === "\r") {
+      if (ch === "\r" && text[i + 1] === "\n") i++;
+      row.push(cell);
+      rows.push(row);
+      row = [];
+      cell = "";
+    } else cell += ch;
+  }
+  if (cell || row.length) {
+    row.push(cell);
+    rows.push(row);
+  }
+  return rows.filter((r) => r.some((c) => c.trim()));
+}
+
+const files = readdirSync("data/raw").filter((f) => /^parking-.+\.csv$/.test(f));
+const items: Record<string, unknown>[] = [];
+const sources: { file: string; rows: number; baseDate?: string }[] = [];
+for (const f of files) {
+  const [head, ...rows] = parseCsv(readFileSync(`data/raw/${f}`, "utf8").replace(/^﻿/, ""));
+  const ix = (n: string) => {
+    const i = head.indexOf(n);
+    if (i < 0) throw new Error(`${f}: '${n}' 열 없음`);
+    return i;
+  };
+  const C = {
+    id: ix("주차장관리번호"), name: ix("주차장명"), kind: ix("주차장유형"), road: ix("소재지도로명주소"), jibun: ix("소재지지번주소"),
+    total: ix("주차구획수"), wdS: ix("평일운영시작시각"), wdE: ix("평일운영종료시각"), satS: ix("토요일운영시작시각"), satE: ix("토요일운영종료시각"),
+    fee: ix("요금정보"), baseMin: ix("주차기본시간"), baseWon: ix("주차기본요금"), tel: ix("전화번호"), lat: ix("위도"), lon: ix("경도"), date: ix("데이터기준일자"),
+  };
+  let base: string | undefined;
+  for (const r of rows) {
+    const lat = Number(r[C.lat]);
+    const lon = Number(r[C.lon]);
+    if (!(lat > 0 && lon > 0)) continue;
+    const time = (s: string, e: string) => (s && e && !(s === "00:00" && e === "00:00") ? `${s}~${e === "23:59" ? "24:00" : e}` : undefined);
+    base = r[C.date] || base;
+    items.push({
+      id: `${r[C.id]}-${r[C.name]}`, // 관리번호가 겹치는 행이 있다(강남구 파일 122-3-000002 등)
+      name: r[C.name].trim(),
+      kind: r[C.kind].trim(),
+      addr: (r[C.jibun] || r[C.road]).replace(/^서울특별시\s*/, "").trim(),
+      total: Number(r[C.total]) || 0,
+      lat,
+      lon,
+      paid: r[C.fee].trim() !== "무료",
+      feeWon: Number(r[C.baseWon]) || undefined,
+      feeMin: Number(r[C.baseMin]) || undefined,
+      weekday: time(r[C.wdS], r[C.wdE]),
+      weekend: time(r[C.satS], r[C.satE]),
+      tel: r[C.tel].trim() || undefined,
+    });
+  }
+  sources.push({ file: f, rows: rows.length, baseDate: base });
+}
+writeFileSync("data/processed/parkingFiles.json", JSON.stringify({ note: "구청 주차장정보 파일(공공데이터포털) — scripts/process-parking-files.ts", sources, items }, null, 1));
+console.log(sources, "items", items.length);

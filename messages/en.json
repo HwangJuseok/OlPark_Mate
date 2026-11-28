@@ -59,14 +59,16 @@
       "title": "{n} public lots nearby",
       "show": "Show",
       "busyTitle": "The park lots are busy — public lots nearby",
-      "note": "Seoul public parking data. Free spaces are shown only for lots with live counts.",
+      "note": "Seoul city and Songpa-gu public parking data. Free spaces are shown only for lots with live counts.",
       "free": "{free}/{total} free",
       "spaces": "{n} spaces",
       "km": "~{n} km",
       "fee": "₩{won} / {min} min",
       "freeOfCharge": "Free",
       "asOf": "as of {t}",
-      "map": "Map"
+      "map": "Map",
+      "more": "Show {n} more",
+      "less": "Show less"
     }
   },
   "nav": {

@@ -71,3 +71,18 @@ describe("근처 공영주차장 추천", () => {
     expect(pickPublicLots([lot("a", 0), lot("b"), lot("c", 5), lot("d", 9)], 2).map((l) => l.id)).toEqual(["b", "c"]);
   });
 });
+
+describe("공영주차장 저장본", () => {
+  it("송파구 파일과 합친 목록: 가까운 순, 20면 이상, 3km 안, 이름 중복 없음", async () => {
+    const { readFileSync } = await import("node:fs");
+    const lots = JSON.parse(readFileSync("data/processed/publicParking.json", "utf8")).items as { name: string; total: number; distanceKm?: number }[];
+    expect(lots.length).toBeGreaterThan(5);
+    expect(lots[0].name).toBe("위례성길"); // 방이동 12, 0.6km
+    for (const l of lots) {
+      expect(l.total).toBeGreaterThanOrEqual(20);
+      if (l.distanceKm !== undefined) expect(l.distanceKm).toBeLessThanOrEqual(3);
+    }
+    const names = lots.map((l) => l.name.replace(/\s*\((구|시)\)$/, ""));
+    expect(new Set(names).size).toBe(names.length);
+  });
+});
