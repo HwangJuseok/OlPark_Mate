@@ -37,10 +37,13 @@ type Q = {
   truth: string;
   trap: boolean;
 };
-const QS = readFileSync(QFILE, "utf8")
+const QS_ALL = readFileSync(QFILE, "utf8")
   .trim()
   .split(/\r?\n/)
   .map((l) => JSON.parse(l) as Q);
+// 새 세트: 실행 전 검토에서 제외한 문항(eval/chat/holdout/excluded.json, 이유는 계획 문서)
+const EXCLUDED: string[] = SET === "holdout" && existsSync("eval/chat/holdout/excluded.json") ? JSON.parse(readFileSync("eval/chat/holdout/excluded.json", "utf8")).excluded : [];
+const QS = QS_ALL.filter((q) => !EXCLUDED.includes(q.id));
 
 const NEG: Record<Q["lang"], RegExp> = {
   en: /\b(no|not|none|unable|cannot|can't|don't|doesn't|isn't|aren't|unavailable|couldn't|no record|not found|0 (items|events))\b/i,
@@ -288,7 +291,7 @@ function writeReport() {
     const hd = [
       "# AI 도우미 새 평가 세트(오염 없는 검증) 결과",
       "",
-      `\`scripts/eval-chat.ts --set=holdout\` 출력(${new Date().toISOString()}). 문항: [eval/chat/holdout/questions.jsonl](../eval/chat/holdout/questions.jsonl) — 규칙 코드·개발용 40문항·이전 결과를 보지 않은 별도 에이전트가 만든 ${QS.length}문항. 계획(문항·판정 기준·주 지표)은 [analysis-plan/chat-holdout.md](analysis-plan/chat-holdout.md)에 sha256과 함께 먼저 커밋했다.`,
+      `\`scripts/eval-chat.ts --set=holdout\` 출력(${new Date().toISOString()}). 문항: [eval/chat/holdout/questions.jsonl](../eval/chat/holdout/questions.jsonl) — 규칙 코드·개발용 40문항·이전 결과를 보지 않은 별도 에이전트가 만든 ${QS_ALL.length}문항 중, 실행 전 검토(저장본에 정답 근거가 있는가)에서 ${EXCLUDED.length}문항(${EXCLUDED.join(", ")})을 빼고 ${QS.length}문항. 계획(문항·판정 기준·주 지표)은 [analysis-plan/chat-holdout.md](analysis-plan/chat-holdout.md)에 sha256과 함께 먼저 커밋했다.`,
       "",
       "- 재현 조건은 개발용 세트와 같다: 저장본만, '지금' = 2026-11-29 15:00 KST, 고정 예보. 판정기(정답 정규식·함정 '없다/모른다' 탐지)도 같다.",
       "- **실제 배포 라우팅으로 한 번만** 돌렸다. 이 결과를 본 뒤 규칙·도구를 고치지 않는다.",

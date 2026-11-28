@@ -1,0 +1,4 @@
+{
+ "note": "실행 전 문항 검토(저장본에 정답 근거가 있는가)에서 제외한 문항. 문항 파일(questions.jsonl)은 바꾸지 않는다. 이유는 docs/analysis-plan/chat-holdout.md 검토 기록.",
+ "excluded": ["h-en-04", "h-ja-02", "h-en-07"]
+}
