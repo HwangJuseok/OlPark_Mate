@@ -1,0 +1,101 @@
+"use client";
+
+import { useLocale, useTranslations } from "next-intl";
+import {
+  kakaoRoute,
+  STATION_EN,
+  stationPoint,
+  venueAccess,
+} from "@/lib/data/venueAccess";
+import { VENUE_MAP } from "@/lib/data/venues";
+
+/**
+ * 역에서 공연장까지 걷는 길(TMAP 보행자 경로) — 가까운 역 2곳, 각 역의 ♿ 계단 없는 길(엘리베이터·리프트에서 출발).
+ * '길 보기'는 카카오맵 길찾기로 넘긴다(출발: 역 또는 엘리베이터 좌표, 도착: 공연장 좌표).
+ */
+export function StationRoutes({
+  venue,
+  compact = false,
+}: {
+  venue?: string;
+  compact?: boolean;
+}) {
+  const t = useTranslations("access");
+  const locale = useLocale();
+  const a = venueAccess(venue);
+  const v = venue ? VENUE_MAP[venue] : undefined;
+  if (!a || !v) return null;
+  const vName = locale === "ko" ? v.nameKo : v.nameEn;
+  const dest = { name: v.nameKo, lat: a.lat, lon: a.lon };
+  return (
+    <div>
+      {!compact && (
+        <p className="text-xs font-semibold text-ink-800">{t("title")}</p>
+      )}
+      <ul className="mt-1 divide-y divide-[var(--line)]">
+        {a.routes.slice(0, 2).map((r) => {
+          const st = stationPoint(r.station);
+          const stName =
+            locale === "ko"
+              ? `${r.station}역`
+              : `${STATION_EN[r.station] ?? r.station} Stn`;
+          return (
+            <li
+              key={r.station}
+              className="flex items-center justify-between gap-3 py-2"
+            >
+              <span className="min-w-0 text-sm">
+                <span className="font-semibold text-ink-900">
+                  {t("walk", {
+                    st: stName,
+                    lines: r.lines,
+                    min: r.timeMin,
+                    m: r.distanceM.toLocaleString(),
+                  })}
+                </span>
+                {r.stepFree && (
+                  <span className="muted block text-xs">
+                    ♿{" "}
+                    {t(
+                      r.stepFree.via === "lift" ? "stepFreeLift" : "stepFree",
+                      { min: r.stepFree.timeMin },
+                    )}{" "}
+                    <a
+                      href={kakaoRoute(
+                        {
+                          name: `${r.station}역 ${r.stepFree.via === "lift" ? "리프트" : "엘리베이터"}`,
+                          ...r.stepFree.from,
+                        },
+                        dest,
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-brand-700 underline-offset-2 hover:underline"
+                    >
+                      {t("route")} ↗
+                    </a>
+                  </span>
+                )}
+              </span>
+              {st && (
+                <a
+                  href={kakaoRoute(
+                    { name: `${r.station}역`, lat: st.lat, lon: st.lon },
+                    dest,
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="chip shrink-0 text-[11px]"
+                  aria-label={`${stName} → ${vName} ${t("route")}`}
+                >
+                  {t("route")} ↗
+                </a>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      <p className="muted mt-0.5 text-[11px]">{t("note")}</p>
+    </div>
+  );
+}

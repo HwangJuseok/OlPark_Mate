@@ -95,3 +95,19 @@ describe("옛 글 하나씩 빼기", () => {
     expect(kept.map((p) => p.title)).toEqual(["2025년 3월 회원모집", "동절기 운영시간 안내", "2026 신규 강좌"]);
   });
 });
+
+describe("역에서 공연장까지 저장본", () => {
+  it("공연장 7곳 모두 좌표·도보 경로가 있고 값이 그럴듯하다", async () => {
+    const { venueAccess, TRANSIT_HOME } = await import("@/lib/data/venueAccess");
+    for (const id of ["kspodome", "arena", "olympichall", "muselive", "woori", "lawn88", "waterstage"]) {
+      const a = venueAccess(id)!;
+      expect(a.routes.length).toBeGreaterThan(0);
+      for (const r of a.routes) {
+        expect(r.timeMin).toBeGreaterThanOrEqual(1);
+        expect(r.timeMin).toBeLessThan(40);
+      }
+    }
+    expect(venueAccess("kspodome")!.routes[0].station).toBe("올림픽공원");
+    expect(Object.keys(TRANSIT_HOME).length).toBeGreaterThanOrEqual(3);
+  });
+});

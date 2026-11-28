@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { useSyncExternalStore } from "react";
+import { StationRoutes } from "@/components/myshow/StationRoutes";
 import { Icon } from "@/components/ui/Icon";
+import { venueAccess } from "@/lib/data/venueAccess";
 import {
   downloadIcs,
   MY_SHOW_KEY,
@@ -108,6 +110,11 @@ export function MyShowCard({ today }: { today: string }) {
         </button>
       </div>
       {!past && (
+        <div className="mt-3 rounded-xl bg-ink-50 px-3 py-2">
+          <StationRoutes venue={s.venue} />
+        </div>
+      )}
+      {!past && (
         <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
           <Link
             href={`/exit?event=${encodeURIComponent(s.id)}&date=${s.date}`}
@@ -121,15 +128,18 @@ export function MyShowCard({ today }: { today: string }) {
               {t("seats")}
             </Link>
           )}
-          <a
-            href={`https://map.kakao.com/link/search/${encodeURIComponent(`올림픽공원 ${s.venueName ?? ""}`.trim())}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={btn}
-          >
-            <Icon name="train" className="h-4 w-4 text-brand-600" />{" "}
-            {t("route")} ↗
-          </a>
+          {/* 역→공연장 경로 저장본이 없는 공연장만 카카오맵 검색으로 */}
+          {!venueAccess(s.venue) && (
+            <a
+              href={`https://map.kakao.com/link/search/${encodeURIComponent(`올림픽공원 ${s.venueName ?? ""}`.trim())}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={btn}
+            >
+              <Icon name="train" className="h-4 w-4 text-brand-600" />{" "}
+              {t("route")} ↗
+            </a>
+          )}
           <button
             type="button"
             onClick={() =>

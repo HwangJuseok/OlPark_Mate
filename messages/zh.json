@@ -215,12 +215,18 @@
     "tripHowIntro": "以演出结束10分钟后出发为准。",
     "tripHowCar": "开车 = 走到车旁10分钟 + 预计出场等待(基于2025年出入车记录)",
     "tripHowSubway": "地铁 = 步行到站 + 车站拥挤(按演出规模2/5/12分钟) + 候车4分钟",
-    "tripHowNote": "步行、拥挤、候车为假设值，推荐用时更短的方式。",
+    "tripHowNote": "步行采用TMAP步行路线(没有的场馆为假设值)，车站拥挤和候车为假设值。推荐更短的方式。",
     "showTime": "当天{start}开始·时长约{rt}分钟 → 约{end}结束(KOPIS日程)。",
     "leaveAt": "建议出发时间约{time}。",
     "showTimeAssumed": "当天{start}开始·无时长信息，按2.5小时估算约{end}结束(KOPIS日程)。",
     "formulaLegend": "N: 结束后120分钟内的超额出场，S(t): 累计实际出场",
-    "error": "无法加载预测，请稍后再试。"
+    "error": "无法加载预测，请稍后再试。",
+    "subwayDetailTmap": "{st}({lines}号线) · 步行{walk}分钟(TMAP路线) + 车站拥挤{crowd}分钟 + 候车{head}分钟",
+    "stepFree": "无台阶(电梯·升降机)步行到车站{min}分钟",
+    "trainCrowd": "演出结束时段(22点)列车拥挤度平均: {list}(SK Geovision Puzzle统计)",
+    "transitTitle": "乘公共交通回家 — 主要目的地(奥林匹克公园站出发)",
+    "transitLine": "{min}分钟 · {fare}韩元 · 换乘{n}次",
+    "transitNote": "TMAP公共交通路线(截至{date}，因时段而异)"
   },
   "calendar": {
     "title": "拥挤日历",
@@ -505,5 +511,13 @@
     "noDates": "演出已结束。",
     "icsNote": "由OlPark Mate创建。演出前后停车场拥挤时，请乘地铁(5·9号线奥林匹克公园站、8号线梦村土城站)。",
     "icsAlarm": "距演出开始还有2小时。停车情况请在OlPark Mate查看。"
+  },
+  "access": {
+    "title": "从车站出发",
+    "walk": "从{st}({lines}号线)步行{min}分钟 · {m}米",
+    "stepFree": "从电梯无台阶{min}分钟",
+    "stepFreeLift": "从轮椅升降机无台阶{min}分钟",
+    "route": "路线",
+    "note": "基于TMAP步行路线 · 电梯/升降机位置来自首尔市公开数据"
   }
 }

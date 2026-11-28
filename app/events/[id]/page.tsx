@@ -2,11 +2,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { MyShowActions } from "@/components/myshow/MyShowActions";
+import { StationRoutes } from "@/components/myshow/StationRoutes";
 import { SeatExplorer } from "@/components/seats/SeatExplorer";
 import { Card } from "@/components/ui/Card";
 import { PageTitle } from "@/components/ui/PageTitle";
 import { FixtureNotice, SourceBadge } from "@/components/ui/SourceBadge";
 import { datasetInfo } from "@/lib/data/registry";
+import { venueAccess } from "@/lib/data/venueAccess";
 import type { SourceMeta } from "@/lib/data/types";
 import { VENUE_MAP } from "@/lib/data/venues";
 import { EVENT_VENUE_TO_SEATVIEW } from "@/lib/seatview";
@@ -54,6 +56,7 @@ export default async function EventPage({
   const seatVenue = ev.venue ? EVENT_VENUE_TO_SEATVIEW[ev.venue] : undefined;
   const ts = await getTranslations("seats");
   const tm = await getTranslations("myshow");
+  const tAccess = await getTranslations("access");
   const info = datasetInfo("realistic");
   const realisticSource: SourceMeta = {
     key: info.key,
@@ -83,6 +86,11 @@ export default async function EventPage({
             }}
           />
         </Card>
+        {ev.venue && venueAccess(ev.venue) && (
+          <Card title={tAccess("title")} icon="train">
+            <StationRoutes venue={ev.venue} compact />
+          </Card>
+        )}
         <Card>
           <div className="flex gap-3">
             {ev.imageUrl && (

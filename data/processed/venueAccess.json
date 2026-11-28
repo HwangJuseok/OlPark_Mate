@@ -1,0 +1,636 @@
+{
+ "note": "scripts/build-venue-access.ts — TMAP POI·보행자 경로·대중교통, 서울시 엘리베이터·리프트 위치, SK 지오비전 퍼즐 지하철 혼잡도(통계)",
+ "generatedAt": "2026-11-28T16:07:47.497Z",
+ "stations": [
+  {
+   "name": "올림픽공원",
+   "lines": "5·9",
+   "lat": 37.516235,
+   "lon": 127.1306055
+  },
+  {
+   "name": "몽촌토성",
+   "lines": "8",
+   "lat": 37.517409,
+   "lon": 127.112359
+  },
+  {
+   "name": "한성백제",
+   "lines": "9",
+   "lat": 37.516404,
+   "lon": 127.116503
+  },
+  {
+   "name": "둔촌오륜",
+   "lines": "9",
+   "lat": 37.519683,
+   "lon": 127.137989
+  },
+  {
+   "name": "방이",
+   "lines": "5",
+   "lat": 37.508857,
+   "lon": 127.126133
+  }
+ ],
+ "access": [
+  {
+   "station": "올림픽공원",
+   "elevators": [
+    {
+     "lat": 37.516040328917775,
+     "lon": 127.13120675007835
+    },
+    {
+     "lat": 37.516538146120155,
+     "lon": 127.13086140464432
+    },
+    {
+     "lat": 37.515968021653165,
+     "lon": 127.13111036762389
+    }
+   ],
+   "lifts": [
+    {
+     "lat": 37.516040328917775,
+     "lon": 127.13120675007835
+    }
+   ]
+  },
+  {
+   "station": "몽촌토성",
+   "elevators": [
+    {
+     "lat": 37.5176243275448,
+     "lon": 127.11218692416507
+    }
+   ],
+   "lifts": [
+    {
+     "lat": 37.51793850317135,
+     "lon": 127.11271174664988
+    },
+    {
+     "lat": 37.517709119670556,
+     "lon": 127.11326448370943
+    }
+   ]
+  },
+  {
+   "station": "한성백제",
+   "elevators": [
+    {
+     "lat": 37.51608521047556,
+     "lon": 127.115452186766
+    },
+    {
+     "lat": 37.51686754955193,
+     "lon": 127.11580391281615
+    }
+   ],
+   "lifts": []
+  },
+  {
+   "station": "둔촌오륜",
+   "elevators": [
+    {
+     "lat": 37.51936809774019,
+     "lon": 127.13784079519112
+    },
+    {
+     "lat": 37.519775129452434,
+     "lon": 127.13820384530973
+    }
+   ],
+   "lifts": []
+  },
+  {
+   "station": "방이",
+   "elevators": [
+    {
+     "lat": 37.50859898482835,
+     "lon": 127.12576411743366
+    },
+    {
+     "lat": 37.508875502115316,
+     "lon": 127.12645170899927
+    }
+   ],
+   "lifts": []
+  }
+ ],
+ "venues": {
+  "kspodome": {
+   "poiName": "KSPODOME",
+   "lat": 37.5191846,
+   "lon": 127.12742547,
+   "routes": [
+    {
+     "station": "올림픽공원",
+     "lines": "5·9",
+     "distanceM": 713,
+     "timeMin": 9,
+     "stepFree": {
+      "distanceM": 753,
+      "timeMin": 10,
+      "via": "elevator",
+      "from": {
+       "lat": 37.516538146120155,
+       "lon": 127.13086140464432
+      }
+     }
+    },
+    {
+     "station": "둔촌오륜",
+     "lines": "9",
+     "distanceM": 1277,
+     "timeMin": 18,
+     "stepFree": {
+      "distanceM": 1122,
+      "timeMin": 16,
+      "via": "elevator",
+      "from": {
+       "lat": 37.51936809774019,
+       "lon": 127.13784079519112
+      }
+     }
+    },
+    {
+     "station": "한성백제",
+     "lines": "9",
+     "distanceM": 1558,
+     "timeMin": 19,
+     "stepFree": {
+      "distanceM": 1660,
+      "timeMin": 20,
+      "via": "elevator",
+      "from": {
+       "lat": 37.51686754955193,
+       "lon": 127.11580391281615
+      }
+     }
+    }
+   ]
+  },
+  "arena": {
+   "poiName": "티켓링크라이브아레나",
+   "lat": 37.51737923,
+   "lon": 127.12631451,
+   "routes": [
+    {
+     "station": "올림픽공원",
+     "lines": "5·9",
+     "distanceM": 423,
+     "timeMin": 6,
+     "stepFree": {
+      "distanceM": 463,
+      "timeMin": 6,
+      "via": "elevator",
+      "from": {
+       "lat": 37.516538146120155,
+       "lon": 127.13086140464432
+      }
+     }
+    },
+    {
+     "station": "한성백제",
+     "lines": "9",
+     "distanceM": 1104,
+     "timeMin": 13,
+     "stepFree": {
+      "distanceM": 1206,
+      "timeMin": 15,
+      "via": "elevator",
+      "from": {
+       "lat": 37.51686754955193,
+       "lon": 127.11580391281615
+      }
+     }
+    },
+    {
+     "station": "방이",
+     "lines": "5",
+     "distanceM": 1360,
+     "timeMin": 19,
+     "stepFree": {
+      "distanceM": 1319,
+      "timeMin": 18,
+      "via": "elevator",
+      "from": {
+       "lat": 37.508875502115316,
+       "lon": 127.12645170899927
+      }
+     }
+    }
+   ]
+  },
+  "olympichall": {
+   "poiName": "올림픽홀",
+   "lat": 37.51468512,
+   "lon": 127.12750892,
+   "routes": [
+    {
+     "station": "올림픽공원",
+     "lines": "5·9",
+     "distanceM": 475,
+     "timeMin": 7,
+     "stepFree": {
+      "distanceM": 522,
+      "timeMin": 8,
+      "via": "elevator",
+      "from": {
+       "lat": 37.515968021653165,
+       "lon": 127.13111036762389
+      }
+     }
+    },
+    {
+     "station": "방이",
+     "lines": "5",
+     "distanceM": 859,
+     "timeMin": 13,
+     "stepFree": {
+      "distanceM": 818,
+      "timeMin": 12,
+      "via": "elevator",
+      "from": {
+       "lat": 37.508875502115316,
+       "lon": 127.12645170899927
+      }
+     }
+    },
+    {
+     "station": "한성백제",
+     "lines": "9",
+     "distanceM": 1298,
+     "timeMin": 17,
+     "stepFree": {
+      "distanceM": 1400,
+      "timeMin": 18,
+      "via": "elevator",
+      "from": {
+       "lat": 37.51686754955193,
+       "lon": 127.11580391281615
+      }
+     }
+    }
+   ]
+  },
+  "muselive": {
+   "poiName": "올림픽홀 뮤즈라이브",
+   "lat": 37.51432405,
+   "lon": 127.12725896,
+   "routes": [
+    {
+     "station": "올림픽공원",
+     "lines": "5·9",
+     "distanceM": 531,
+     "timeMin": 7,
+     "stepFree": {
+      "distanceM": 578,
+      "timeMin": 9,
+      "via": "elevator",
+      "from": {
+       "lat": 37.515968021653165,
+       "lon": 127.13111036762389
+      }
+     }
+    },
+    {
+     "station": "방이",
+     "lines": "5",
+     "distanceM": 804,
+     "timeMin": 12,
+     "stepFree": {
+      "distanceM": 763,
+      "timeMin": 11,
+      "via": "elevator",
+      "from": {
+       "lat": 37.508875502115316,
+       "lon": 127.12645170899927
+      }
+     }
+    },
+    {
+     "station": "한성백제",
+     "lines": "9",
+     "distanceM": 1303,
+     "timeMin": 17,
+     "stepFree": {
+      "distanceM": 1406,
+      "timeMin": 18,
+      "via": "elevator",
+      "from": {
+       "lat": 37.51686754955193,
+       "lon": 127.11580391281615
+      }
+     }
+    }
+   ]
+  },
+  "woori": {
+   "poiName": "우리금융아트홀",
+   "lat": 37.51671262,
+   "lon": 127.12498132,
+   "routes": [
+    {
+     "station": "올림픽공원",
+     "lines": "5·9",
+     "distanceM": 673,
+     "timeMin": 9,
+     "stepFree": {
+      "distanceM": 713,
+      "timeMin": 9,
+      "via": "elevator",
+      "from": {
+       "lat": 37.516538146120155,
+       "lon": 127.13086140464432
+      }
+     }
+    },
+    {
+     "station": "한성백제",
+     "lines": "9",
+     "distanceM": 1071,
+     "timeMin": 13,
+     "stepFree": {
+      "distanceM": 1174,
+      "timeMin": 15,
+      "via": "elevator",
+      "from": {
+       "lat": 37.51686754955193,
+       "lon": 127.11580391281615
+      }
+     }
+    },
+    {
+     "station": "몽촌토성",
+     "lines": "8",
+     "distanceM": 1552,
+     "timeMin": 20,
+     "stepFree": {
+      "distanceM": 1416,
+      "timeMin": 18,
+      "via": "lift",
+      "from": {
+       "lat": 37.517709119670556,
+       "lon": 127.11326448370943
+      }
+     }
+    }
+   ]
+  },
+  "lawn88": {
+   "poiName": "올림픽공원88잔디마당",
+   "lat": 37.51862906,
+   "lon": 127.12517569,
+   "routes": [
+    {
+     "station": "올림픽공원",
+     "lines": "5·9",
+     "distanceM": 1006,
+     "timeMin": 14,
+     "stepFree": {
+      "distanceM": 894,
+      "timeMin": 12,
+      "via": "elevator",
+      "from": {
+       "lat": 37.516538146120155,
+       "lon": 127.13086140464432
+      }
+     }
+    },
+    {
+     "station": "한성백제",
+     "lines": "9",
+     "distanceM": 1104,
+     "timeMin": 15,
+     "stepFree": {
+      "distanceM": 1024,
+      "timeMin": 14,
+      "via": "elevator",
+      "from": {
+       "lat": 37.51686754955193,
+       "lon": 127.11580391281615
+      }
+     }
+    },
+    {
+     "station": "몽촌토성",
+     "lines": "8",
+     "distanceM": 1467,
+     "timeMin": 21,
+     "stepFree": {
+      "distanceM": 1331,
+      "timeMin": 18,
+      "via": "lift",
+      "from": {
+       "lat": 37.517709119670556,
+       "lon": 127.11326448370943
+      }
+     }
+    }
+   ]
+  },
+  "waterstage": {
+   "poiName": "88호수수변무대 올림픽공원",
+   "lat": 37.52104546,
+   "lon": 127.1255367,
+   "routes": [
+    {
+     "station": "올림픽공원",
+     "lines": "5·9",
+     "distanceM": 1095,
+     "timeMin": 14,
+     "stepFree": {
+      "distanceM": 1135,
+      "timeMin": 15,
+      "via": "elevator",
+      "from": {
+       "lat": 37.516538146120155,
+       "lon": 127.13086140464432
+      }
+     }
+    },
+    {
+     "station": "둔촌오륜",
+     "lines": "9",
+     "distanceM": 1592,
+     "timeMin": 23,
+     "stepFree": {
+      "distanceM": 1438,
+      "timeMin": 20,
+      "via": "elevator",
+      "from": {
+       "lat": 37.51936809774019,
+       "lon": 127.13784079519112
+      }
+     }
+    },
+    {
+     "station": "한성백제",
+     "lines": "9",
+     "distanceM": 1939,
+     "timeMin": 24,
+     "stepFree": {
+      "distanceM": 1250,
+      "timeMin": 18,
+      "via": "elevator",
+      "from": {
+       "lat": 37.51686754955193,
+       "lon": 127.11580391281615
+      }
+     }
+    }
+   ]
+  }
+ },
+ "congestion": {
+  "813": {
+   "station": "몽촌토성",
+   "line": "8",
+   "byDow": {}
+  },
+  "935": {
+   "station": "한성백제",
+   "line": "9",
+   "byDow": {}
+  },
+  "936": {
+   "station": "올림픽공원",
+   "line": "9",
+   "byDow": {}
+  },
+  "P550": {
+   "station": "올림픽공원",
+   "line": "5",
+   "byDow": {
+    "MON": {
+     "20": 24
+    }
+   }
+  }
+ },
+ "transit": {
+  "서울역": {
+   "minutes": 47,
+   "fare": 1850,
+   "transfers": 1,
+   "legs": [
+    {
+     "mode": "WALK",
+     "minutes": 2,
+     "from": "출발지",
+     "to": "올림픽공원"
+    },
+    {
+     "mode": "SUBWAY",
+     "minutes": 37,
+     "route": "수도권5호선",
+     "from": "올림픽공원",
+     "to": "서대문"
+    },
+    {
+     "mode": "WALK",
+     "minutes": 2,
+     "from": "서대문",
+     "to": "서대문역7번출구"
+    },
+    {
+     "mode": "BUS",
+     "minutes": 5,
+     "route": "마을:서대문06",
+     "from": "서대문역7번출구",
+     "to": "서울역공항철도15번출구"
+    },
+    {
+     "mode": "WALK",
+     "minutes": 1,
+     "from": "서울역공항철도15번출구",
+     "to": "도착지"
+    }
+   ],
+   "fetchedAt": "2026-11-28"
+  },
+  "강남": {
+   "minutes": 23,
+   "fare": 2350,
+   "transfers": 1,
+   "legs": [
+    {
+     "mode": "WALK",
+     "minutes": 1,
+     "from": "출발지",
+     "to": "올림픽공원"
+    },
+    {
+     "mode": "SUBWAY",
+     "minutes": 17,
+     "route": "수도권9호선(급행)",
+     "from": "올림픽공원",
+     "to": "신논현"
+    },
+    {
+     "mode": "WALK",
+     "minutes": 2,
+     "from": "신논현",
+     "to": "신논현"
+    },
+    {
+     "mode": "SUBWAY",
+     "minutes": 2,
+     "route": "신분당선",
+     "from": "신논현",
+     "to": "강남"
+    },
+    {
+     "mode": "WALK",
+     "minutes": 1,
+     "from": "강남",
+     "to": "도착지"
+    }
+   ],
+   "fetchedAt": "2026-11-28"
+  },
+  "홍대입구": {
+   "minutes": 48,
+   "fare": 1850,
+   "transfers": 1,
+   "legs": [
+    {
+     "mode": "WALK",
+     "minutes": 2,
+     "from": "출발지",
+     "to": "올림픽공원"
+    },
+    {
+     "mode": "SUBWAY",
+     "minutes": 21,
+     "route": "수도권5호선",
+     "from": "올림픽공원",
+     "to": "왕십리"
+    },
+    {
+     "mode": "WALK",
+     "minutes": 2,
+     "from": "왕십리",
+     "to": "왕십리"
+    },
+    {
+     "mode": "SUBWAY",
+     "minutes": 23,
+     "route": "수도권2호선",
+     "from": "왕십리",
+     "to": "홍대입구"
+    },
+    {
+     "mode": "WALK",
+     "minutes": 0,
+     "from": "홍대입구",
+     "to": "도착지"
+    }
+   ],
+   "fetchedAt": "2026-11-28"
+  }
+ }
+}

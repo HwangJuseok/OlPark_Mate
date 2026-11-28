@@ -1,6 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
+import { TRANSIT_HOME } from "@/lib/data/venueAccess";
 import { useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import type { ExitPrediction, TripPlan } from "@/lib/tools/exit";
@@ -91,13 +92,35 @@ export function TripView({ plan }: { plan: TripPlan }) {
         "subway",
         "train",
         plan.subway.total,
-        t("subwayDetail", {
-          st: ko ? plan.subway.station : plan.subway.stationEn,
-          lines: plan.subway.lines,
-          walk: plan.subway.walkMin,
-          crowd: plan.subway.stationDelay,
-          head: plan.subway.headwayWait,
-        }),
+        t(
+          plan.subway.walkSource === "tmap"
+            ? "subwayDetailTmap"
+            : "subwayDetail",
+          {
+            st: ko ? plan.subway.station : plan.subway.stationEn,
+            lines: plan.subway.lines,
+            walk: plan.subway.walkMin,
+            crowd: plan.subway.stationDelay,
+            head: plan.subway.headwayWait,
+          },
+        ),
+      )}
+      {(plan.subway.stepFreeMin !== undefined || plan.subway.congestion) && (
+        <div className="space-y-0.5 px-1 text-xs text-ink-800">
+          {plan.subway.stepFreeMin !== undefined && (
+            <p>♿ {t("stepFree", { min: plan.subway.stepFreeMin })}</p>
+          )}
+          {plan.subway.congestion && (
+            <p>
+              🚇{" "}
+              {t("trainCrowd", {
+                list: plan.subway.congestion
+                  .map((c) => `${c.line}호선 ${c.pct}%`)
+                  .join(" · "),
+              })}
+            </p>
+          )}
+        </div>
       )}
       {/* 계산 방법 한 줄 설명 (가정값 포함) */}
       <div className="space-y-1 rounded-xl bg-ink-50 px-3 py-2.5 text-xs leading-relaxed text-ink-700">
@@ -106,6 +129,7 @@ export function TripView({ plan }: { plan: TripPlan }) {
         <p>🚇 {t("tripHowSubway")}</p>
         <p className="muted">{t("tripHowNote")}</p>
       </div>
+      <TransitHomeList />
       {plan.subway.realtime?.length ? (
         <div>
           <button
@@ -136,5 +160,47 @@ export function TripView({ plan }: { plan: TripPlan }) {
         </div>
       ) : null}
     </div>
+  );
+}
+
+/** 올림픽공원역에서 주요 목적지까지 대중교통(TMAP, 한 번 계산해 저장 — 실행 중 호출 없음) */
+function TransitHomeList() {
+  const t = useTranslations("exit");
+  const dests = Object.entries(TRANSIT_HOME);
+  if (!dests.length) return null;
+  const mode = (m: string) =>
+    m === "SUBWAY" ? "🚇" : m === "BUS" ? "🚌" : m === "WALK" ? "🚶" : "•";
+  return (
+    <details className="rounded-xl border border-[var(--line)] px-3 py-2">
+      <summary className="cursor-pointer text-sm font-semibold text-ink-800">
+        {t("transitTitle")}
+      </summary>
+      <ul className="mt-1 divide-y divide-[var(--line)]">
+        {dests.map(([name, r]) => (
+          <li key={name} className="py-2 text-sm">
+            <p className="font-semibold text-ink-900">
+              {name.endsWith("역") ? name : `${name}역`} ·{" "}
+              {t("transitLine", {
+                min: r.minutes,
+                fare: (r.fare ?? 0).toLocaleString(),
+                n: r.transfers ?? 0,
+              })}
+            </p>
+            <p className="muted text-xs">
+              {r.legs
+                .filter((l) => l.mode !== "WALK")
+                .map(
+                  (l) =>
+                    `${mode(l.mode)} ${l.route ?? ""} ${l.from ?? ""}→${l.to ?? ""} ${l.minutes}′`,
+                )
+                .join("  ·  ")}
+            </p>
+          </li>
+        ))}
+      </ul>
+      <p className="muted text-[11px]">
+        {t("transitNote", { date: dests[0][1].fetchedAt })}
+      </p>
+    </details>
   );
 }

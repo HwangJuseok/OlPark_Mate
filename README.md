@@ -48,10 +48,10 @@
 
 | | 기능 | 쓰는 데이터 |
 |---|---|---|
-| ⭐ | **내 공연** — 공연 상세에서 보러 가는 날을 골라 저장하면 홈 맨 위에 그 공연 카드: 그날 시작·종료 예상 시각, 출차 예보·내 좌석 시야·길찾기(카카오맵) 바로가기, 휴대폰 캘린더에 추가(.ics, 2시간 전 알림). 서버에 저장하지 않음(이 브라우저에만) | KOPIS 요일별 시작 시각·러닝타임 |
+| ⭐ | **내 공연** — 공연 상세에서 보러 가는 날을 골라 저장하면 홈 맨 위에 그 공연 카드: 그날 시작·종료 예상 시각, 출차 예보·내 좌석 시야 바로가기, **역에서 가는 길**(가까운 역별 도보 시간, ♿ 엘리베이터·리프트에서 계단 없이 가는 길, 카카오맵 길 보기), 휴대폰 캘린더에 추가(.ics, 2시간 전 알림). 서버에 저장하지 않음(이 브라우저에만) | KOPIS 요일별 시작 시각·러닝타임, TMAP 보행자 경로, 서울시 지하철 엘리베이터·리프트 위치 |
 | 🏠 | **오늘 요약** — 오늘 공연 수, 주차·교통·날씨를 한 줄씩. 공원 주차장이 붐비면 근처 공영주차장을 바로 권함 | 공연정보·KOPIS, 실시간 주차, 기상청, 서울시 공영주차장 |
 | 💬 | **AI 도우미** (한국어·영어·일본어·중국어) — 공연·주차·날씨·유실물·산책 코스·생활체육을 물으면 데이터로 답하고, 답에 쓴 출처를 함께 보여 줌 | 도구 15종(아래 MCP와 같은 도구) |
-| 🚗 | **공연 후 출차 예보** — "지금 출발 vs 25분 뒤" 대기시간을 비교하고 차·지하철 중 귀가 방법 추천. 공연을 고르면 그날 시작·종료 예상 시각과 추천 출발 시각 | 2025 입출차 기록 2,259,594건, KOPIS 공연 일정·좌석 수, 날씨 |
+| 🚗 | **공연 후 출차 예보** — "지금 출발 vs 25분 뒤" 대기시간을 비교하고 차·지하철 중 귀가 방법 추천. 공연을 고르면 그날 시작·종료 예상 시각과 추천 출발 시각. 역까지 걷기는 TMAP 실제 경로, 집까지는 주요 목적지 대중교통 경로 | 2025 입출차 기록 2,259,594건, KOPIS 공연 일정·좌석 수, 날씨, TMAP 보행자·대중교통 |
 | 🅿️ | **근처 공영주차장 추천** — 공원 주차장이 '혼잡·만차'면 3km 안 공영주차장 22곳을 가까운 순으로. 시영 주차장은 실시간 빈자리, ♿ 장애인 전용 주차구역이 있는 곳만 골라 보기 | 서울시 공영주차장 안내·실시간 주차대수, 송파구·강동구 주차장정보 |
 | 💺 | **좌석 시야** — 예매한 자리(층·구역·열·번호)를 넣으면 KSPO DOME·핸드볼경기장·우리금융아트홀 3D 모델 위에서 1인칭 시야와 가림 정도, 끝무대·돌출무대 비교 | 실감형 콘텐츠(공연장 3D) |
 | 📅 | **붐빔 캘린더** — 날짜별 예상 붐빔과 그 이유(행사·주말·계절), 서울시 실시간 인구 | 공연·대관, 서울시 도시데이터 |
@@ -64,6 +64,7 @@
   - 한국체육산업개발 **41종**: 실시간 29 · 저장 파일 3 · 행 수 초과→파일 3 · 응답 없음→저장본 2 · 응답 형식 이상→샘플 2 · 키 없음→샘플 1 · 미연결 1. 2026-11-28에 실제로 호출해서 점검한 결과는 [DATA_STATUS.md](DATA_STATUS.md)에 있습니다.
   - 다른 기관 **8종**: KOPIS 공연예술통합전산망, 기상청, 국민체육진흥공단 편의시설·전국체육시설, 서울시 도시데이터·지하철·공영주차장, Open-Meteo
   - 구청 주차장정보 파일 **2종**: 송파구·강동구
+  - 길안내: SK오픈API TMAP(장소·보행자·대중교통)·지오비전 퍼즐(지하철 혼잡도), 서울시 지하철 엘리베이터·출입구 리프트 위치, 지하철역 좌표. 무료 한도가 작아 앱 실행 중에는 부르지 않고 `scripts/build-venue-access.ts`로 저장본만 만듭니다.
 
 ## 화면
 
@@ -193,7 +194,7 @@ claude mcp add --transport http olpark https://opmate.vercel.app/api/mcp
 npm install
 cp .env.example .env.local        # 키는 없어도 됩니다(저장본·샘플로 동작)
 npm run dev                        # http://localhost:3000
-npm test                           # 단위 테스트 35개(vitest)
+npm test                           # 단위 테스트 36개(vitest)
 npm run lint && npm run typecheck
 ```
 
@@ -202,6 +203,7 @@ npm run lint && npm run typecheck
 node scripts/fetch-filedata.mjs                 # data.go.kr 파일데이터 → data/raw
 npx tsx scripts/process-raw.ts                  # 정규화 → data/processed (+ 품질 진단)
 npx tsx scripts/process-parking-files.ts        # 송파구·강동구 주차장정보 → data/processed/parkingFiles.json
+npx tsx --env-file=.env scripts/build-venue-access.ts --puzzle=8   # 역→공연장 도보·엘리베이터·혼잡도(빈 칸만, 한도 주의)
 npx tsx --conditions=react-server --env-file=.env scripts/snapshot-live.ts   # 실시간 API 저장본(장애 시 폴백용)
 npx tsx scripts/fetch-kcisa.ts inout linked     # (키 필요) 입출차 240만 건 수집
 npx tsx scripts/build-exit-model.ts             # 출차 모델 학습·검증
@@ -252,7 +254,7 @@ Next.js 16(App Router) + TypeScript + Tailwind CSS 4, next-intl, three.js(좌석
 - [docs/data-feedback.md](docs/data-feedback.md): 발견한 데이터 문제와 추가 개방 요청
 - [docs/data-request-inout2025.md](docs/data-request-inout2025.md): 잘린 입출차 원본 재제공 요청서
 - [docs/ops-plan.md](docs/ops-plan.md): 2028년까지 운영 계획(무료 호스팅, LLM 비용 상한, 자동 갱신, 폴백)
-- [docs/decisions.md](docs/decisions.md): 설계 결정 기록(D-001 ~ D-047)
+- [docs/decisions.md](docs/decisions.md): 설계 결정 기록(D-001 ~ D-049)
 - [docs/a11y-report.md](docs/a11y-report.md): 접근성 자동 점검 결과
 
 ---

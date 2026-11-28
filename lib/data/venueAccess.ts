@@ -1,0 +1,97 @@
+/**
+ * 역에서 공연장까지(저장본 data/processed/venueAccess.json — scripts/build-venue-access.ts 가 만듦).
+ * 실행 중에는 SK(TMAP·지오비전 퍼즐) API 를 부르지 않는다(무료 한도가 작음). 브라우저에서도 쓰므로 서버 전용 모듈을 가져오지 않는다.
+ */
+import data from "@/data/processed/venueAccess.json";
+
+export interface WalkRoute {
+  station: string;
+  lines: string;
+  distanceM: number;
+  timeMin: number;
+  /** 가장 가까운 엘리베이터(없으면 출입구 리프트)에서 계단 없이 가는 경로(TMAP searchOption 30) */
+  stepFree?: {
+    distanceM: number;
+    timeMin: number;
+    via: "elevator" | "lift";
+    from: { lat: number; lon: number };
+  };
+}
+export interface VenueAccess {
+  poiName: string;
+  lat: number;
+  lon: number;
+  routes: WalkRoute[];
+}
+export interface TransitHome {
+  minutes: number;
+  fare?: number;
+  transfers?: number;
+  legs: {
+    mode: string;
+    minutes: number;
+    route?: string;
+    from?: string;
+    to?: string;
+  }[];
+  fetchedAt: string;
+}
+
+const D = data as unknown as {
+  generatedAt: string;
+  stations: { name: string; lines: string; lat: number; lon: number }[];
+  venues: Record<string, VenueAccess>;
+  congestion: Record<
+    string,
+    {
+      station: string;
+      line: string;
+      byDow: Record<string, Record<string, number>>;
+    }
+  >;
+  transit: Record<string, TransitHome>;
+};
+
+export const STATION_EN: Record<string, string> = {
+  올림픽공원: "Olympic Park",
+  몽촌토성: "Mongchontoseong",
+  한성백제: "Hanseong Baekje",
+  둔촌오륜: "Dunchon-oryun",
+  방이: "Bangi",
+};
+
+export function venueAccess(id?: string): VenueAccess | undefined {
+  return id ? D.venues[id] : undefined;
+}
+
+export function stationPoint(name: string) {
+  return D.stations.find((s) => s.name === name);
+}
+
+/** 그 역·요일·시각의 열차 혼잡도(통계, %). 저장본에 아직 없는 칸이면 빈 배열 */
+export function stationCongestion(
+  station: string,
+  date: string,
+  hour: number,
+): { line: string; pct: number }[] {
+  const dow = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"][
+    new Date(`${date}T00:00:00Z`).getUTCDay()
+  ];
+  const hh = String(Math.min(23, Math.max(20, hour))).padStart(2, "0");
+  return Object.values(D.congestion)
+    .filter((c) => c.station === station && c.byDow[dow]?.[hh] !== undefined)
+    .map((c) => ({ line: c.line, pct: c.byDow[dow][hh] }));
+}
+
+/** 올림픽공원역에서 주요 목적지까지 대중교통(TMAP, 한 번 계산해 저장) */
+export const TRANSIT_HOME = D.transit;
+
+/** 카카오맵 길찾기 링크(출발·도착 좌표 그대로) */
+export function kakaoRoute(
+  from: { name: string; lat: number; lon: number },
+  to: { name: string; lat: number; lon: number },
+) {
+  const p = (x: { name: string; lat: number; lon: number }) =>
+    `${encodeURIComponent(x.name)},${x.lat},${x.lon}`;
+  return `https://map.kakao.com/link/from/${p(from)}/to/${p(to)}`;
+}

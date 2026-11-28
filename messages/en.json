@@ -215,12 +215,18 @@
     "tripHowIntro": "Based on leaving 10 min after the show.",
     "tripHowCar": "Car = 10 min walk to the car + predicted exit wait (from 2025 entry/exit records)",
     "tripHowSubway": "Subway = walk to the station + station crowding (2/5/12 min by show size) + 4 min headway",
-    "tripHowNote": "Walking, crowding and headway are assumptions; the shorter option is recommended.",
+    "tripHowNote": "Walking uses TMAP pedestrian routes (assumed where unavailable); station crowd and headway are assumptions. The shorter option is recommended.",
     "showTime": "Starts {start} · runtime ~{rt} min → ends around {end} (KOPIS schedule).",
     "leaveAt": "Suggested departure: around {time}.",
     "showTimeAssumed": "Starts {start} · no runtime listed, assuming 2.5 h → ends around {end} (KOPIS schedule).",
     "formulaLegend": "N: excess exits within 120 min after the end, S(t): cumulative actual exits",
-    "error": "Could not load the forecast. Please try again shortly."
+    "error": "Could not load the forecast. Please try again shortly.",
+    "subwayDetailTmap": "{st} (Line {lines}) · walk {walk} min (TMAP route) + station crowd {crowd} + headway {head}",
+    "stepFree": "Step-free (elevator/lift) walk to the station: {min} min",
+    "trainCrowd": "Train crowding around 22:00 on this weekday: {list} (SK Geovision Puzzle stats)",
+    "transitTitle": "Getting home by transit — major destinations (from Olympic Park Stn)",
+    "transitLine": "{min} min · ₩{fare} · {n} transfer(s)",
+    "transitNote": "TMAP transit route (as of {date}; varies by time of day)"
   },
   "calendar": {
     "title": "Crowd Calendar",
@@ -505,5 +511,13 @@
     "noDates": "This show has already ended.",
     "icsNote": "Created by OlPark Mate. If parking is busy around the show, take the subway (Olympic Park Stn, Lines 5·9; Mongchontoseong Stn, Line 8).",
     "icsAlarm": "Your show starts in 2 hours. Check parking in OlPark Mate."
+  },
+  "access": {
+    "title": "From the station",
+    "walk": "{st} (Line {lines}): {min} min walk · {m} m",
+    "stepFree": "Step-free from the elevator: {min} min",
+    "stepFreeLift": "Step-free from the wheelchair lift: {min} min",
+    "route": "Route",
+    "note": "TMAP pedestrian routes · elevator/lift locations from Seoul open data"
   }
 }

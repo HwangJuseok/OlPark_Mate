@@ -1,6 +1,11 @@
 import { z } from "zod";
 import { loadWeather } from "@/lib/data/weather";
 import { inferVenue, VENUE_MAP, VENUES } from "@/lib/data/venues";
+import {
+  STATION_EN,
+  stationCongestion,
+  venueAccess,
+} from "@/lib/data/venueAccess";
 import { loadExitModel, modelSources } from "@/lib/model/load";
 import type { DayKind, Scale, Weather } from "@/lib/model/types";
 import { dayType, todayKST } from "@/lib/time";
@@ -11,14 +16,52 @@ import { defineTool, L, type Lang } from "./types";
  * 공연장 → 가까운 지하철역·도보시간. 도보시간은 공원 안내지도 기준 대략값(가정, docs/model.md).
  * 역 정보: 올림픽공원역(5·9호선), 몽촌토성역(8호선), 한성백제역(9호선) — SPEC 3.2
  */
-export const STATION_WALK: Record<string, { station: string; stationEn: string; lines: string; walkMin: number }> = {
-  kspodome: { station: "올림픽공원역", stationEn: "Olympic Park Stn", lines: "5·9", walkMin: 10 },
-  arena: { station: "올림픽공원역", stationEn: "Olympic Park Stn", lines: "5·9", walkMin: 8 },
-  olympichall: { station: "몽촌토성역", stationEn: "Mongchontoseong Stn", lines: "8", walkMin: 12 },
-  muselive: { station: "몽촌토성역", stationEn: "Mongchontoseong Stn", lines: "8", walkMin: 12 },
-  woori: { station: "몽촌토성역", stationEn: "Mongchontoseong Stn", lines: "8", walkMin: 10 },
-  lawn88: { station: "한성백제역", stationEn: "Hanseong Baekje Stn", lines: "9", walkMin: 12 },
-  waterstage: { station: "몽촌토성역", stationEn: "Mongchontoseong Stn", lines: "8", walkMin: 10 },
+export const STATION_WALK: Record<
+  string,
+  { station: string; stationEn: string; lines: string; walkMin: number }
+> = {
+  kspodome: {
+    station: "올림픽공원역",
+    stationEn: "Olympic Park Stn",
+    lines: "5·9",
+    walkMin: 10,
+  },
+  arena: {
+    station: "올림픽공원역",
+    stationEn: "Olympic Park Stn",
+    lines: "5·9",
+    walkMin: 8,
+  },
+  olympichall: {
+    station: "몽촌토성역",
+    stationEn: "Mongchontoseong Stn",
+    lines: "8",
+    walkMin: 12,
+  },
+  muselive: {
+    station: "몽촌토성역",
+    stationEn: "Mongchontoseong Stn",
+    lines: "8",
+    walkMin: 12,
+  },
+  woori: {
+    station: "몽촌토성역",
+    stationEn: "Mongchontoseong Stn",
+    lines: "8",
+    walkMin: 10,
+  },
+  lawn88: {
+    station: "한성백제역",
+    stationEn: "Hanseong Baekje Stn",
+    lines: "9",
+    walkMin: 12,
+  },
+  waterstage: {
+    station: "몽촌토성역",
+    stationEn: "Mongchontoseong Stn",
+    lines: "8",
+    walkMin: 10,
+  },
 };
 /** 대규모 공연 직후 역 혼잡으로 인한 승강장 진입 지연(가정, 분) + 평균 배차대기(가정) */
 const STATION_DELAY: Record<Scale, number> = { small: 2, medium: 5, large: 12 };
@@ -26,7 +69,12 @@ const HEADWAY_WAIT = 4;
 
 export function resolveVenue(v?: string) {
   if (!v) return VENUE_MAP.kspodome;
-  return VENUE_MAP[v] ?? inferVenue(v) ?? VENUES.find((x) => x.nameEn.toLowerCase() === v.toLowerCase()) ?? VENUE_MAP.kspodome;
+  return (
+    VENUE_MAP[v] ??
+    inferVenue(v) ??
+    VENUES.find((x) => x.nameEn.toLowerCase() === v.toLowerCase()) ??
+    VENUE_MAP.kspodome
+  );
 }
 
 export interface ExitPrediction {
@@ -52,9 +100,16 @@ export interface ExitPrediction {
   capacityPerMin: number;
 }
 
-export async function predictExit(args: { venue?: string; event_date?: string; minutes_after_end?: number; scale?: Scale; weather?: Weather }) {
+export async function predictExit(args: {
+  venue?: string;
+  event_date?: string;
+  minutes_after_end?: number;
+  scale?: Scale;
+  weather?: Weather;
+}) {
   const model = await loadExitModel();
-  if (!model) throw new Error("exit model not built (run scripts/build-exit-model.ts)");
+  if (!model)
+    throw new Error("exit model not built (run scripts/build-exit-model.ts)");
   const v = resolveVenue(args.venue);
   const date = args.event_date ?? todayKST();
   const scale = args.scale ?? v.scale;
@@ -67,7 +122,10 @@ export async function predictExit(args: { venue?: string; event_date?: string; m
     const w = await loadWeather();
     const d = w?.data.days.find((x) => x.date === date);
     if (d) {
-      weather = d.sky === "rain" || d.sky === "snow" || (d.rainProb ?? 0) >= 60 ? "rain" : "clear";
+      weather =
+        d.sky === "rain" || d.sky === "snow" || (d.rainProb ?? 0) >= 60
+          ? "rain"
+          : "clear";
       weatherFrom = "forecast";
     }
   }
@@ -115,9 +173,19 @@ export const predictExitWait = defineTool({
   description:
     "공연장·공연일·종료 후 경과 분을 받아 주차장 출차 예상 대기시간(p50/p90)과 '지금 vs 25분 뒤' 비교, 추천 출발 시각을 반환합니다. Predicts parking-exit wait after a show at Olympic Park.",
   input: z.object({
-    venue: z.string().default("kspodome").describe("kspodome | arena | olympichall | muselive | woori | lawn88 | waterstage (또는 공연장 이름)"),
+    venue: z
+      .string()
+      .default("kspodome")
+      .describe(
+        "kspodome | arena | olympichall | muselive | woori | lawn88 | waterstage (또는 공연장 이름)",
+      ),
     event_date: z.string().optional().describe("YYYY-MM-DD"),
-    minutes_after_end: z.number().min(0).max(120).optional().describe("종료 후 출발 예정 시각(분)"),
+    minutes_after_end: z
+      .number()
+      .min(0)
+      .max(120)
+      .optional()
+      .describe("종료 후 출발 예정 시각(분)"),
     scale: z.enum(["small", "medium", "large"]).optional(),
     weather: z.enum(["clear", "rain"]).optional(),
     lang: LangSchema,
@@ -138,13 +206,35 @@ export const predictExitWait = defineTool({
 
 export interface TripPlan {
   venue: string;
-  car: { leaveAt: number; waitP50: number; waitP90: number; totalToExit: number };
-  subway: { station: string; stationEn: string; lines: string; walkMin: number; stationDelay: number; headwayWait: number; total: number; realtime?: { line: string; msg: string }[] };
+  car: {
+    leaveAt: number;
+    waitP50: number;
+    waitP90: number;
+    totalToExit: number;
+  };
+  subway: {
+    station: string;
+    stationEn: string;
+    lines: string;
+    walkMin: number;
+    /** 걷기 시간 출처: TMAP 보행자 경로(저장본) 또는 가정값 */
+    walkSource: "tmap" | "assumed";
+    /** ♿ 엘리베이터·리프트에서 계단 없이 걷는 시간(TMAP) */
+    stepFreeMin?: number;
+    stationDelay: number;
+    headwayWait: number;
+    total: number;
+    realtime?: { line: string; msg: string }[];
+    /** 그 요일·공연 끝나는 시각 열차 혼잡도(SK 지오비전 퍼즐 통계, 저장본에 있을 때만) */
+    congestion?: { line: string; pct: number }[];
+  };
   recommend: "car" | "subway";
 }
 
 /** 지하철 실시간 도착(9단계에서 등록) */
-let subwayProvider: ((station: string) => Promise<{ line: string; msg: string }[] | null>) | null = null;
+let subwayProvider:
+  | ((station: string) => Promise<{ line: string; msg: string }[] | null>)
+  | null = null;
 export function registerSubwayProvider(p: typeof subwayProvider) {
   subwayProvider = p;
 }
@@ -156,21 +246,57 @@ export const planTripHome = defineTool({
     "공연 후 귀가 방법을 비교합니다: 차(주차장 출차 대기) vs 지하철(가까운 역 도보 + 역 혼잡 + 배차). Compares driving out (exit wait) vs taking the subway after a show.",
   input: z.object({
     venue: z.string().default("kspodome"),
-    mode: z.enum(["car", "subway"]).default("car").describe("사용자가 고려 중인 수단"),
+    mode: z
+      .enum(["car", "subway"])
+      .default("car")
+      .describe("사용자가 고려 중인 수단"),
     event_date: z.string().optional(),
     lang: LangSchema,
   }),
   async run({ venue, event_date, lang }) {
-    const { pred, sources } = await predictExit({ venue, event_date, minutes_after_end: 10 });
-    const st = STATION_WALK[pred.venue] ?? STATION_WALK.kspodome;
+    const { pred, sources } = await predictExit({
+      venue,
+      event_date,
+      minutes_after_end: 10,
+    });
+    // 걷기: TMAP 보행자 경로 저장본(가장 빠른 역)이 있으면 그것, 없으면 가정값
+    const access = venueAccess(pred.venue)?.routes[0];
+    const st = access
+      ? {
+          station: `${access.station}역`,
+          stationEn: `${STATION_EN[access.station] ?? access.station} Stn`,
+          lines: access.lines,
+          walkMin: access.timeMin,
+        }
+      : (STATION_WALK[pred.venue] ?? STATION_WALK.kspodome);
+    const date = event_date ?? todayKST();
+    const congestion = access
+      ? stationCongestion(access.station, date, 22)
+      : [];
     await import("@/lib/data/seoul"); // 지하철 실시간 공급자 등록
-    const realtime = subwayProvider ? ((await subwayProvider(st.station).catch(() => null)) ?? undefined) : undefined;
+    const realtime = subwayProvider
+      ? ((await subwayProvider(st.station).catch(() => null)) ?? undefined)
+      : undefined;
     const subwayTotal = st.walkMin + STATION_DELAY[pred.scale] + HEADWAY_WAIT;
     const carTotal = 10 + pred.at.p50; // 차량까지 이동 10분(가정) + 출차 대기
     const plan: TripPlan = {
       venue: pred.venue,
-      car: { leaveAt: 10, waitP50: pred.at.p50, waitP90: pred.at.p90, totalToExit: carTotal },
-      subway: { ...st, stationDelay: STATION_DELAY[pred.scale], headwayWait: HEADWAY_WAIT, total: subwayTotal, realtime },
+      car: {
+        leaveAt: 10,
+        waitP50: pred.at.p50,
+        waitP90: pred.at.p90,
+        totalToExit: carTotal,
+      },
+      subway: {
+        ...st,
+        walkSource: access ? "tmap" : "assumed",
+        stepFreeMin: access?.stepFree?.timeMin,
+        stationDelay: STATION_DELAY[pred.scale],
+        headwayWait: HEADWAY_WAIT,
+        total: subwayTotal,
+        realtime,
+        congestion: congestion.length ? congestion : undefined,
+      },
       recommend: subwayTotal < carTotal ? "subway" : "car",
     };
     const stn = (l: Lang) => (l === "ko" ? st.station : st.stationEn);
