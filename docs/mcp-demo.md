@@ -1,6 +1,6 @@
 # MCP 외부 연결 시연
 
-`scripts/mcp-demo.ts` 실행 기록(2026-11-28T19:21:42.788Z).
+`scripts/mcp-demo.ts` 실행 기록(2026-11-28T19:23:19.581Z).
 
 - MCP 서버: `https://opmate.vercel.app/api/mcp` (Streamable HTTP, 인증 없음)
 - 클라이언트: `@modelcontextprotocol/sdk` 공식 클라이언트
@@ -29,51 +29,29 @@ Leaving 10 min after the show at KSPO DOME: ~18 min wait (busy: 24); at 40 min: 
 출처: 한국체육산업개발(주) 실시간 주차현황 [live], 한국체육산업개발(주) 주차장 혼잡도 정보 [live], 서울특별시 서울시 공영주차장 안내·실시간 주차대수 + 송파구 주차장정보(공원 근처) [file]
 ```
 
-**도구 호출** `get_weather` `{"date":"2026-11-29","lang":"en"}`
-
-```text
-2026-11-29: clear, -1–8°C, rain 0%.
-
-출처: 기상청 기상청 단기예보(동네예보) [live], 한국체육산업개발(주) 공연정보 통합(올림픽공원 예정 공연) [file], (재)예술경영지원센터 공연예술통합전산망(KOPIS) 공연예술통합전산망(KOPIS) 공연정보 — 올림픽공원 [file], 한국체육산업개발(주) 올림픽공원 공연정보 [file], 한국체육산업개발(주) 영문 공연정보 [live]
-```
-
 **답변**
 
-> **Leave about 10 minutes after the show ends.** The model predicts about an 18-minute exit wait at that point (p90: 24 min). Waiting 40 minutes is worse, at about 22 minutes (p90: 35). The model expects the jam to clear about 110 minutes after the end.
+> The best time to leave is **about 10 minutes after the show ends**. The model predicts about an 18-minute exit wait then, versus about 22 minutes if you wait 40 minutes. Waits fall to near zero by about 110 minutes after the end.
 > 
-> Conditions tonight: large-scale show, weekend, clear weather (-1 to 4°C in the evening, 0% rain), so no rain-related slowdown is expected.
+> Parking is currently smooth: 1,051 cars parked, about 32% occupancy.
 > 
-> If the park lots fill, nearby public lots include Wiryeseong-gil (0.6 km, 83 spaces, paid) and Pungnap Yuhwaji (1.4 km, 309 spaces, paid). Check the live counts before you go.
-> 
-> Sources: Korean Sports Promotion Foundation (한국체육산업개발) parking and show data via the exit-wait model; KMA (기상청) short-term forecast via get_weather; Seoul public parking data via get_parking_status.
+> The exit-wait prediction is based on historical data for large weekend shows in clear weather, and it doesn't know tonight's actual end time. Sources: 한국체육산업개발 올림픽공원 입출차정보 (2025 data) and 실시간 주차현황 (live).
 
 ## Q. Is there step-free access from the subway to KSPO DOME?
 
-**도구 호출** `search_faq` `{"query":"휠체어 엘리베이터 장애인 접근성 지하철 KSPO DOME","lang":"en"}`
+**도구 호출** `plan_trip_home` `{"venue":"kspodome","mode":"subway","lang":"en","event_date":"2026-11-29"}`
 
 ```text
-Q. 휠체어 이용자 주차구역은 어디에 있나요
-A. 각 주차장내에 장애인 이용구역 안내문이 부착되어 있습니다
+Car: ~28 min until you exit the lot (wait 18, busy 24). Subway: Olympic Park Stn (Line 5·9) walk 9 + station crowd 12 + headway 4 ≈ 25 min. Recommended: subway. Step-free: from the elevator at Olympic Park Stn it is about 10 min (753 m) on foot to the venue.
 
-출처: 한국체육산업개발(주) 자주 묻는 질문정보 [live]
-```
-
-**도구 호출** `search_faq` `{"query":"올림픽공원역 오시는 길 출구 엘리베이터","lang":"en"}`
-
-```text
-Q. 지방에서 올림픽공원 찾아가는 길은
-A. 올림픽공원을 찾아오는 길을 알려드리겠습니다 승용차 이용 중부고속도로 - 톨게이트 - 외곽순환도로(판교방향) - 서하남IC(서울방향) - 올림픽공원 대중교통이용 기차 이용 시ㅇ 서울역(당고개 방향) 4호선 지하철 - 동대문역사문화공원에서 2호선(잠실방향)으로 환승 - 잠실역(암사방향) - 8호선 환승 - 몽촌토성역 하차ㅇ 서울역(당고개 방향) 4호선 지하철 - 동대문역사문화공원에서 5호선(마천 방향)으로 환승 - 올림픽공원역 하차# 고속버스 이용 시ㅇ 고속터미널(중앙보훈병원 방향) 9호선 지하철 - 올림픽공원역 하차
-
-출처: 한국체육산업개발(주) 자주 묻는 질문정보 [live]
+출처: 한국체육산업개발(주) 올림픽공원 입출차정보(전체구역, 2025, 약 240만 건) [file], 한국체육산업개발(주) 올림픽공원 차량입출차·공연·날씨 연계 데이터 [file], 한국체육산업개발(주) 영문 공연정보 [file]
 ```
 
 **답변**
 
-> I couldn't find confirmed step-free access information for KSPO DOME. The official FAQ (Korean Sports Industry Development, 한국체육산업개발) only covers accessible parking spaces, and it doesn't mention subway elevators or wheelchair routes.
+> Yes, there is a step-free route. Take Line 5 or 9 to Olympic Park Station and use the station elevator. From there it's about a 10-minute walk (753 m) to KSPO DOME.
 > 
-> The FAQ does list the nearby subway stations: Olympic Park Station (Lines 5 and 9, Exit 3), Mongchontoseong Station (Line 8, Exit 1), and Hanseong Baekje Station (Line 9, Exit 2, near the South 4 gate). It doesn't say which exits have elevators or ramps.
-> 
-> To confirm step-free access, check the station exits on the Seoul Metro site or app before you go, or contact the park's management office directly.
+> Source: 한국체육산업개발(주) Olympic Park vehicle entry/exit and trip-planning data (via the plan_trip_home tool, file-based data).
 
 ## Q. I lost my wallet at Olympic Park yesterday. Where can I check?
 
@@ -85,7 +63,7 @@ A. 올림픽공원을 찾아오는 길을 알려드리겠습니다 승용차 이
 출처: 한국체육산업개발(주) 올림픽공원 및 미사경정공원 유실물 정보 [file]
 ```
 
-**도구 호출** `search_faq` `{"query":"lost and found","lang":"en"}`
+**도구 호출** `search_faq` `{"query":"lost and found contact","lang":"en"}`
 
 ```text
 Q. 공연을 관람 후 소지품을 분실하였을 경우
@@ -96,15 +74,14 @@ A. 분실물 발생 시에는 올림픽공원 홈페이지 내 고객센터&gt;�
 
 **답변**
 
-> I found no wallet in the lost-item records since yesterday (Nov 28). That database is a file-based dataset and may not be fully up to date, so please still check in person.
+> I checked the Olympic Park lost-and-found database (한국체육산업개발 유실물 정보) for wallets from 28 Nov onward, and found no matching items. The database may not be fully up to date, though, so please still check with staff.
 > 
-> To check or claim it, contact the Olympic Park information centers (source: Korea Sports Promotion Foundation FAQ):
-> - **Peace Plaza (평화의 광장) info center:** 02-2180-3564~5
-> - **Meeting Plaza (만남의 광장) info center:** 02-2180-3566
-> - You can also use the **Lost & Found Center** under Customer Center on the official Olympic Park website.
+> To report or claim your wallet:
+> - **Online:** Olympic Park website → 고객센터 > 유실물센터
+> - **Phone:** Information centers at Peace Plaza (평화의 광장), 02-2180-3564~5, or Meeting Plaza (만남의 광장), 02-2180-3566
 > 
-> If you remember roughly where you lost it, tell the staff. Visiting in person is the fastest option.
+> Source for the contact details: 한국체육산업개발 FAQ.
 
 ---
 
-LLM 비용(추정): $0.0055 · 상한 $0.2
+LLM 비용(추정): $0.0047 · 상한 $0.2
