@@ -1,7 +1,9 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { datasetLabel, providerLabel } from "@/lib/data/sourceLabel";
+import type { Lang } from "@/lib/tools/types";
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import type { SourceMeta } from "@/lib/data/types";
 
@@ -76,6 +78,7 @@ const MODE_DOT: Record<string, string> = {
 /** 페이지 맨 아래 출처 목록 — 작게: 기관 이름 뒤에 데이터 이름을 한 줄로 이어 붙인다(상태는 색 점, 범례 1줄) */
 export function PageSources() {
   const t = useTranslations("common");
+  const lang = useLocale() as Lang;
   const list = useContext(ListCtx);
   const path = usePathname();
   if (!list.length) return null;
@@ -111,7 +114,7 @@ export function PageSources() {
       <dl className="mt-1.5 space-y-1 text-[12px] leading-relaxed">
         {[...groups.entries()].map(([provider, items]) => (
           <div key={provider} className="flex flex-wrap items-baseline gap-x-3">
-            <dt className="font-semibold text-ink-700">{provider}</dt>
+            <dt className="font-semibold text-ink-700">{providerLabel(provider, lang)}</dt>
             <dd className="flex min-w-0 flex-wrap gap-x-3 gap-y-0.5">
               {items.map((s) => (
                 <span key={s.key} className="inline-flex items-center gap-1">
@@ -126,7 +129,7 @@ export function PageSources() {
                     className="text-ink-800 underline-offset-2 hover:underline"
                     title={s.note ?? s.dataset}
                   >
-                    {s.dataset}
+                    {datasetLabel(s, lang)}
                     <span className="sr-only"> ({t(`status.${s.mode}`)})</span>
                   </a>
                 </span>

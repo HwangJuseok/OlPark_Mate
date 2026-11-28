@@ -3,6 +3,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { callTool, toolJsonSchemas } from "@/lib/tools";
 import type { Lang, ToolResult } from "@/lib/tools/types";
 import { todayKST } from "@/lib/time";
+import { datasetLabel, providerLabel } from "@/lib/data/sourceLabel";
 import { costUsd, recordSpend } from "./budget";
 import type { ChatReply, ChatTurn } from "./types";
 
@@ -81,7 +82,7 @@ export async function llmReply(history: ChatTurn[], lang: Lang): Promise<ChatRep
           const r = await callTool(u.name, u.input);
           results.push({ tool: u.name, r });
           // LLM 에는 요약 + 데이터(크기 제한) + 출처 모드만 전달
-          const payload = JSON.stringify({ summary: r.summary, sources: r.sources.map((s) => ({ dataset: s.dataset, mode: s.mode })), data: r.data }).slice(0, TOOL_RESULT_CHARS);
+          const payload = JSON.stringify({ summary: r.summary, sources: r.sources.map((s) => ({ provider: providerLabel(s.provider, lang), dataset: datasetLabel(s, lang), mode: s.mode })), data: r.data }).slice(0, TOOL_RESULT_CHARS);
           return { type: "tool_result", tool_use_id: u.id, content: payload };
         } catch (e) {
           return { type: "tool_result", tool_use_id: u.id, content: `error: ${e instanceof Error ? e.message : String(e)}`, is_error: true };

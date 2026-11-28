@@ -2,6 +2,8 @@ import "server-only";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { DATASETS } from "@/lib/data/registry";
 import { callTool, TOOLS } from "@/lib/tools";
+import { sourceLabel, sourceLine } from "@/lib/data/sourceLabel";
+import type { Lang } from "@/lib/tools/types";
 
 /**
  * MCP 서버 — 챗봇과 동일한 lib/tools 를 그대로 등록한다 (단일 구현).
@@ -12,7 +14,7 @@ export function createMcpServer() {
     { name: "olpark-mate", version: "1.0.0", title: "올팍메이트 — 올림픽공원 공공데이터" },
     {
       instructions:
-        "Olympic Park (Seoul) public-data tools from Korea Sports Promotion Co. (한국체육산업개발). Every result includes `sources` with mode live/file/fixture — mention when data is a fixture (sample) or the exit model is synthetic. Cite '출처: 한국체육산업개발 <dataset>'.",
+        "Olympic Park (Seoul) public-data tools from Korea Sports Promotion Co. (한국체육산업개발). Every result includes `sources` with mode live/file/fixture — mention when data is a fixture (sample) or the exit model is synthetic. Pass `lang` (ko/en/ja/zh) to get the summary and the source line in that language. Cite the source line as the tool returns it, in the answer's language: ko '출처: 한국체육산업개발(주), <데이터 이름> [mode]', en 'Source: Korea Sports Promotion Co. (KSPO&CO), <English name> (<Korean name>) [mode]', ja '出典: …', zh '来源: …'. Keep the original Korean dataset name in parentheses (KOGL attribution).",
     }
   );
 
@@ -23,9 +25,15 @@ export function createMcpServer() {
       async (args: unknown) => {
         try {
           const r = await callTool(t.name, args);
-          const sources = r.sources.map((s) => ({ dataset: s.dataset, provider: s.provider, url: s.url, mode: s.mode, fetchedAt: s.fetchedAt }));
+          // 출처 줄은 응답 언어로(원래 이름은 structuredContent 에 그대로 둔다)
+          const al = (args as { lang?: string } | undefined)?.lang;
+          const lang: Lang = al === "en" || al === "ja" || al === "zh" ? al : "ko";
+          const sources = r.sources.map((s) => {
+            const lb = sourceLabel(s, lang);
+            return { dataset: s.dataset, provider: s.provider, url: s.url, mode: s.mode, fetchedAt: s.fetchedAt, ...(lang === "ko" ? {} : { datasetLabel: lb.dataset, providerLabel: lb.provider }) };
+          });
           return {
-            content: [{ type: "text" as const, text: `${r.summary}\n\n출처: ${sources.map((s) => `${s.provider} ${s.dataset} [${s.mode}]`).join(", ")}` }],
+            content: [{ type: "text" as const, text: `${r.summary}\n\n${sourceLine(r.sources, lang)}` }],
             structuredContent: { data: r.data as Record<string, unknown>, sources },
           };
         } catch (e) {

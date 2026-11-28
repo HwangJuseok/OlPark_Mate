@@ -23,6 +23,9 @@ export interface DatasetInfo {
   tier: Tier;
   nameKo: string;
   nameEn: string;
+  /** 일본어·중국어 이름(있을 때만). 없으면 출처 줄은 한국어 이름만 쓴다 */
+  nameJa?: string;
+  nameZh?: string;
   provider: string;
   /** data.go.kr(또는 제공처) 상세페이지 */
   url: string;
