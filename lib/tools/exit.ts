@@ -91,14 +91,20 @@ export interface ExitPrediction {
   waitP50: number[];
   waitP90: number[];
   exitsP50: number[];
-  at: { minute: number; p50: number; p90: number };
-  later: { minute: number; p50: number; p90: number };
+  /** minute = 공연장을 나서는 시각(종료 후 분), arrive = 차로 출구 대기열에 닿는 시각(minute + 걷기 10분 가정) — 대기는 arrive 기준 */
+  at: { minute: number; arrive: number; p50: number; p90: number };
+  later: { minute: number; arrive: number; p50: number; p90: number };
+  basisNote: "exit-arrival";
+  walkToCarMin: number;
   best: { minute: number; p50: number };
   /** 대기 3분 이하로 나갈 수 있는 가장 이른 시점 */
   clearAt: number | null;
   basis: "real" | "synthetic";
   capacityPerMin: number;
 }
+
+/** 공연장 → 차까지 걷는 시간(가정). 출차 대기는 이 시간 뒤 출구 대기열에 닿는 시각 기준으로 계산한다 */
+export const WALK_TO_CAR_MIN = 10;
 
 export async function predictExit(args: {
   venue?: string;
@@ -145,14 +151,24 @@ export async function predictExit(args: {
       p90: w(c.wait.p90),
     };
   };
-  const m0 = Math.max(0, args.minutes_after_end ?? 10); // 입력이 없으면 10분(공연장→차량 이동)
+  // 출구 도착 기준: 공연장을 m분에 나서면 차까지 걷기(10분 가정) 뒤 m+10분에 출구 대기열에 닿는다 — 대기는 그 시각 값
+  const dep = (m: number) => {
+    const a = at(m + WALK_TO_CAR_MIN);
+    return { minute: Math.round(m), arrive: a.minute, p50: a.p50, p90: a.p90 };
+  };
+  const m0 = Math.max(0, args.minutes_after_end ?? 0); // 입력이 없으면 종료 직후 공연장을 나선다
   // 추천 출발: 입력 시각 이후 5분 간격 중 (종료 후 출발 분 + 대기)가 가장 작은 시각, 동률이면 빠른 쪽 — '지금 vs 25분 뒤' 비교와 같은 보간값을 쓴다
   const best = Array.from(
     {
       length:
-        Math.floor((minutes.at(-1)! - Math.min(m0, minutes.at(-1)!)) / 5) + 1,
+        Math.floor(
+          (minutes.at(-1)! -
+            WALK_TO_CAR_MIN -
+            Math.min(m0, minutes.at(-1)! - WALK_TO_CAR_MIN)) /
+            5,
+        ) + 1,
     },
-    (_, k) => at(m0 + k * 5),
+    (_, k) => dep(m0 + k * 5),
   )
     .map((x) => ({ minute: x.minute, p50: x.p50, cost: x.minute + x.p50 }))
     .sort((a, b) => a.cost - b.cost || a.minute - b.minute)[0];
@@ -170,8 +186,10 @@ export async function predictExit(args: {
     waitP50: c.wait.p50,
     waitP90: c.wait.p90,
     exitsP50: c.exits.p50,
-    at: at(m0),
-    later: at(m0 + 25),
+    at: dep(m0),
+    later: dep(m0 + 25),
+    basisNote: "exit-arrival",
+    walkToCarMin: WALK_TO_CAR_MIN,
     best: { minute: best.minute, p50: best.p50 },
     clearAt: minutes.find((m, i) => m >= 10 && c.wait.p50[i] <= 3) ?? null,
     basis: model.basis,
@@ -198,7 +216,7 @@ export const predictExitWait = defineTool({
       .min(0)
       .max(120)
       .optional()
-      .describe("종료 후 출발 예정 시각(분)"),
+      .describe("종료 후 공연장을 나서는 시각(분). 대기는 차까지 10분(가정) 걸은 뒤 출구 도착 시각 기준"),
     scale: z.enum(["small", "medium", "large"]).optional(),
     weather: z.enum(["clear", "rain"]).optional(),
     lang: LangSchema,
@@ -208,22 +226,12 @@ export const predictExitWait = defineTool({
     const vn = lang === "ko" ? pred.venueName : VENUE_MAP[pred.venue].nameEn;
     const syn = pred.basis === "synthetic";
     const summary = L(lang, {
-      ko: `${vn} 공연이 끝나고 ${pred.at.minute}분 뒤에 나가면 약 ${pred.at.p50}분 기다려요(혼잡하면 ${pred.at.p90}분). ${pred.later.minute}분 뒤에 나가면 약 ${pred.later.p50}분이에요. 끝나고 ${pred.best.minute}분 뒤에 출발하는 걸 추천해요.${syn ? " (시연용 데이터로 계산했어요)" : ""}`,
-      en: `Leaving ${pred.at.minute} min after the show at ${vn}: ~${pred.at.p50} min wait (busy: ${pred.at.p90}); at ${pred.later.minute} min: ~${pred.later.p50} min. Suggested: leave ${pred.best.minute} min after the end.${syn ? " (synthetic demo data)" : ""}`,
-      ja: `${vn} 終了${pred.at.minute}分後に出発すると待ち約${pred.at.p50}分(混雑時${pred.at.p90}分)、${pred.later.minute}分後なら約${pred.later.p50}分。おすすめ: 終了${pred.best.minute}分後。${syn ? "(デモ用合成データ)" : ""}`,
-      zh: `${vn} 演出结束${pred.at.minute}分钟后出发预计等待约${pred.at.p50}分钟(拥挤时${pred.at.p90}分钟)，${pred.later.minute}分钟后约${pred.later.p50}分钟。建议结束${pred.best.minute}分钟后出发。${syn ? "(演示用合成数据)" : ""}`,
+      ko: `${vn} 공연이 끝나고 ${pred.at.minute}분 뒤에 공연장을 나서면, 차까지 걸어(약 ${pred.walkToCarMin}분, 가정) 종료 ${pred.at.arrive}분 뒤 출구에 닿고 그때 약 ${pred.at.p50}분 기다려요(혼잡하면 ${pred.at.p90}분). ${pred.later.minute}분 뒤에 나서면 약 ${pred.later.p50}분이에요. 끝나고 ${pred.best.minute}분 뒤에 나서는 걸 추천해요. (대기는 출구 도착 시각 기준)${syn ? " (시연용 데이터로 계산했어요)" : ""}`,
+      en: `Leaving the venue ${pred.at.minute} min after the show at ${vn}: you reach the car-park exit at ~${pred.at.arrive} min (≈${pred.walkToCarMin}-min walk to the car, assumed) and wait ~${pred.at.p50} min (busy: ${pred.at.p90}); leaving at ${pred.later.minute} min: ~${pred.later.p50} min. Suggested: leave the venue ${pred.best.minute} min after the end. (Wait measured from arrival at the exit.)${syn ? " (synthetic demo data)" : ""}`,
+      ja: `${vn} 終了${pred.at.minute}分後に会場を出ると、車まで徒歩約${pred.walkToCarMin}分(仮定)で終了${pred.at.arrive}分後に出口に着き、待ち約${pred.at.p50}分(混雑時${pred.at.p90}分)。${pred.later.minute}分後なら約${pred.later.p50}分。おすすめ: 終了${pred.best.minute}分後に会場を出る。(待ちは出口到着時点基準)${syn ? "(デモ用合成データ)" : ""}`,
+      zh: `${vn} 演出结束${pred.at.minute}分钟后离开场馆，步行到车约${pred.walkToCarMin}分钟(假设)，结束${pred.at.arrive}分钟后到达出口，预计等待约${pred.at.p50}分钟(拥挤时${pred.at.p90}分钟)；${pred.later.minute}分钟后离开约${pred.later.p50}分钟。建议结束${pred.best.minute}分钟后离开场馆。(等待按到达出口时计算)${syn ? "(演示用合成数据)" : ""}`,
     });
-    // 10분 미만: 모델상 종료 직후엔 대기열이 아직 없어 대기가 0에 가깝지만, 공연장→차량 이동(약 10분, 가정)이 먼저 필요하다
-    const walkNote =
-      pred.at.minute < 10
-        ? L(lang, {
-            ko: " 다만 공연장에서 차까지 보통 10분쯤 걸려(가정) 10분 전에는 출구에 닿기 어려워요.",
-            en: " Note: walking from the venue to your car usually takes about 10 min (assumption), so leaving earlier than that is rarely possible.",
-            ja: " ただし会場から車まで通常約10分かかるため(仮定)、それより早い出庫は難しいです。",
-            zh: " 注意：从场馆走到车上通常约需10分钟(假设)，更早出场通常做不到。",
-          })
-        : "";
-    return { data: pred, sources, summary: summary + walkNote, card: "exit" };
+    return { data: pred, sources, summary, card: "exit" };
   },
 });
 
@@ -280,7 +288,7 @@ export const planTripHome = defineTool({
     const { pred, sources } = await predictExit({
       venue,
       event_date,
-      minutes_after_end: 10,
+      minutes_after_end: 0, // 종료 직후 공연장을 나선다(대기는 차까지 10분 걸은 뒤 출구 도착 기준)
     });
     // 걷기: TMAP 보행자 경로 저장본(가장 빠른 역)이 있으면 그것, 없으면 가정값
     const access = venueAccess(pred.venue)?.routes[0];
@@ -301,7 +309,7 @@ export const planTripHome = defineTool({
       ? ((await subwayProvider(st.station).catch(() => null)) ?? undefined)
       : undefined;
     const subwayTotal = st.walkMin + STATION_DELAY[pred.scale] + HEADWAY_WAIT;
-    const carTotal = 10 + pred.at.p50; // 차량까지 이동 10분(가정) + 출차 대기
+    const carTotal = WALK_TO_CAR_MIN + pred.at.p50; // 차량까지 이동 10분(가정) + 출구 도착 기준 출차 대기
     const plan: TripPlan = {
       venue: pred.venue,
       car: {

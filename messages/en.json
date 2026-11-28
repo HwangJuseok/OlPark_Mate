@@ -181,6 +181,7 @@
     "saving": "Wait {n} min less",
     "p50": "Typical (median)",
     "p90": "Busy (90th pct.)",
+    "arrivalBasis": "Times are when you leave the venue; the wait is counted from reaching the exit after a ~{walk}-min walk to the car (assumed).",
     "minutesAfter": "{n} min after",
     "subway": "Go home by subway",
     "car": "Go home by car",

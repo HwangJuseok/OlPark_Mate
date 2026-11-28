@@ -14,7 +14,7 @@ export function ExtraCard({ card }: { card: ChatCard }) {
     return box(
       <>
         <CompareView pred={p} />
-        <WaitChart minutes={p.minutes} p50={p.waitP50} p90={p.waitP90} highlight={p.at.minute} />
+        <WaitChart minutes={p.minutes} p50={p.waitP50} p90={p.waitP90} highlight={p.at.arrive ?? p.at.minute} />
       </>
     );
   }

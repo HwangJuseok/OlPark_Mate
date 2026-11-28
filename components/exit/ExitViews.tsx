@@ -43,6 +43,9 @@ export function CompareView({ pred }: { pred: ExitPrediction }) {
       <p className="mt-1 text-center text-sm">
         {t("best", { n: pred.best.minute })}
       </p>
+      <p className="muted mt-1 text-center text-[11px]">
+        {t("arrivalBasis", { walk: pred.walkToCarMin ?? 10 })}
+      </p>
       {pred.clearAt !== null && pred.clearAt > pred.at.minute && (
         <p className="muted text-center text-xs">
           {t("clearAt", { n: pred.clearAt })}

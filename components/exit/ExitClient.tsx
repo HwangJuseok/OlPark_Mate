@@ -277,7 +277,7 @@ export function ExitClient({
                 minutes={res.pred.minutes}
                 p50={res.pred.waitP50}
                 p90={res.pred.waitP90}
-                highlight={Math.round(minute / 10) * 10}
+                highlight={Math.round((minute + 10) / 10) * 10} /* 출구 도착 기준(차까지 10분 가정) */
               />
               <p className="muted mt-1 text-[11px]">
                 {t("group", { n: res.pred.n })}

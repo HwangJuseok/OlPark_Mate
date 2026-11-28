@@ -32,4 +32,18 @@ describe("predict_exit_wait 입력", () => {
     expect(cost(pred.best)).toBeLessThanOrEqual(cost(pred.at));
     expect(cost(pred.best)).toBeLessThanOrEqual(cost(pred.later));
   });
+  it("대기는 출구 도착 기준: 0분에 나서면 10분(차까지 걷기 가정) 뒤 대기, 응답에 기준을 적는다", async () => {
+    const { predictExit, predictExitWait, WALK_TO_CAR_MIN } = await import("@/lib/tools/exit");
+    const { pred } = await predictExit({ venue: "kspodome", event_date: "2026-11-29", minutes_after_end: 0, weather: "clear" });
+    expect(WALK_TO_CAR_MIN).toBe(10);
+    expect(pred.at.arrive).toBe(10);
+    expect(pred.later.arrive).toBe(35);
+    expect(pred.basisNote).toBe("exit-arrival");
+    // 종료 후 10분 칸의 대기(p50)와 같다
+    expect(pred.at.p50).toBe(pred.waitP50[1]);
+    const r = await predictExitWait.run({ venue: "kspodome", event_date: "2026-11-29", minutes_after_end: 0, weather: "clear", lang: "ko" } as never);
+    expect(r.summary).toMatch(/출구 도착 시각 기준/);
+    const en = await predictExitWait.run({ venue: "kspodome", event_date: "2026-11-29", minutes_after_end: 0, weather: "clear", lang: "en" } as never);
+    expect(en.summary).toMatch(/arrival at the exit/);
+  });
 });
