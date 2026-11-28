@@ -74,6 +74,25 @@
 /* 다크 모드: 상단 달 버튼으로 켠다(쿠키 olpark_dark). 기본은 토스처럼 밝은 화면 */
 /* 토스 다크: 배경 #17171c, 카드(레이어) #202027, grey100 #2c2c35, grey200 #3c3c47, grey600 #9e9ea4, grey700 #c3c3c6, grey800 #e4e4e5, grey900 #ffffff
    대비(카드 위): 보조 글자 6.1:1, 초록 8.0:1, 빨강 5.8:1 */
+:root {
+  /* 로고(O·P 두 그루) 색 — components/ui/LogoMark.tsx */
+  --logo-a: #0c8541;
+  --logo-b: #3fbf6e;
+  --logo-t: #0a4d2b;
+  --logo-g: #b9e3c6;
+}
+html.dark:not(.hc) {
+  --logo-a: #3fd07a;
+  --logo-b: #9be7b4;
+  --logo-t: #e8f5ec;
+  --logo-g: rgba(255, 255, 255, 0.25);
+}
+html.hc {
+  --logo-a: #ffffff;
+  --logo-b: #ffffff;
+  --logo-t: #ffffff;
+  --logo-g: rgba(255, 255, 255, 0.5);
+}
 html.dark:not(.hc) {
   --brand-50: #13291c;
   --brand-100: #1a3a26;
