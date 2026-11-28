@@ -38,7 +38,10 @@ export const findFacilities = defineTool({
     const key = near?.replace(/\s/g, "").toLowerCase();
     const nearHits = key ? all.filter((f) => `${f.place}${f.detail ?? ""}`.replace(/\s/g, "").toLowerCase().includes(key)) : [];
     const items = (nearHits.length ? nearHits : all).map((f) => ({ ...f, map: mapUrl(f) }));
-    const places = [...new Set(items.map((f) => f.place))];
+    // 장소 + 상세 위치(예: 'KSPO DOME 1-3게이트 앞') — 같은 장소의 여러 기록은 상세를 이어 붙인다
+    const byPlace = new Map<string, string[]>();
+    for (const f of items) (byPlace.get(f.place) ?? byPlace.set(f.place, []).get(f.place)!).push(...(f.detail ? [f.detail] : []));
+    const places = [...byPlace.entries()].map(([pl, ds]) => (ds.length ? `${pl} (${[...new Set(ds)].join(", ")})` : pl));
     const summary = L(lang, {
       ko: `${type} ${items.length}곳이 있어요${near && !nearHits.length ? `(‘${near}’ 주변 기록이 없어 전체를 보여 줘요)` : ""}: ${places.slice(0, 8).join(", ")}${places.length > 8 ? " 등" : ""}. 2021년 공단 데이터라 현장과 다를 수 있어요.`,
       en: `${items.length} ${type} location(s)${near && !nearHits.length ? ` (none recorded near '${near}', showing all)` : ""}: ${places.slice(0, 8).join(", ")}. (2021 data; may differ on site)`,

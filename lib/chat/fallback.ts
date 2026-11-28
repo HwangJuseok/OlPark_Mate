@@ -26,7 +26,7 @@ const INTENTS: Intent[] = [
   { tool: "predict_exit_wait", words: /출차|빠져나|기다려|대기|나가는|exit|leave|wait|出庫|待ち|离场|出场|等多久/i, args: (_q, lang) => ({ venue: "kspodome", lang }) },
   { tool: "plan_trip_home", words: /귀가|집에|돌아가|go home|way home|帰り|帰宅|回家/i, args: (_q, lang) => ({ venue: "kspodome", mode: "car", lang }) },
   { tool: "get_parking_status", words: /주차|parking|car park|駐車|停车/i, args: (_q, lang) => ({ lang }) },
-  { tool: "get_weather", words: /날씨|비 와|비와|우산|기온|weather|rain|umbrella|天気|雨|天气|下雨/i, args: (q, lang) => ({ date: /내일|tomorrow|明日|明天/i.test(q) ? addDays(todayKST(), 1) : todayKST(), lang }) },
+  { tool: "get_weather", words: /날씨|비 와|비와|우산|기온|몇 도|춥|덥|weather|rain|umbrella|temperature|degrees|cold|warm|天気|雨|傘|気温|寒い|暑い|天气|下雨|伞|几度|气温|冷|热/i, args: (q, lang) => ({ date: /내일|tomorrow|明日|明天/i.test(q) ? addDays(todayKST(), 1) : todayKST(), lang }) },
   { tool: "get_crowd_calendar", words: /붐비|혼잡|사람 많|crowd|busy|混雑|混んで|拥挤|人多/i, args: (_q, lang) => ({ lang }) },
   { tool: "suggest_park_course", words: /산책|코스|걷|walk|stroll|route|散歩|散策|コース|散步|路线/i, args: (q, lang) => ({ minutes: Number(q.match(/(\d+)\s*(분|min|分)/)?.[1] ?? (q.match(/(\d+)\s*(시간|hour|時間|小时)/)?.[1] ? Number(q.match(/(\d+)\s*(시간|hour|時間|小时)/)![1]) * 60 : 60)), lang }) },
   { tool: "get_local_sports", words: /스케이트|테니스|수영|축구|강좌|도서|skate|tennis|swim|pool|soccer|football|class|library|スケート|テニス|プール|サッカー|図書|滑冰|网球|游泳|足球|课程|图书/i, args: (q, lang) => ({ type: /스케이트|skat|スケート|滑冰/i.test(q) ? "skating" : /테니스|tennis|テニス|网球/i.test(q) ? "tennis" : /수영|swim|pool|プール|游泳/i.test(q) ? "pool" : /축구|soccer|football|サッカー|足球/i.test(q) ? "soccer" : /도서|library|図書|图书/i.test(q) ? "library" : "center", query: /수영|swim|プール|游泳/i.test(q) && !/수영장|pool/i.test(q) ? "수영" : /요가|yoga|ヨガ|瑜伽/i.test(q) ? "요가" : /헬스|gym|fitness/i.test(q) ? "헬스" : undefined, lang }) },
@@ -92,8 +92,12 @@ const WHEN_WORDS: [RegExp, number][] = [[/어제|yesterday|昨日|昨天/i, 1], 
  * 예: "주차 몇 대 남았어?", "오늘 날씨", "화장실 어디" → 규칙 / "공연 끝나고 차랑 지하철 중 뭐가 빨라?" → LLM
  */
 const COMPLEX = /그리고|하고 |랑|이랑|아니면|중에|비교|어떻게|어떡|왜|추천|괜찮|좋을까|할까|해야|끝나고|다음|빠르|느리|계단|엘리베이터|휠체어|유모차|vs|\band\b|\bor\b|how|why|recommend|compare|should|better|after|faster|than|step-free|wheelchair|elevator|おすすめ|比較|どう|なぜ|後|早い|速い|車いす|エレベーター|段差|推荐|比较|怎么|为什么|之后|后|比|快|还是|电梯|无障碍|轮椅/i;
+/** 규칙으로 먼저 답해도 되는 의도 — 도구 요약만으로 답이 끝나는 것(공연·유실물·강좌·코스·출차는 질문마다 조건이 달라 LLM) */
+const RULES_FIRST_TOOLS = new Set(["get_weather", "get_parking_status", "find_facilities", "get_notices"]);
 export function isSimpleQuestion(q: string) {
   const s = q.trim();
+  const hit = INTENTS.filter((i) => i.words.test(s) && TOOL_MAP[i.tool]);
+  if (hit.length !== 1 || !RULES_FIRST_TOOLS.has(hit[0].tool)) return false;
   if (s.length > 40 || COMPLEX.test(s)) return false;
   // 날짜·고유명사·'정확히'·주차장별 빈자리·특정 시점의 유실물처럼 데이터 확인이 필요한 질문은 규칙으로 먼저 답하지 않는다
   if (explicitDate(s) || namedEntities(s).length || EXACT.test(s) || PER_LOT.test(s)) return false;

@@ -58,6 +58,34 @@ const curEvents = (items: CenterEvent[], center?: RegExp) => {
     .slice(0, 6);
 };
 
+/** 강좌 검색 — 검색어를 낱말로 나눠(요일·흔한 군말 정리) 종목·이름·요일·시간·대상 어디든 모두 맞는 강좌, 없으면 하나라도 맞는 강좌 */
+const DAY_WORDS: [RegExp, string][] = [
+  [/^(월요일|월|mon(day)?|月曜日?|周一|星期一)$/i, "월"],
+  [/^(화요일|화|tue(sday)?|火曜日?|周二|星期二)$/i, "화"],
+  [/^(수요일|수|wed(nesday)?|水曜日?|周三|星期三)$/i, "수"],
+  [/^(목요일|목|thu(rsday)?|木曜日?|周四|星期四)$/i, "목"],
+  [/^(금요일|금|fri(day)?|金曜日?|周五|星期五)$/i, "금"],
+  [/^(토요일|토|sat(urday)?|土曜日?|周六|星期六)$/i, "토"],
+  [/^(일요일|sun(day)?|日曜日?|周日|星期日|星期天)$/i, "일"],
+];
+const COURSE_STOP = /^(반|강좌|수업|클래스|프로그램|class(es)?|course(s)?|lesson(s)?|program(s)?|있어요?|있나요|만|하는|에만|only|the|a|for|講座|クラス|课程|课|班)$/i;
+const courseLine = (c: CourseItem, lang: "ko" | "en" | "ja" | "zh") => {
+  const fee = c.fee ? `${c.fee.toLocaleString("en-US")}${{ ko: "원", en: " KRW", ja: "ウォン", zh: "韩元" }[lang]}` : "";
+  return [c.name, c.days, c.time, fee].filter(Boolean).join(" ");
+};
+export function searchCourses(c: CourseItem[], q?: string) {
+  if (!q?.trim()) return c;
+  const toks = q
+    .split(/[\s,·/()]+/)
+    .map((t) => t.replace(/(에만|에서|에|만|반)$/u, ""))
+    .filter((t) => t && !COURSE_STOP.test(t))
+    .map((t) => DAY_WORDS.find(([re]) => re.test(t))?.[1] ?? t);
+  if (!toks.length) return c;
+  const hay = (x: CourseItem) => `${x.sport} ${x.name} ${x.days ?? ""} ${x.time ?? ""} ${x.target ?? ""}`.toLowerCase();
+  const all = c.filter((x) => toks.every((t) => hay(x).includes(t.toLowerCase())));
+  return all.length ? all : c.filter((x) => toks.some((t) => (t.length > 1 || /^[월화수목금토일]$/.test(t)) && hay(x).includes(t.toLowerCase())));
+}
+
 export async function localSports(
   type: LocalType,
   q?: string,
@@ -65,8 +93,7 @@ export async function localSports(
   const today = todayKST();
   const m = Number(today.slice(5, 7));
   const base: LocalData = { type, notices: [], courses: [], events: [] };
-  const filterQ = (c: CourseItem[]) =>
-    q ? c.filter((x) => `${x.sport} ${x.name}`.includes(q)) : c;
+  const filterQ = (c: CourseItem[]) => searchCourses(c, q);
   switch (type) {
     case "skating": {
       const [n, e] = await Promise.all([
@@ -234,7 +261,7 @@ export const getLocalSports = defineTool({
   name: "get_local_sports",
   title: "생활체육 정보",
   description:
-    "생활체육: 스케이트장(겨울)·테니스장 빈 코트·올림픽수영장·스포츠센터(올림픽/분당/일산) 강좌·축구장·지샘터 도서·공원 근처 공공 체육시설(nearby, 거리순) 정보를 반환합니다. Community sports info for residents, incl. public sports facilities near the park.",
+    "생활체육: 스케이트장(겨울)·테니스장 빈 코트·올림픽수영장·스포츠센터(올림픽/분당/일산) 강좌·축구장·지샘터 도서·공원 근처 공공 체육시설(nearby, 거리순) 정보를 반환합니다. 수영·아쿠아로빅 강좌는 type=pool(올림픽수영장), 그 밖의 스포츠센터 강좌는 type=center. query 는 한국어 종목명과 요일을 낱말로(예: '아쿠아로빅 토', '수영 성인', '요가'). 강좌마다 요일·시간·월 수강료가 나옵니다. Community sports info for residents, incl. public sports facilities near the park.",
   input: z.object({
     type: z.enum(LOCAL_TYPES).default("center"),
     query: z.string().optional().describe("강좌/도서 검색어"),
@@ -273,17 +300,17 @@ export const getLocalSports = defineTool({
             .map((f) => `${f.name} ${f.distanceKm}km`)
             .join(", ")}), 민간 체육시설 ${data.nearby.privateTotal}곳.`
         : `${nm}: 공지 ${data.notices.length}건, 강좌 ${nC}건${data.tennis ? `, 오늘 빈 코트 ${freeCourts ?? 0}면` : ""}${data.books ? `, 도서 ${data.books.length}권` : ""}${data.winter ? " (겨울 시즌)" : ""}. ${data.courses
-            .slice(0, 3)
-            .map((c) => `${c.name} ${c.time ?? ""}`)
+            .slice(0, 5)
+            .map((c) => courseLine(c, "ko"))
             .join(" / ")}`,
       en: data.nearby
         ? `${nm}: ${data.nearby.publicList.length} public facilities (nearest: ${data.nearby.publicList
             .slice(0, 4)
             .map((f) => `${f.name} ${f.distanceKm} km`)
             .join(", ")}), ${data.nearby.privateTotal} private. (Korean source)`
-        : `${nm}: ${data.notices.length} notices, ${nC} classes${data.tennis ? `, ${freeCourts ?? 0} free courts today` : ""}${data.books ? `, ${data.books.length} books` : ""}. (Korean source)`,
-      ja: `${nm}: お知らせ${data.notices.length}件、講座${nC}件${data.tennis ? `、本日の空きコート${freeCourts ?? 0}面` : ""}。`,
-      zh: `${nm}: 公告${data.notices.length}条，课程${nC}个${data.tennis ? `，今日空闲场地${freeCourts ?? 0}块` : ""}。`,
+        : `${nm}: ${data.notices.length} notices, ${nC} classes${data.tennis ? `, ${freeCourts ?? 0} free courts today` : ""}${data.books ? `, ${data.books.length} books` : ""}.${nC ? ` ${data.courses.slice(0, 5).map((c) => courseLine(c, "en")).join(" / ")}` : ""} (Korean source)`,
+      ja: `${nm}: お知らせ${data.notices.length}件、講座${nC}件${data.tennis ? `、本日の空きコート${freeCourts ?? 0}面` : ""}。${nC ? ` ${data.courses.slice(0, 5).map((c) => courseLine(c, "ja")).join(" / ")}` : ""}`,
+      zh: `${nm}: 公告${data.notices.length}条，课程${nC}个${data.tennis ? `，今日空闲场地${freeCourts ?? 0}块` : ""}。${nC ? ` ${data.courses.slice(0, 5).map((c) => courseLine(c, "zh")).join(" / ")}` : ""}`,
     });
     return { data, sources, summary, card: "local" };
   },
