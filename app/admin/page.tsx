@@ -14,7 +14,7 @@ import { FixtureNotice, SourceBadge } from "@/components/ui/SourceBadge";
 import { adapters } from "@/lib/data";
 import type { InoutDay } from "@/lib/data/adapters/inout";
 import { loadExitModel, modelSources } from "@/lib/model/load";
-import { getDataQualityReport, opsForecast } from "@/lib/tools/ops";
+import { getDataQualityReport, opsForecast, OPS_RULE_DEFAULT } from "@/lib/tools/ops";
 import { OpsAlerts } from "@/components/ops/OpsAlerts";
 import type { Lang } from "@/lib/tools/types";
 import { todayKST, weekday } from "@/lib/time";
@@ -64,7 +64,7 @@ async function logout() {
 export default async function AdminPage({
   searchParams,
 }: {
-  searchParams: Promise<{ date?: string; e?: string }>;
+  searchParams: Promise<{ date?: string; e?: string; lead?: string; staff?: string }>;
 }) {
   const t = await getTranslations("admin");
   const tn = await getTranslations("nav");
@@ -107,8 +107,14 @@ export default async function AdminPage({
   const model = await loadExitModel();
   const date =
     sp.date && /^\d{4}-\d{2}-\d{2}$/.test(sp.date) ? sp.date : todayKST();
+  // 겹침 권고 규칙: 운영자가 이 화면에서 정한다(비우면 기본값 예시 — docs/ops-rules.md)
+  const num = (v: string | undefined, lo: number, hi: number) => {
+    const n = v === undefined || v === "" ? NaN : Number(v);
+    return Number.isFinite(n) ? Math.min(hi, Math.max(lo, Math.round(n))) : undefined;
+  };
+  const ruleOpts = { overflowLeadMin: num(sp.lead, 0, 360), extraStaffPerVenue: num(sp.staff, 0, 20) };
   const [fc, ops, inout, quality, mp, lk] = await Promise.all([
-    opsForecast(date, lang),
+    opsForecast(date, lang, ruleOpts),
     adapters.operations.load(),
     adapters.inout.load(),
     getDataQualityReport.run({ lang }),
@@ -213,6 +219,31 @@ export default async function AdminPage({
               name="date"
               defaultValue={date}
               className="rounded-lg border border-[var(--line)] px-2 py-1"
+            />
+            <label htmlFor="lead" className="text-xs">
+              {{ ko: "임시주차장 개방(시작 전 분)", en: "Overflow lot opens (min before start)", ja: "臨時駐車場開放(開演前・分)", zh: "临时停车场开放(开演前分钟)" }[lang]}
+            </label>
+            <input
+              id="lead"
+              type="number"
+              name="lead"
+              min={0}
+              max={360}
+              step={10}
+              defaultValue={ruleOpts.overflowLeadMin ?? OPS_RULE_DEFAULT.overflowLeadMin}
+              className="w-20 rounded-lg border border-[var(--line)] px-2 py-1"
+            />
+            <label htmlFor="staff" className="text-xs">
+              {{ ko: "겹친 공연장당 안내 인력(명)", en: "Staff per extra venue", ja: "重複会場ごとの案内(名)", zh: "每个重叠场馆引导人员" }[lang]}
+            </label>
+            <input
+              id="staff"
+              type="number"
+              name="staff"
+              min={0}
+              max={20}
+              defaultValue={ruleOpts.extraStaffPerVenue ?? OPS_RULE_DEFAULT.extraStaffPerVenue}
+              className="w-16 rounded-lg border border-[var(--line)] px-2 py-1"
             />
             <button className="btn-primary rounded-lg px-3 py-1">OK</button>
           </form>

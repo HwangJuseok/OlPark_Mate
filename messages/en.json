@@ -182,7 +182,7 @@
     "p50": "Typical (median)",
     "p90": "Busy (90th pct.)",
     "evidence": "Evidence: curve from {n} similar events (pre-show model)",
-    "nowcast": "Live nowcast (parking at {at}): ~{n} cars leave in the 3 h after the end · 80% interval {lo}–{hi}",
+    "nowcast": "Live nowcast (parking at {at}): ~{n} cars leave in the 3 h after the end · 80% interval {lo}–{hi} (lower error than the average in a pre-registered analysis; not yet confirmed)",
     "arrivalBasis": "Times are when you leave the venue; the wait is counted from reaching the exit after a ~{walk}-min walk to the car (assumed).",
     "minutesAfter": "{n} min after",
     "subway": "Go home by subway",

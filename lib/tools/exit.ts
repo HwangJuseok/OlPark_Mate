@@ -204,7 +204,7 @@ export const predictExitWait = defineTool({
   name: "predict_exit_wait",
   title: "공연 후 출차 대기 예보",
   description:
-    "공연장·공연일·종료 후 경과 분을 받아 주차장 출차 예상 대기시간(p50/p90)과 '지금 vs 25분 뒤' 비교, 추천 출발 시각을 반환합니다. 대기는 공연장을 나선 뒤 차까지 걸어(10분 가정) 출구에 닿는 시각 기준입니다. 오늘 공연 중(시작 +30분~종료)에는 실시간 주차 대수로 보정한 종료 후 3시간 출차량(80% 구간)도 줍니다. Predicts parking-exit wait after a show at Olympic Park (measured from arrival at the exit after an assumed 10-min walk to the car); during today's show it adds a live nowcast of post-show exits.",
+    "공연장·공연일·종료 후 경과 분을 받아 주차장 출차 예상 대기시간(p50/p90)과 '지금 vs 25분 뒤' 비교, 추천 출발 시각을 반환합니다. 대기는 공연장을 나선 뒤 차까지 걸어(10분 가정) 출구에 닿는 시각 기준입니다. 오늘 공연 중(시작 +30분~종료)에는 실시간 주차 대수로 보정한 종료 후 3시간 출차량(80% 구간)도 줍니다. Predicts parking-exit wait after a show at Olympic Park (measured from arrival at the exit after an assumed 10-min walk to the car); during today's show it adds a live nowcast of post-show exits (promising in a pre-registered analysis, not confirmed).",
   input: z.object({
     venue: z
       .string()
@@ -241,10 +241,10 @@ export const predictExitWait = defineTool({
     const nc = pred.nowcast;
     const ncTxt = nc
       ? L(lang, {
-          ko: ` 실시간 보정(${nc.input.at} 세 구역 ${nc.input.parkingSum}대, 평소 ${nc.input.typical}대): 종료 후 3시간 출차 약 ${nc.total3h}대(80% 구간 ${nc.pi80[0]}~${nc.pi80[1]}, 모델 ${nc.basis.model}).`,
-          en: ` Live nowcast (${nc.input.at}: ${nc.input.parkingSum} cars in 3 zones vs usual ${nc.input.typical}): ~${nc.total3h} cars leave in the 3 h after the end (80% interval ${nc.pi80[0]}–${nc.pi80[1]}, model ${nc.basis.model}).`,
-          ja: ` 実時間補正: 終了後3時間の出庫 約${nc.total3h}台(80%区間 ${nc.pi80[0]}~${nc.pi80[1]})。`,
-          zh: ` 实时修正: 结束后3小时驶出约${nc.total3h}辆(80%区间 ${nc.pi80[0]}~${nc.pi80[1]})。`,
+          ko: ` 실시간 보정(${nc.input.at} 세 구역 ${nc.input.parkingSum}대, 평소 ${nc.input.typical}대): 종료 후 3시간 출차 약 ${nc.total3h}대(80% 구간 ${nc.pi80[0]}~${nc.pi80[1]}, 모델 ${nc.basis.model}). 사전 등록 분석에서는 평균 곡선보다 오차가 작았지만 연속 공연 묶음 단위 재분석에서는 확정되지 않았어요.`,
+          en: ` Live nowcast (${nc.input.at}: ${nc.input.parkingSum} cars in 3 zones vs usual ${nc.input.typical}): ~${nc.total3h} cars leave in the 3 h after the end (80% interval ${nc.pi80[0]}–${nc.pi80[1]}, model ${nc.basis.model}). Lower error than the average curve in a pre-registered analysis, not confirmed by a conservative re-analysis by consecutive-show runs.`,
+          ja: ` 実時間補正: 終了後3時間の出庫 約${nc.total3h}台(80%区間 ${nc.pi80[0]}~${nc.pi80[1]})。事前登録分析では平均曲線より誤差が小さいが、連続公演単位の再分析では未確定。`,
+          zh: ` 实时修正: 结束后3小时驶出约${nc.total3h}辆(80%区间 ${nc.pi80[0]}~${nc.pi80[1]})。预先登记分析中误差低于平均曲线，但按连续演出分组的再分析未能确认。`,
         })
       : "";
     const evidence = L(lang, {
