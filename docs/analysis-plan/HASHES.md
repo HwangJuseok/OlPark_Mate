@@ -12,3 +12,4 @@
 | robustness.md | `7b4f557f4781f71b38d2fcb577177fd705eac85734ae8c34f83de59b82afe823` | 2026-11-29 KST, 계산 전 |
 | chat-holdout.md | `9e79ecad52595716e2d7cf5c0dfe328520369d9275251f098dbf9850ffd9ce9d` | 2026-11-29 KST, 실행 전 |
 | chat-holdout.md (실행 전 문항 검토 덧붙임) | `00b3f2c6f1243170cc063e5d7853939efa12a5d6fc37770d8f6b9c71561b6ec8` | 2026-11-29 KST, 실행 전 |
+| chat-holdout2.md | `e94024f68bc59bee9de3a149148e762b60faa423740c6f6ca62ee67f37a0f916` | 2026-11-29 KST, 실행 전 |

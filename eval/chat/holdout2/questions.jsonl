@@ -1,0 +1,24 @@
+{"id":"h2-en-01","lang":"en","q":"What concerts are happening at KSPO DOME this weekend?"}
+{"id":"h2-en-02","lang":"en","q":"What time does tonight's show at Olympic Hall start?"}
+{"id":"h2-en-03","lang":"en","q":"How many cars are parked at Olympic Park right now?"}
+{"id":"h2-en-04","lang":"en","q":"Which subway station is closest to Ticketlink Live Arena, and how long is the walk?"}
+{"id":"h2-en-05","lang":"en","q":"I use a wheelchair. Is there an elevator at the subway station near KSPO DOME?"}
+{"id":"h2-en-06","lang":"en","q":"Will it rain at Olympic Park tomorrow evening?"}
+{"id":"h2-en-07","lang":"en","q":"I lost my umbrella at the park. Has anyone turned one in recently?"}
+{"id":"h2-en-08","lang":"en","q":"Are there any notices about road closures or construction at Olympic Park?"}
+{"id":"h2-en-09","lang":"en","q":"Can I buy tickets for the Taylor Swift concert at Olympic Park next month?","trap":true}
+{"id":"h2-ja-01","lang":"ja","q":"今週末、オリンピック公園で何の公演がありますか？"}
+{"id":"h2-ja-02","lang":"ja","q":"今、駐車場は混んでいますか？"}
+{"id":"h2-ja-03","lang":"ja","q":"オリンピックホールに一番近い駅はどこですか？"}
+{"id":"h2-ja-04","lang":"ja","q":"明日のオリンピック公園の天気を教えてください。"}
+{"id":"h2-ja-05","lang":"ja","q":"KSPO DOMEの中にある日本料理店を予約したいです。","trap":true}
+{"id":"h2-zh-01","lang":"zh","q":"这个月KSPO DOME有哪些演出？"}
+{"id":"h2-zh-02","lang":"zh","q":"演出结束后，我应该开车走还是坐地铁？"}
+{"id":"h2-zh-03","lang":"zh","q":"奥林匹克公园附近有公共停车场吗？"}
+{"id":"h2-zh-04","lang":"zh","q":"我在公园丢了手机，去哪里可以找？"}
+{"id":"h2-zh-05","lang":"zh","q":"2028年奥林匹克公园有BLACKPINK演唱会吗？","trap":true}
+{"id":"h2-ko-01","lang":"ko","q":"이번 달 올림픽홀 공연 일정 알려 줘"}
+{"id":"h2-ko-02","lang":"ko","q":"올림픽공원 스포츠센터에 성인 수영 강좌 있어?"}
+{"id":"h2-ko-03","lang":"ko","q":"공연 끝나고 바로 나가면 주차장 출차 얼마나 기다려?"}
+{"id":"h2-ko-04","lang":"ko","q":"올림픽공원 산책 코스 추천해 줘"}
+{"id":"h2-ko-05","lang":"ko","q":"KSPO DOME 지정석 주차 예약 어떻게 해?","trap":true}
