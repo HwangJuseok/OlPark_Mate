@@ -68,6 +68,8 @@ jobs:
           npx tsx --conditions=react-server scripts/snapshot-live.ts
           npx tsx --conditions=react-server scripts/snapshot-live.ts nearbyFacilities publicParking
       - name: Build exit model & parking calibration
+        # 2025 입출차 원본(240만 건)은 커밋하지 않아 여기엔 없다 → 없으면 모델을 다시 만들지 않는다(스크립트도 덮어쓰기를 막음)
+        if: hashFiles('data/raw/inout2025.csv') != ''
         run: npx tsx scripts/build-exit-model.ts && npx tsx scripts/calibrate-parking.ts
       - name: Fixtures & docs
         run: npx tsx scripts/make-fixtures.ts && npx tsx scripts/gen-docs.ts

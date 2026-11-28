@@ -9,7 +9,7 @@ import { adapters } from "../lib/data/index";
 import { DATASET_MAP } from "../lib/data/registry";
 
 // 파일(odcloud/CSV)·스크립트 수집 대상은 제외 (process-raw / fetch-linked 가 담당)
-const SKIP = new Set(["linked", "inout", "parkingLive", "ecoPhotos", "parkingCongestion", "eventsEn", "faq", "lawn", "skatingEvents", "sportsEvents", "poolCourses", "sportsCourses", "bundangCourses", "ilsanCourses", "monthlyParking", "hotNews"]);
+const SKIP = new Set(["linked", "inout", "inout2025", "parkingLive", "ecoPhotos", "parkingCongestion", "eventsEn", "faq", "lawn", "skatingEvents", "sportsEvents", "poolCourses", "sportsCourses", "bundangCourses", "ilsanCourses", "monthlyParking", "hotNews"]);
 
 async function main() {
   const only = process.argv.slice(2);

@@ -165,6 +165,15 @@ let sourceDesc = "";
 async function loadReal(): Promise<boolean> {
   // 1순위 2025 전체구역(240만 건, KCISA) → 2순위 2024-07(21만 건, data.go.kr)
   const csv = existsSync("data/raw/inout2025._done") ? "data/raw/inout2025.csv" : existsSync("data/raw/inout.csv") ? "data/raw/inout.csv" : null;
+  // 2025 원본(용량이 커서 커밋하지 않음)이 없는 곳 — GitHub Actions 등 — 에서 2024-07 한 달치로 다시 학습해
+  // 2025 실데이터 모델을 덮어쓰지 않게 한다(2026-11-28 월간 갱신에서 실제로 일어남). 일부러 바꾸려면 --force
+  if (csv !== "data/raw/inout2025.csv" && !process.argv.includes("--force") && existsSync("data/processed/exit-model.json")) {
+    const cur = JSON.parse(readFileSync("data/processed/exit-model.json", "utf8")) as ExitModel;
+    if (cur.basis === "real" && cur.inputs.records > 1_000_000) {
+      console.log(`2025 입출차 원본(data/raw/inout2025.csv)이 없어 지금 모델(${cur.inputs.records.toLocaleString()}건)을 그대로 둡니다. 덮어쓰려면 --force`);
+      process.exit(0);
+    }
+  }
   if (csv) {
     const rl = createInterface({ input: createReadStream(csv, "utf8") });
     let header: string[] | null = null;
