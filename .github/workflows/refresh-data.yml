@@ -62,6 +62,9 @@ jobs:
       - name: Snapshot upcoming shows (KCISA API_CCA_144)
         if: env.KCISA_KEY_PERF != ''
         run: npx tsx --conditions=react-server scripts/snapshot-live.ts perf kopis
+      - name: District parking lots (national parking standard API → falls back to the committed CSV)
+        continue-on-error: true
+        run: npx tsx scripts/process-parking-files.ts --api
       - name: Snapshot live APIs (KCISA notices etc., sports facilities, public parking)
         # 키가 없거나 응답이 없는 데이터는 건너뛰고 기존 저장본을 그대로 둔다
         continue-on-error: true

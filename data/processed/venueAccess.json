@@ -1,6 +1,6 @@
 {
  "note": "scripts/build-venue-access.ts — TMAP POI·보행자 경로·대중교통, 서울시 엘리베이터·리프트 위치, SK 지오비전 퍼즐 지하철 혼잡도(통계)",
- "generatedAt": "2026-11-28T16:07:47.497Z",
+ "generatedAt": "2026-11-28T16:14:23.716Z",
  "stations": [
   {
    "name": "올림픽공원",
