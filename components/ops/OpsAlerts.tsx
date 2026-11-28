@@ -18,10 +18,10 @@ const T = {
     zh: (t: number, p: number) => `全园在车曾达${t.toLocaleString()}辆以上的日子(不代表停满)。模型${p}%无改进(仅供参考)。`,
   },
   fullBasis: {
-    ko: (b: number, n: number, m: string, d: number, hb: number, bb: number, sig: boolean) => `이 확률대 홀드아웃 실제 만차율 ${b}(${n}일) · ${m}, 학습 ${d}일 · 홀드아웃 Brier ${hb} vs 평균 ${bb} — ${sig ? "유의한 개선" : "유의하지 않음"}`,
-    en: (b: number, n: number, m: string, d: number, hb: number, bb: number, sig: boolean) => `Holdout full rate in this band ${b} (${n} days) · ${m}, ${d} training days · holdout Brier ${hb} vs average ${bb} — ${sig ? "significant" : "not significant"}`,
-    ja: (b: number, n: number, m: string, d: number, hb: number, bb: number, sig: boolean) => `この確率帯の実績満車率 ${b}(${n}日) · ${m} · Brier ${hb} vs 平均 ${bb} — ${sig ? "有意" : "有意でない"}`,
-    zh: (b: number, n: number, m: string, d: number, hb: number, bb: number, sig: boolean) => `该概率段实际满车率 ${b}(${n}天) · ${m} · Brier ${hb} vs 平均 ${bb} — ${sig ? "显著" : "不显著"}`,
+    ko: (b: number, n: number, m: string, d: number, hb: number, bb: number, sig: boolean) => `이 확률대 홀드아웃 실제 고점유율 ${b}(${n}일) · ${m}, 학습 ${d}일 · 홀드아웃 Brier ${hb} vs 평균 ${bb} — ${sig ? "유의한 개선" : "유의하지 않음"}`,
+    en: (b: number, n: number, m: string, d: number, hb: number, bb: number, sig: boolean) => `Holdout high-occupancy rate in this band ${b} (${n} days) · ${m}, ${d} training days · holdout Brier ${hb} vs average ${bb} — ${sig ? "significant" : "not significant"}`,
+    ja: (b: number, n: number, m: string, d: number, hb: number, bb: number, sig: boolean) => `この確率帯の実績高占有率 ${b}(${n}日) · ${m} · Brier ${hb} vs 平均 ${bb} — ${sig ? "有意" : "有意でない"}`,
+    zh: (b: number, n: number, m: string, d: number, hb: number, bb: number, sig: boolean) => `该概率段实际高占用率 ${b}(${n}天) · ${m} · Brier ${hb} vs 平均 ${bb} — ${sig ? "显著" : "不显著"}`,
   },
   now: { ko: "실시간 보정(공연 중)", en: "Live nowcast (during the show)", ja: "実時間補正(公演中)", zh: "实时修正(演出中)" },
   nowTxt: {
