@@ -53,16 +53,16 @@ const S: Record<string, Spec> = {
   poolCourses: { verified: "CSV 실제 헤더(odcloud 401)", fields: "일련번호, 강좌번호, 강좌서브번호, 시작월, 강좌코드명, 강좌명, 시작종료시간, 정원, 요일, 강습반, 강좌금액, 시작종료일자, 링크주소" },
   sportsCenter: { verified: "실제 호출(XML)", fields: `${DC}, spatialCoverage, temporal, person, language, sourceTitle, rights, copyrightOthers, uci, contributor`, notes: ["게이트웨이 504 간헐 발생"] },
   sportsCourses: { verified: "odcloud 실제 응답", fields: "강좌명, 강좌서브일련번호, 강좌일련번호, 수강금액, 수강대상, 수강시간, 수강시작일, 수강요일, 수강월, 수강종료일, 일련번호, 정원, 종목" },
-  bundang: { verified: "문화데이터광장 명세", fields: `${DC}, spatialCoverage, temporal, ...` },
+  bundang: { verified: "실제 호출(XML, 2026-11-28)", fields: "title, creator, regDate, collectionDb, description", notes: ["3,408건, 오래된 글부터 옴(1쪽 2014~2016년, 마지막 쪽 2019~2021년)", "regDate 는 일괄 적재일(2023-01-05 / 2024-12-03)이라 글 작성일이 아님", "제목에 적힌 연도가 작년보다 오래돼 주민 모드 공지에서는 뺌(lib/data/freshness.ts)"] },
   bundangCourses: { verified: "CSV 실제 헤더(odcloud 401)", fields: "일련번호, 강좌번호, 시작월일, 종목, 강좌명, 시작종료시간, 정원, 요일, 강습반, 금액, 시작일, 종료일" },
-  ilsan: { verified: "문화데이터광장 명세", fields: `${DC}, spatialCoverage, temporal, ...` },
+  ilsan: { verified: "실제 호출(XML, 2026-11-28)", fields: `${DC}, spatialCoverage, temporal, ...`, notes: ["최근 글(2026-11)까지 있음 — 주민 모드 스포츠센터 공지에 '일산'으로 표시"] },
   ilsanCourses: { verified: "CSV 실제 헤더(odcloud 401)", fields: "일련번호, 강좌번호, 강좌서브번호, 시작월, 강좌코드명, 강좌명, 시작종료시간, 정원, 요일, 강습반, 강좌금액, 시작종료일자, 링크주소" },
   sportsEvents: { verified: "CSV 실제 헤더(odcloud 401)", fields: "일련번호, 이벤트 일련번호, 스포츠센터, 제목, 홈페이지링크, 시작일, 종료일, 첨부링크, 등록일" },
   soccer: { verified: "실제 호출(XML)", fields: `${DC}, spatialCoverage, temporal, person, language, sourceTitle, rights, copyrightOthers, uci, contributor` },
-  courses: { verified: "문화데이터광장 명세", fields: "title, creator, regDate, collectionDb, subjectCategory, description, charge, temporalCoverage, person, language, sourceTitle, url" },
+  courses: { verified: "실제 호출(XML, 2026-11-28)", fields: "title, creator, regDate, collectionDb, description, url", notes: ["46건 모두 2014~2015년 올림픽스케이트장 강습·이벤트 글(중복 포함). 명세의 charge·temporalCoverage 등은 비어 있음", "진행 중 강좌로 보이지 않게 주민 모드에서 뺌(lib/data/freshness.ts)"] },
   library: { verified: "실제 호출(XML)", fields: "title, alternativeTitle, creator, regDate, issuedDate, collectionDb, subject, subjectCategory, subjectKeyword, format, medium, language, sourceTitle, referenceIdentifier, localId, rights, uci, description, subDescription, url, contributor" },
   monthlyParking: { verified: "odcloud 실제 응답", fields: "연도, 월, 주차대수, 주차장소", notes: ["예: `{\"연도\":2023,\"월\":\"01월\",\"주차대수\":55937,\"주차장소\":\"올림픽공원\"}` (72행, 2023~2025)"] },
-  monthlyMembers: { verified: "문화데이터광장 명세", fields: `${DC}, spatialCoverage, temporal, ...` },
+  monthlyMembers: { verified: "실제 호출(XML, 2026-11-28)", fields: "title, creator, regDate, collectionDb, description, url", notes: ["31,968건 모두 2015 백서 목차(예: 올림픽수영장 월회원 1월 + 백서 쪽 링크)이고 회원 수 숫자가 없음 → 샘플(fixture) 유지"] },
 };
 
 const api = existsSync("data/processed/_api-status.json") ? JSON.parse(readFileSync("data/processed/_api-status.json", "utf8")) : { datasets: {} };

@@ -76,7 +76,8 @@ export function eduCoursesAdapter(key: string) {
   });
 }
 
-/** 스포츠센터 운영현황(월회원) — 수치 필드 형식 미확인 → '회원' 뒤 숫자 패턴 파싱, 실패 시 fixture */
+/** 스포츠센터 운영현황(월회원) — '회원' 뒤 숫자 패턴 파싱, 실패 시 fixture.
+ * 실측(2026-11-28, 키 발급 후): 31,968건 모두 2015 백서 목차("올림픽수영장 월회원 1월" + 백서 쪽 링크)뿐이고 회원 수 숫자가 없다 → 항상 fixture */
 export function membersAdapter(key: string) {
   return createAdapter<KcisaRecord[], MemberStat>({
     key,

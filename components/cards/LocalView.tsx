@@ -111,6 +111,11 @@ export function LocalView({
           </div>
         </div>
       )}
+      {data.archived?.map((a) => (
+        <p key={a.name} className="muted text-xs leading-relaxed">
+          {t("archived", { name: t(`archivedName.${a.name}`), year: a.year })}
+        </p>
+      ))}
       {data.notices.length > 0 && (
         <div>
           <p className="text-xs font-semibold">{t("notices")}</p>

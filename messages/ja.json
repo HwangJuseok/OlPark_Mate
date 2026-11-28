@@ -254,6 +254,8 @@
     "nearbyPublic": "公園外の近くの公共体育施設 {n}か所",
     "nearbyPrivate": "近くの民間体育施設 {n}か所(種類別)",
     "nearbyTennis": "近くの公共テニスコート(実際の場所・連絡先)",
+    "archived": "{name}は受け取ったデータが{year}年までの古い投稿だけのため、一覧から外しました。",
+    "archivedName": {"bundang": "盆唐スポーツセンターのお知らせ", "ilsan": "一山スポーツセンターのお知らせ", "course": "生涯教育院の講座"},
     "km": "{n}km",
     "map": "地図",
     "searchBooks": "書名/著者",

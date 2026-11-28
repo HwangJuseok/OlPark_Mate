@@ -40,3 +40,17 @@ describe("공원 근처 체육시설 거리", () => {
     expect(distanceKm(37.51365159973989, 127.12822171396188)).toBeLessThan(0.8);
   });
 });
+
+describe("지난 자료 판단·본문 정리", () => {
+  it("제목에 적힌 가장 최근 연도가 작년보다 이전이면 지난 자료", async () => {
+    const { archiveYear } = await import("@/lib/data/freshness");
+    expect(archiveYear(["스케이트 강습 1회차(2015. 1. 5 ~ 9)", "설 이벤트 안내"], "2026-11-28")).toBe(2015);
+    expect(archiveYear(["2025년 유아체능단 입학설명회", "11월 등록 안내"], "2026-11-28")).toBeUndefined();
+    expect(archiveYear(["연도 없는 공지"], "2026-11-28")).toBeUndefined();
+  });
+  it("꺾쇠 속 한글 제목은 남기고 HTML 태그만 지운다", async () => {
+    const { htmlToText } = await import("@/lib/data/kcisa");
+    expect(htmlToText("지속적인 성장과 발전을 위한 &lt;신규사업 아이디어 공모&gt;")).toBe("지속적인 성장과 발전을 위한 <신규사업 아이디어 공모>");
+    expect(htmlToText("&lt;p style=<DQ>a<DQ>&gt;본문&lt;/p&gt;")).toBe("본문");
+  });
+});

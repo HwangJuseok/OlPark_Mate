@@ -254,6 +254,8 @@
     "nearbyPublic": "Public facilities near the park ({n})",
     "nearbyPrivate": "Private facilities nearby ({n}, by type)",
     "nearbyTennis": "Public tennis courts nearby (real locations)",
+    "archived": "{name}: the data received only has old posts (up to {year}), so it is left out.",
+    "archivedName": {"bundang": "Bundang sports center notices", "ilsan": "Ilsan sports center notices", "course": "Lifelong-learning classes"},
     "km": "{n} km",
     "map": "Map",
     "searchBooks": "Title / author",

@@ -254,6 +254,8 @@
     "nearbyPublic": "公园外附近公共体育设施 {n}处",
     "nearbyPrivate": "附近民营体育设施 {n}处(按类型)",
     "nearbyTennis": "附近公共网球场(实际位置·联系方式)",
+    "archived": "{name}收到的数据只有{year}年及以前的旧内容，因此未列出。",
+    "archivedName": {"bundang": "盆唐体育中心公告", "ilsan": "一山体育中心公告", "course": "终身教育院课程"},
     "km": "{n}公里",
     "map": "地图",
     "searchBooks": "书名/作者",

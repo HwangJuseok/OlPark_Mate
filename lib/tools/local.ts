@@ -7,6 +7,7 @@ import type {
   NearbyFacility,
   SourceMeta,
 } from "@/lib/data/types";
+import { archiveYear } from "@/lib/data/freshness";
 import { addDays, todayKST } from "@/lib/time";
 import { LangSchema } from "./events";
 import { defineTool, L } from "./types";
@@ -42,6 +43,8 @@ export interface LocalData {
   };
   /** 근처 공공 테니스장(테니스장 예약 데이터 키가 없을 때도 실제 위치·연락처를 보여 줌) */
   nearbyTennis?: NearbyFacility[];
+  /** 제공 데이터가 지난 자료뿐이라 목록에서 뺀 출처(이름 · 제목에 적힌 가장 최근 연도) */
+  archived?: { name: "bundang" | "ilsan" | "course"; year: number }[];
 }
 
 const curEvents = (items: CenterEvent[], center?: RegExp) =>
@@ -143,14 +146,34 @@ export async function localSports(
         adapters.sportsItems.load(),
       ]);
       const courses = filterQ([...c.items, ...bc.items, ...ic.items]);
+      // 분당 공지 API 는 2014~2021년 글뿐(작성일 없음) → 지금 공지처럼 섞지 않는다. 샘플(fixture)은 판단하지 않는다
+      const old = (name: "bundang" | "ilsan", d: typeof bn) => {
+        const year =
+          d.source.mode === "fixture"
+            ? undefined
+            : archiveYear(
+                d.items.map((p) => p.title),
+                today,
+              );
+        return year === undefined ? undefined : { name, year };
+      };
+      const archived = [old("bundang", bn), old("ilsan", il)].filter(
+        (x) => !!x,
+      );
+      const skip = new Set(archived.map((a) => a.name));
       return {
         data: {
           ...base,
           notices: [
             ...n.items,
-            ...bn.items.map((p) => ({ ...p, category: "분당" })),
-            ...il.items.map((p) => ({ ...p, category: "일산" })),
+            ...(skip.has("bundang")
+              ? []
+              : bn.items.map((p) => ({ ...p, category: "분당" }))),
+            ...(skip.has("ilsan")
+              ? []
+              : il.items.map((p) => ({ ...p, category: "일산" }))),
           ],
+          archived: archived.length ? archived : undefined,
           courses: courses.slice(0, 60),
           events: curEvents(e.items, /스포츠센터/),
           courseSports: [
@@ -178,7 +201,22 @@ export async function localSports(
     }
     case "course": {
       const c = await adapters.courses.load();
-      return { data: { ...base, courses: c.items }, sources: [c.source] };
+      // 평생교육원 강좌 API 는 2015년 스케이트 강습·이벤트 글뿐(2026-11-28 실측) → 진행 중 강좌로 보이지 않게 뺀다
+      const year =
+        c.source.mode === "fixture"
+          ? undefined
+          : archiveYear(
+              c.items.map((x) => x.name),
+              today,
+            );
+      return {
+        data: {
+          ...base,
+          courses: year === undefined ? c.items : [],
+          archived: year === undefined ? undefined : [{ name: "course", year }],
+        },
+        sources: [c.source],
+      };
     }
     case "library": {
       const b = await adapters.library.load();

@@ -254,6 +254,8 @@
     "nearbyPublic": "공원 밖 가까운 공공 체육시설 {n}곳",
     "nearbyPrivate": "근처 민간 체육시설 {n}곳 (종류별)",
     "nearbyTennis": "근처 공공 테니스장 (실제 위치·연락처)",
+    "archived": "{name}는 받은 글이 {year}년까지의 옛 글뿐이라 목록에서 뺐어요.",
+    "archivedName": {"bundang": "분당 스포츠센터 공지", "ilsan": "일산 스포츠센터 공지", "course": "평생교육원 강좌"},
     "km": "{n}km",
     "map": "지도",
     "searchBooks": "도서명/저자",

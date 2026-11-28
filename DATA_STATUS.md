@@ -1,9 +1,9 @@
 # DATA_STATUS — 활용 데이터 현황
 
 > 자동 생성: `npx tsx --conditions=react-server --env-file=.env scripts/check-apis.ts && npx tsx scripts/gen-docs.ts`
-> 점검 시각: 2026-11-28T01:16:30.760Z · 실제 호출 결과(키 값은 기록하지 않음). 실행 중 상태는 앱 **/developers**, **/admin → 데이터 품질 리포트**.
+> 점검 시각: 2026-11-28T01:33:51.441Z · 실제 호출 결과(키 값은 기록하지 않음). 실행 중 상태는 앱 **/developers**, **/admin → 데이터 품질 리포트**.
 
-**한국체육산업개발 데이터 41종** — live 26 · file 3 · 키 없음 5 · 키오류 0 · 응답없음 2 · 기타 5
+**한국체육산업개발 데이터 41종** — live 29 · file 3 · 키 없음 1 · 키오류 0 · 응답없음 2 · 기타 6
 
 상태 정의
 - **live**: 실시간 API 정상 응답
@@ -47,23 +47,23 @@
 | B | `poolCourses` | 올림픽수영장 강좌정보 | `DATA_GO_KR_KEY` | **응답 형식 이상** | file | 281 | 2026-12-01 | 2026-11-24 | [스펙](docs/datasets/poolCourses.md) |
 | B | `sportsCenter` | 올림픽공원 스포츠센터 정보 | `KCISA_KEY_SPORTSCENTER` | **live** | — | 50 | 2026-11-28 | 2026-09-21 | [스펙](docs/datasets/sportsCenter.md) |
 | B | `sportsCourses` | 올림픽스포츠센터 강좌정보 | `DATA_GO_KR_KEY` | **live** | — | 1344 | 2026-06-01 | 2026-09-21 | [스펙](docs/datasets/sportsCourses.md) |
-| B | `bundang` | 분당올림픽스포츠센터 정보 | `KCISA_KEY_BUNDANG` | **키 없음** | fixture | 5 | 2026-11-25 | 2026-09-21 | [스펙](docs/datasets/bundang.md) |
+| B | `bundang` | 분당올림픽스포츠센터 정보 | `KCISA_KEY_BUNDANG` | **live** | — | 50 | 2023-01-05 | 2026-09-21 | [스펙](docs/datasets/bundang.md) |
 | B | `bundangCourses` | 분당스포츠센터 강좌정보 | `DATA_GO_KR_KEY` | **응답 형식 이상** | file | 313 | 2026-12-01 | 2026-11-25 | [스펙](docs/datasets/bundangCourses.md) |
-| B | `ilsan` | 일산올림픽스포츠센터 정보 | `KCISA_KEY_ILSAN` | **키 없음** | fixture | 5 | 2026-11-25 | 2026-09-21 | [스펙](docs/datasets/ilsan.md) |
+| B | `ilsan` | 일산올림픽스포츠센터 정보 | `KCISA_KEY_ILSAN` | **live** | — | 50 | 2026-11-23 | 2026-09-21 | [스펙](docs/datasets/ilsan.md) |
 | B | `ilsanCourses` | 일산스포츠센터 강좌정보 | `DATA_GO_KR_KEY` | **응답 형식 이상** | file | 359 | 2026-12-01 | 2026-11-24 | [스펙](docs/datasets/ilsanCourses.md) |
 | B | `sportsEvents` | 스포츠센터 이벤트 정보 | `DATA_GO_KR_KEY` | **live** | — | 301 | 2026-06-17 | 2026-09-21 | [스펙](docs/datasets/sportsEvents.md) |
 | B | `soccer` | 올팍축구장 정보 | `KCISA_KEY_SOCCER` | **live** | — | 50 | 2026-11-28 | 2026-09-21 | [스펙](docs/datasets/soccer.md) |
-| B | `courses` | 올림픽공원 교육강좌정보 | `KCISA_KEY_COURSES` | **키 없음** | fixture | 7 |  | 2026-09-21 | [스펙](docs/datasets/courses.md) |
+| B | `courses` | 올림픽공원 교육강좌정보 | `KCISA_KEY_COURSES` | **live** | — | 46 |  | 2026-09-21 | [스펙](docs/datasets/courses.md) |
 | B | `library` | 올림픽공원(지샘터) 도서정보 | `KCISA_KEY_LIBRARY` | **live** | — | 100 |  | 2026-09-21 | [스펙](docs/datasets/library.md) |
 | B | `monthlyParking` | 월별주차현황 | `DATA_GO_KR_KEY` | **live** | — | 72 | 2025-12-01 | 2025-12-31 | [스펙](docs/datasets/monthlyParking.md) |
 | B | `sportsItems` | 스포츠센터 종목정보 | `DATA_GO_KR_KEY` | **live** | — | 375 | 2025-06-16 | 2025-08-22 | [스펙](docs/datasets/sportsItems.md) |
-| B | `monthlyMembers` | 스포츠센터 월회원 이용현황 | `KCISA_KEY_MONTHLYMEMBERS` | **키 없음** | fixture | 144 | 2015-12-01 | 2026-09-21 | [스펙](docs/datasets/monthlyMembers.md) |
+| B | `monthlyMembers` | 스포츠센터 월회원 이용현황 | `KCISA_KEY_MONTHLYMEMBERS` | **응답 형식 이상** | fixture | 144 | 2015-12-01 | 2026-09-21 | [스펙](docs/datasets/monthlyMembers.md) |
 | X | `kmaForecast` | 기상청 단기예보(동네예보) | `KMA_KEY / DATA_GO_KR_KEY` | **live** | — | 5 | 2026-12-02 |  | [스펙](docs/datasets/kmaForecast.md) |
 | X | `facilities` | 올림픽공원 편의시설 정보(화장실·음수대 등 좌표) | `DATA_GO_KR_KEY` | **live** | — | 161 |  | 2021-09-24 | [스펙](docs/datasets/facilities.md) |
 | X | `nearbyFacilities` | 전국체육시설 정보(송파구 — 공원 근처 체육시설) | `DATA_GO_KR_KEY` | **live** | — | 908 |  | 2026-11-28 | [스펙](docs/datasets/nearbyFacilities.md) |
 | X | `openMeteo` | Open-Meteo 예보(기상청 키 미설정 시 폴백) | `—` | **보조(별도 점검)** |  | 0 |  |  | [스펙](docs/datasets/openMeteo.md) |
 | X | `seoulCity` | 서울시 실시간 도시데이터(올림픽공원 POI127) | `SEOUL_OPEN_API_KEY` | **live** | — | 13 | 2026-11-28 |  | [스펙](docs/datasets/seoulCity.md) |
-| X | `seoulSubway` | 서울 지하철 실시간 도착정보 | `SEOUL_SUBWAY_API_KEY / SEOUL_OPEN_API_KEY` | **live** | — | 6 |  |  | [스펙](docs/datasets/seoulSubway.md) |
+| X | `seoulSubway` | 서울 지하철 실시간 도착정보 | `SEOUL_SUBWAY_API_KEY / SEOUL_OPEN_API_KEY` | **live** | — | 5 |  |  | [스펙](docs/datasets/seoulSubway.md) |
 
 ## 엔드포인트 확인 메모
 - 종목정보(15144839)·편의시설(15089799)·입출차(15138735)는 data.go.kr 활용신청 승인 내역의 Swagger 로 확인 후 연결(2026-11-27)

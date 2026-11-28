@@ -1,0 +1,28 @@
+/**
+ * 제공 데이터가 '지난 자료 모음'인지 판단한다.
+ * 문화데이터광장 일부 API(분당 스포츠센터 공지, 평생교육원 강좌)는 키를 받아 보면 2014~2021년 글만 있고,
+ * regDate 는 글 작성일이 아니라 일괄 적재일(예: 50건 모두 2023-01-05)이라 날짜로는 오래됐는지 알 수 없다(2026-11-28 실측).
+ * → 제목에 적힌 연도 중 가장 최근 연도로 판단한다. 연도가 하나도 없으면 판단하지 않는다(지난 자료로 보지 않음).
+ */
+export function newestYearMentioned(
+  texts: (string | undefined)[],
+  today: string,
+): number | undefined {
+  const thisYear = Number(today.slice(0, 4));
+  let max: number | undefined;
+  for (const t of texts)
+    for (const m of (t ?? "").matchAll(/(?<!\d)(20\d{2})(?!\d)/g)) {
+      const y = Number(m[1]);
+      if (y <= thisYear + 1 && (max === undefined || y > max)) max = y;
+    }
+  return max;
+}
+
+/** 가장 최근에 언급된 연도가 작년보다 이전이면 지난 자료 모음으로 본다 */
+export function archiveYear(
+  texts: (string | undefined)[],
+  today: string,
+): number | undefined {
+  const y = newestYearMentioned(texts, today);
+  return y !== undefined && y < Number(today.slice(0, 4)) - 1 ? y : undefined;
+}
