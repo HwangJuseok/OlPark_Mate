@@ -57,3 +57,7 @@
 | `eval/chat/holdout/questions.jsonl`(변경 없음) | `8ab2001a22e26b18afce82338752f819e13846297c64beb2ad1ba03c2dce1c2b` |
 | `eval/chat/holdout/excluded.json` | `752af408709e5268fe3ec00f83dfead6d98ea8bac9ef2f06017047afc92971d1` |
 | `scripts/eval-chat.ts`(제외 목록 읽기 추가) | `7009ab3b21704ad06fd364a2de37881030d60624152b0a3a01971e32c41fdd00` |
+
+## 실행 후 기록 (2026-11-29)
+- 커밋 7c17505의 `scripts/eval-chat.ts`(sha256 `7009ab3b…`)로 **한 번** 돌렸다. 결과는 [chat-eval-holdout.md](../chat-eval-holdout.md)에 있다: 함정 제외 정답 8/13, 함정 4/4.
+- 실행 뒤에는 개발용 세트 문서의 머리말 문구('개발용 세트(규칙 수정에 사용)' 표시)만 바꿨다. 판정기와 규칙·도구는 바꾸지 않았다.

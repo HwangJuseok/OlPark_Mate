@@ -1,4 +1,6 @@
-# AI 도우미 정확도 평가
+# AI 도우미 정확도 평가 — 개발용 세트(규칙 수정에 사용)
+
+> 이 40문항은 규칙 경로를 고칠 때 썼으므로 성적이 문항에 맞춰졌다. 대표 수치는 오염 없는 새 세트 [chat-eval-holdout.md](chat-eval-holdout.md)를 본다.
 
 `scripts/eval-chat.ts` 출력(2026-11-28T22:42:29.402Z). 문항: [eval/chat/questions.jsonl](../eval/chat/questions.jsonl) — 40문항(영어 15·일본어 10·중국어 10·한국어 5, 함정 5). 외국인 공연 관람객이 물을 만한 질문(공연·주차·귀가·역에서 가는 길·유실물·날씨·산책)이다.
 

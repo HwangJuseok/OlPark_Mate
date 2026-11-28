@@ -11,6 +11,8 @@ const OV = J("data/processed/ops-validation.json");
 const RB = J("data/processed/robustness.json");
 const RC = J("data/processed/review-checks.json");
 const PC = J("data/processed/parking-calibration.json");
+const CH = J("eval/chat/holdout/results-deployed.json") as { rows: { trap: boolean; correct: boolean; hasSource: boolean; toolOk: boolean; langOk: boolean; route?: string }[] };
+const chNT = CH.rows.filter((r) => !r.trap);
 const CE = J("eval/chat/results-deployed.json") as { rows: { trap: boolean; correct: boolean; hasSource: boolean; toolOk: boolean; langOk: boolean; route?: string }[] };
 const ceNT = CE.rows.filter((r) => !r.trap);
 const frac = (a: number, b: number) => `${a}/${b}`;
@@ -46,12 +48,13 @@ const claims: [string, keyof typeof DOC, string, string][] = [
   ["투어 기존 T 오차", "README", `${RB.tour.errT.prior}`, "robustness"],
   ["투어 대상 건수", "README", `${RB.tour.n}건`, "robustness"],
   ["계획한 누출 점검 수", "README", `누출 점검 ${RB.checks.length}개`, "robustness"],
-  ["챗봇 정답(함정 제외, 실제 배포 라우팅)", "README", frac(ceNT.filter((r) => r.correct).length, ceNT.length), "eval-chat"],
-  ["챗봇 출처 표시", "README", `출처 표시 ${frac(CE.rows.filter((r) => r.hasSource).length, CE.rows.length)}`, "eval-chat"],
-  ["챗봇 기대 도구 호출", "README", `기대 도구 호출 ${frac(CE.rows.filter((r) => r.toolOk).length, CE.rows.length)}`, "eval-chat"],
-  ["챗봇 언어 일치", "README", `질문 언어로 답한 비율은 ${frac(CE.rows.filter((r) => r.langOk).length, CE.rows.length)}`, "eval-chat"],
-  ["챗봇 함정", "README", `'없다/모른다' ${frac(CE.rows.filter((r) => r.trap && r.correct).length, CE.rows.filter((r) => r.trap).length)}`, "eval-chat"],
-  ["챗봇 규칙 경로 문항 수", "README", `규칙 ${CE.rows.filter((r) => r.route === "rules").length}문항`, "eval-chat"],
+  ["새 세트 정답(함정 제외)", "README", `정답 ${frac(chNT.filter((r) => r.correct).length, chNT.length)}`, "eval-chat --set=holdout"],
+  ["새 세트 함정", "README", `함정 ${frac(CH.rows.filter((r) => r.trap && r.correct).length, CH.rows.filter((r) => r.trap).length)}`, "eval-chat --set=holdout"],
+  ["새 세트 출처", "README", `출처 표시 ${frac(CH.rows.filter((r) => r.hasSource).length, CH.rows.length)}`, "eval-chat --set=holdout"],
+  ["새 세트 언어", "README", `질문 언어로 답한 비율 ${frac(CH.rows.filter((r) => r.langOk).length, CH.rows.length)}`, "eval-chat --set=holdout"],
+  ["개발용 세트 정답(함정 제외)", "README", `정답 ${frac(ceNT.filter((r) => r.correct).length, ceNT.length)}`, "eval-chat"],
+  ["개발용 세트 함정", "README", `함정 ${frac(CE.rows.filter((r) => r.trap && r.correct).length, CE.rows.filter((r) => r.trap).length)}이에요`, "eval-chat"],
+  ["새 세트 규칙 경로 문항 수", "README", `규칙 ${CH.rows.filter((r) => r.route === "rules").length}문항`, "eval-chat --set=holdout"],
   ["세 구역 주차 분모", "README", `${PC.capacityEst.toLocaleString("en-US")}대`, "calibrate-parking"],
   ["세 구역 혼잡·만차 기준", "README", `혼잡 ${PC.thresholds.busyPct}% · 만차 ${PC.thresholds.fullPct}%`, "calibrate-parking"],
   ["채점 규칙 문서의 홀드아웃 T 오차", "rules", `${NV.holdout.errT[ch]}`, "validate-nowcast"],
