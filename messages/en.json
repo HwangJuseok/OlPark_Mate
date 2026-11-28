@@ -311,7 +311,9 @@
     "tools": "Tools",
     "datasets": "Public datasets and connection status",
     "count": "{n} KSPO&CO datasets connected",
-    "otherClients": "ChatGPT · other MCP clients"
+    "otherClients": "ChatGPT · other MCP clients",
+    "checking": "Checking data status live.",
+    "checkingNote": "Each dataset is being called for real, so this can take a few seconds (up to about 8 s)."
   },
   "more": {
     "title": "More",

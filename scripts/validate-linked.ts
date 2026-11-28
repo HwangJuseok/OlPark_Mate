@@ -23,7 +23,7 @@ async function main() {
       header = false;
       continue;
     }
-    const [, ein, eout, gin, gout] = line.split(",");
+    const [, ein, eout, , gout] = line.split(","); // 4번째 열(입차 게이트)은 쓰지 않음
     if (!ein) continue;
     rows++;
     if (gout) gates[gout] = (gates[gout] ?? 0) + 1;

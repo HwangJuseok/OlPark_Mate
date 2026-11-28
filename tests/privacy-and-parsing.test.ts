@@ -1,0 +1,42 @@
+import { describe, expect, it } from "vitest";
+import { distanceKm, PARK_CENTER } from "@/lib/data/adapters/nearbyFacilities";
+import { parseLostEntries } from "@/lib/data/lostParse";
+import { maskPII } from "@/lib/data/mask";
+
+describe("개인정보 가리기(유실물)", () => {
+  it("휴대폰·전화·이메일·주민번호·카드번호·이름을 가린다", () => {
+    const s = maskPII("연락처 010-1234-5678, 02-123-4567, hong@example.com, 900101-1234567, 카드 1234-5678-9012-3456, 성명: 홍길동")!;
+    expect(s).not.toMatch(/1234-5678(?!-)/);
+    expect(s).toContain("010-****-****");
+    expect(s).toContain("0**-****-****");
+    expect(s).toContain("***@***");
+    expect(s).toContain("******-*******");
+    expect(s).toContain("1234-****-****-3456");
+    expect(s).toContain("성명 홍**");
+    expect(s).not.toContain("홍길동");
+  });
+  it("빈 값은 그대로", () => expect(maskPII(undefined)).toBeUndefined());
+});
+
+describe("유실물 공고 본문 → 물건 목록", () => {
+  // 실제 공고 형식(lib/data/lostParse.ts 주석의 예)
+  const body =
+    "(평화의 광장 안내센터) 습득물 공고 접수일자 품 명 수 량 습득장소 형상 · 모양 · 색채 · 품질 · 특징 등 비 고 " +
+    "2024/10/20 카드지갑 1 소마미술관 부근 상호명, 색상, 형태 등으로 확인 가능 " +
+    "2024/10/23 머니클립 1 공원 내 상호명, 색상, 성함 등으로 확인 가능 연락완료 ※평화의 광장 습득물은 안내센터로 문의";
+  it("날짜마다 한 줄, 수량·장소·확인 방법·연락 여부", () => {
+    const e = parseLostEntries(body);
+    expect(e).toHaveLength(2);
+    expect(e[0]).toMatchObject({ date: "2024-10-20", item: "카드지갑", qty: 1, place: "소마미술관 부근" });
+    expect(e[0].contacted).toBeFalsy();
+    expect(e[1]).toMatchObject({ date: "2024-10-23", item: "머니클립", contacted: true });
+  });
+});
+
+describe("공원 근처 체육시설 거리", () => {
+  it("공원 가운데는 0km, 올림픽공원 테니스경기장(실제 좌표)은 약 0.7km", () => {
+    expect(distanceKm(PARK_CENTER.lat, PARK_CENTER.lon)).toBeCloseTo(0, 5);
+    expect(distanceKm(37.51365159973989, 127.12822171396188)).toBeGreaterThan(0.6);
+    expect(distanceKm(37.51365159973989, 127.12822171396188)).toBeLessThan(0.8);
+  });
+});

@@ -311,7 +311,9 @@
     "tools": "도구 목록",
     "datasets": "활용 공공데이터 및 연결 상태",
     "count": "한국체육산업개발 데이터 {n}종을 연결했어요",
-    "otherClients": "ChatGPT · 기타 MCP 클라이언트"
+    "otherClients": "ChatGPT · 기타 MCP 클라이언트",
+    "checking": "데이터 상태를 실제로 확인하고 있어요.",
+    "checkingNote": "데이터마다 실제 API를 불러 보는 중이라 몇 초(최대 8초 정도) 걸릴 수 있어요."
   },
   "more": {
     "title": "더보기",

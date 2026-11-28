@@ -311,7 +311,9 @@
     "tools": "工具列表",
     "datasets": "使用的公共数据及连接状态",
     "count": "已连接韩国体育产业开发数据 {n} 种",
-    "otherClients": "ChatGPT·其他MCP客户端"
+    "otherClients": "ChatGPT·其他MCP客户端",
+    "checking": "正在实时检查数据状态。",
+    "checkingNote": "正在逐个实际调用各数据API，可能需要几秒(最多约8秒)。"
   },
   "more": {
     "title": "更多",

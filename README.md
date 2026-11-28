@@ -127,6 +127,7 @@ claude mcp add --transport http olpark https://opmate.vercel.app/api/mcp
 npm install
 cp .env.example .env.local        # 키는 없어도 됩니다 (fixture·폴백으로 동작)
 npm run dev                        # http://localhost:3000
+npm test                           # 단위 테스트(vitest) — GitHub Actions(ci.yml)가 push 마다 린트·타입·테스트
 ```
 
 데이터 파이프라인

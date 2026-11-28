@@ -311,7 +311,9 @@
     "tools": "ツール一覧",
     "datasets": "活用公共データと接続状態",
     "count": "韓国体育産業開発データ {n}種を連携",
-    "otherClients": "ChatGPT・その他のMCPクライアント"
+    "otherClients": "ChatGPT・その他のMCPクライアント",
+    "checking": "データの状態を実際に確認しています。",
+    "checkingNote": "データごとに実際のAPIを呼び出しているため、数秒(最大8秒ほど)かかることがあります。"
   },
   "more": {
     "title": "その他",

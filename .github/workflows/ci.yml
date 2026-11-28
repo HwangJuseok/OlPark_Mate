@@ -1,0 +1,24 @@
+name: ci
+# push·PR 마다 린트 → 타입 검사 → 단위 테스트(vitest). 키가 필요 없는 점검만 한다(외부 API 호출 없음).
+on:
+  push:
+    branches: [main]
+  pull_request: {}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test

@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { headers } from "next/headers";
+import { Suspense } from "react";
 import { Card } from "@/components/ui/Card";
 import { PageTitle } from "@/components/ui/PageTitle";
 import { datasetStatuses } from "@/lib/data/status";
@@ -20,15 +21,12 @@ function Code({ children }: { children: string }) {
 
 export default async function DevelopersPage() {
   const t = await getTranslations("developers");
-  const tc = await getTranslations("common");
   const lang = await getLocale();
   const h = await headers();
   const host = h.get("x-forwarded-host") ?? h.get("host") ?? "localhost:3000";
   const proto = h.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
   const endpoint = `${proto}://${host}/api/mcp`;
-  const [statuses, tools] = await Promise.all([datasetStatuses(), Promise.resolve(toolJsonSchemas())]);
-  const kspo = statuses.filter((s) => s.info.tier !== "X");
-  const connected = kspo.filter((s) => s.mode !== "none").length;
+  const tools = toolJsonSchemas();
 
   return (
     <>
@@ -66,43 +64,74 @@ export default async function DevelopersPage() {
           </ul>
         </Card>
 
-        <Card title={t("datasets")} icon="database">
-          <p className="mb-2 text-sm font-semibold text-brand-600">{t("count", { n: connected })}</p>
-          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="table">
-            <table className="w-full min-w-[520px] text-left text-xs">
-              <thead className="muted">
-                <tr>
-                  <th className="py-1">tier</th>
-                  <th>dataset</th>
-                  <th>{tc("source")}</th>
-                  <th>status</th>
-                  <th>n</th>
-                </tr>
-              </thead>
-              <tbody>
-                {statuses.map((s) => (
-                  <tr key={s.info.key} className="border-t border-[var(--line)] align-top">
-                    <td className="py-1.5 font-bold">{s.info.tier}</td>
-                    <td>
-                      <a href={s.info.url} target="_blank" rel="noreferrer" className="underline">
-                        {lang === "ko" ? s.info.nameKo : s.info.nameEn}
-                      </a>
-                      <span className="muted block font-mono text-[10px]">{s.info.key}</span>
-                    </td>
-                    <td className="muted">{s.info.provider}</td>
-                    <td>
-                      <span className={`chip ${MODE_CLS[s.mode]}`} title={s.note}>
-                        {s.mode === "none" ? "—" : tc(`status.${s.mode}`)}
-                      </span>
-                    </td>
-                    <td>{s.count ?? ""}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </Card>
+        {/* 데이터 상태는 실제 호출 확인(최대 약 8초)을 기다리므로 따로 늦게 그린다 — 위 안내는 바로 보이고, 이 자리엔 '확인 중' */}
+        <Suspense fallback={<StatusPending />}>
+          <DatasetStatusCard />
+        </Suspense>
       </div>
     </>
+  );
+}
+
+/** 실제 확인을 기다리는 동안 보여 줄 자리 */
+async function StatusPending() {
+  const t = await getTranslations("developers");
+  return (
+    <Card title={t("datasets")} icon="database">
+      <div role="status" className="flex items-center gap-3 rounded-xl bg-ink-50 px-4 py-3">
+        <span className="h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" aria-hidden />
+        <span className="text-sm text-ink-800">
+          <b>{t("checking")}</b> <span className="muted">{t("checkingNote")}</span>
+        </span>
+      </div>
+    </Card>
+  );
+}
+
+/** 데이터셋별 연결 상태 — 요청 시점에 실제로 확인한 결과(실시간 / 저장본 / 예시) */
+async function DatasetStatusCard() {
+  const t = await getTranslations("developers");
+  const tc = await getTranslations("common");
+  const lang = await getLocale();
+  const statuses = await datasetStatuses();
+  const kspo = statuses.filter((s) => s.info.tier !== "X");
+  const connected = kspo.filter((s) => s.mode !== "none").length;
+  return (
+    <Card title={t("datasets")} icon="database">
+      <p className="mb-2 text-sm font-semibold text-brand-600">{t("count", { n: connected })}</p>
+      <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="table">
+        <table className="w-full min-w-[520px] text-left text-xs">
+          <thead className="muted">
+            <tr>
+              <th className="py-1">tier</th>
+              <th>dataset</th>
+              <th>{tc("source")}</th>
+              <th>status</th>
+              <th>n</th>
+            </tr>
+          </thead>
+          <tbody>
+            {statuses.map((s) => (
+              <tr key={s.info.key} className="border-t border-[var(--line)] align-top">
+                <td className="py-1.5 font-bold">{s.info.tier}</td>
+                <td>
+                  <a href={s.info.url} target="_blank" rel="noreferrer" className="underline">
+                    {lang === "ko" ? s.info.nameKo : s.info.nameEn}
+                  </a>
+                  <span className="muted block font-mono text-[10px]">{s.info.key}</span>
+                </td>
+                <td className="muted">{s.info.provider}</td>
+                <td>
+                  <span className={`chip ${MODE_CLS[s.mode]}`} title={s.note}>
+                    {s.mode === "none" ? "—" : tc(`status.${s.mode}`)}
+                  </span>
+                </td>
+                <td>{s.count ?? ""}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </Card>
   );
 }
