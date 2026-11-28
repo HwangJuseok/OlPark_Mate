@@ -172,6 +172,7 @@
 2. **데이터별 지금 상태**: [/developers](https://opmate.vercel.app/developers)의 데이터 표는 요청 시점에 서버에서 확인한 상태(실시간 / 저장본 / 예시)를 보여 줍니다. 운영자 대시보드의 '데이터 품질 리포트'는 같은 정보에 응답 시간과 품질 문제를 더해 보여 줍니다.
 3. **화면마다 출처 표시**: 모든 화면 맨 아래 '데이터 출처'에 쓰인 데이터와 상태 점(초록 = 실시간, 남색 = 저장본, 주황 = 예시)이 나옵니다.
 4. **실제 호출 점검 기록**: [DATA_STATUS.md](DATA_STATUS.md)는 `scripts/check-apis.ts`가 실제로 호출한 결과입니다. 키 값은 기록하지 않습니다.
+5. **검증 표 재현(깨끗한 클론)**: `git clone … && npm ci && npm run validate:all` — 원본 대신 집계본 [data/validation](data/validation/README.md)(이용허락범위 제한 없음)으로 모든 검증 표를 다시 만듭니다. CI도 매번 같은 명령으로 다시 만들어 커밋된 결과와 대조합니다.
 
 한국체육산업개발 데이터 중 실시간이 아닌 12종과 이유:
 
@@ -269,7 +270,7 @@ npm install
 cp .env.example .env.local        # 키는 없어도 됩니다(저장본·샘플로 동작)
 npm run dev                        # http://localhost:3000
 npm test                           # 단위 테스트 43개(vitest)
-npm run validate:all               # 모든 검증 표 다시 만들기(원본 data/raw/inout2025.csv 필요)
+npm run validate:all               # 모든 검증 표 다시 만들기(원본이 없으면 data/validation 집계본 사용)
 npx tsx scripts/check-numbers.ts   # README·문서 수치가 검증 출력과 같은지 확인(CI에서도 실행)
 npm run lint && npm run typecheck
 ```

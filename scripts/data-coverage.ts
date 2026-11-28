@@ -3,9 +3,8 @@
  * 사용: npx tsx scripts/data-coverage.ts
  *  → data/processed/event-days.json · docs/data-coverage.md
  */
-import { createReadStream, readFileSync, writeFileSync } from "node:fs";
-import { createInterface } from "node:readline";
-import { buildOcc3 } from "./_occ3";
+import { readFileSync, writeFileSync } from "node:fs";
+import { buildOcc3, hourlyEntries } from "./_occ3";
 
 const CMD = "`npx tsx scripts/data-coverage.ts`";
 type Lk = { date: string; hour: number; parked: number | null; events: string[]; audience: number; rainMm: number | null; holiday: string | null };
@@ -90,20 +89,7 @@ async function main() {
   // 3) 정의 대조: 완전한 날의 연계 '주차대수'(시 단위) vs 원본 재구성(전체 입구 재차·세 구역 재차·그 시간 입차 수)
   const all = await buildOcc3("data/raw/inout2025.csv", null);
   const three = await buildOcc3();
-  const entries = new Map<string, number>();
-  const rl = createInterface({ input: createReadStream("data/raw/inout2025.csv", "utf8") });
-  let head: string[] | null = null;
-  let iIn = -1;
-  for await (const line of rl) {
-    const c = line.split(",");
-    if (!head) {
-      head = c;
-      iIn = head.indexOf("입차일시");
-      continue;
-    }
-    const k = c[iIn]?.slice(0, 13);
-    if (k) entries.set(k, (entries.get(k) ?? 0) + 1);
-  }
+  const entries = await hourlyEntries();
   const pairs: { lk: number; occStart: number; occEnd: number; occ3: number; ent: number }[] = [];
   for (const r of linked) {
     if (r.parked == null || cutSet.has(r.date) || !/^2025-0[1-7]|^2025-10/.test(r.date)) continue;

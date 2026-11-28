@@ -1,6 +1,6 @@
 # 모델 검증 종합
 
-이 문서는 `npx tsx scripts/build-validation-summary.ts`가 각 검증 스크립트의 출력(JSON)으로 만든다. 모든 수치 옆에 그 수치를 만든 스크립트를 적었다. 전체 재생성은 `npm run validate:all`로 한다(원본 `data/raw/inout2025.csv` 필요).
+이 문서는 `npx tsx scripts/build-validation-summary.ts`가 각 검증 스크립트의 출력(JSON)으로 만든다. 모든 수치 옆에 그 수치를 만든 스크립트를 적었다. 전체 재생성은 `npm run validate:all`로 한다. 원본이 없으면 집계본 `data/validation/`을 쓰고, 두 경로의 결과는 같다.
 
 ## 결론 (3줄)
 
