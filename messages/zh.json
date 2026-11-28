@@ -18,7 +18,7 @@
     "updated": "更新于 {time}",
     "noData": "暂无数据",
     "fixtureNotice": "这是样例(fixture)数据，API 获批后将自动切换为真实数据。",
-    "syntheticNotice": "数值基于演示用合成数据，获得真实数据(240万条出入车记录)后将重新生成。",
+    "syntheticNotice": "数值基于演示用合成数据，获得真实数据(出入车 收集原始2,411,225条 / 训练2,259,594条)后将重新生成。",
     "search": "搜索",
     "close": "关闭",
     "open": "打开",

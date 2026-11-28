@@ -4,7 +4,7 @@
  * 입력 우선순위
  *   1) data/raw/inout.csv   : 입차일시, 출차일시, 입차일, 주차구역 (data.go.kr 15159093 설명의 구성 항목)
  *   2) data/raw/inout.jsonl : scripts/fetch-kcisa.ts 로 받은 API 원문 (DESCRIPTION/SUB_DESCRIPTION 에서 일시 2개 추출)
- *   3) 둘 다 없으면 --synthetic : 시연용 합성 데이터 (연 약 240만 건 규모로 보정, basis="synthetic" 로 명시)
+ *   3) 둘 다 없으면 --synthetic : 시연용 합성 데이터 (연 수집 원본 2,411,225건 규모로 보정, basis="synthetic" 로 명시)
  * 공연 일정: data/processed/eventsEn.json (실데이터, 2025년분) + data/processed/events.json(있으면)
  *          + data/processed/kopis-history-<연도>.json (KOPIS: 그날 저녁 공연이 열린 공연장의 좌석 수·시작 시각 — scripts/fetch-kopis-history.ts)
  *
@@ -251,7 +251,7 @@ for (const f of readdirSync("data/processed").filter((x) =>
 let basis: ExitModel["basis"] = "real";
 let sourceDesc = "";
 async function loadReal(): Promise<boolean> {
-  // 1순위 2025 전체구역(240만 건, KCISA) → 2순위 2024-07(21만 건, data.go.kr)
+  // 1순위 2025 전체구역(수집 원본 2,411,225건, KCISA) → 2순위 2024-07(21만 건, data.go.kr)
   // --input=<csv> 로 바꿀 수 있다(외부 검증: 2024-07 원본 → 행사 표본만, --samples-only)
   const inputArg = process.argv
     .find((a) => a.startsWith("--input="))
@@ -342,7 +342,7 @@ async function loadReal(): Promise<boolean> {
 function synthesize() {
   basis = "synthetic";
   sourceDesc =
-    "합성(synthetic) 입출차 — 2025년 365일, 연 약 240만 건 규모로 보정 (입출차 원본은 KCISA_KEY_INOUT 필요)";
+    "합성(synthetic) 입출차 — 2025년 365일, 연 수집 원본 2,411,225건 규모로 보정 (입출차 원본은 KCISA_KEY_INOUT 필요)";
   let seed = 2025;
   const rnd = () =>
     (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;

@@ -25,6 +25,13 @@ export function defineTool<S extends z.ZodObject>(t: ToolDef<S>): ToolDef<S> {
 }
 
 /** 4개 언어 문구 선택 */
+/** 영문 제목이 없는(한글) 공연 제목에 비한국어 응답이면 "(Korean title)" 표시 — get_events 와 같은 규칙 */
+export function koTitle(title: string, lang: Lang) {
+  return lang !== "ko" && /[가-힣]/.test(title)
+    ? `${title} ${({ ko: "", en: "(Korean title)", ja: "(韓国語タイトル)", zh: "(韩语标题)" } as Record<Lang, string>)[lang]}`
+    : title;
+}
+
 export function L(lang: Lang, m: Record<Lang, string>) {
   return m[lang] ?? m.en;
 }

@@ -3,7 +3,7 @@ import { adapters } from "@/lib/data";
 import type { EventItem, SourceMeta } from "@/lib/data/types";
 import { VENUE_MAP } from "@/lib/data/venues";
 import { addDays, nowKST, todayKST } from "@/lib/time";
-import { defineTool, L, type Lang } from "./types";
+import { defineTool, L, type Lang, koTitle } from "./types";
 import {
   performsBetween,
   performsOn,
@@ -132,10 +132,7 @@ export const getEvents = defineTool({
     const now = nowKST().toISOString();
     const today = now.slice(0, 10);
     const hhmm = now.slice(11, 16);
-    const title = (e: (typeof data.events)[number]) =>
-      lang !== "ko" && /[가-힣]/.test(e.title)
-        ? `${e.title} ${L(lang, { ko: "", en: "(Korean title)", ja: "(韓国語タイトル)", zh: "(韩语标题)" })}`
-        : e.title;
+    const title = (e: (typeof data.events)[number]) => koTitle(e.title, lang);
     const occ = data.events.flatMap((e) => {
       const out: { e: typeof e; date: string; time?: string }[] = [];
       let d = [e.startDate, from, today].sort().at(-1)!;

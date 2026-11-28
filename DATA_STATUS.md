@@ -18,7 +18,7 @@
 |---|---|---|---|---|---|---|---|---|---|
 | S | `linked` | 올림픽공원 차량입출차·공연·날씨 연계 데이터 | `KCISA_KEY_LINKED` | **file** | file | 7803 | 2025-07-28 | 2026-09-21 | [스펙](docs/datasets/linked.md) |
 | S | `inout` | 올림픽공원 입출차 정보(2024-07, 215,528건) | `DATA_GO_KR_KEY` | **file** | file | 241 | 2025-12-07 | 2024-07-31 | [스펙](docs/datasets/inout.md) |
-| S | `inout2025` | 올림픽공원 입출차정보(전체구역, 2025, 약 240만 건) | `KCISA_KEY_INOUT2025` | **live** | — | 1 |  | ⚠ 오래됨(최종수정 2026-08-11) | [스펙](docs/datasets/inout2025.md) |
+| S | `inout2025` | 올림픽공원 입출차정보(전체구역, 2025, 수집 원본 2,411,225건 / 학습 2,259,594건) | `KCISA_KEY_INOUT2025` | **live** | — | 1 |  | ⚠ 오래됨(최종수정 2026-08-11) | [스펙](docs/datasets/inout2025.md) |
 | S | `parkingLive` | 실시간 주차현황 | `KSPONCO_PARKING_API_KEY` | **live** | — | 1 |  | 2026-10-13 | [스펙](docs/datasets/parkingLive.md) |
 | S | `parkingCongestion` | 주차장 혼잡도 정보 | `DATA_GO_KR_KEY` | **live** | — | 699 | 2026-08-12 | ⚠ 오래됨(최종수정 2026-09-22) | [스펙](docs/datasets/parkingCongestion.md) |
 | S | `eventsEn` | 영문 공연정보 | `DATA_GO_KR_KEY` | **live** | — | 286 | 2026-10-17 | 2026-09-21 | [스펙](docs/datasets/eventsEn.md) |

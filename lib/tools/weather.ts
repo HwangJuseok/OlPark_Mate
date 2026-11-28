@@ -3,7 +3,7 @@ import { loadWeather, type WeatherDay } from "@/lib/data/weather";
 import { listEvents } from "./events";
 import { LangSchema } from "./events";
 import { todayKST } from "@/lib/time";
-import { defineTool, L } from "./types";
+import { defineTool, L, koTitle } from "./types";
 
 export const getWeather = defineTool({
   name: "get_weather",
@@ -18,7 +18,7 @@ export const getWeather = defineTool({
     const { data: ev, sources: evSrc } = await listEvents(d, d, lang);
     const outdoor = ev.events.filter((e) => e.outdoor);
     const rainy = !!day && (day.sky === "rain" || (day.rainProb ?? 0) >= 60);
-    const warnings = rainy ? outdoor.map((e) => e.title) : [];
+    const warnings = rainy ? outdoor.map((e) => koTitle(e.title, lang)) : [];
     const skyTxt = (s?: WeatherDay["sky"]) =>
       L(lang, {
         ko: { clear: "맑음", cloudy: "흐림", rain: "비", snow: "눈" }[s ?? "cloudy"],

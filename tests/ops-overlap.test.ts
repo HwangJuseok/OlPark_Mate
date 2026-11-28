@@ -55,3 +55,24 @@ describe("겹침 권고 규칙(운영자 설정)", () => {
     expect(r.summary).toMatch(/운영자 설정값/);
   });
 });
+
+describe("get_ops_forecast 응답 정리", () => {
+  it("모델 판단과 운영자 겹침 규칙의 출처를 나누고, 영어 응답의 한글 제목에 (Korean title)을 붙인다", async () => {
+    const { getOpsForecast } = await import("@/lib/tools/ops");
+    const r = await getOpsForecast.run({ date: "2026-11-29", lang: "en" } as never);
+    expect(r.summary).toMatch(/\[Occupancy model\][^[]*overflow lot: (not needed|needed from)/);
+    expect(r.summary).toMatch(/\[Operator overlap rule\] Open the overflow lot at 15:00/);
+    expect(r.summary).not.toMatch(/overflow lot: no\b/);
+    const d = r.data as import("@/lib/tools/ops").OpsForecast;
+    for (const s of d.overlap!.shows) if (/[가-힣]/.test(s.title)) expect(s.title).toMatch(/\(Korean title\)$/);
+    expect(r.summary).toMatch(/\(Korean title\)/);
+    const ko = await getOpsForecast.run({ date: "2026-11-29", lang: "ko" } as never);
+    expect(ko.summary).toMatch(/\[점유 모델 기준\]/);
+    expect(ko.summary).toMatch(/\[운영자 겹침 규칙\] 임시주차장 15:00 개방 권고/);
+    expect(ko.summary).not.toMatch(/Korean title/);
+  });
+  it("입출차 데이터 표기는 README 와 같다(수집 원본 2,411,225건 / 학습 2,259,594건)", async () => {
+    const { DATASET_MAP } = await import("@/lib/data/registry");
+    expect(DATASET_MAP.inout2025.nameKo).toContain("수집 원본 2,411,225건 / 학습 2,259,594건");
+  });
+});

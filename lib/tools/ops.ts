@@ -11,7 +11,7 @@ import type { Scale } from "@/lib/model/types";
 import { dayType, todayKST } from "@/lib/time";
 import { listEvents } from "./events";
 import { LangSchema } from "./events";
-import { defineTool, L } from "./types";
+import { defineTool, koTitle, L } from "./types";
 import { startTimesOn } from "@/lib/model/kopisSchedule";
 import { fullProbability, nowcast, overlapping, showsOn, VENUE_SEATS, type Nowcast } from "@/lib/model/opsModels";
 import { loadWeather } from "@/lib/data/weather";
@@ -60,7 +60,7 @@ export async function opsForecast(date: string, lang: "ko" | "en" | "ja" | "zh",
   const [model, cong, ev] = await Promise.all([loadExitModel(), adapters.parkingCongestion.load(), listEvents(date, date, lang)]);
   if (!model) throw new Error("exit model missing");
   const dt = dayType(date);
-  const evs = ev.data.events.map((e) => ({ title: e.title, venue: e.venue, scale: (e.venue ? VENUE_MAP[e.venue]?.scale : "medium") ?? ("medium" as Scale) }));
+  const evs = ev.data.events.map((e) => ({ title: koTitle(e.title, lang), venue: e.venue, scale: (e.venue ? VENUE_MAP[e.venue]?.scale : "medium") ?? ("medium" as Scale) }));
   const scale: OpsForecast["scale"] = evs.length ? evs.reduce((a, b) => (SCALE_RANK[b.scale] > SCALE_RANK[a.scale] ? b : a)).scale : "none";
   const occ = model.occupancy[`${scale}|${dt}`] ?? model.occupancy[`medium|${dt}`] ?? model.occupancy[`none|${dt}`] ?? [];
   const cap = model.occupancyCapacityEst;
@@ -119,7 +119,7 @@ export async function opsForecast(date: string, lang: "ko" | "en" | "ja" | "zh",
   const ovVenues = [...new Set(ov.map((s) => s.venue!))];
   const overlap = ov.length
     ? {
-        shows: ov.map((s) => ({ title: s.title, venue: s.venue!, venueName: (lang === "ko" ? VENUE_MAP[s.venue!]?.nameKo : VENUE_MAP[s.venue!]?.nameEn) ?? s.venue!, start: s.starts.join("·"), seats: VENUE_SEATS[s.venue!] ?? 0 })),
+        shows: ov.map((s) => ({ title: koTitle(s.title, lang), venue: s.venue!, venueName: (lang === "ko" ? VENUE_MAP[s.venue!]?.nameKo : VENUE_MAP[s.venue!]?.nameEn) ?? s.venue!, start: s.starts.join("·"), seats: VENUE_SEATS[s.venue!] ?? 0 })),
         seatsSum: ovVenues.reduce((a, v) => a + (VENUE_SEATS[v] ?? 0), 0),
         // 권고: 운영자 설정 규칙(기본값 예시) — 임시주차장은 첫 공연 시작 lead 분 전 개방, 안내 인력은 겹친 공연장 1곳 추가마다 perVenue 명
         overflowOpenAt: clk(Math.max(0, +ovStarts[0].slice(0, 2) * 60 + +ovStarts[0].slice(3, 5) - lead)),
@@ -162,10 +162,10 @@ export const getOpsForecast = defineTool({
     const ov = data.overlap;
     const ovTxt = ov
       ? L(lang, {
-          ko: ` ⚠ 공연 겹침: ${ov.shows.map((s) => `${s.title} @ ${s.venueName} ${s.start}`).join(" / ")} (좌석 합 ${ov.seatsSum.toLocaleString()}석). 임시주차장 ${ov.overflowOpenAt} 개방, 안내 인력 +${ov.extraStaff}명 — 규칙: 첫 공연 시작 ${ov.rule.overflowLeadMin}분 전 개방·겹친 공연장 1곳당 +${ov.rule.extraStaffPerVenue}명(${ov.rule.custom ? "운영자 설정값" : "운영자가 정하는 기본값 예시, 데이터 근거 없음"}).`,
-          en: ` ⚠ Overlapping shows: ${ov.shows.map((s) => `${s.title} @ ${s.venueName} ${s.start}`).join(" / ")} (${ov.seatsSum.toLocaleString()} seats combined). Open the overflow lot at ${ov.overflowOpenAt}, +${ov.extraStaff} staff — rule: open ${ov.rule.overflowLeadMin} min before the first start, +${ov.rule.extraStaffPerVenue} staff per additional venue (${ov.rule.custom ? "operator-set" : "example default set by the operator, not derived from data"}).`,
-          ja: ` ⚠ 公演重複: ${ov.shows.map((s) => `${s.title} @ ${s.venueName} ${s.start}`).join(" / ")} (座席計${ov.seatsSum.toLocaleString()})。臨時駐車場${ov.overflowOpenAt}開放、案内+${ov.extraStaff}名 — 規則: 開演${ov.rule.overflowLeadMin}分前開放・会場1か所ごとに+${ov.rule.extraStaffPerVenue}名(${ov.rule.custom ? "運営者設定" : "既定例、データ由来ではない"})。`,
-          zh: ` ⚠ 演出重叠: ${ov.shows.map((s) => `${s.title} @ ${s.venueName} ${s.start}`).join(" / ")} (座位合计${ov.seatsSum.toLocaleString()})。${ov.overflowOpenAt}开放临时停车场，引导人员+${ov.extraStaff} — 规则: 开演前${ov.rule.overflowLeadMin}分钟开放、每多一个场馆+${ov.rule.extraStaffPerVenue}人(${ov.rule.custom ? "运营者设定" : "默认示例，非数据得出"})。`,
+          ko: ` ⚠ 공연 겹침: ${ov.shows.map((s) => `${s.title} @ ${s.venueName} ${s.start}`).join(" / ")} (좌석 합 ${ov.seatsSum.toLocaleString()}석). [운영자 겹침 규칙] 임시주차장 ${ov.overflowOpenAt} 개방 권고, 안내 인력 +${ov.extraStaff}명 — 첫 공연 시작 ${ov.rule.overflowLeadMin}분 전 개방·겹친 공연장 1곳당 +${ov.rule.extraStaffPerVenue}명(${ov.rule.custom ? "운영자 설정값" : "운영자가 정하는 기본값 예시, 데이터 근거 없음"}).`,
+          en: ` ⚠ Overlapping shows: ${ov.shows.map((s) => `${s.title} @ ${s.venueName} ${s.start}`).join(" / ")} (${ov.seatsSum.toLocaleString()} seats combined). [Operator overlap rule] Open the overflow lot at ${ov.overflowOpenAt}, +${ov.extraStaff} staff — open ${ov.rule.overflowLeadMin} min before the first start, +${ov.rule.extraStaffPerVenue} staff per additional venue (${ov.rule.custom ? "operator-set" : "example default set by the operator, not derived from data"}).`,
+          ja: ` ⚠ 公演重複: ${ov.shows.map((s) => `${s.title} @ ${s.venueName} ${s.start}`).join(" / ")} (座席計${ov.seatsSum.toLocaleString()})。[運営者の重複規則] 臨時駐車場${ov.overflowOpenAt}開放推奨、案内+${ov.extraStaff}名 — 開演${ov.rule.overflowLeadMin}分前開放・会場1か所ごとに+${ov.rule.extraStaffPerVenue}名(${ov.rule.custom ? "運営者設定" : "既定例、データ由来ではない"})。`,
+          zh: ` ⚠ 演出重叠: ${ov.shows.map((s) => `${s.title} @ ${s.venueName} ${s.start}`).join(" / ")} (座位合计${ov.seatsSum.toLocaleString()})。[运营者重叠规则] 建议${ov.overflowOpenAt}开放临时停车场，引导人员+${ov.extraStaff} — 开演前${ov.rule.overflowLeadMin}分钟开放、每多一个场馆+${ov.rule.extraStaffPerVenue}人(${ov.rule.custom ? "运营者设定" : "默认示例，非数据得出"})。`,
         })
       : "";
     const fpTxt = fp
@@ -185,11 +185,12 @@ export const getOpsForecast = defineTool({
           zh: ` 实时修正: 结束后3小时驶出约${nc.total3h}辆(80%区间 ${nc.pi80[0]}~${nc.pi80[1]})。预先登记分析中误差低于平均曲线，但按连续演出分组的再分析未能确认。`,
         })
       : "";
+    // 두 판단의 출처를 나눈다: [점유 모델] 같은 규모·요일 행사일의 시간대별 점유 곡선 / [운영자 겹침 규칙] 공연이 겹칠 때 운영자가 정한 규칙
     const summary0 = L(lang, {
-      ko: `${d} 행사 ${data.events.length}건(규모 ${data.scale}). 만차 예상 ${data.fullAt ?? "없음"}, 임시주차장 필요 ${data.overflowAt ?? "없음"}. 인력 제안: ${data.staffing.map((s) => `${s.from}~${s.to} ${s.staff}명`).join(", ") || "기본 운영"}.`,
-      en: `${d}: ${data.events.length} events (scale ${data.scale}). Expected full: ${data.fullAt ?? "no"}, overflow lot: ${data.overflowAt ?? "no"}. Staff: ${data.staffing.map((s) => `${s.from}-${s.to} ×${s.staff}`).join(", ") || "standard"}.`,
-      ja: `${d} 公演${data.events.length}件。満車予想 ${data.fullAt ?? "なし"}、臨時駐車場 ${data.overflowAt ?? "不要"}。`,
-      zh: `${d} 活动${data.events.length}场。预计满车 ${data.fullAt ?? "无"}，临时停车场 ${data.overflowAt ?? "不需要"}。`,
+      ko: `${d} 행사 ${data.events.length}건(규모 ${data.scale}). [점유 모델 기준] 만차 예상 ${data.fullAt ?? "없음"}, 임시주차장 ${data.overflowAt ? `${data.overflowAt}부터 필요` : "불필요"}(이 모델은 공연 겹침을 따로 반영하지 않음). 인력 제안: ${data.staffing.map((s) => `${s.from}~${s.to} ${s.staff}명`).join(", ") || "기본 운영"}.`,
+      en: `${d}: ${data.events.length} events (scale ${data.scale}). [Occupancy model] Expected full: ${data.fullAt ?? "no"}; overflow lot: ${data.overflowAt ? `needed from ${data.overflowAt}` : "not needed"} (this model does not account for overlapping shows). Staff: ${data.staffing.map((s) => `${s.from}-${s.to} ×${s.staff}`).join(", ") || "standard"}.`,
+      ja: `${d} 公演${data.events.length}件。[占有モデル基準] 満車予想 ${data.fullAt ?? "なし"}、臨時駐車場 ${data.overflowAt ? `${data.overflowAt}から必要` : "不要"}(公演の重複は反映しない)。`,
+      zh: `${d} 活动${data.events.length}场。[占用模型] 预计满车 ${data.fullAt ?? "无"}，临时停车场 ${data.overflowAt ? `${data.overflowAt}起需要` : "不需要"}(该模型不考虑演出重叠)。`,
     });
     const summary = summary0 + ovTxt + fpTxt + ncTxt;
     return { data, sources, summary, card: "ops" };

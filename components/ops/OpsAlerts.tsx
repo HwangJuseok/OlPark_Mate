@@ -6,10 +6,10 @@ const T = {
   overlap: { ko: "⚠ 공연 겹침", en: "⚠ Overlapping shows", ja: "⚠ 公演重複", zh: "⚠ 演出重叠" },
   seats: { ko: "좌석 합", en: "Seats combined", ja: "座席計", zh: "座位合计" },
   advice: {
-    ko: (o: string, s: number) => `임시주차장 ${o} 개방 · 안내 인력 +${s}명`,
-    en: (o: string, s: number) => `Open overflow lot at ${o} · +${s} staff`,
-    ja: (o: string, s: number) => `臨時駐車場 ${o} 開放 · 案内 +${s}名`,
-    zh: (o: string, s: number) => `${o} 开放临时停车场 · 引导人员 +${s}`,
+    ko: (o: string, s: number) => `[운영자 겹침 규칙] 임시주차장 ${o} 개방 권고 · 안내 인력 +${s}명`,
+    en: (o: string, s: number) => `[Operator overlap rule] open the overflow lot at ${o} · +${s} staff`,
+    ja: (o: string, s: number) => `[運営者の重複規則] 臨時駐車場 ${o} 開放推奨 · 案内 +${s}名`,
+    zh: (o: string, s: number) => `[运营者重叠规则] 建议 ${o} 开放临时停车场 · 引导人员 +${s}`,
   },
   rule: {
     ko: (l: number, s: number, c: boolean) => `규칙: 첫 공연 시작 ${l}분 전 개방 · 겹친 공연장 1곳 늘 때마다 +${s}명. ${c ? "운영자가 정한 값" : "운영자가 정하는 값(기본값 예시) — 데이터에서 나온 값이 아닙니다"}. 위 칸에서 바꿀 수 있어요.`,

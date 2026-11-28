@@ -279,6 +279,9 @@ export default async function AdminPage({
             · <b>{f.scale}</b> · {f.dayType}
           </p>
           <OpsAlerts f={f} lang={lang} />
+          <p className="mt-2 text-xs font-semibold">
+            {{ ko: "[점유 모델 기준] 같은 규모·요일 행사일의 시간대별 점유 곡선 — 공연 겹침은 따로 반영하지 않아요", en: "[Occupancy model] hourly occupancy curve of similar event days — does not account for overlapping shows", ja: "[占有モデル基準] 同規模・曜日の時間帯別占有曲線(公演の重複は反映しない)", zh: "[占用模型] 同规模·星期活动日的分时占用曲线(不考虑演出重叠)" }[lang]}
+          </p>
           <div className="my-2 grid grid-cols-2 gap-2 text-center">
             <div className="rounded-xl bg-ink-50 p-2">
               <p className="muted text-xs">{t("fullAt")}</p>
@@ -287,7 +290,7 @@ export default async function AdminPage({
             <div className="rounded-xl bg-brand-50 p-2">
               <p className="muted text-xs">{t("overflow")}</p>
               <p className="text-xl font-bold text-brand-600">
-                {f.overflowAt ?? "—"}
+                {f.overflowAt ?? { ko: "불필요", en: "Not needed", ja: "不要", zh: "不需要" }[lang]}
               </p>
             </div>
           </div>
