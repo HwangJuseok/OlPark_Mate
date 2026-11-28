@@ -128,7 +128,7 @@ function PublicLots({
   const [all, setAll] = useState(false);
   // 장애인 전용 주차구역이 있는 곳만(구청 주차장정보 파일 기준 — 서울시 API 만 있는 곳은 알 수 없어 뺀다)
   const [onlyDis, setOnlyDis] = useState(false);
-  const SHOW = 6;
+  const SHOW = 4;
   const shown = onlyDis ? lots.filter((l) => l.disabled) : lots;
   const list = (
     <>

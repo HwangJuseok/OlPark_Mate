@@ -80,192 +80,195 @@ export default async function Home() {
 
   /*
    * 배치: 좁은 화면 1열 → sm 2열 → lg 3열(웹사이트형).
-   * lg 에서는 칸을 직접 지정해 빈 곳이 없게 한다:
-   *   1행 [요약(2칸)][날씨]  2~3행 [공연·행사(2칸, 2행)][주차] / [붐빔]  4행 [공지(2칸)][바로가기]
+   * lg: 왼쪽 열 [요약 · 공연·행사 · 공지 · 바로가기], 오른쪽 열 [날씨 · 주차 · 붐빔] 가 서로 높이를 맞추지 않고 따로 쌓인다
    */
   return (
     <>
       {/* 저장한 공연이 있을 때만 보이는 '내 공연' 카드(브라우저 저장) */}
       <MyShowCard today={today} />
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
-        <section className="card flex flex-col justify-between bg-brand-50 p-5 sm:col-span-2 lg:col-span-2 lg:row-start-1 lg:p-6">
-          <div>
-            <p className="text-xs font-semibold text-brand-700">
-              {t("home.briefing")} · {today}
-            </p>
-            <p className="mt-1.5 text-[20px] leading-snug font-bold tracking-tight text-ink-900 lg:text-[24px]">
-              {briefing.head}
-            </p>
-            {briefing.lines.length > 0 && (
-              <ul className="mt-2.5 space-y-1.5">
-                {briefing.lines.map((l) => (
-                  <li
-                    key={l.text}
-                    className="flex items-start gap-2 text-[15px] leading-snug text-ink-800 lg:text-base"
-                  >
-                    <Icon
-                      name={l.icon}
-                      className="mt-0.5 h-[18px] w-[18px] shrink-0 text-brand-700"
-                    />
-                    <span>{l.text}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-          <Link
-            href="/chat"
-            className="btn-primary mt-4 flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-3 text-[15px] lg:w-auto lg:self-start lg:px-6"
-          >
-            <Icon name="chat" className="h-5 w-5" /> {t("home.askAi")}
-          </Link>
-        </section>
-
-        <Card
-          title={t("home.todayEvents")}
-          icon="music"
-          className="sm:col-span-2 lg:col-span-2 lg:row-span-2 lg:row-start-2"
-        >
-          <EventList
-            data={ev.events.length ? ev : { ...ev, events: [], recent: [] }}
-            showRecent={false}
-          />
-          {nextUp.events.length > 0 && (
-            <>
-              <p className="mt-4 mb-1.5 text-xs font-semibold text-ink-700">
-                {t("home.upcoming")}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:items-start lg:gap-4">
+        {/* 넓은 화면: 왼쪽(2칸)과 오른쪽 열이 따로 쌓인다 — 주차 카드가 길어져도 왼쪽 카드에 빈칸이 생기지 않게.
+            좁은 화면: 두 묶음이 contents 로 풀려 order 순서(요약→공연→주차→날씨→붐빔→바로가기→공지)로 한 줄씩 */}
+        <div className="contents lg:col-span-2 lg:flex lg:flex-col lg:gap-4">
+          <section className="card order-1 flex flex-col justify-between bg-brand-50 p-5 sm:col-span-2 lg:order-none lg:p-6">
+            <div>
+              <p className="text-xs font-semibold text-brand-700">
+                {t("home.briefing")} · {today}
               </p>
-              <EventList
-                data={nextUp}
-                limit={ev.events.length ? 3 : 4}
-                hideEmptyNote
-              />
-            </>
-          )}
-          {!ev.events.length && !nextUp.events.length && (
-            <EventList data={{ ...up, events: [] }} limit={3} hideEmptyNote />
-          )}
-          {parkEvents.length > 0 && (
-            <div className="mt-4">
-              <p className="mb-1.5 text-xs font-semibold text-ink-700">
-                {t("home.parkExhibits")}
+              <p className="mt-1.5 text-[20px] leading-snug font-bold tracking-tight text-ink-900 lg:text-[24px]">
+                {briefing.head}
               </p>
-              <ul className="grid gap-2 lg:grid-cols-2 lg:gap-3">
-                {parkEvents.map((e) => (
-                  <li key={e.name} className="flex gap-3">
-                    {e.thumb ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={e.thumb}
-                        alt=""
-                        loading="lazy"
-                        className="h-12 w-12 shrink-0 rounded-lg bg-ink-100 object-cover"
+              {briefing.lines.length > 0 && (
+                <ul className="mt-2.5 space-y-1.5">
+                  {briefing.lines.map((l) => (
+                    <li
+                      key={l.text}
+                      className="flex items-start gap-2 text-[15px] leading-snug text-ink-800 lg:text-base"
+                    >
+                      <Icon
+                        name={l.icon}
+                        className="mt-0.5 h-[18px] w-[18px] shrink-0 text-brand-700"
                       />
-                    ) : null}
-                    <div className="min-w-0">
-                      <a
-                        href={e.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="line-clamp-2 text-sm font-semibold leading-snug text-ink-900 underline-offset-2 hover:underline"
-                      >
-                        {e.name}
-                      </a>
-                      <p className="muted text-xs">
-                        {e.from} ~ {e.to} · {e.place}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
+                      <span>{l.text}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
-          )}
-          <SourceBadge sources={todayEv.sources} />
-          <FixtureNotice sources={todayEv.sources} />
-        </Card>
-
-        <Card
-          title={t("home.parking")}
-          icon="parking"
-          className="lg:col-start-3 lg:row-start-2"
-        >
-          <ParkingView data={pk} />
-          <SourceBadge sources={parking.sources} />
-        </Card>
-
-        <Card
-          title={t("home.weather")}
-          icon="sun"
-          className="lg:col-start-3 lg:row-start-1"
-        >
-          <WeatherView
-            now={weather?.data.now}
-            day={wday}
-            hours={weather?.data.hours.filter((h) => h.time.startsWith(today))}
-            days={weather?.data.days.filter((d) => d.date > today).slice(0, 3)}
-          />
-          {weather && <SourceBadge sources={[weather.source]} />}
-        </Card>
-
-        <Card
-          title={t("home.crowd")}
-          icon="people"
-          className="lg:col-start-3 lg:row-start-3"
-        >
-          <CrowdGauge day={cd} />
-          {city && (
-            <div className="mt-3 rounded-xl bg-ink-50 p-3">
-              <p className="muted text-xs">{t("home.crowdLiveTitle")}</p>
-              <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-sm font-semibold text-ink-900">
-                <span
-                  className={`pill ${/붐빔/.test(city.data.level) ? "pill-bad" : /보통/.test(city.data.level) ? "pill-warn" : "pill-ok"}`}
+            <Link
+              href="/chat"
+              className="btn-primary mt-4 flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-3 text-[15px] lg:w-auto lg:self-start lg:px-6"
+            >
+              <Icon name="chat" className="h-5 w-5" /> {t("home.askAi")}
+            </Link>
+          </section>
+          <Card
+            title={t("home.todayEvents")}
+            icon="music"
+            className="order-2 sm:col-span-2 lg:order-none"
+          >
+            <EventList
+              data={ev.events.length ? ev : { ...ev, events: [], recent: [] }}
+              showRecent={false}
+            />
+            {nextUp.events.length > 0 && (
+              <>
+                <p className="mt-4 mb-1.5 text-xs font-semibold text-ink-700">
+                  {t("home.upcoming")}
+                </p>
+                <EventList
+                  data={nextUp}
+                  limit={ev.events.length ? 3 : 4}
+                  hideEmptyNote
+                />
+              </>
+            )}
+            {!ev.events.length && !nextUp.events.length && (
+              <EventList data={{ ...up, events: [] }} limit={3} hideEmptyNote />
+            )}
+            {parkEvents.length > 0 && (
+              <div className="mt-4">
+                <p className="mb-1.5 text-xs font-semibold text-ink-700">
+                  {t("home.parkExhibits")}
+                </p>
+                <ul className="grid gap-2 lg:grid-cols-2 lg:gap-3">
+                  {parkEvents.map((e) => (
+                    <li key={e.name} className="flex gap-3">
+                      {e.thumb ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={e.thumb}
+                          alt=""
+                          loading="lazy"
+                          className="h-12 w-12 shrink-0 rounded-lg bg-ink-100 object-cover"
+                        />
+                      ) : null}
+                      <div className="min-w-0">
+                        <a
+                          href={e.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="line-clamp-2 text-sm font-semibold leading-snug text-ink-900 underline-offset-2 hover:underline"
+                        >
+                          {e.name}
+                        </a>
+                        <p className="muted text-xs">
+                          {e.from} ~ {e.to} · {e.place}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <SourceBadge sources={todayEv.sources} />
+            <FixtureNotice sources={todayEv.sources} />
+          </Card>
+          <Card
+            title={t("home.notices")}
+            icon="info"
+            className="order-7 sm:col-span-2 lg:order-none"
+          >
+            <PostList
+              items={withoutOldPosts(
+                [...hot.items.slice(0, 2), ...notices.items],
+                today,
+              ).slice(0, 5)}
+              limit={5}
+            />
+            <SourceBadge sources={[hot.source, notices.source]} />
+          </Card>
+          <Card title={t("home.quick")} className="order-6 lg:order-none">
+            <div className="grid grid-cols-4 gap-2">
+              {quick.map((q) => (
+                <Link
+                  key={q.href}
+                  href={q.href}
+                  className="flex flex-col items-center gap-1.5 rounded-xl bg-ink-50 px-1 py-3 text-center text-[12px] font-semibold text-ink-800 hover:bg-ink-100"
                 >
-                  {city.data.level}
-                </span>
-                {t("home.crowdLive", {
-                  min: city.data.min.toLocaleString(),
-                  max: city.data.max.toLocaleString(),
-                })}
-              </p>
-              <p className="muted mt-0.5 text-[11px]">
-                {t("common.observedAt", { time: city.data.time.slice(11) })}
-              </p>
+                  <Icon name={q.icon} className="h-6 w-6 text-brand-500" />
+                  {t(`nav.${q.key}`)}
+                </Link>
+              ))}
             </div>
-          )}
-          <SourceBadge
-            sources={[...crowd.sources, ...(city ? [city.source] : [])]}
-          />
-        </Card>
-
-        <Card title={t("home.quick")} className="lg:col-start-3 lg:row-start-4">
-          <div className="grid grid-cols-4 gap-2 lg:grid-cols-2">
-            {quick.map((q) => (
-              <Link
-                key={q.href}
-                href={q.href}
-                className="flex flex-col items-center gap-1.5 rounded-xl bg-ink-50 px-1 py-3 text-center text-[12px] font-semibold text-ink-800 hover:bg-ink-100"
-              >
-                <Icon name={q.icon} className="h-6 w-6 text-brand-500" />
-                {t(`nav.${q.key}`)}
-              </Link>
-            ))}
-          </div>
-        </Card>
-
-        <Card
-          title={t("home.notices")}
-          icon="info"
-          className="sm:col-span-2 lg:col-span-2 lg:row-start-4"
-        >
-          <PostList
-            items={withoutOldPosts(
-              [...hot.items.slice(0, 2), ...notices.items],
-              today,
-            ).slice(0, 5)}
-            limit={5}
-          />
-          <SourceBadge sources={[hot.source, notices.source]} />
-        </Card>
+          </Card>
+        </div>
+        <div className="contents lg:flex lg:flex-col lg:gap-4">
+          <Card
+            title={t("home.weather")}
+            icon="sun"
+            className="order-4 lg:order-none"
+          >
+            <WeatherView
+              now={weather?.data.now}
+              day={wday}
+              hours={weather?.data.hours.filter((h) =>
+                h.time.startsWith(today),
+              )}
+              days={weather?.data.days
+                .filter((d) => d.date > today)
+                .slice(0, 3)}
+            />
+            {weather && <SourceBadge sources={[weather.source]} />}
+          </Card>
+          <Card
+            title={t("home.parking")}
+            icon="parking"
+            className="order-3 lg:order-none"
+          >
+            <ParkingView data={pk} />
+            <SourceBadge sources={parking.sources} />
+          </Card>
+          <Card
+            title={t("home.crowd")}
+            icon="people"
+            className="order-5 lg:order-none"
+          >
+            <CrowdGauge day={cd} />
+            {city && (
+              <div className="mt-3 rounded-xl bg-ink-50 p-3">
+                <p className="muted text-xs">{t("home.crowdLiveTitle")}</p>
+                <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-sm font-semibold text-ink-900">
+                  <span
+                    className={`pill ${/붐빔/.test(city.data.level) ? "pill-bad" : /보통/.test(city.data.level) ? "pill-warn" : "pill-ok"}`}
+                  >
+                    {city.data.level}
+                  </span>
+                  {t("home.crowdLive", {
+                    min: city.data.min.toLocaleString(),
+                    max: city.data.max.toLocaleString(),
+                  })}
+                </p>
+                <p className="muted mt-0.5 text-[11px]">
+                  {t("common.observedAt", { time: city.data.time.slice(11) })}
+                </p>
+              </div>
+            )}
+            <SourceBadge
+              sources={[...crowd.sources, ...(city ? [city.source] : [])]}
+            />
+          </Card>
+        </div>
       </div>
     </>
   );
