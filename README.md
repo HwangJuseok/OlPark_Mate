@@ -37,9 +37,13 @@
 
 ## 문제와 결과
 
-- **문제**: 2025년 올림픽공원에서 공연 등으로 저녁 출차가 몰린 날이 **95일**이었고, 공연이 끝난 뒤 초과 출차의 90%가 빠지기까지 **중앙값 90분**이 걸렸습니다(`scripts/validate-exit-model.ts`, 2025 입출차 226만 건).
-- **결과 ①**: 4개 언어 AI 도우미는 외국인 관람객 질문 40개에서 정답 94%(33/35), 함정 문항 5/5에서 '없다/모른다', 질문 언어로 답한 비율 100%였습니다([평가](docs/chat-eval.md), `scripts/eval-chat.ts`). 같은 도구를 MCP로 열어 외부 AI도 씁니다([시연 기록](docs/mcp-demo.md)).
-- **결과 ②**: 출차 예보는 기준 모델(행사일 평균 곡선)보다 오차가 0.7대 작지만 **95% 신뢰구간 [-8.0, 9.4]로 유의하지 않습니다**([검증](docs/model-validation.md)). 그래서 오늘(11/29) KSPO DOME 공연으로 **예측을 미리 고정하고 실측으로 채점**합니다([사전 고정 기록](docs/live-scoring/2026-11-29.md) · 결과는 공연 뒤 [2026-11-29-result.md](docs/live-scoring/2026-11-29-result.md)).
+**한국체육산업개발 데이터 41종을 하나의 엔진으로 묶어, 4개 언어 AI 도우미와 MCP로 사람과 AI 에이전트 모두에게 개방했습니다.**
+
+- **문제**: 2025년 올림픽공원에서 공연 등으로 저녁 출차가 몰린 날이 **95일**이었고, 공연이 끝난 뒤 초과 출차의 90%가 빠지기까지 **중앙값 90분**이 걸렸습니다(`scripts/validate-exit-model.ts`, 입출차 학습 2,259,594건). 외국인 관람객은 한국어 공지·안내만으로는 주차·귀가·접근성 정보를 찾기 어렵습니다.
+- **결과 ① 사람에게**: 4개 언어 AI 도우미가 외국인 관람객 질문 40개에서 정답 94%(33/35), 함정 문항 5/5에서 '없다/모른다', 질문 언어로 답한 비율 100%, 지어낸 수치 0건이었습니다([평가](docs/chat-eval.md), `scripts/eval-chat.ts`).
+- **결과 ② AI 에이전트에게**: 같은 도구 16종을 MCP로 열어, 앱 코드 없이 공식 MCP 클라이언트와 Claude 데스크톱이 계단 없는 길·출차 시점·유실물 질문에 우리 데이터로 답했습니다([시연 기록](docs/mcp-demo.md)).
+
+**기관에 주는 것**: 데이터 문제 11종(행 수 상한 3 · 응답 없음 2 · 값 없음 3 · 원본 절단 1 · 날짜·갱신 2)을 재현 가능한 근거와 함께 정리했습니다(재제공 요청서 포함, [docs/data-feedback.md](docs/data-feedback.md)). 운영자 대시보드에서는 공연 전날 만차 예상 시각·임시주차장 필요 시각·안내 인력 배치(시간대·인원)를 한 화면에서 정합니다.
 
 ## 시연
 
@@ -50,10 +54,10 @@
 
 ## 무엇을 하나요
 
-올림픽공원 공공데이터를 하나의 데이터 엔진으로 모으고, 이를 **MCP 서버로도 개방**합니다. 사용자는 하나의 웹앱(PWA, 홈 화면에 설치 가능)으로 씁니다.
+한국체육산업개발 데이터 41종을 하나의 엔진으로 묶어, 사람은 4개 언어 웹앱(PWA, 홈 화면에 설치 가능)으로, AI 에이전트는 MCP 서버로 같은 도구를 씁니다.
 
 1. **외국인 관객을 위한 4개 언어 AI 도우미 + MCP 개방** — 공연·주차·귀가·역에서 가는 길(♿ 계단 없는 길)·유실물·날씨를 묻으면 공공데이터 도구로 답하고 출처를 붙입니다. 같은 도구 16종을 MCP로 열어 Claude·ChatGPT 같은 외부 AI도 그대로 씁니다.
-2. **공연일 출차 예보** — 2025 입출차 226만 건으로 "지금 출발 vs 25분 뒤" 대기시간을 비교하고, 차와 지하철 중 귀가 방법을 추천합니다. 붐비면 근처 공영주차장(22곳, ♿ 거르기)을 권합니다.
+2. **공연일 출차 예보** — 2025 입출차 2,259,594건으로 "지금 출발 vs 25분 뒤" 대기시간을 비교하고 차와 지하철 중 귀가 방법을 추천합니다. 예측 정확도는 행사일 평균 곡선과 통계적으로 같은 수준이며, 대신 보통/혼잡 시 범위와 근거를 함께 보여 줍니다([출차 모델 정확도](#출차-모델-정확도)). 붐비면 근처 공영주차장(22곳, ♿ 거르기)을 권합니다.
 3. **운영자 대시보드** — 행사일 수요 예보(만차 예상, 안내 인력·임시주차장 제안), 운영현황 추이, 사후 리포트, 데이터 품질 리포트.
 
 <details>
@@ -129,7 +133,7 @@
 
 | 항목 | 값 |
 |---|---|
-| 학습 데이터 | 2025년 실제 입출차 기록 **2,259,594건**(문화데이터광장 API로 수집). 저녁 출차 급증으로 행사일 95일을 감지 |
+| 학습 데이터 | 2025년 실제 입출차 기록 **2,259,594건**(수집 원본 2,411,225건에서 잘린 131일을 뺀 학습 건수, 문화데이터광장 API로 수집). 저녁 출차 급증으로 행사일 95일을 감지 |
 | 공연 정보 | KOPIS 2025 올림픽공원 공연 127건. 감지한 행사일 95일 중 **93일**에 그날 열린 공연장·**좌석 수**(KSPO DOME 15,000 · 핸드볼경기장 5,003 · 올림픽홀 2,452 …)·요일별 시작 시각을 붙임 |
 | 제외한 데이터 | 원본이 잘린 131일. 8·9·11·12월이 정확히 65,534행에서 끊겨 있음([D-026](docs/decisions.md), 재제공 요청서 [docs/data-request-inout2025.md](docs/data-request-inout2025.md)) |
 | 검증 방법 | 시간 순 홀드아웃(2025-09-13 ~ 12-07, 행사 18건). 학습에 쓰지 않은 뒤쪽 기간으로 평가 |
@@ -148,7 +152,7 @@
 
 ## AI 도우미 정확도
 
-**AI 도우미 정확도**: 외국인 관람객 질문 40개(영 15·일 10·중 10·한 5, 함정 5)에서 정답 33/35(94%), 함정에서 '없다/모른다' 5/5, 질문 언어로 답한 비율 40/40, 출처 표시 39/40, 확인 안 된 수치 3건(사람 검토 대기) — [docs/chat-eval.md](docs/chat-eval.md) (`scripts/eval-chat.ts`, 저장본 고정 재현)
+**AI 도우미 정확도**: 외국인 관람객 질문 40개(영 15·일 10·중 10·한 5, 함정 5)에서 정답 33/35(94%), 함정에서 '없다/모른다' 5/5, 질문 언어로 답한 비율 40/40, 출처 표시 39/40, 지어낸 수치 0건(자동 탐지 3건은 저장본 대조 결과 모두 KOPIS 시작 17:00 + 러닝타임 130분 = 19:10 계산값) — [docs/chat-eval.md](docs/chat-eval.md) (`scripts/eval-chat.ts`, 저장본 고정 재현)
 
 ## 실제 데이터로 도는지 확인하기
 
@@ -190,7 +194,7 @@ flowchart LR
   end
   subgraph Offline[오프라인 파이프라인 scripts/ · GitHub Actions 월 1회]
     F1[fetch-filedata · process-raw<br/>process-parking-files]
-    F2[fetch-kcisa 입출차 240만 건<br/>fetch-kopis-history] --> M1[build-exit-model<br/>설명 가능한 통계 모델]
+    F2[fetch-kcisa 입출차 2,411,225건<br/>fetch-kopis-history] --> M1[build-exit-model<br/>설명 가능한 통계 모델]
     S1[snapshot-live<br/>실시간 API 저장본]
     V1[build-venue-access<br/>역→공연장 경로·대중교통]
   end
@@ -265,7 +269,7 @@ npx tsx scripts/process-raw.ts                  # 정규화 → data/processed (
 npx tsx --env-file=.env scripts/process-parking-files.ts --api   # 송파·강동구 주차장(전국주차장 API, 실패하면 CSV)
 npx tsx --conditions=react-server --env-file=.env scripts/snapshot-live.ts   # 실시간 API 저장본(장애 시 폴백용)
 npx tsx --env-file=.env scripts/build-venue-access.ts   # 역→공연장 도보·엘리베이터(저장본에 없는 것만). 대중교통은 --transit=N (TMAP 하루 10회)
-npx tsx scripts/fetch-kcisa.ts inout linked     # (키 필요) 입출차 240만 건 수집
+npx tsx scripts/fetch-kcisa.ts inout linked     # (키 필요) 입출차 2,411,225건 수집
 npx tsx scripts/build-exit-model.ts             # 출차 모델 학습·검증(2025 원본이 없으면 기존 모델을 덮어쓰지 않음)
 npx tsx --conditions=react-server --env-file=.env scripts/check-apis.ts && npx tsx scripts/gen-docs.ts   # DATA_STATUS.md, docs/datasets
 BASE_URL=http://localhost:3000 npx tsx --env-file=.env scripts/screenshots.ts   # README 스크린샷 + 접근성 점검
@@ -300,7 +304,7 @@ Next.js 16(App Router) + TypeScript + Tailwind CSS 4, next-intl, three.js(좌석
 | `KCISA_*` 환경변수 추가 | 한국체육산업개발 LINK형 API가 문화데이터광장 키(API마다 따로)로만 호출됨 ([D-002](docs/decisions.md), [D-043](docs/decisions.md)) |
 | Open-Meteo 폴백 추가 | 기상청 키가 없어도 날씨·우천 경고가 동작 ([D-007](docs/decisions.md)) |
 | i18n URL 접두어 없음 | SPEC 경로(`/chat`, `/exit` 등) 유지, 언어는 쿠키로 선택 ([D-004](docs/decisions.md)) |
-| 출차 모델: 합성 데이터 → 2025 실데이터 | 처음엔 입출차 원본이 키 승인 대상이라 합성 데이터로 시연([D-010](docs/decisions.md)), 키 승인 후 2025년 241만 건으로 재학습([D-026](docs/decisions.md)) |
+| 출차 모델: 합성 데이터 → 2025 실데이터 | 처음엔 입출차 원본이 키 승인 대상이라 합성 데이터로 시연([D-010](docs/decisions.md)), 키 승인 후 2025년 원본 2,411,225건(잘린 131일 제외 후 학습 2,259,594건)으로 재학습([D-026](docs/decisions.md)) |
 
 ## 접근성·공익성
 
