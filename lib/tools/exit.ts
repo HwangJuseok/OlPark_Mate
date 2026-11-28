@@ -133,15 +133,28 @@ export async function predictExit(args: {
   const key = `${scale}|${dt}|${weather}`;
   const c = model.curves[key];
   const minutes = c.wait.p50.map((_, i) => i * 10);
+  // 입력한 분을 그대로 쓴다(10분 칸 사이는 선형 보간). 예전엔 최소 10분으로 올리고 25분 뒤를 10분 칸으로 반올림해 '0분 vs 25분'이 '10분 vs 40분'으로 나왔다
   const at = (m: number) => {
-    const i = Math.max(0, Math.min(minutes.length - 1, Math.round(m / 10)));
-    return { minute: minutes[i], p50: c.wait.p50[i], p90: c.wait.p90[i] };
+    const x = Math.max(0, Math.min(minutes.at(-1)!, m)) / 10;
+    const i = Math.min(minutes.length - 2, Math.floor(x));
+    const f = x - i;
+    const w = (a: number[]) => Math.round(a[i] + (a[i + 1] - a[i]) * f);
+    return {
+      minute: Math.round(x * 10),
+      p50: w(c.wait.p50),
+      p90: w(c.wait.p90),
+    };
   };
-  const m0 = Math.max(10, args.minutes_after_end ?? 10); // 공연장→차량 이동(약 10분)을 감안해 최소 10분
-  // 추천 출발: (기다리는 시간 + 늦춘 시간)이 최소가 되는 시점, 동률이면 빠른 쪽
-  const best = minutes
-    .map((m, i) => ({ minute: m, p50: c.wait.p50[i], cost: m + c.wait.p50[i] }))
-    .filter((x) => x.minute >= 10)
+  const m0 = Math.max(0, args.minutes_after_end ?? 10); // 입력이 없으면 10분(공연장→차량 이동)
+  // 추천 출발: 입력 시각 이후 5분 간격 중 (종료 후 출발 분 + 대기)가 가장 작은 시각, 동률이면 빠른 쪽 — '지금 vs 25분 뒤' 비교와 같은 보간값을 쓴다
+  const best = Array.from(
+    {
+      length:
+        Math.floor((minutes.at(-1)! - Math.min(m0, minutes.at(-1)!)) / 5) + 1,
+    },
+    (_, k) => at(m0 + k * 5),
+  )
+    .map((x) => ({ minute: x.minute, p50: x.p50, cost: x.minute + x.p50 }))
     .sort((a, b) => a.cost - b.cost || a.minute - b.minute)[0];
   const pred: ExitPrediction = {
     venue: v.id,

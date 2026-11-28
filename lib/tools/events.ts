@@ -2,9 +2,13 @@ import { z } from "zod";
 import { adapters } from "@/lib/data";
 import type { EventItem, SourceMeta } from "@/lib/data/types";
 import { VENUE_MAP } from "@/lib/data/venues";
-import { addDays, todayKST } from "@/lib/time";
+import { addDays, nowKST, todayKST } from "@/lib/time";
 import { defineTool, L, type Lang } from "./types";
-import { performsBetween } from "@/lib/model/kopisSchedule";
+import {
+  performsBetween,
+  performsOn,
+  startTimesOn,
+} from "@/lib/model/kopisSchedule";
 
 export const LangSchema = z
   .enum(["ko", "en", "ja", "zh"])
@@ -124,15 +128,72 @@ export const getEvents = defineTool({
     const to = date_to ?? addDays(from, 30);
     const { data, sources } = await listEvents(from, to, lang);
     const n = data.events.length;
-    const first =
-      data.events.find((e) => e.startDate >= from) ?? data.events[0]; // 장기 공연보다 곧 시작하는 공연을 먼저 알림
+    // 다음 공연 = 지금 이후 가장 가까운 회차(KOPIS 요일별 시작 시각). 기간 안 첫 공연의 '시작일'이 아니다(장기 공연이 과거 날짜로 나오던 버그)
+    const now = nowKST().toISOString();
+    const today = now.slice(0, 10);
+    const hhmm = now.slice(11, 16);
+    const title = (e: (typeof data.events)[number]) =>
+      lang !== "ko" && /[가-힣]/.test(e.title)
+        ? `${e.title} ${L(lang, { ko: "", en: "(Korean title)", ja: "(韓国語タイトル)", zh: "(韩语标题)" })}`
+        : e.title;
+    const occ = data.events.flatMap((e) => {
+      const out: { e: typeof e; date: string; time?: string }[] = [];
+      let d = [e.startDate, from, today].sort().at(-1)!;
+      const last = [e.endDate ?? e.startDate, to].sort()[0];
+      for (
+        let i = 0;
+        i < 400 && d <= last && out.length < 1;
+        i++, d = addDays(d, 1)
+      ) {
+        if (e.schedule && !performsOn(e.schedule, d)) continue;
+        const times = e.schedule ? startTimesOn(e.schedule, d) : [];
+        const t = times.find((x) => d > today || x >= hhmm);
+        if (times.length && !t) continue;
+        out.push({ e, date: d, time: t });
+      }
+      return out;
+    });
+    occ.sort((a, b) =>
+      `${a.date} ${a.time ?? "99:99"}`.localeCompare(
+        `${b.date} ${b.time ?? "99:99"}`,
+      ),
+    );
+    const next = occ[0];
+    const todays =
+      from <= today && today <= to
+        ? data.events
+            .filter(
+              (e) =>
+                e.startDate <= today &&
+                (e.endDate ?? e.startDate) >= today &&
+                (!e.schedule || performsOn(e.schedule, today)),
+            )
+            .map((e) => ({
+              e,
+              time: e.schedule ? startTimesOn(e.schedule, today).join("·") : "",
+            }))
+            .sort((a, b) => (a.time || "99").localeCompare(b.time || "99"))
+        : [];
+    const one = (e: (typeof data.events)[number], time?: string) =>
+      `${title(e)}${e.venueName ? ` @ ${e.venueName}` : ""}${time ? ` ${time}` : ""}`;
+    const todayTxt = todays.length
+      ? L(lang, {
+          ko: ` 오늘: ${todays.map((x) => one(x.e, x.time)).join(" / ")}.`,
+          en: ` Today: ${todays.map((x) => one(x.e, x.time)).join(" / ")}.`,
+          ja: ` 今日: ${todays.map((x) => one(x.e, x.time)).join(" / ")}。`,
+          zh: ` 今天: ${todays.map((x) => one(x.e, x.time)).join(" / ")}。`,
+        })
+      : "";
+    const nextTxt = next
+      ? `${next.date}${next.time ? ` ${next.time}` : ""} ${one(next.e)}`
+      : "-";
     const summary =
       n > 0
         ? L(lang, {
-            ko: `${from}~${to}에 공연이 ${n}건 있어요. 가장 가까운 공연은 ${first.startDate} ${first.title}이에요.`,
-            en: `${n} events between ${from} and ${to}. Next: ${first.startDate} ${first.title}`,
-            ja: `${from}〜${to} の公演 ${n}件。直近: ${first.startDate} ${first.title}`,
-            zh: `${from}至${to}共有${n}场演出。最近: ${first.startDate} ${first.title}`,
+            ko: `${from}~${to}에 공연이 ${n}건 있어요.${todayTxt} 다음 공연: ${nextTxt}.`,
+            en: `${n} events between ${from} and ${to}.${todayTxt} Next: ${nextTxt}.`,
+            ja: `${from}〜${to} の公演 ${n}件。${todayTxt} 次の公演: ${nextTxt}。`,
+            zh: `${from}至${to}共有${n}场演出。${todayTxt} 下一场: ${nextTxt}。`,
           })
         : L(lang, {
             ko: `${from}~${to}에는 공연이 없어요.${
