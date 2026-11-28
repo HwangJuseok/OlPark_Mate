@@ -324,6 +324,7 @@
     "title": "Operator Dashboard",
     "password": "Demo password",
     "login": "Enter",
+    "locked": "Too many failed attempts. Please try again in 10 minutes",
     "wrong": "Incorrect password",
     "forecast": "Event-day demand forecast",
     "fullAt": "Expected full",

@@ -1,6 +1,7 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { getLocale, getTranslations } from "next-intl/server";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
+import { isLocked, recordFailure, recordSuccess } from "@/lib/auth/loginLimit";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import {
@@ -43,7 +44,12 @@ async function login(form: FormData) {
   "use server";
   const p = pw();
   if (!p) redirect("/admin");
+  // 실패 제한: 같은 IP 10분 안에 5번 틀리면 10분 잠금(lib/auth/loginLimit.ts)
+  const h = await headers();
+  const ip = (h.get("x-forwarded-for") ?? "").split(",")[0].trim() || h.get("x-real-ip") || "unknown";
+  if (isLocked(ip)) redirect("/admin?e=2");
   if (timingSafeEqual(sha(String(form.get("password") ?? "")), sha(p))) {
+    recordSuccess(ip);
     (await cookies()).set(COOKIE, token()!, {
       httpOnly: true,
       secure: !!process.env.VERCEL,
@@ -53,7 +59,9 @@ async function login(form: FormData) {
     });
     redirect("/admin");
   }
-  redirect("/admin?e=1");
+  const locked = recordFailure(ip);
+  await new Promise((r) => setTimeout(r, 1000));
+  redirect(locked ? "/admin?e=2" : "/admin?e=1");
 }
 async function logout() {
   "use server";
@@ -98,7 +106,7 @@ export default async function AdminPage({
               </button>
             </form>
           )}
-          {sp.e && <p className="mt-2 text-sm text-bad">{t("wrong")}</p>}
+          {sp.e && <p className="mt-2 text-sm text-bad">{t(sp.e === "2" ? "locked" : "wrong")}</p>}
         </Card>
       </>
     );
