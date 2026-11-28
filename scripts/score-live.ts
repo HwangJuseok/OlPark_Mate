@@ -4,6 +4,7 @@
  * 출력: docs/live-scoring/<date>-result.md
  * 사용: npx tsx scripts/score-live.ts 2026-11-29 [--csv=a.csv,b.csv]
  */
+import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const date = process.argv[2];
@@ -153,5 +154,70 @@ const md = [
   "- 실측은 동2·남2·북2 구역 재차 감소량이다(공연 후 입차가 있으면 그만큼 감소가 작게 잡힌다). 예측도 같은 양으로 만들었다.",
   "",
 ];
+// ── 수집 점검(공백·재시도·이상값 후보) — 있는 그대로 보고하고 아무것도 빼지 않는다
+const rawRows = files.filter(existsSync).flatMap((f) => readFileSync(f, "utf8").trim().split(/\r?\n/).slice(1).map((l) => l.split(",")));
+const byStatus = new Map<string, number>();
+for (const r of rawRows) byStatus.set(r[2] || "(빈칸)", (byStatus.get(r[2] || "(빈칸)") ?? 0) + 1);
+const retried = rawRows.filter((r) => r[3] === "retried").length;
+const gaps = series.slice(1).map((p, i) => ({ from: series[i][0], to: p[0], min: (p[0] - series[i][0]) / MIN })).filter((g) => g.min > 10).sort((a, b) => b.min - a.min);
+const jumps = series.slice(1).map((p, i) => ({ at: p[0], d: p[1] - series[i][1], min: (p[0] - series[i][0]) / MIN })).sort((a, b) => Math.abs(b.d) - Math.abs(a.d)).slice(0, 3);
+md.push(
+  "## 수집 점검(있는 그대로)",
+  "",
+  `- 기록 ${rawRows.length}줄: ${[...byStatus.entries()].map(([k, v]) => `${k} ${v}`).join(" · ")} · 재시도 표시 ${retried}줄`,
+  `- 10분 넘는 공백 ${gaps.length}곳${gaps.length ? `: ${gaps.slice(0, 5).map((g) => `${clock(g.from)}→${clock(g.to)}(${Math.round(g.min)}분)`).join(", ")}` : ""}`,
+  `- 이웃 기록 간 변화가 가장 큰 3곳(이상값 후보, 제외하지 않음): ${jumps.map((j) => `${clock(j.at)} ${j.d > 0 ? "+" : ""}${j.d}대/${Math.round(j.min)}분`).join(", ") || "-"}`,
+  "",
+);
+
+// ── 나우캐스트(별도 고정 규칙: docs/live-scoring/<date>-nowcast.md)
+const NCF = `data/live-scoring/${date}.nowcast.json`;
+let headline = "";
+const res: Record<string, unknown> = { date, collected: series.length, scoredBins: have.length, prior: { mae: enough ? r1(mae(M.drop10.p50)) : null }, baseline: { mae: enough ? r1(mae(B.drop10)) : null } };
+if (existsSync(NCF)) {
+  const NC = JSON.parse(readFileSync(NCF, "utf8"));
+  const tEnd = occ(END), t3 = occ(END + 180 * MIN);
+  const T = tEnd === null || t3 === null ? null : tEnd - t3;
+  let committed = "";
+  try {
+    committed = execFileSync("git", ["log", "--diff-filter=A", "--format=%cI", "--", NCF], { encoding: "utf8" }).trim().split("\n").at(-1) ?? "";
+  } catch {
+    committed = "";
+  }
+  const valid = NC.status === "ok" && committed !== "" && Date.parse(committed) < END;
+  const cand: [string, { total3h: number; drop10: number[] } | null][] = [
+    ["나우캐스트 " + NC.model, NC.nowcast],
+    ["기준 a 평균", NC.baselines.mean],
+    ["기존 모델(그룹 중앙값)", NC.baselines.prior],
+    ["기준 c 좌석 비례", NC.baselines.seat],
+  ];
+  const rows = cand.map(([n, p]) => ({ n, eT: p && T !== null ? Math.abs(p.total3h - T) : null, mae: p && enough ? r1(mae(p.drop10)) : null, T: p?.total3h ?? null }));
+  md.push(
+    `## 나우캐스트 채점(규칙: [${date}-nowcast.md](${date}-nowcast.md))`,
+    "",
+    `- 입력: ${NC.input.at} 세 구역 ${NC.input.parkingSum ?? "빈칸"}대 − 평소 ${NC.input.typical}대 = X ${NC.input.X ?? "빈칸"} · 좌석 ${NC.input.seats}(두 공연 합산) · 상태 ${NC.status}`,
+    `- 파일 첫 커밋 ${committed || "없음"} → ${valid ? "종료 예정 전 커밋, 유효" : "**무효**(입력 없음 또는 종료 예정 뒤 커밋)"}`,
+    `- 실측 T(19:10 재차 − 22:10 재차, 보간): ${T === null ? "빈칸 → T 채점 불가(채점 규칙 1)" : Math.round(T) + "대"}`,
+    "",
+    "| 예측 | 3시간 총 출차량 예측 | T 절대오차(주) | 10분 MAE(보조) |",
+    "|---|---|---|---|",
+    ...rows.map((r) => `| ${r.n} | ${r.T ?? "-"} | ${r.eT === null ? "판정 불가" : Math.round(r.eT)} | ${r.mae ?? "판정 불가"} |`),
+    `| 사전 고정 예측(출차 모델 방법) | - | - | ${enough ? r1(mae(M.drop10.p50)) : "판정 불가"} |`,
+    "",
+    "- 공연 하루, 두 공연 합산 한 건이라 유의성 검정은 하지 않는다(채점 규칙 5). 세 구역 합계로는 KSPO DOME과 올림픽홀을 나눌 수 없다.",
+    "",
+  );
+  const nc = rows[0], mean = rows[1];
+  headline = !valid
+    ? "나우캐스트는 고정 규칙상 무효(입력 없음 또는 커밋 시각)."
+    : nc.eT === null
+      ? "실측 T를 만들 수 없어 나우캐스트 T 채점 불가."
+      : `실측 3시간 출차 ${Math.round(T!)}대 — 나우캐스트 오차 ${Math.round(nc.eT)}대, 평균 기준 ${Math.round(mean.eT!)}대 → ${nc.eT < mean.eT! ? "나우캐스트가 나음" : nc.eT === mean.eT ? "같음" : "**평균이 나음**"}(공연 1회, 유의성 판단 불가). 10분 MAE: 나우캐스트 ${nc.mae ?? "판정 불가"} · 평균 ${mean.mae ?? "판정 불가"} · 사전 고정 ${enough ? r1(mae(M.drop10.p50)) : "판정 불가"}.`;
+  Object.assign(res, { nowcast: { valid, committed, T: T === null ? null : Math.round(T), rows } });
+} else headline = "나우캐스트 파일이 없어 채점하지 않음.";
+res.headline = headline;
+res.gaps = gaps.length;
+res.statuses = Object.fromEntries(byStatus);
 writeFileSync(`docs/live-scoring/${date}-result.md`, md.join("\n"));
-console.log(md.slice(0, 16).join("\n"));
+writeFileSync(`data/live-scoring/${date}.result.json`, JSON.stringify(res, null, 1) + "\n");
+console.log(md.slice(0, 16).join("\n"), "\n", headline);
