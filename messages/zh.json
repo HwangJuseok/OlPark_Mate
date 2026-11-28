@@ -67,10 +67,18 @@
       "freeOfCharge": "免费",
       "asOf": "{t} 更新",
       "map": "地图",
-      "more": "再显示{n}处",
-      "less": "收起",
       "onlyDisabled": "♿ 仅显示有无障碍车位的停车场({n}处)",
-      "disabled": "设有无障碍专用车位"
+      "disabled": "设有无障碍专用车位",
+      "all": "查看全部{n}处 · 排序",
+      "sort": "排序",
+      "sort_rec": "推荐",
+      "sort_near": "最近",
+      "sort_cheap": "最便宜",
+      "sort_spaces": "车位最多",
+      "sortNote_rec": "先列出1.5公里内，再列出与公园同在芳荑洞的停车场(无距离信息)，其余按距离排序。",
+      "sortNote_near": "按距公园中心的直线距离排序。无坐标的停车场排在最后。",
+      "sortNote_cheap": "按每分钟基本费用比较。每日上限因停车场而异。",
+      "sortNote_spaces": "有实时空位的按空位数，没有的按总车位数比较。"
     },
     "notFound": {
       "title": "找不到页面",

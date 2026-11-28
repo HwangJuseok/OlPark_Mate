@@ -67,10 +67,18 @@
       "freeOfCharge": "Free",
       "asOf": "as of {t}",
       "map": "Map",
-      "more": "Show {n} more",
-      "less": "Show less",
       "onlyDisabled": "♿ Only lots with accessible spaces ({n})",
-      "disabled": "Has accessible parking spaces"
+      "disabled": "Has accessible parking spaces",
+      "all": "See all {n} · sort",
+      "sort": "Sort",
+      "sort_rec": "Recommended",
+      "sort_near": "Nearest",
+      "sort_cheap": "Cheapest",
+      "sort_spaces": "Most spaces",
+      "sortNote_rec": "Within 1.5 km first, then lots in Bangi-dong (no coordinates), then by distance.",
+      "sortNote_near": "Straight-line distance from the park centre. Lots without coordinates are listed last.",
+      "sortNote_cheap": "Base fee compared per minute. Daily caps differ by lot.",
+      "sortNote_spaces": "Live free spaces where available, otherwise total spaces."
     },
     "notFound": {
       "title": "Page not found",

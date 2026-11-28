@@ -111,10 +111,97 @@ export function EventList({
   );
 }
 
-/** 주차 현황: 큰 숫자 → 한 줄 상태 → 3칸 단계 막대 → (펼치면) 계산 방법 → 구역별 혼잡도(상태별로 묶음) */
+type LotSort = "rec" | "near" | "cheap" | "spaces";
+/** 정렬: 추천순(어댑터 순서: 1.5km 안 → 같은 동 → 거리순) · 가까운 순 · 요금 낮은 순(분당 요금) · 자리 많은 순(실시간 빈자리, 없으면 면수) */
+function sortLots(lots: PublicParkingLot[], by: LotSort) {
+  if (by === "rec") return lots;
+  const key = (l: PublicParkingLot) =>
+    by === "near"
+      ? (l.distanceKm ?? Infinity)
+      : by === "cheap"
+        ? !l.paid
+          ? 0
+          : l.feeWon && l.feeMin
+            ? l.feeWon / l.feeMin
+            : Infinity
+        : -(l.free ?? l.total);
+  return [...lots].sort(
+    (a, b) =>
+      key(a) - key(b) ||
+      (a.distanceKm ?? Infinity) - (b.distanceKm ?? Infinity),
+  );
+}
+
+function LotRow({ l, today }: { l: PublicParkingLot; today: string }) {
+  const tc = useTranslations("common");
+  return (
+    <li className="flex items-center justify-between gap-3 py-2">
+      <span className="min-w-0 text-sm">
+        <span className="font-semibold text-ink-900">{l.name}</span>
+        {l.disabled && (
+          <span
+            className="ml-1 rounded bg-brand-50 px-1 text-[11px] font-bold text-brand-700"
+            title={tc("pub.disabled")}
+          >
+            ♿<span className="sr-only">{tc("pub.disabled")}</span>
+          </span>
+        )}
+        {l.free !== undefined && (
+          <span
+            className={`ml-1.5 text-xs font-bold ${l.free > 0 ? "text-ok" : "text-bad"}`}
+          >
+            {tc("pub.free", {
+              free: l.free.toLocaleString(),
+              total: l.total.toLocaleString(),
+            })}
+          </span>
+        )}
+        <span className="muted block text-xs">
+          {[
+            l.distanceKm !== undefined
+              ? tc("pub.km", { n: l.distanceKm })
+              : l.addr,
+            l.free === undefined
+              ? tc("pub.spaces", { n: l.total.toLocaleString() })
+              : undefined,
+            l.feeWon && l.feeMin
+              ? tc("pub.fee", { min: l.feeMin, won: l.feeWon.toLocaleString() })
+              : !l.paid
+                ? tc("pub.freeOfCharge")
+                : undefined,
+            l.updatedAt
+              ? tc("pub.asOf", {
+                  t:
+                    l.updatedAt.slice(0, 10) === today
+                      ? l.updatedAt.slice(11, 16)
+                      : l.updatedAt.slice(5, 16),
+                })
+              : undefined,
+          ]
+            .filter(Boolean)
+            .join(" · ")}
+        </span>
+      </span>
+      <a
+        href={
+          l.lat !== undefined && l.lon !== undefined
+            ? `https://map.kakao.com/link/map/${encodeURIComponent(l.name)},${l.lat},${l.lon}`
+            : `https://map.kakao.com/link/search/${encodeURIComponent(l.addr)}`
+        }
+        target="_blank"
+        rel="noopener noreferrer"
+        className="chip shrink-0 text-[11px]"
+      >
+        {tc("pub.map")} ↗
+      </a>
+    </li>
+  );
+}
+
 /**
- * 공원 근처 공영주차장(서울시). 공원 주차장이 붐비면 펼쳐서 먼저 권하고, 아니면 접어 둔다.
- * 실시간 대수는 서울시 시영주차장(잠실역·신천유수지·천호역 등)만 있다. 좌표가 없는 구영 주차장은 거리 대신 주소를 보여 준다.
+ * 공원 근처 공영주차장(서울시 + 송파·강동구). 공원 주차장이 붐비면 펼쳐서 먼저 권하고, 아니면 접어 둔다.
+ * 카드에는 추천순 4곳만, '전체 보기'는 창(dialog)으로 열어 정렬(추천·거리·요금·자리)과 ♿ 거르기를 한다.
+ * 실시간 빈자리는 서울시 시영주차장만 있다. 좌표가 없는 구영 주차장은 거리 대신 주소를 보여 준다.
  */
 function PublicLots({
   lots,
@@ -125,102 +212,91 @@ function PublicLots({
 }) {
   const tc = useTranslations("common");
   const today = new Date().toISOString().slice(0, 10);
-  const [all, setAll] = useState(false);
+  const dlg = useRef<HTMLDialogElement>(null);
+  const [sort, setSort] = useState<LotSort>("rec");
   // 장애인 전용 주차구역이 있는 곳만(구청 주차장정보 파일 기준 — 서울시 API 만 있는 곳은 알 수 없어 뺀다)
   const [onlyDis, setOnlyDis] = useState(false);
   const SHOW = 4;
-  const shown = onlyDis ? lots.filter((l) => l.disabled) : lots;
+  const all = sortLots(onlyDis ? lots.filter((l) => l.disabled) : lots, sort);
   const list = (
     <>
-      <label className="mt-2 inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-ink-800">
-        <input
-          type="checkbox"
-          checked={onlyDis}
-          onChange={(e) => setOnlyDis(e.target.checked)}
-          className="h-4 w-4 accent-brand-solid"
-        />
-        {tc("pub.onlyDisabled", { n: lots.filter((l) => l.disabled).length })}
-      </label>
       <ul className="mt-1 divide-y divide-[var(--line)]">
-        {(all ? shown : shown.slice(0, SHOW)).map((l) => (
-          <li
-            key={l.id}
-            className="flex items-center justify-between gap-3 py-2"
-          >
-            <span className="min-w-0 text-sm">
-              <span className="font-semibold text-ink-900">{l.name}</span>
-              {l.disabled && (
-                <span
-                  className="ml-1 rounded bg-brand-50 px-1 text-[11px] font-bold text-brand-700"
-                  title={tc("pub.disabled")}
-                >
-                  ♿<span className="sr-only">{tc("pub.disabled")}</span>
-                </span>
-              )}
-              {l.free !== undefined && (
-                <span
-                  className={`ml-1.5 text-xs font-bold ${l.free > 0 ? "text-ok" : "text-bad"}`}
-                >
-                  {tc("pub.free", {
-                    free: l.free.toLocaleString(),
-                    total: l.total.toLocaleString(),
-                  })}
-                </span>
-              )}
-              <span className="muted block text-xs">
-                {[
-                  l.distanceKm !== undefined
-                    ? tc("pub.km", { n: l.distanceKm })
-                    : l.addr,
-                  l.free === undefined
-                    ? tc("pub.spaces", { n: l.total.toLocaleString() })
-                    : undefined,
-                  l.feeWon && l.feeMin
-                    ? tc("pub.fee", {
-                        min: l.feeMin,
-                        won: l.feeWon.toLocaleString(),
-                      })
-                    : !l.paid
-                      ? tc("pub.freeOfCharge")
-                      : undefined,
-                  l.updatedAt
-                    ? tc("pub.asOf", {
-                        t:
-                          l.updatedAt.slice(0, 10) === today
-                            ? l.updatedAt.slice(11, 16)
-                            : l.updatedAt.slice(5, 16),
-                      })
-                    : undefined,
-                ]
-                  .filter(Boolean)
-                  .join(" · ")}
-              </span>
-            </span>
-            <a
-              href={
-                l.lat !== undefined && l.lon !== undefined
-                  ? `https://map.kakao.com/link/map/${encodeURIComponent(l.name)},${l.lat},${l.lon}`
-                  : `https://map.kakao.com/link/search/${encodeURIComponent(l.addr)}`
-              }
-              target="_blank"
-              rel="noopener noreferrer"
-              className="chip shrink-0 text-[11px]"
-            >
-              {tc("pub.map")} ↗
-            </a>
-          </li>
+        {lots.slice(0, SHOW).map((l) => (
+          <LotRow key={l.id} l={l} today={today} />
         ))}
       </ul>
-      {shown.length > SHOW && (
+      {lots.length > SHOW && (
         <button
           type="button"
-          onClick={() => setAll((v) => !v)}
-          aria-expanded={all}
+          onClick={() => dlg.current?.showModal()}
+          aria-haspopup="dialog"
           className="mt-1 w-full rounded-lg py-2 text-center text-[13px] font-semibold text-brand-700 hover:bg-brand-50"
         >
-          {all ? tc("pub.less") : tc("pub.more", { n: shown.length - SHOW })}
+          {tc("pub.all", { n: lots.length })}
         </button>
       )}
+      <dialog
+        ref={dlg}
+        aria-labelledby="lots-title"
+        onClick={(e) => {
+          if (e.target === dlg.current) dlg.current?.close(); // 바깥(배경)을 누르면 닫기
+        }}
+        className="m-auto max-h-[85dvh] w-[min(100%-1.5rem,34rem)] overflow-hidden rounded-2xl bg-[var(--card)] p-0 text-ink-900 shadow-xl backdrop:bg-black/45"
+      >
+        <div className="flex max-h-[85dvh] flex-col">
+          <div className="border-b border-[var(--line)] p-4 pb-3">
+            <div className="flex items-center justify-between gap-3">
+              <h2 id="lots-title" className="text-[17px] font-bold">
+                {tc("pub.title", { n: lots.length })}
+              </h2>
+              <button
+                type="button"
+                onClick={() => dlg.current?.close()}
+                className="chip px-3 py-1.5 text-sm"
+              >
+                ✕ {tc("close")}
+              </button>
+            </div>
+            <div
+              role="radiogroup"
+              aria-label={tc("pub.sort")}
+              className="mt-3 flex flex-wrap gap-1.5"
+            >
+              {(["rec", "near", "cheap", "spaces"] as const).map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  role="radio"
+                  aria-checked={sort === k}
+                  onClick={() => setSort(k)}
+                  className={`chip px-3 py-1.5 text-[13px] ${sort === k ? "btn-primary border-transparent" : ""}`}
+                >
+                  {tc(`pub.sort_${k}`)}
+                </button>
+              ))}
+            </div>
+            <label className="mt-2.5 inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-ink-800">
+              <input
+                type="checkbox"
+                checked={onlyDis}
+                onChange={(e) => setOnlyDis(e.target.checked)}
+                className="h-4 w-4 accent-brand-solid"
+              />
+              {tc("pub.onlyDisabled", {
+                n: lots.filter((l) => l.disabled).length,
+              })}
+            </label>
+            <p className="muted mt-1 text-[11px] leading-relaxed">
+              {tc(`pub.sortNote_${sort}`)}
+            </p>
+          </div>
+          <ul className="divide-y divide-[var(--line)] overflow-y-auto px-4 pb-3">
+            {all.map((l) => (
+              <LotRow key={l.id} l={l} today={today} />
+            ))}
+          </ul>
+        </div>
+      </dialog>
     </>
   );
   return busy ? (
@@ -243,6 +319,7 @@ function PublicLots({
   );
 }
 
+/** 주차 현황: 큰 숫자 → 한 줄 상태 → 3칸 단계 막대 → (펼치면) 계산 방법 → 구역별 혼잡도(상태별로 묶음) */
 export function ParkingView({ data }: { data: ParkingData }) {
   const t = useTranslations("home");
   const tc = useTranslations("common");
