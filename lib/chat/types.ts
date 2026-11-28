@@ -21,4 +21,6 @@ export interface ChatReply {
   lang: Lang;
   /** LLM 모드일 때 이 답변의 추정 비용(USD) */
   costUsd?: number;
+  /** 부른 도구들의 요약문(평가에서 답의 수치를 확인할 때 씀 — scripts/eval-chat.ts) */
+  toolSummaries?: string[];
 }

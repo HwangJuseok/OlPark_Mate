@@ -306,6 +306,21 @@ export const planTripHome = defineTool({
       ja: `車: 駐車場を出るまで約${carTotal}分(待ち${pred.at.p50}分)。地下鉄: ${stn(lang)}(${st.lines}号線) 徒歩${st.walkMin}分+駅混雑${STATION_DELAY[pred.scale]}分+待ち${HEADWAY_WAIT}分 ≈ ${subwayTotal}分。おすすめ: ${plan.recommend === "subway" ? "地下鉄" : "車"}。`,
       zh: `开车: 驶出停车场约${carTotal}分钟(等待${pred.at.p50}分钟)。地铁: ${stn(lang)}(${st.lines}号线) 步行${st.walkMin}分+车站拥挤${STATION_DELAY[pred.scale]}分+候车${HEADWAY_WAIT}分 ≈ ${subwayTotal}分钟。推荐: ${plan.recommend === "subway" ? "地铁" : "开车"}。`,
     });
-    return { data: { plan, prediction: pred }, sources, summary, card: "trip" };
+    // ♿ 계단 없는 길(엘리베이터·리프트에서 TMAP '계단 제외' 경로) — 저장본에 있을 때만
+    const sf = access?.stepFree;
+    const stepTxt = sf
+      ? L(lang, {
+          ko: ` 계단 없이 가려면 ${st.station} ${sf.via === "lift" ? "휠체어 리프트" : "엘리베이터"}에서 공연장까지 걸어서 약 ${sf.timeMin}분(${sf.distanceM}m)이에요.`,
+          en: ` Step-free: from the ${sf.via === "lift" ? "wheelchair lift" : "elevator"} at ${st.stationEn} it is about ${sf.timeMin} min (${sf.distanceM} m) on foot to the venue.`,
+          ja: ` 段差なしなら${st.stationEn}の${sf.via === "lift" ? "車いすリフト" : "エレベーター"}から会場まで徒歩約${sf.timeMin}分(${sf.distanceM}m)。`,
+          zh: ` 无台阶路线: 从${st.stationEn}的${sf.via === "lift" ? "轮椅升降机" : "电梯"}步行到场馆约${sf.timeMin}分钟(${sf.distanceM}米)。`,
+        })
+      : "";
+    return {
+      data: { plan, prediction: pred },
+      sources,
+      summary: summary + stepTxt,
+      card: "trip",
+    };
   },
 });

@@ -98,5 +98,6 @@ export async function ruleBasedReply(q: string, lang: Lang): Promise<ChatReply> 
     tools: results.map((x) => x.tool),
     cards: results.map(({ tool, r }) => ({ tool, card: r.card, data: r.data })),
     sources: results.flatMap((x) => x.r.sources),
+    toolSummaries: results.map((x) => x.r.summary),
   };
 }

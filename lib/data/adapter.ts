@@ -141,7 +141,15 @@ export function createAdapter<Raw, T>(spec: AdapterSpec<Raw, T>) {
       };
     // 저장본이 없으면 샘플을 먼저(출처에 '예시'로 표시) — 실시간이 되면 다음 요청부터 바뀐다
     const fixture = await readJson<T>(`data/fixtures/${spec.key}.json`);
-    if (fixture && fixture.items.length) return { items: fixture.items, source: meta("fixture", fixture.fetchedAt ?? new Date().toISOString(), fixture.note) };
+    if (fixture && fixture.items.length)
+      return {
+        items: fixture.items,
+        source: meta(
+          "fixture",
+          fixture.fetchedAt ?? new Date().toISOString(),
+          fixture.note,
+        ),
+      };
     return refresh(); // 저장본·샘플 모두 없으면 기다린다
   }
 
@@ -149,7 +157,12 @@ export function createAdapter<Raw, T>(spec: AdapterSpec<Raw, T>) {
     let liveError: string | undefined;
     let errorKind: AdapterStatus["errorKind"];
     let latencyMs: number | undefined;
-    if (spec.fetchLive && spec.normalize && hasEnv(info)) {
+    // 평가·재현용: OLPARK_OFFLINE=1 이면 실시간을 부르지 않고 저장본(없으면 샘플)만 쓴다(scripts/eval-chat.ts)
+    const offline = process.env.OLPARK_OFFLINE === "1";
+    if (offline) {
+      liveError = "offline";
+      errorKind = "other";
+    } else if (spec.fetchLive && spec.normalize && hasEnv(info)) {
       const t0 = Date.now();
       try {
         const raw = await spec.fetchLive();

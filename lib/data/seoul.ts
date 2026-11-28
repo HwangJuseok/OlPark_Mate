@@ -18,18 +18,30 @@ export interface CityCrowd {
   time: string;
   forecast: { time: string; level: string; min: number; max: number }[];
   /** 공원 안 전시·행사 (EVENT_STTS: EVENT_NM, EVENT_PERIOD "YYYY-MM-DD~YYYY-MM-DD", EVENT_PLACE, URL, THUMBNAIL) — 2026-11-27 실제 응답 확인 */
-  events: { name: string; from: string; to: string; place: string; url?: string; thumb?: string }[];
+  events: {
+    name: string;
+    from: string;
+    to: string;
+    place: string;
+    url?: string;
+    thumb?: string;
+  }[];
 }
 
-let memo: { at: number; v: { data: CityCrowd; source: SourceMeta } | null } | null = null;
+let memo: {
+  at: number;
+  v: { data: CityCrowd; source: SourceMeta } | null;
+} | null = null;
 
 export async function loadCityCrowd() {
   const key = process.env.SEOUL_OPEN_API_KEY;
-  if (!key) return null;
+  if (!key || process.env.OLPARK_OFFLINE === "1") return null;
   if (memo && Date.now() - memo.at < 5 * 60e3) return memo.v;
   try {
     const url = `http://openapi.seoul.go.kr:8088/${encodeURIComponent(key)}/json/citydata/1/5/${encodeURIComponent("올림픽공원")}`;
-    const j = await (await fetchWithTimeout(url, { revalidate: 300, timeoutMs: 8000 })).json();
+    const j = await (
+      await fetchWithTimeout(url, { revalidate: 300, timeoutMs: 8000 })
+    ).json();
     const p = j?.CITYDATA?.LIVE_PPLTN_STTS?.[0];
     if (!p) throw new Error(j?.RESULT?.["RESULT.MESSAGE"] ?? "no data");
     const info = datasetInfo("seoulCity");
@@ -40,15 +52,42 @@ export async function loadCityCrowd() {
       min: Number(p.AREA_PPLTN_MIN),
       max: Number(p.AREA_PPLTN_MAX),
       time: p.PPLTN_TIME,
-      forecast: (p.FCST_PPLTN ?? []).map((f: Record<string, string>) => ({ time: f.FCST_TIME, level: f.FCST_CONGEST_LVL, min: Number(f.FCST_PPLTN_MIN), max: Number(f.FCST_PPLTN_MAX) })),
+      forecast: (p.FCST_PPLTN ?? []).map((f: Record<string, string>) => ({
+        time: f.FCST_TIME,
+        level: f.FCST_CONGEST_LVL,
+        min: Number(f.FCST_PPLTN_MIN),
+        max: Number(f.FCST_PPLTN_MAX),
+      })),
       events: ((j.CITYDATA.EVENT_STTS ?? []) as Record<string, string>[])
         .map((e) => {
-          const [from, to] = (e.EVENT_PERIOD ?? "").split("~").map((x) => x.trim());
-          return { name: e.EVENT_NM, from, to: to || from, place: (e.EVENT_PLACE ?? "").trim(), url: e.URL || undefined, thumb: e.THUMBNAIL || undefined };
+          const [from, to] = (e.EVENT_PERIOD ?? "")
+            .split("~")
+            .map((x) => x.trim());
+          return {
+            name: e.EVENT_NM,
+            from,
+            to: to || from,
+            place: (e.EVENT_PLACE ?? "").trim(),
+            url: e.URL || undefined,
+            thumb: e.THUMBNAIL || undefined,
+          };
         })
         .filter((e) => e.name && e.from),
     };
-    memo = { at: Date.now(), v: { data, source: { key: info.key, dataset: info.nameKo, provider: info.provider, url: info.url, fetchedAt: new Date().toISOString(), mode: "live" } } };
+    memo = {
+      at: Date.now(),
+      v: {
+        data,
+        source: {
+          key: info.key,
+          dataset: info.nameKo,
+          provider: info.provider,
+          url: info.url,
+          fetchedAt: new Date().toISOString(),
+          mode: "live",
+        },
+      },
+    };
   } catch {
     memo = { at: Date.now(), v: null };
   }
@@ -67,18 +106,27 @@ const API_STATIONS: Record<string, string[]> = {
   몽촌토성역: ["몽촌토성(평화의문)"],
   한성백제역: ["한성백제"],
 };
-const LINE: Record<string, string> = { "1005": "5호선", "1008": "8호선", "1009": "9호선" };
+const LINE: Record<string, string> = {
+  "1005": "5호선",
+  "1008": "8호선",
+  "1009": "9호선",
+};
 
 registerSubwayProvider(async (station: string) => {
-  const key = process.env.SEOUL_SUBWAY_API_KEY || process.env.SEOUL_OPEN_API_KEY;
-  if (!key) return null;
+  const key =
+    process.env.SEOUL_SUBWAY_API_KEY || process.env.SEOUL_OPEN_API_KEY;
+  if (!key || process.env.OLPARK_OFFLINE === "1") return null;
   const names = API_STATIONS[station] ?? [station.replace(/역$/, "")];
   const lists = await Promise.all(
     names.map(async (name) => {
       const url = `http://swopenapi.seoul.go.kr/api/subway/${encodeURIComponent(key)}/json/realtimeStationArrival/0/8/${encodeURIComponent(name)}`;
-      const j = await (await fetchWithTimeout(url, { revalidate: 30, timeoutMs: 5000 })).json().catch(() => null);
+      const j = await (
+        await fetchWithTimeout(url, { revalidate: 30, timeoutMs: 5000 })
+      )
+        .json()
+        .catch(() => null);
       return (j?.realtimeArrivalList ?? []) as Record<string, string>[];
-    })
+    }),
   );
   // 노선·방향별 가장 빠른 열차 1대씩 (최대 6개)
   const seen = new Set<string>();
@@ -92,5 +140,8 @@ registerSubwayProvider(async (station: string) => {
       return true;
     })
     .slice(0, 6)
-    .map((r) => ({ line: `${LINE[r.subwayId] ?? ""} ${r.trainLineNm ?? ""}`.trim(), msg: r.arvlMsg2 }));
+    .map((r) => ({
+      line: `${LINE[r.subwayId] ?? ""} ${r.trainLineNm ?? ""}`.trim(),
+      msg: r.arvlMsg2,
+    }));
 });

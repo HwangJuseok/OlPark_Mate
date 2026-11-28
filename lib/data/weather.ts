@@ -45,9 +45,15 @@ async function fromOpenMeteo(): Promise<WeatherData> {
     "&hourly=temperature_2m,precipitation_probability,precipitation,weather_code" +
     "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code" +
     "&timezone=Asia%2FSeoul&forecast_days=7";
-  const j = await (await fetchWithTimeout(url, { revalidate: 1800, timeoutMs: 6000 })).json();
+  const j = await (
+    await fetchWithTimeout(url, { revalidate: 1800, timeoutMs: 6000 })
+  ).json();
   return {
-    now: { temp: j.current?.temperature_2m, sky: wmo(j.current?.weather_code), windKmh: j.current?.wind_speed_10m },
+    now: {
+      temp: j.current?.temperature_2m,
+      sky: wmo(j.current?.weather_code),
+      windKmh: j.current?.wind_speed_10m,
+    },
     days: (j.daily?.time ?? []).map((d: string, i: number) => ({
       date: d,
       tMin: j.daily.temperature_2m_min[i],
@@ -65,22 +71,51 @@ async function fromOpenMeteo(): Promise<WeatherData> {
   };
 }
 
-export type WeatherProvider = () => Promise<{ data: WeatherData; key: string } | null>;
+export type WeatherProvider = () => Promise<{
+  data: WeatherData;
+  key: string;
+} | null>;
 /** 기상청 단기예보 공급자 (9단계에서 등록) */
 let kmaProvider: WeatherProvider | null = null;
 export function registerKma(p: WeatherProvider) {
   kmaProvider = p;
 }
 
-export async function loadWeather(): Promise<{ data: WeatherData; source: SourceMeta } | null> {
+export async function loadWeather(): Promise<{
+  data: WeatherData;
+  source: SourceMeta;
+} | null> {
   if (memo && Date.now() - memo.at < 30 * 60 * 1000) return memo;
+  // 평가·재현용: 실시간 대신 고정해 둔 예보(eval/chat/weather.json)
+  if (process.env.OLPARK_OFFLINE === "1") {
+    try {
+      const { readFile } = await import("node:fs/promises");
+      const snap = JSON.parse(
+        await readFile(`${process.cwd()}/eval/chat/weather.json`, "utf8"),
+      ) as { data: WeatherData; source: SourceMeta };
+      return { data: snap.data, source: { ...snap.source, mode: "file" } };
+    } catch {
+      return null;
+    }
+  }
   await import("./kma"); // 기상청 공급자 등록 (키 있을 때만 사용)
   const now = new Date().toISOString();
   try {
     const k = kmaProvider ? await kmaProvider() : null;
     if (k) {
       const info = datasetInfo(k.key);
-      memo = { at: Date.now(), data: k.data, source: { key: info.key, dataset: info.nameKo, provider: info.provider, url: info.url, fetchedAt: now, mode: "live" } };
+      memo = {
+        at: Date.now(),
+        data: k.data,
+        source: {
+          key: info.key,
+          dataset: info.nameKo,
+          provider: info.provider,
+          url: info.url,
+          fetchedAt: now,
+          mode: "live",
+        },
+      };
       return memo;
     }
   } catch {
@@ -89,7 +124,18 @@ export async function loadWeather(): Promise<{ data: WeatherData; source: Source
   try {
     const data = await fromOpenMeteo();
     const info = datasetInfo("openMeteo");
-    memo = { at: Date.now(), data, source: { key: info.key, dataset: info.nameKo, provider: info.provider, url: info.url, fetchedAt: now, mode: "live" } };
+    memo = {
+      at: Date.now(),
+      data,
+      source: {
+        key: info.key,
+        dataset: info.nameKo,
+        provider: info.provider,
+        url: info.url,
+        fetchedAt: now,
+        mode: "live",
+      },
+    };
     return memo;
   } catch {
     return null;

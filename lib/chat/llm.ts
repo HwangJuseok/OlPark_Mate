@@ -100,5 +100,6 @@ export async function llmReply(history: ChatTurn[], lang: Lang): Promise<ChatRep
     tools: results.map((r) => r.tool),
     lang,
     costUsd: Math.round(spent * 1e6) / 1e6,
+    toolSummaries: results.map((r) => r.r.summary),
   };
 }
