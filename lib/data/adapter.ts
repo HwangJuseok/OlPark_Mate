@@ -55,6 +55,7 @@ const BACKGROUND_KEYS = new Set([
   "sportsEvents",
   "sportsItems",
   "nearbyFacilities",
+  "publicParking",
   // 홈 첫 로딩(3초) 원인: 올팍소식 6.3초, 운영현황 5.7초(늘 응답 형식 이상 → 샘플), 공연정보(KSCperf, 2024-11 이후 갱신 없음) 2.4초, 공지 1.3초
   "news",
   "operations",

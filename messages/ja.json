@@ -54,7 +54,20 @@
     "weekend": "週末",
     "observedAt": "{time}時点",
     "aboutMinutes": "約{n}分",
-    "walkApprox": "🚶 徒歩時間はおおよその値です"
+    "walkApprox": "🚶 徒歩時間はおおよその値です",
+    "pub": {
+      "title": "近くの公営駐車場 {n}か所",
+      "show": "見る",
+      "busyTitle": "公園の駐車場が混雑中 — 近くの公営駐車場",
+      "note": "ソウル市の公営駐車場情報です。空き台数はリアルタイム提供の駐車場のみ表示します。",
+      "free": "空き {free}/{total}台",
+      "spaces": "{n}台",
+      "km": "約{n}km",
+      "fee": "{min}分 {won}ウォン",
+      "freeOfCharge": "無料",
+      "asOf": "{t}時点",
+      "map": "地図"
+    }
   },
   "nav": {
     "home": "ホーム",
@@ -269,7 +282,10 @@
     "books": "図書",
     "showMore": "さらに{n}件",
     "showLess": "閉じる",
-    "openOriginal": "原文を見る"
+    "openOriginal": "原文を見る",
+    "noBody": "公開データにはこのお知らせの本文がありません。",
+    "openImage": "画像を大きく見る",
+    "openHome": "韓国体育産業開発のサイトで探す"
   },
   "admin": {
     "title": "運営者ダッシュボード",

@@ -78,6 +78,28 @@ export async function fetchKcisa(datasetKey: string, endpoint: string, opts: { n
   return (await fetchKcisaPage(datasetKey, endpoint, opts)).items;
 }
 
+/**
+ * 본문의 첫 이미지와 대체 글(alt). 수영장·스포츠센터 공지 상당수는 본문이 글 없이 이미지 한 장이다
+ * (예: <img alt="한파" src="/html/a1/img/2024….jpg">, 2026-11-28 실측). 상대 경로는 한국체육산업개발 누리집(www.ksponco.or.kr)에서 열린다.
+ * 옛 경로(/utl/web/imageSrc.do, /jsp/upload_files)는 지금 404 라 쓰지 않는다.
+ */
+export function bodyImage(s?: string): { src?: string; alt?: string } {
+  const h = (s ?? "")
+    .replace(/<DQ>/g, '"')
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, "&");
+  const tag = h.match(/<img\s[^>]*>/i)?.[0];
+  if (!tag) return {};
+  const attr = (n: string) => tag.match(new RegExp(`\\s${n}\\s*=\\s*["']([^"']*)["']`, "i"))?.[1]?.trim();
+  const raw = attr("src");
+  let src: string | undefined;
+  if (raw && /^https:\/\//.test(raw)) src = raw;
+  else if (raw && /^\/(html|attachFiles|upload)\//.test(raw)) src = `https://www.ksponco.or.kr${raw}`;
+  return { src, alt: attr("alt") || undefined };
+}
+
 /** HTML 본문 → 텍스트 (문화데이터광장 일부 응답은 큰따옴표를 <DQ> 로 치환해 보냄) */
 export function htmlToText(s?: string) {
   return (s ?? "")

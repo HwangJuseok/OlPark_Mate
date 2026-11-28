@@ -31,6 +31,18 @@ export function composeBriefing(
     (e) => e.venue === "kspodome" || e.venue === "lawn88",
   );
   const tx = (m: Record<Lang, string>) => m[lang];
+  // 근처 공영주차장(서울시) 중 먼저 권할 곳: 실시간 빈자리가 0인 곳은 빼고 첫 번째. 이름의 (구)·(시) 표시는 뗀다
+  const lot = p.parking?.publicLots
+    ?.find((l) => l.free === undefined || l.free > 0)
+    ?.name.replace(/\s*\((구|시)\)$/, "");
+  const lotText = lot
+    ? tx({
+        ko: ` · 근처 공영주차장: ${lot} 등`,
+        en: ` · nearby public lot: ${lot}`,
+        ja: ` · 近くの公営駐車場: ${lot}など`,
+        zh: ` · 附近公营停车场: ${lot}等`,
+      })
+    : "";
   const transit = tx({
     ko: "대중교통 추천: 5·9호선 올림픽공원역, 8호선 몽촌토성역",
     en: "Take the subway: Olympic Park Stn (Lines 5·9), Mongchontoseong Stn (Line 8)",
@@ -48,12 +60,13 @@ export function composeBriefing(
     });
     lines.push({
       icon: "parking",
-      text: tx({
-        ko: "공연 전후로 주차장이 붐빌 수 있어요",
-        en: "Parking gets busy before and after shows",
-        ja: "公演の前後は駐車場が混み合います",
-        zh: "演出前后停车场可能拥挤",
-      }),
+      text:
+        tx({
+          ko: "공연 전후로 주차장이 붐빌 수 있어요",
+          en: "Parking gets busy before and after shows",
+          ja: "公演の前後は駐車場が混み合います",
+          zh: "演出前后停车场可能拥挤",
+        }) + lotText,
     });
     lines.push({ icon: "train", text: transit });
   } else if (p.crowd?.level === "high") {
@@ -72,6 +85,18 @@ export function composeBriefing(
       zh: "今天没有演出，预计较为宽松",
     });
   }
+  // 공연이 없어도 지금 공원 주차장이 붐비면 알려 준다
+  if (n === 0 && p.parking?.parkBusy)
+    lines.unshift({
+      icon: "parking",
+      text:
+        tx({
+          ko: "지금 공원 주차장이 붐벼요",
+          en: "The park lots are busy right now",
+          ja: "今、公園の駐車場が混んでいます",
+          zh: "公园停车场目前拥挤",
+        }) + lotText,
+    });
   if (day) {
     if ((day.rainProb ?? 0) >= 60 || day.sky === "rain")
       lines.push({

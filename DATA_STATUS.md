@@ -1,7 +1,7 @@
 # DATA_STATUS — 활용 데이터 현황
 
 > 자동 생성: `npx tsx --conditions=react-server --env-file=.env scripts/check-apis.ts && npx tsx scripts/gen-docs.ts`
-> 점검 시각: 2026-11-28T01:33:51.441Z · 실제 호출 결과(키 값은 기록하지 않음). 실행 중 상태는 앱 **/developers**, **/admin → 데이터 품질 리포트**.
+> 점검 시각: 2026-11-28T02:06:48.170Z · 실제 호출 결과(키 값은 기록하지 않음). 실행 중 상태는 앱 **/developers**, **/admin → 데이터 품질 리포트**.
 
 **한국체육산업개발 데이터 41종** — live 29 · file 3 · 키 없음 1 · 키오류 0 · 응답없음 2 · 기타 6
 
@@ -63,6 +63,7 @@
 | X | `nearbyFacilities` | 전국체육시설 정보(송파구 — 공원 근처 체육시설) | `DATA_GO_KR_KEY` | **live** | — | 908 |  | 2026-11-28 | [스펙](docs/datasets/nearbyFacilities.md) |
 | X | `openMeteo` | Open-Meteo 예보(기상청 키 미설정 시 폴백) | `—` | **보조(별도 점검)** |  | 0 |  |  | [스펙](docs/datasets/openMeteo.md) |
 | X | `seoulCity` | 서울시 실시간 도시데이터(올림픽공원 POI127) | `SEOUL_OPEN_API_KEY` | **live** | — | 13 | 2026-11-28 |  | [스펙](docs/datasets/seoulCity.md) |
+| X | `publicParking` | 서울시 공영주차장 안내·실시간 주차대수(공원 근처) | `SEOUL_OPEN_API_KEY` | **live** | — | 7 |  | 2026-11-28 | [스펙](docs/datasets/publicParking.md) |
 | X | `seoulSubway` | 서울 지하철 실시간 도착정보 | `SEOUL_SUBWAY_API_KEY / SEOUL_OPEN_API_KEY` | **live** | — | 5 |  |  | [스펙](docs/datasets/seoulSubway.md) |
 
 ## 엔드포인트 확인 메모

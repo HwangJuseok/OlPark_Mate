@@ -1,6 +1,6 @@
 import "server-only";
 import { createAdapter } from "./adapter";
-import { fetchKcisa, htmlToText, parsePeriod, type KcisaRecord } from "./kcisa";
+import { bodyImage, fetchKcisa, htmlToText, parsePeriod, type KcisaRecord } from "./kcisa";
 import { maskPII } from "./mask";
 import { datasetInfo } from "./registry";
 import type { BoardPost, BookItem, CourseItem, MemberStat, NatureItem } from "./types";
@@ -23,15 +23,21 @@ export function boardAdapter(key: string, category?: string) {
     normalize: (raw) =>
       raw
         .filter((r) => clean(r.title))
-        .map((r, i) => ({
-          id: r.uci || `${key}-${i}`,
-          title: maskPII(clean(r.title))!,
-          date: parsePeriod(r.regDate ?? r.temporal).start,
-          summary: maskPII(clean(r.description).slice(0, 240)),
-          url: r.url && /^https?:/.test(r.url) ? r.url : undefined,
-          imageUrl: img(r),
-          category,
-        }))
+        .map((r, i) => {
+          const title = maskPII(clean(r.title))!;
+          const body = bodyImage(r.description);
+          // 본문이 이미지뿐이면 alt 를 요약으로(제목을 되풀이하거나 너무 짧은 alt 는 버림)
+          const alt = body.alt && body.alt.length >= 15 && body.alt !== title ? body.alt : undefined;
+          return {
+            id: r.uci || `${key}-${i}`,
+            title,
+            date: parsePeriod(r.regDate ?? r.temporal).start,
+            summary: maskPII((clean(r.description) || alt || "").slice(0, 400)) || undefined,
+            url: r.url && /^https?:/.test(r.url) ? r.url : undefined,
+            imageUrl: img(r) ?? body.src,
+            category,
+          };
+        })
         .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "")),
   });
 }

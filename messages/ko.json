@@ -54,7 +54,20 @@
     "weekend": "주말",
     "observedAt": "{time} 기준",
     "aboutMinutes": "약 {n}분",
-    "walkApprox": "🚶 걷는 시간은 대략 계산한 값이에요"
+    "walkApprox": "🚶 걷는 시간은 대략 계산한 값이에요",
+    "pub": {
+      "title": "근처 공영주차장 {n}곳",
+      "show": "보기",
+      "busyTitle": "공원 주차장이 붐벼요 — 근처 공영주차장",
+      "note": "서울시 공영주차장 정보예요. 빈자리 수는 서울시가 실시간으로 주는 주차장만 나와요.",
+      "free": "빈자리 {free}/{total}면",
+      "spaces": "{n}면",
+      "km": "약 {n}km",
+      "fee": "{min}분 {won}원",
+      "freeOfCharge": "무료",
+      "asOf": "{t} 기준",
+      "map": "지도"
+    }
   },
   "nav": {
     "home": "홈",
@@ -269,7 +282,10 @@
     "books": "도서",
     "showMore": "{n}개 더 보기",
     "showLess": "접기",
-    "openOriginal": "원문 보기"
+    "openOriginal": "원문 보기",
+    "noBody": "공개 데이터에는 이 공지의 본문이 없어요.",
+    "openImage": "이미지 크게 보기",
+    "openHome": "한국체육산업개발 누리집에서 찾아보기"
   },
   "admin": {
     "title": "운영자 대시보드",

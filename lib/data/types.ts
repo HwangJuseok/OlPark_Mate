@@ -255,6 +255,28 @@ export interface Facility {
   note?: string; // 비고
 }
 
+/** 공원 근처 공영주차장 — 서울시 공영주차장 안내(GetParkInfo) + 실시간 주차 대수(GetParkingInfo) */
+export interface PublicParkingLot {
+  id: string; // PKLT_CD
+  name: string;
+  addr: string;
+  total: number; // TPKCT
+  parked?: number; // NOW_PRK_VHCL_CNT (실시간 연계 주차장만)
+  free?: number;
+  updatedAt?: string; // NOW_PRK_VHCL_UPDT_TM
+  /** 좌표가 있는 주차장만. 없으면 공원과 맞닿은 동(방이·오륜·둔촌·성내)이라 고른 것 */
+  distanceKm?: number;
+  lat?: number;
+  lon?: number;
+  paid: boolean;
+  feeWon?: number; // PRK_CRG (기본 요금)
+  feeMin?: number; // PRK_HM (기본 시간, 분)
+  dayMaxWon?: number; // DLY_MAX_CRG
+  weekday?: string;
+  weekend?: string;
+  tel?: string;
+}
+
 /** 공원 근처 체육시설 — 국민체육진흥공단 전국체육시설 정보(송파구, 정상운영) */
 export interface NearbyFacility {
   id: string; // faci_cd

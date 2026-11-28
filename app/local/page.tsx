@@ -19,7 +19,8 @@ export default async function LocalPage({ searchParams }: { searchParams: Promis
   const winter = m === 12 || m <= 2;
   // 겨울 시즌엔 스케이트장을 첫 탭으로 강조
   const order: LocalType[] = winter ? ["skating", ...LOCAL_TYPES.filter((x) => x !== "skating")] : [...LOCAL_TYPES];
-  const tab = (LOCAL_TYPES as readonly string[]).includes(sp.tab ?? "") ? (sp.tab as LocalType) : winter ? "skating" : "center";
+  // 처음 들어오면 맨 왼쪽 버튼(겨울엔 스케이트장, 그 외엔 목록 첫 항목)
+  const tab = (LOCAL_TYPES as readonly string[]).includes(sp.tab ?? "") ? (sp.tab as LocalType) : order[0];
   const { data, sources } = await localSports(tab, sp.q);
   return (
     <>

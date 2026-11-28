@@ -54,7 +54,20 @@
     "weekend": "weekend",
     "observedAt": "as of {time}",
     "aboutMinutes": "about {n} min",
-    "walkApprox": "🚶 Walking times are approximate"
+    "walkApprox": "🚶 Walking times are approximate",
+    "pub": {
+      "title": "{n} public lots nearby",
+      "show": "Show",
+      "busyTitle": "The park lots are busy — public lots nearby",
+      "note": "Seoul public parking data. Free spaces are shown only for lots with live counts.",
+      "free": "{free}/{total} free",
+      "spaces": "{n} spaces",
+      "km": "~{n} km",
+      "fee": "₩{won} / {min} min",
+      "freeOfCharge": "Free",
+      "asOf": "as of {t}",
+      "map": "Map"
+    }
   },
   "nav": {
     "home": "Home",
@@ -269,7 +282,10 @@
     "books": "Books",
     "showMore": "Show {n} more",
     "showLess": "Show less",
-    "openOriginal": "Open original"
+    "openOriginal": "Open original",
+    "noBody": "The open data has no body text for this post.",
+    "openImage": "View image",
+    "openHome": "Find it on the KSPO&CO website"
   },
   "admin": {
     "title": "Operator Dashboard",

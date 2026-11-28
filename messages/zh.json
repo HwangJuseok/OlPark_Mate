@@ -54,7 +54,20 @@
     "weekend": "周末",
     "observedAt": "{time} 时点",
     "aboutMinutes": "约{n}分钟",
-    "walkApprox": "🚶 步行时间为大致估算"
+    "walkApprox": "🚶 步行时间为大致估算",
+    "pub": {
+      "title": "附近公营停车场 {n}处",
+      "show": "查看",
+      "busyTitle": "公园停车场拥挤 — 附近公营停车场",
+      "note": "首尔市公营停车场信息。仅实时提供数据的停车场显示空位数。",
+      "free": "空位 {free}/{total}",
+      "spaces": "{n}个车位",
+      "km": "约{n}公里",
+      "fee": "{min}分钟 {won}韩元",
+      "freeOfCharge": "免费",
+      "asOf": "{t} 更新",
+      "map": "地图"
+    }
   },
   "nav": {
     "home": "首页",
@@ -269,7 +282,10 @@
     "books": "图书",
     "showMore": "再显示{n}条",
     "showLess": "收起",
-    "openOriginal": "查看原文"
+    "openOriginal": "查看原文",
+    "noBody": "公开数据中没有此公告的正文。",
+    "openImage": "查看大图",
+    "openHome": "在韩国体育产业开发官网查看"
   },
   "admin": {
     "title": "运营者看板",

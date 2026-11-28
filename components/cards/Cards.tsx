@@ -9,6 +9,7 @@ import type { FaqItem, LostItem } from "@/lib/data/types";
 import type { WeatherDay, WeatherHour } from "@/lib/data/weather";
 import type { CrowdDay } from "@/lib/tools/crowd";
 import type { EventsData } from "@/lib/tools/events";
+import type { PublicParkingLot } from "@/lib/data/types";
 import type { ParkingData } from "@/lib/tools/parking";
 
 export const LEVEL_COLOR = {
@@ -111,6 +112,100 @@ export function EventList({
 }
 
 /** 주차 현황: 큰 숫자 → 한 줄 상태 → 3칸 단계 막대 → (펼치면) 계산 방법 → 구역별 혼잡도(상태별로 묶음) */
+/**
+ * 공원 근처 공영주차장(서울시). 공원 주차장이 붐비면 펼쳐서 먼저 권하고, 아니면 접어 둔다.
+ * 실시간 대수는 서울시 시영주차장(잠실역·신천유수지·천호역 등)만 있다. 좌표가 없는 구영 주차장은 거리 대신 주소를 보여 준다.
+ */
+function PublicLots({
+  lots,
+  busy,
+}: {
+  lots: PublicParkingLot[];
+  busy: boolean;
+}) {
+  const tc = useTranslations("common");
+  const today = new Date().toISOString().slice(0, 10);
+  const list = (
+    <ul className="mt-2 divide-y divide-[var(--line)]">
+      {lots.map((l) => (
+        <li key={l.id} className="flex items-center justify-between gap-3 py-2">
+          <span className="min-w-0 text-sm">
+            <span className="font-semibold text-ink-900">{l.name}</span>
+            {l.free !== undefined && (
+              <span
+                className={`ml-1.5 text-xs font-bold ${l.free > 0 ? "text-ok" : "text-bad"}`}
+              >
+                {tc("pub.free", {
+                  free: l.free.toLocaleString(),
+                  total: l.total.toLocaleString(),
+                })}
+              </span>
+            )}
+            <span className="muted block text-xs">
+              {[
+                l.distanceKm !== undefined
+                  ? tc("pub.km", { n: l.distanceKm })
+                  : l.addr,
+                l.free === undefined
+                  ? tc("pub.spaces", { n: l.total.toLocaleString() })
+                  : undefined,
+                l.feeWon && l.feeMin
+                  ? tc("pub.fee", {
+                      min: l.feeMin,
+                      won: l.feeWon.toLocaleString(),
+                    })
+                  : !l.paid
+                    ? tc("pub.freeOfCharge")
+                    : undefined,
+                l.updatedAt
+                  ? tc("pub.asOf", {
+                      t:
+                        l.updatedAt.slice(0, 10) === today
+                          ? l.updatedAt.slice(11, 16)
+                          : l.updatedAt.slice(5, 16),
+                    })
+                  : undefined,
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            </span>
+          </span>
+          <a
+            href={
+              l.lat !== undefined && l.lon !== undefined
+                ? `https://map.kakao.com/link/map/${encodeURIComponent(l.name)},${l.lat},${l.lon}`
+                : `https://map.kakao.com/link/search/${encodeURIComponent(l.addr)}`
+            }
+            target="_blank"
+            rel="noopener noreferrer"
+            className="chip shrink-0 text-[11px]"
+          >
+            {tc("pub.map")} ↗
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+  return busy ? (
+    <div className="mt-4 rounded-xl border border-[var(--line)] p-3">
+      <p className="text-sm font-bold text-ink-900">{tc("pub.busyTitle")}</p>
+      <p className="muted text-xs">{tc("pub.note")}</p>
+      {list}
+    </div>
+  ) : (
+    <details className="group mt-4">
+      <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-bold text-ink-900 [&::-webkit-details-marker]:hidden">
+        {tc("pub.title", { n: lots.length })}
+        <span className="text-xs font-semibold text-brand-600 group-open:hidden">
+          {tc("pub.show")}
+        </span>
+      </summary>
+      <p className="muted mt-1 text-xs">{tc("pub.note")}</p>
+      {list}
+    </details>
+  );
+}
+
 export function ParkingView({ data }: { data: ParkingData }) {
   const t = useTranslations("home");
   const tc = useTranslations("common");
@@ -230,6 +325,9 @@ export function ParkingView({ data }: { data: ParkingData }) {
             })}
           </p>
         </div>
+      )}
+      {data.publicLots && data.publicLots.length > 0 && (
+        <PublicLots lots={data.publicLots} busy={!!data.parkBusy} />
       )}
     </div>
   );
@@ -583,7 +681,9 @@ function LostDetail({
           {e.contacted ? (
             <span className="pill pill-ok shrink-0">{t("contacted")}</span>
           ) : expired ? (
-            <span className="pill shrink-0 bg-ink-50 text-ink-600">{t("expired")}</span>
+            <span className="pill shrink-0 bg-ink-50 text-ink-600">
+              {t("expired")}
+            </span>
           ) : (
             <span className="pill pill-warn shrink-0">{t("waiting")}</span>
           )}

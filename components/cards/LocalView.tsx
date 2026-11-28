@@ -106,16 +106,14 @@ export function LocalView({
         <Section title={t("events")} count={data.events.length}>
           <ul className="divide-y divide-[var(--line)]">
             {data.events.map((e) => (
-              <li
+              <ExpandRow
                 key={e.id}
-                className="flex items-baseline justify-between gap-3 py-2 text-sm"
-              >
-                <span className="min-w-0 truncate">{e.title}</span>
-                <span className="muted shrink-0 text-xs tabular-nums">
-                  {shortDate(e.start ?? e.date)}
-                  {e.end && e.end !== e.start ? ` ~ ${shortDate(e.end)}` : ""}
-                </span>
-              </li>
+                label={e.center}
+                title={e.title}
+                date={`${shortDate(e.start ?? e.date)}${e.end && e.end !== e.start ? ` ~ ${shortDate(e.end)}` : ""}`}
+                imageUrl={e.imageUrl}
+                url={e.url}
+              />
             ))}
           </ul>
         </Section>
@@ -228,10 +226,9 @@ function MoreList({
  * 공지: 제목 한 줄 → 누르면 내용·원문 링크가 펼쳐진다.
  *  - 출처가 하나뿐이면 이름표(스케이트장 등)를 모든 줄에 반복하지 않는다
  *  - 날짜가 전부 같으면 글 작성일이 아니라 일괄 적재일이라(스케이트장 11건 모두 같은 날) 날짜를 숨긴다
- *  - 내용도 원문 링크도 없으면 펼칠 게 없으니 그냥 제목만
+ *  - 본문이 이미지뿐인 공지가 많다 → 펼치면 이미지를 보여 준다(ExpandRow)
  */
 function NoticeList({ items, limit }: { items: BoardPost[]; limit: number }) {
-  const t = useTranslations("local");
   const showCat = new Set(items.map((p) => p.category)).size > 1;
   const showDate = new Set(items.map((p) => p.date)).size > 1;
   return (
@@ -240,62 +237,110 @@ function NoticeList({ items, limit }: { items: BoardPost[]; limit: number }) {
       limit={limit}
       render={(n) => (
         <ul className="divide-y divide-[var(--line)]">
-          {items.slice(0, n).map((p) => {
-            const head = (
-              <>
-                {showCat && p.category && (
-                  <span className="shrink-0 rounded bg-ink-50 px-1.5 py-0.5 text-[11px] font-semibold text-ink-700">
-                    {p.category}
-                  </span>
-                )}
-                <span className="min-w-0 flex-1 truncate group-open:whitespace-normal">
-                  {p.title}
-                </span>
-                {showDate && p.date && (
-                  <span className="muted shrink-0 text-xs tabular-nums">
-                    {shortDate(p.date)}
-                  </span>
-                )}
-              </>
-            );
-            if (!p.summary && !p.url)
-              return (
-                <li
-                  key={`${p.category ?? ""}-${p.id}`}
-                  className="flex items-center gap-2 py-2.5 text-sm"
-                >
-                  {head}
-                </li>
-              );
-            return (
-              <li key={`${p.category ?? ""}-${p.id}`}>
-                <details className="group">
-                  <summary className="flex cursor-pointer list-none items-center gap-2 py-2.5 text-sm [&::-webkit-details-marker]:hidden">
-                    {head}
-                    <Chevron />
-                  </summary>
-                  <div className="mb-3 rounded-lg bg-ink-50 px-3 py-2.5 text-[13px] leading-relaxed text-ink-800">
-                    {p.summary && (
-                      <p className="whitespace-pre-line">{p.summary}</p>
-                    )}
-                    {p.url && (
-                      <a
-                        href={p.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className={`${p.summary ? "mt-1.5 " : ""}inline-block font-semibold text-brand-700 underline-offset-2 hover:underline`}
-                      >
-                        {t("openOriginal")} ↗
-                      </a>
-                    )}
-                  </div>
-                </details>
-              </li>
-            );
-          })}
+          {items.slice(0, n).map((p) => (
+            <ExpandRow
+              key={`${p.category ?? ""}-${p.id}`}
+              label={showCat ? p.category : undefined}
+              title={p.title}
+              date={showDate ? shortDate(p.date) : undefined}
+              summary={p.summary}
+              imageUrl={p.imageUrl}
+              url={p.url}
+            />
+          ))}
         </ul>
       )}
     />
+  );
+}
+
+/**
+ * 한 줄(이름표·제목·날짜) → 누르면 내용·이미지·원문 링크가 펼쳐진다.
+ * 이미지는 펼쳤을 때만 불러온다(원본이 수 MB 인 공지 이미지가 있다). 공개 데이터에 본문이 없으면 그렇다고 말하고 누리집 링크를 준다.
+ */
+function ExpandRow({
+  label,
+  title,
+  date,
+  summary,
+  imageUrl,
+  url,
+}: {
+  label?: string;
+  title: string;
+  date?: string;
+  summary?: string;
+  imageUrl?: string;
+  url?: string;
+}) {
+  const t = useTranslations("local");
+  const [open, setOpen] = useState(false);
+  const link =
+    "font-semibold text-brand-700 underline-offset-2 hover:underline";
+  return (
+    <li>
+      <details
+        className="group"
+        onToggle={(e) => setOpen(e.currentTarget.open)}
+      >
+        <summary className="flex cursor-pointer list-none items-center gap-2 py-2.5 text-sm [&::-webkit-details-marker]:hidden">
+          {label && (
+            <span className="shrink-0 rounded bg-ink-50 px-1.5 py-0.5 text-[11px] font-semibold text-ink-700">
+              {label}
+            </span>
+          )}
+          <span className="min-w-0 flex-1 truncate group-open:whitespace-normal">
+            {title}
+          </span>
+          {date && (
+            <span className="muted shrink-0 text-xs tabular-nums">{date}</span>
+          )}
+          <Chevron />
+        </summary>
+        {open && (
+          <div className="mb-3 space-y-2 rounded-lg bg-ink-50 px-3 py-2.5 text-[13px] leading-relaxed text-ink-800">
+            {summary && <p className="whitespace-pre-line">{summary}</p>}
+            {imageUrl && (
+              <a href={imageUrl} target="_blank" rel="noreferrer">
+                {/* eslint-disable-next-line @next/next/no-img-element -- 외부(한국체육산업개발) 원본 이미지, 펼쳤을 때만 */}
+                <img
+                  src={imageUrl}
+                  alt={title}
+                  loading="lazy"
+                  className="max-h-[480px] w-auto max-w-full rounded-md border border-[var(--line)] bg-white"
+                />
+              </a>
+            )}
+            {!summary && !imageUrl && <p className="muted">{t("noBody")}</p>}
+            <p className="flex flex-wrap gap-x-4 gap-y-1">
+              {url ? (
+                <a href={url} target="_blank" rel="noreferrer" className={link}>
+                  {t("openOriginal")} ↗
+                </a>
+              ) : imageUrl ? (
+                <a
+                  href={imageUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={link}
+                >
+                  {t("openImage")} ↗
+                </a>
+              ) : (
+                <a
+                  href="https://www.ksponco.or.kr"
+                  target="_blank"
+                  rel="noreferrer"
+                  className={link}
+                >
+                  {t("openHome")} ↗
+                </a>
+              )}
+            </p>
+          </div>
+        )}
+      </details>
+    </li>
   );
 }
 

@@ -8,7 +8,7 @@
 - **로컬 실행**: `npm run build` → `node node_modules/next/dist/bin/next start -p 3000` → http://localhost:3000
 - **원격 저장소**: https://github.com/HwangJuseok/OlPark_Mate (2026-11-28 첫 push, 전체 기록 키 검사 0건).
 - **배포**: https://opmate.vercel.app (Vercel Hobby, 서울 리전 icn1, 2026-11-28). 환경변수는 `.env` 가져오기 + `ADMIN_PASSWORD`·`CRON_SECRET`. 매일 `/api/cron/refresh`. `git push` 하면 자동 재배포.
-- **데이터 연결**: 48개(한국체육산업개발 41 + 다른 기관 7) 중 실시간 35 · 저장 파일 3 · 행 수 초과→파일 3 · 응답 없음 2(유실물·공연정보 통합 → 저장본, 간헐적 타임아웃) · 응답 형식 이상→샘플 2(운영현황·월회원) · 키 없음→샘플 1(테니스장) · 미연결 1 · 보조 1 (`data/processed/_api-status.json`, 2026-11-28 점검). 한국체육산업개발 41종만 보면 실시간 29.
+- **데이터 연결**: 49개(한국체육산업개발 41 + 다른 기관 8) 중 실시간 36 · 저장 파일 3 · 행 수 초과→파일 3 · 응답 없음 2(유실물·공연정보 통합 → 저장본, 간헐적 타임아웃) · 응답 형식 이상→샘플 2(운영현황·월회원) · 키 없음→샘플 1(테니스장) · 미연결 1 · 보조 1 (`data/processed/_api-status.json`, 2026-11-28 점검). 한국체육산업개발 41종만 보면 실시간 29.
 
 ### 화면
 | 화면 | 내용 |

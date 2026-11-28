@@ -54,3 +54,20 @@ describe("지난 자료 판단·본문 정리", () => {
     expect(htmlToText("&lt;p style=<DQ>a<DQ>&gt;본문&lt;/p&gt;")).toBe("본문");
   });
 });
+
+describe("공지 본문 이미지", () => {
+  it("상대 경로 이미지는 누리집 주소로, 옛 경로는 버린다", async () => {
+    const { bodyImage } = await import("@/lib/data/kcisa");
+    expect(bodyImage('&lt;img alt=&quot;한파&quot; src=&quot;/html/a1/img/1.jpg&quot;&gt;')).toEqual({ src: "https://www.ksponco.or.kr/html/a1/img/1.jpg", alt: "한파" });
+    expect(bodyImage('<img src="/utl/web/imageSrc.do?path=1">').src).toBeUndefined();
+    expect(bodyImage("글만 있는 본문")).toEqual({});
+  });
+});
+
+describe("근처 공영주차장 추천", () => {
+  it("실시간 빈자리가 0인 곳은 빼고 앞에서부터", async () => {
+    const { pickPublicLots } = await import("@/lib/tools/parking");
+    const lot = (id: string, free?: number) => ({ id, name: id, addr: "", total: 100, free, paid: true });
+    expect(pickPublicLots([lot("a", 0), lot("b"), lot("c", 5), lot("d", 9)], 2).map((l) => l.id)).toEqual(["b", "c"]);
+  });
+});
