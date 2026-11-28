@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/icons/icon-512.png" width="96" alt="올팍메이트 아이콘" />
+<img src="public/icons/icon-512.png" width="96" alt="올팍메이트 로고: O와 P가 땅 위에 나란히 선 두 그루 나무" />
 
 # 올팍메이트
 
@@ -279,7 +279,7 @@ Next.js 16(App Router) + TypeScript + Tailwind CSS 4, next-intl, three.js(좌석
 - [docs/data-feedback.md](docs/data-feedback.md): 발견한 데이터 문제와 추가 개방 요청
 - [docs/data-request-inout2025.md](docs/data-request-inout2025.md): 잘린 입출차 원본 재제공 요청서
 - [docs/ops-plan.md](docs/ops-plan.md): 2028년까지 운영 계획(무료 호스팅, LLM 비용 상한, 자동 갱신, 폴백)
-- [docs/decisions.md](docs/decisions.md): 설계 결정 기록(D-001 ~ D-051)
+- [docs/decisions.md](docs/decisions.md): 설계 결정 기록(D-001 ~ D-052)
 - [docs/a11y-report.md](docs/a11y-report.md): 접근성 자동 점검 결과
 
 ---

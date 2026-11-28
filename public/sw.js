@@ -1,5 +1,5 @@
 // 올팍메이트 service worker — 오프라인 시 마지막으로 본 화면/데이터를 보여주는 단순 캐시 전략
-const CACHE = "olpark-v2"; // 디자인 개편(2026-11-27) — 버전을 올려 예전 캐시를 지운다
+const CACHE = "olpark-v3"; // 새 로고(2026-11-29) — 버전을 올려 예전 캐시(옛 아이콘)를 지운다
 const SHELL = ["/", "/chat", "/exit", "/calendar", "/more", "/offline.html", "/icons/icon.svg"];
 
 self.addEventListener("install", (e) => {

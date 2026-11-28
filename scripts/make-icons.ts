@@ -1,5 +1,5 @@
 /**
- * PWA 아이콘 PNG 만들기 — public/icons/icon.svg(글자 없는 돔·나무 모양)를 192·512px PNG 로.
+ * PWA 아이콘 PNG 만들기 — public/icons/icon.svg(O·P 두 그루 나무 모양(A안, 2026-11-29))를 192·512px PNG 로.
  * 사용: npx tsx scripts/make-icons.ts [미리보기 폴더]
  *   미리보기 폴더를 주면 원형으로 잘린(maskable) 모습도 저장해 안전 영역 안에 들어오는지 확인할 수 있다.
  */
