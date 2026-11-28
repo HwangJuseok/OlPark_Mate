@@ -13,7 +13,7 @@ export default async function MorePage() {
   const tm = await getTranslations("more");
   const c = await cookies();
   const items: { href: string; key: string; icon: IconName }[] = [
-    { href: "/lost", key: "lost", icon: "bag" },
+    { href: "/developers", key: "developers", icon: "code" },
     { href: "/local", key: "local", icon: "people" },
     { href: "/calendar", key: "calendar", icon: "calendar" },
     { href: "/seats", key: "seats", icon: "seat" },
