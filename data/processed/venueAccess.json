@@ -1,6 +1,6 @@
 {
  "note": "scripts/build-venue-access.ts — TMAP POI·보행자 경로·대중교통, 서울시 엘리베이터·리프트 위치, SK 지오비전 퍼즐 지하철 혼잡도(통계)",
- "generatedAt": "2026-11-28T16:26:29.841Z",
+ "generatedAt": "2026-11-28T16:54:18.560Z",
  "stations": [
   {
    "name": "올림픽공원",
@@ -627,6 +627,207 @@
      "mode": "WALK",
      "minutes": 0,
      "from": "홍대입구",
+     "to": "도착지"
+    }
+   ],
+   "fetchedAt": "2026-11-28"
+  },
+  "잠실": {
+   "minutes": 11,
+   "fare": 1500,
+   "transfers": 0,
+   "legs": [
+    {
+     "mode": "WALK",
+     "minutes": 1,
+     "from": "출발지",
+     "to": "올림픽공원역"
+    },
+    {
+     "mode": "BUS",
+     "minutes": 9,
+     "route": "지선:3413",
+     "from": "올림픽공원역",
+     "to": "잠실역9번출구"
+    },
+    {
+     "mode": "WALK",
+     "minutes": 0,
+     "from": "잠실역9번출구",
+     "to": "도착지"
+    }
+   ],
+   "fetchedAt": "2026-11-28"
+  },
+  "수서": {
+   "minutes": 15,
+   "fare": 1550,
+   "transfers": 1,
+   "legs": [
+    {
+     "mode": "WALK",
+     "minutes": 2,
+     "from": "출발지",
+     "to": "올림픽공원"
+    },
+    {
+     "mode": "SUBWAY",
+     "minutes": 4,
+     "route": "수도권5호선",
+     "from": "올림픽공원",
+     "to": "오금"
+    },
+    {
+     "mode": "WALK",
+     "minutes": 2,
+     "from": "오금",
+     "to": "오금"
+    },
+    {
+     "mode": "SUBWAY",
+     "minutes": 5,
+     "route": "수도권3호선",
+     "from": "오금",
+     "to": "수서"
+    },
+    {
+     "mode": "WALK",
+     "minutes": 2,
+     "from": "수서",
+     "to": "도착지"
+    }
+   ],
+   "fetchedAt": "2026-11-28"
+  },
+  "건대입구": {
+   "minutes": 24,
+   "fare": 1550,
+   "transfers": 1,
+   "legs": [
+    {
+     "mode": "WALK",
+     "minutes": 2,
+     "from": "출발지",
+     "to": "올림픽공원"
+    },
+    {
+     "mode": "SUBWAY",
+     "minutes": 13,
+     "route": "수도권5호선",
+     "from": "올림픽공원",
+     "to": "군자"
+    },
+    {
+     "mode": "WALK",
+     "minutes": 1,
+     "from": "군자",
+     "to": "군자"
+    },
+    {
+     "mode": "SUBWAY",
+     "minutes": 4,
+     "route": "수도권7호선",
+     "from": "군자",
+     "to": "건대입구"
+    },
+    {
+     "mode": "WALK",
+     "minutes": 4,
+     "from": "건대입구",
+     "to": "도착지"
+    }
+   ],
+   "fetchedAt": "2026-11-28"
+  },
+  "왕십리": {
+   "minutes": 25,
+   "fare": 1650,
+   "transfers": 0,
+   "legs": [
+    {
+     "mode": "WALK",
+     "minutes": 2,
+     "from": "출발지",
+     "to": "올림픽공원"
+    },
+    {
+     "mode": "SUBWAY",
+     "minutes": 21,
+     "route": "수도권5호선",
+     "from": "올림픽공원",
+     "to": "왕십리"
+    },
+    {
+     "mode": "WALK",
+     "minutes": 3,
+     "from": "왕십리",
+     "to": "도착지"
+    }
+   ],
+   "fetchedAt": "2026-11-28"
+  },
+  "사당": {
+   "minutes": 38,
+   "fare": 1750,
+   "transfers": 1,
+   "legs": [
+    {
+     "mode": "WALK",
+     "minutes": 1,
+     "from": "출발지",
+     "to": "올림픽공원역"
+    },
+    {
+     "mode": "BUS",
+     "minutes": 8,
+     "route": "일반:35",
+     "from": "올림픽공원역",
+     "to": "잠실역8번출구"
+    },
+    {
+     "mode": "WALK",
+     "minutes": 3,
+     "from": "잠실역8번출구",
+     "to": "잠실"
+    },
+    {
+     "mode": "SUBWAY",
+     "minutes": 22,
+     "route": "수도권2호선",
+     "from": "잠실",
+     "to": "사당"
+    },
+    {
+     "mode": "WALK",
+     "minutes": 4,
+     "from": "사당",
+     "to": "도착지"
+    }
+   ],
+   "fetchedAt": "2026-11-28"
+  },
+  "여의도": {
+   "minutes": 33,
+   "fare": 1850,
+   "transfers": 0,
+   "legs": [
+    {
+     "mode": "WALK",
+     "minutes": 1,
+     "from": "출발지",
+     "to": "올림픽공원"
+    },
+    {
+     "mode": "SUBWAY",
+     "minutes": 31,
+     "route": "수도권9호선(급행)",
+     "from": "올림픽공원",
+     "to": "여의도"
+    },
+    {
+     "mode": "WALK",
+     "minutes": 2,
+     "from": "여의도",
      "to": "도착지"
     }
    ],

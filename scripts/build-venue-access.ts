@@ -316,6 +316,12 @@ async function main() {
     { name: "서울역", csv: "서울역" },
     { name: "강남", csv: "강남" },
     { name: "홍대입구", csv: "홍대입구" },
+    { name: "잠실", csv: "잠실(송파구청)" },
+    { name: "수서", csv: "수서" },
+    { name: "건대입구", csv: "건대입구" },
+    { name: "왕십리", csv: "왕십리(성동구청)" },
+    { name: "사당", csv: "사당" },
+    { name: "여의도", csv: "여의도" },
   ];
   const transit: Record<string, unknown> = prev.transit ?? {};
   const from = stations[0];
