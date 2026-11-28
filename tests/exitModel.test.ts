@@ -27,3 +27,16 @@ describe("출차 모델", () => {
     expect(mean).toBe(v.baselineMae);
   });
 });
+
+describe("출차 모델 검증 확장(docs/model-validation.md)", () => {
+  const v = JSON.parse(readFileSync("data/processed/exit-validation.json", "utf8"));
+  it("기준 a(평균 곡선)·채택 MAE 가 모델 파일의 값과 같다", () => {
+    expect(v.methods.mean.mae).toBe(model.validation.baselineMae);
+    expect(v.methods.chosen.mae).toBe(model.validation.maeExitsPer10min);
+  });
+  it("부트스트랩 4,000회·시드 고정, 기준 모델 3개에 Holm 보정", () => {
+    expect(v.bootstrap.resamples).toBe(4000);
+    expect(v.tests.mae.map((t: { base: string }) => t.base)).toEqual(["mean", "prev", "seat"]);
+    for (const t of v.tests.mae) expect(t.pHolm).toBeGreaterThanOrEqual(t.p);
+  });
+});

@@ -1,0 +1,177 @@
+{
+ "generatedAt": "2026-11-28T18:25:31.342Z",
+ "holdout": {
+  "from": "2025-09-13",
+  "events": 18,
+  "trainEvents": 77
+ },
+ "bootstrap": {
+  "resamples": 4000,
+  "seed": 20261129,
+  "unit": "행사",
+  "alpha": 0.05,
+  "correction": "Holm(기준 모델 3개, 지표마다)"
+ },
+ "methods": {
+  "chosen": {
+   "label": "채택: KOPIS 좌석 수로 규모를 정한 그룹 중앙값(kopisScale)",
+   "mae": 50.9,
+   "clearErrMin": 16.7,
+   "peakHitRate": 0.444,
+   "notes": {}
+  },
+  "mean": {
+   "label": "기준 a: 행사일 평균 곡선",
+   "mae": 51.7,
+   "clearErrMin": 15,
+   "peakHitRate": 0.389,
+   "notes": {}
+  },
+  "prev": {
+   "label": "기준 b: 직전 같은 공연장·같은 요일 행사 곡선 재사용",
+   "mae": 71.6,
+   "clearErrMin": 17.8,
+   "peakHitRate": 0.444,
+   "notes": {
+    "같은 요일": 14,
+    "평균으로 대체": 2,
+    "같은 공연장·같은 요일": 2
+   }
+  },
+  "seat": {
+   "label": "기준 c: 좌석 수만으로 규모 조정(좌석 1석당 곡선 × 좌석 수, 기존 seatScaled)",
+   "mae": 59.1,
+   "clearErrMin": 16.1,
+   "peakHitRate": 0.278,
+   "notes": {
+    "좌석 수 없음 → 채택 모델과 같음": 1
+   }
+  }
+ },
+ "tests": {
+  "mae": [
+   {
+    "base": "mean",
+    "diff": 0.722,
+    "lo": -8.042,
+    "hi": 9.436,
+    "p": 0.866,
+    "pHolm": 0.866
+   },
+   {
+    "base": "prev",
+    "diff": 20.667,
+    "lo": 5.855,
+    "hi": 35.696,
+    "p": 0.008,
+    "pHolm": 0.024
+   },
+   {
+    "base": "seat",
+    "diff": 8.153,
+    "lo": 0.906,
+    "hi": 15.723,
+    "p": 0.025,
+    "pHolm": 0.05
+   }
+  ],
+  "clr": [
+   {
+    "base": "mean",
+    "diff": -1.667,
+    "lo": -8.889,
+    "hi": 6.111,
+    "p": 0.702,
+    "pHolm": 1
+   },
+   {
+    "base": "prev",
+    "diff": 1.111,
+    "lo": -5,
+    "hi": 7.222,
+    "p": 0.797,
+    "pHolm": 1
+   },
+   {
+    "base": "seat",
+    "diff": -0.556,
+    "lo": -6.667,
+    "hi": 5.556,
+    "p": 0.94,
+    "pHolm": 1
+   }
+  ],
+  "hit": [
+   {
+    "base": "mean",
+    "diff": 0.056,
+    "lo": -0.111,
+    "hi": 0.222,
+    "p": 0.787,
+    "pHolm": 1
+   },
+   {
+    "base": "prev",
+    "diff": 0,
+    "lo": -0.278,
+    "hi": 0.278,
+    "p": 1,
+    "pHolm": 1
+   },
+   {
+    "base": "seat",
+    "diff": 0.167,
+    "lo": 0,
+    "hi": 0.333,
+    "p": 0.071,
+    "pHolm": 0.213
+   }
+  ]
+ },
+ "external2024": {
+  "events": 6,
+  "dates": [
+   "2024-07-06",
+   "2024-07-12",
+   "2024-07-14",
+   "2024-07-20",
+   "2024-07-21",
+   "2024-07-28"
+  ],
+  "methods": {
+   "chosen": {
+    "mae": 45.3,
+    "clearErrMin": 8.3,
+    "peakHitRate": 0.167,
+    "notes": {}
+   },
+   "mean": {
+    "mae": 54.1,
+    "clearErrMin": 10,
+    "peakHitRate": 0,
+    "notes": {}
+   },
+   "prev": {
+    "mae": 126.8,
+    "clearErrMin": 26.7,
+    "peakHitRate": 0.167,
+    "notes": {
+     "같은 요일": 6
+    }
+   },
+   "seat": {
+    "mae": 45.3,
+    "clearErrMin": 8.3,
+    "peakHitRate": 0.167,
+    "notes": {
+     "좌석 수 없음 → 채택 모델과 같음": 6
+    }
+   }
+  }
+ },
+ "descriptive": {
+  "events2025": 95,
+  "clear90MedianMin": 90,
+  "clear90Note": "종료(출차 급증 시작) 후 초과 출차 누적이 120분 창 합계의 90% 에 이른 시각의 중앙값(창이 120분이라 그 이상은 120)"
+ }
+}
