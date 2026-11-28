@@ -8,7 +8,8 @@
  *  - 공연장 좌표: TMAP POI 통합검색 /tmap/pois (name, noorLat/noorLon = 시설 위치)  [TMAP_APP_KEY]
  *  - 도보 경로: TMAP 보행자 경로 /tmap/routes/pedestrian (totalDistance m, totalTime 초). searchOption 0 = 추천, 30 = 최단거리+계단 제외
  *  - 지하철 혼잡도: SK 지오비전 퍼즐 /puzzle/subway/congestion/stat/train/stations/{code}?dow=&hh= (10분 단위 열차 혼잡도 %, 방향별)
- * 사용: npx tsx --env-file=.env scripts/build-venue-access.ts [--puzzle=8] [--transit=0] [--routes]
+ * 사용: npx tsx --env-file=.env scripts/build-venue-access.ts [--puzzle=0] [--transit=0] [--routes]
+ *   ⚠ SK 한도: 지오비전 퍼즐(지하철 혼잡도) 한 달 10회. 기본은 아무 SK 호출도 하지 않는다
  *   저장본에 있는 것은 다시 부르지 않는다. 혼잡도는 실행마다 --puzzle 횟수만큼 빈 칸을 채운다(한도가 작은 상품)
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -154,7 +155,7 @@ async function main() {
       process.argv.find((a) => a.startsWith(`--${n}=`))?.split("=")[1] ?? d,
     );
   const redoRoutes = process.argv.includes("--routes");
-  let puzzleBudget = arg("puzzle", 8); // 혼잡도: 이번 실행에서 부를 최대 횟수(나머지는 다음 실행에)
+  let puzzleBudget = arg("puzzle", 0); // 혼잡도: 기본 0 — 무료 한도가 한 달 10회(2026-11 에 121회 써서 초과, D-051). 쓸 때만 --puzzle=N // 혼잡도: 이번 실행에서 부를 최대 횟수(나머지는 다음 실행에)
   let transitBudget = arg("transit", 0); // 대중교통: 기본 0 — 일부러 --transit=3 처럼 줄 때만
 
   // 2) 엘리베이터·리프트(공원 둘레 역만) — 서울시 API(한도 넉넉)

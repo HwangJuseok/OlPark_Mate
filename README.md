@@ -203,7 +203,7 @@ npm run lint && npm run typecheck
 node scripts/fetch-filedata.mjs                 # data.go.kr 파일데이터 → data/raw
 npx tsx scripts/process-raw.ts                  # 정규화 → data/processed (+ 품질 진단)
 npx tsx scripts/process-parking-files.ts        # 송파구·강동구 주차장정보 → data/processed/parkingFiles.json
-npx tsx --env-file=.env scripts/build-venue-access.ts --puzzle=8   # 역→공연장 도보·엘리베이터·혼잡도(빈 칸만, 한도 주의)
+npx tsx --env-file=.env scripts/build-venue-access.ts   # 역→공연장 도보·엘리베이터(저장본에 없는 것만). 혼잡도는 --puzzle=N (SK 한도 월 10회)
 npx tsx --conditions=react-server --env-file=.env scripts/snapshot-live.ts   # 실시간 API 저장본(장애 시 폴백용)
 npx tsx scripts/fetch-kcisa.ts inout linked     # (키 필요) 입출차 240만 건 수집
 npx tsx scripts/build-exit-model.ts             # 출차 모델 학습·검증
