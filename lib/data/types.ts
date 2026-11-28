@@ -26,6 +26,10 @@ export interface DatasetInfo {
   /** 일본어·중국어 이름(있을 때만). 없으면 출처 줄은 한국어 이름만 쓴다 */
   nameJa?: string;
   nameZh?: string;
+  /** 공공데이터포털 상세 페이지의 공식 제목(기관명 접두어 제외). 출처 줄의 원래 이름 — 없으면 nameKo */
+  officialKo?: string;
+  /** 이름 뒤 괄호 밖에 붙일 부가 정보(건수 등), 언어별 */
+  detail?: { en: string; ja: string; zh: string };
   provider: string;
   /** data.go.kr(또는 제공처) 상세페이지 */
   url: string;

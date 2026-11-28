@@ -9,15 +9,19 @@ const inout = { key: "inout2025", provider: "한국체육산업개발(주)", dat
 describe("출처 줄 다국어", () => {
   it("영어: 번역 이름 뒤에 한국어 원래 이름을 괄호로, 건수는 뒤에, 상태 그대로", () => {
     expect(sourceLine([inout], "en")).toBe(
-      "Source: Korea Sports Promotion Co. (KSPO&CO), Olympic Park parking entry/exit records 2025 (올림픽공원 입출차정보), raw 2,411,225 / training 2,259,594 [file]",
+      "Source: Korea Sports Promotion Co. (KSPO&CO), Olympic Park parking entry/exit records 2025 (올림픽공원 입출차정보(전체구역)), raw 2,411,225 / training 2,259,594 [file]",
     );
     expect(sourceLine([inout], "ko")).toBe(`출처: 한국체육산업개발(주), ${inout.dataset} [file]`);
   });
   it("일본어·중국어 머리말, 번역 이름이 없으면 한국어 이름만", () => {
-    expect(sourceLine([inout], "ja")).toMatch(/^出典: 韓国体育産業開発\(KSPO&CO\), .*\(올림픽공원 입출차정보\)/);
+    expect(sourceLine([inout], "ja")).toMatch(/^出典: 韓国体育産業開発\(KSPO&CO\), .*\(올림픽공원 입출차정보\(전체구역\)\), 収集原本/);
     expect(sourceLine([inout], "zh")).toMatch(/^来源: /);
     const noTr = { key: "roses", provider: "한국체육산업개발(주)", dataset: "올림픽공원 장미정보(수목정보)" };
     expect(sourceLabel(noTr, "ja").dataset).toBe("올림픽공원 장미정보(수목정보)");
+    // 공식 제목은 자르지 않는다 — 숫자 괄호 규칙 없음, 건수는 괄호 밖
+    expect(sourceLabel({ key: "inout", provider: "한국체육산업개발(주)", dataset: "올림픽공원 입출차 정보(2024-07, 215,528건)" }, "en").dataset).toBe(
+      "Olympic Park parking entry/exit records (Jul 2024) (올림픽공원 입출차 정보), 215,528 records",
+    );
   });
   it("레지스트리 밖 출처(역→공연장 경로)도 번역 + 원문", () => {
     const v = sourceLabel({ key: "venueAccess", provider: "SK오픈API TMAP · 서울특별시", dataset: "역→공연장 도보 경로" }, "en");
@@ -38,7 +42,7 @@ describe("출처 줄 다국어", () => {
       const text = (r.content as { text: string }[])[0].text;
       expect(text).not.toMatch(/출처:/);
       expect(text).toMatch({ en: /\nSource: /, ja: /\n出典: /, zh: /\n来源: / }[lang]);
-      expect(text).toMatch(/\(올림픽공원 입출차정보\)/);
+      expect(text).toMatch(/\(올림픽공원 입출차정보\(전체구역\)\)/);
     }
     const ko = await c.callTool({ name: "get_ops_forecast", arguments: { date: "2026-11-29", lang: "ko" } });
     expect((ko.content as { text: string }[])[0].text).toMatch(/\n출처: 한국체육산업개발\(주\), /);

@@ -2,7 +2,8 @@
  * 출처 표기를 응답 언어에 맞춘다 — MCP 응답의 출처 줄, 챗봇에 넘기는 출처, 화면 하단 '데이터 출처'가 모두 이것을 쓴다.
  *  - 머리말: ko "출처:", en "Source:", ja "出典:", zh "来源:"
  *  - 기관명: 아래 PROVIDER 사전(한 곳)
- *  - 데이터 이름: 번역 이름 뒤에 원래 한국어 이름을 괄호로(공공누리 출처표시를 위해 원문은 지우지 않는다).
+ *  - 데이터 이름: 번역 이름 뒤에 데이터셋 메타의 공식 제목(officialKo, 없으면 nameKo)을 괄호로 — 공공누리 출처표시를 위해 자르지 않는다.
+ *    건수 같은 부가 정보(detail)는 괄호 밖에 붙인다.
  *    번역 이름은 데이터셋 메타(lib/data/registry.ts 의 nameEn·nameJa·nameZh). 없으면 한국어 이름만 쓴다.
  *  - 상태 [live]/[file]/[fixture] 는 그대로.
  */
@@ -30,24 +31,20 @@ const EXTRA: Record<string, Partial<Record<Exclude<Lang, "ko">, string>>> = {
 
 export const SOURCE_PREFIX: Record<Lang, string> = { ko: "출처:", en: "Source:", ja: "出典:", zh: "来源:" };
 
-/** 끝의 "(…숫자…)" 같은 부가 설명(연도·건수)을 이름 본체와 나눈다 */
-const split = (name: string) => {
-  const m = name.match(/^(.*?)\s*\(([^()]*\d[^()]*)\)\s*$/);
-  return m ? { base: m[1], detail: m[2] } : { base: name, detail: "" };
-};
-
 export function providerLabel(provider: string, lang: Lang) {
   return lang === "ko" ? provider : (PROVIDER[provider]?.[lang] ?? provider);
 }
 
 export function datasetLabel(s: { key?: string; dataset: string }, lang: Lang) {
   if (lang === "ko") return s.dataset;
+  const meta = s.key ? DATASET_MAP[s.key] : undefined;
   const field = lang === "en" ? "nameEn" : lang === "ja" ? "nameJa" : "nameZh";
-  const tr = (s.key && (DATASET_MAP[s.key]?.[field] ?? EXTRA[s.key]?.[lang])) || null;
-  if (!tr) return s.dataset; // 번역 이름이 없으면 한국어 이름만
-  const t = split(tr);
-  const k = split(s.dataset);
-  return `${t.base} (${k.base})${t.detail ? `, ${t.detail}` : ""}`;
+  const tr = meta?.[field] ?? (s.key ? EXTRA[s.key]?.[lang] : undefined);
+  // 원래 이름 = 데이터셋 메타의 공식 제목(없으면 메타의 한국어 이름, 메타가 없으면 출처에 적힌 이름). 자르지 않는다
+  const original = meta?.officialKo ?? meta?.nameKo ?? s.dataset;
+  if (!tr) return original; // 번역 이름이 없으면 한국어 이름만
+  const detail = meta?.detail?.[lang];
+  return `${tr} (${original})${detail ? `, ${detail}` : ""}`;
 }
 
 export function sourceLabel(s: { key?: string; provider: string; dataset: string }, lang: Lang) {
