@@ -1,0 +1,95 @@
+{
+ "date": "2026-11-29",
+ "venue": "kspodome",
+ "venueName": "KSPO DOME(체조경기장)",
+ "show": {
+  "start": "17:00",
+  "runtimeMin": 130,
+  "scheduledEnd": "19:10",
+  "source": "KOPIS 공연 상세(요일별 시작 시각·러닝타임) — data/processed/kopis.json"
+ },
+ "measuredQuantity": "동2·남2·북2 구역 재차 대수의 10분 감소량(실시간 주차 API parking_sum)",
+ "model": {
+  "name": "출차 모델과 같은 방법(행사 표본·종료 정렬·그룹 규칙) — 양만 세 구역 재차 감소량으로",
+  "group": "large|weekend|clear",
+  "groupUsed": "large|weekend|clear",
+  "groupEvents": 42,
+  "weather": "clear",
+  "weatherFrom": "기상청 예보(앱과 같은 규칙: 하늘 비·눈 또는 강수확률 60% 이상이면 비)",
+  "drop10": {
+   "p50": [
+    89,
+    87,
+    88,
+    81,
+    81,
+    83,
+    62,
+    58,
+    47,
+    42,
+    37,
+    39
+   ],
+   "p90": [
+    135,
+    164,
+    192,
+    204,
+    222,
+    217,
+    152,
+    147,
+    155,
+    114,
+    150,
+    118
+   ]
+  },
+  "peakBin": {
+   "index": 0,
+   "window": "19:10~19:20"
+  },
+  "clear90": {
+   "minutesAfterEnd": 205,
+   "at": "22:35"
+  },
+  "maxDuringShow": {
+   "p50": 2019,
+   "p90": 3040
+  }
+ },
+ "baseline": {
+  "name": "행사일 평균 곡선(전체 행사 표본 평균) — 출차 모델 검증의 기준 모델과 같은 정의",
+  "events": 95,
+  "drop10": [
+   95,
+   113,
+   112,
+   103,
+   94,
+   79,
+   67,
+   57,
+   50,
+   45,
+   47,
+   39
+  ],
+  "peakBin": {
+   "index": 1,
+   "window": "19:20~19:30"
+  },
+  "clear90": {
+   "minutesAfterEnd": 130,
+   "at": "21:20"
+  }
+ },
+ "inputs": {
+  "raw": "data/raw/inout2025.csv(2025 입출차, 세 구역 입구 차량)",
+  "vehiclesUsed": 1974649,
+  "samples": "data/processed/exit-samples.json",
+  "samplesTotal": 95
+ },
+ "createdAt": "2026-11-28T18:20:05.864Z"
+}

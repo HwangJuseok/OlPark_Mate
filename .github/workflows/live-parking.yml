@@ -1,0 +1,40 @@
+name: live-parking
+# 공연일 실시간 주차 수집 백업(로컬 수집기가 주 수집). data/live-scoring/<오늘>.prediction.json 이 있는 날만 돈다.
+# GitHub 호스트 러너는 한 작업이 6시간까지라 두 번(15:00·20:50 KST 예약)에 나눠 돈다. 예약 실행은 수십 분 늦게 시작할 수 있다.
+# 결과는 커밋하지 않고 아티팩트로만 남긴다(push 가 배포를 일으키지 않게). 받기: gh run download <run-id> -n live-parking-<날짜>-<run-id>
+on:
+  schedule:
+    - cron: "0 6 * * *" # 15:00 KST
+    - cron: "50 11 * * *" # 20:50 KST
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      KSPONCO_PARKING_API_KEY: ${{ secrets.KSPONCO_PARKING_API_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: d
+        run: echo "date=$(TZ=Asia/Seoul date +%F)" >> "$GITHUB_OUTPUT"
+      - id: has
+        run: if [ -f "data/live-scoring/${{ steps.d.outputs.date }}.prediction.json" ]; then echo "yes=1" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.has.outputs.yes == '1'
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - if: steps.has.outputs.yes == '1'
+        run: npm ci
+      - if: steps.has.outputs.yes == '1'
+        run: npx tsx --conditions=react-server scripts/log-live-parking.ts ${{ steps.d.outputs.date }} --out=data/live-scoring/${{ steps.d.outputs.date }}.actions-${{ github.run_id }}.csv --max-minutes=340
+      - if: always() && steps.has.outputs.yes == '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-parking-${{ steps.d.outputs.date }}-${{ github.run_id }}
+          path: data/live-scoring/${{ steps.d.outputs.date }}.actions-*.csv
+          retention-days: 90

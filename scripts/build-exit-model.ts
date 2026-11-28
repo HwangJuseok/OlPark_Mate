@@ -444,6 +444,8 @@ function build(): ExitModel {
     });
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- occ(하루 재차 144칸)는 크기만 키워서 뺀다
+  exportedSamples = samples.map(({ occ: _occ, ...x }) => ({ ...x, set: x.date < A.holdoutFrom ? "train" : "holdout" }));
   const train = samples.filter((s) => s.date < A.holdoutFrom);
   const test = samples.filter((s) => s.date >= A.holdoutFrom);
 
@@ -586,6 +588,9 @@ function build(): ExitModel {
   };
 }
 
+/** 행사 표본(검증·실시간 채점이 같은 표본을 쓰도록 내보냄 — data/processed/exit-samples.json, D-053) */
+let exportedSamples: (Omit<EvSample, "occ"> & { set: "train" | "holdout" })[] = [];
+
 /* ───────── 실행 ───────── */
 async function main() {
 const forceSynthetic = process.argv.includes("--synthetic");
@@ -614,6 +619,7 @@ if (basis === "real") {
 const model = build();
 mkdirSync("data/processed", { recursive: true });
 writeFileSync("data/processed/exit-model.json", JSON.stringify(model));
+if (basis === "real") writeFileSync("data/processed/exit-samples.json", JSON.stringify({ generatedAt: model.generatedAt, holdoutFrom: A.holdoutFrom, binMinutes: BIN, samples: exportedSamples }));
 // 원본이 잘린 날 목록 → process-linked 가 연계 데이터의 같은 날을 suspect 로 표시 (D-026)
 if (basis === "real") writeFileSync("data/processed/_inout-incomplete-days.json", JSON.stringify({ generatedAt: new Date().toISOString(), rule: "하루 입차가 중앙값의 40% 미만(원본 잘림: 8·9월 표본, 11·12월 8일 이후 없음)", days: incompleteDays }));
 
