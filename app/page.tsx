@@ -18,6 +18,7 @@ import { PostList } from "@/components/cards/MoreViews";
 import { getEvents, type EventsData } from "@/lib/tools/events";
 import { getParkingStatus, type ParkingData } from "@/lib/tools/parking";
 import type { Lang } from "@/lib/tools/types";
+import { withoutOldPosts } from "@/lib/data/freshness";
 import { addDays, todayKST } from "@/lib/time";
 
 export const dynamic = "force-dynamic";
@@ -253,7 +254,10 @@ export default async function Home() {
         className="sm:col-span-2 lg:col-span-2 lg:row-start-4"
       >
         <PostList
-          items={[...hot.items.slice(0, 2), ...notices.items].slice(0, 5)}
+          items={withoutOldPosts(
+            [...hot.items.slice(0, 2), ...notices.items],
+            today,
+          ).slice(0, 5)}
           limit={5}
         />
         <SourceBadge sources={[hot.source, notices.source]} />

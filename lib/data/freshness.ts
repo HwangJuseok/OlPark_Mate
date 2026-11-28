@@ -26,3 +26,18 @@ export function archiveYear(
   const y = newestYearMentioned(texts, today);
   return y !== undefined && y < Number(today.slice(0, 4)) - 1 ? y : undefined;
 }
+
+/**
+ * 글 하나씩: 제목에 적힌 가장 최근 연도가 작년보다 이전이면 뺀다("2013년 청소년 겨울방학특강", "2020년도 고객만족도 조사" 등).
+ * 공지 날짜(regDate)가 작성일이 아니라 일괄 적재일이라 옛 글이 맨 위에 오던 문제(수영장·홈 공지·올팍소식). 연도가 없는 글은 둔다.
+ */
+export function withoutOldPosts<T extends { title: string }>(
+  items: T[],
+  today: string,
+): T[] {
+  const cut = Number(today.slice(0, 4)) - 1;
+  return items.filter((p) => {
+    const y = newestYearMentioned([p.title], today);
+    return y === undefined || y >= cut;
+  });
+}

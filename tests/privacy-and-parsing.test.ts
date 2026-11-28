@@ -86,3 +86,12 @@ describe("공영주차장 저장본", () => {
     expect(new Set(names).size).toBe(names.length);
   });
 });
+
+describe("옛 글 하나씩 빼기", () => {
+  it("제목 연도가 작년보다 이전이면 빼고, 연도가 없거나 작년·올해면 둔다", async () => {
+    const { withoutOldPosts } = await import("@/lib/data/freshness");
+    const t = (title: string) => ({ title });
+    const kept = withoutOldPosts([t("2013년 청소년 겨울방학특강"), t("2025년 3월 회원모집"), t("동절기 운영시간 안내"), t("2020~2021시즌 미운영 알림"), t("2026 신규 강좌")], "2026-11-28");
+    expect(kept.map((p) => p.title)).toEqual(["2025년 3월 회원모집", "동절기 운영시간 안내", "2026 신규 강좌"]);
+  });
+});

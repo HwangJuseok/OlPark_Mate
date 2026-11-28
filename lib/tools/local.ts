@@ -7,7 +7,7 @@ import type {
   NearbyFacility,
   SourceMeta,
 } from "@/lib/data/types";
-import { archiveYear } from "@/lib/data/freshness";
+import { archiveYear, withoutOldPosts } from "@/lib/data/freshness";
 import { addDays, todayKST } from "@/lib/time";
 import { LangSchema } from "./events";
 import { defineTool, L } from "./types";
@@ -76,7 +76,7 @@ export async function localSports(
       return {
         data: {
           ...base,
-          notices: n.items,
+          notices: withoutOldPosts(n.items, today),
           events: curEvents(e.items),
           winter: m === 12 || m <= 2,
         },
@@ -131,7 +131,7 @@ export async function localSports(
       return {
         data: {
           ...base,
-          notices: n.items,
+          notices: withoutOldPosts(n.items, today),
           courses: filterQ(c.items).slice(0, 40),
           events: curEvents(e.items, /수영/),
           courseSports: [...new Set(c.items.map((x) => x.sport))].slice(0, 20),
@@ -170,13 +170,22 @@ export async function localSports(
         data: {
           ...base,
           notices: [
-            ...n.items.map((p) => ({ ...p, category: "올림픽" })),
+            ...withoutOldPosts(n.items, today).map((p) => ({
+              ...p,
+              category: "올림픽",
+            })),
             ...(skip.has("bundang")
               ? []
-              : bn.items.map((p) => ({ ...p, category: "분당" }))),
+              : withoutOldPosts(bn.items, today).map((p) => ({
+                  ...p,
+                  category: "분당",
+                }))),
             ...(skip.has("ilsan")
               ? []
-              : il.items.map((p) => ({ ...p, category: "일산" }))),
+              : withoutOldPosts(il.items, today).map((p) => ({
+                  ...p,
+                  category: "일산",
+                }))),
           ],
           archived: archived.length ? archived : undefined,
           courses: courses.slice(0, 60),
@@ -202,7 +211,10 @@ export async function localSports(
     }
     case "soccer": {
       const n = await adapters.soccer.load();
-      return { data: { ...base, notices: n.items }, sources: [n.source] };
+      return {
+        data: { ...base, notices: withoutOldPosts(n.items, today) },
+        sources: [n.source],
+      };
     }
     case "library": {
       const b = await adapters.library.load();
