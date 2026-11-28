@@ -44,7 +44,7 @@ export default async function DevelopersPage() {
           <Code>{`claude mcp add --transport http olpark ${endpoint}`}</Code>
           <p className="mt-3 text-sm font-semibold">Claude Desktop (claude_desktop_config.json)</p>
           <Code>{JSON.stringify({ mcpServers: { olpark: { command: "npx", args: ["-y", "mcp-remote", endpoint] } } }, null, 2)}</Code>
-          <p className="mt-3 text-sm font-semibold">ChatGPT · 기타 MCP 클라이언트</p>
+          <p className="mt-3 text-sm font-semibold">{t("otherClients")}</p>
           <p className="muted text-xs">{lang === "ko" ? "커넥터(원격 MCP 서버) 추가 화면에 위 URL을 입력하세요. 인증 없음." : "Add the URL above as a remote MCP server (no auth)."}</p>
           <p className="mt-3 text-sm font-semibold">REST</p>
           <Code>{`curl "${proto}://${host}/api/tools/get_parking_status?lang=en"\ncurl "${proto}://${host}/api/tools/_list"`}</Code>

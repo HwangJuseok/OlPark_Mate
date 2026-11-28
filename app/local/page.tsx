@@ -35,7 +35,7 @@ export default async function LocalPage({ searchParams }: { searchParams: Promis
       {(tab === "pool" || tab === "center" || tab === "library") && (
         <form className="mb-3 flex gap-2">
           <input type="hidden" name="tab" value={tab} />
-          <input name="q" defaultValue={sp.q} placeholder={tab === "library" ? "도서명/저자" : "종목·강좌명 (예: 수영, 요가)"} className="min-w-0 flex-1 rounded-lg border border-[var(--line)] bg-[var(--card)] px-3 py-2 text-sm" />
+          <input name="q" defaultValue={sp.q} placeholder={tab === "library" ? t("searchBooks") : t("searchCourses")} className="min-w-0 flex-1 rounded-lg border border-[var(--line)] bg-[var(--card)] px-3 py-2 text-sm" />
           <button className="btn-primary rounded-lg px-4 text-sm">🔍</button>
         </form>
       )}

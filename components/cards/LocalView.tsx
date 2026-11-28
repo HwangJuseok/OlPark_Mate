@@ -20,8 +20,7 @@ export function LocalView({
           className={`rounded-lg px-2 py-1 text-xs ${data.winter ? "bg-brand-100 text-brand-700 font-semibold" : "bg-ink-50"}`}
         >
           ❄ {t("winter")}
-          {data.winter ? " ✓" : ""} · 2012~2015 events, notices up to 2021
-          season (official data)
+          {data.winter ? " ✓" : ""} · {t("winterNote")}
         </p>
       )}
       {data.tennis && data.tennis.length > 0 && (
@@ -34,7 +33,7 @@ export function LocalView({
           <table className="w-full text-center text-xs">
             <thead className="muted">
               <tr>
-                <th className="py-1 text-left">date</th>
+                <th className="py-1 text-left">{t("dateCol")}</th>
                 {[...new Set(data.tennis.map((d) => d.court))].map((c) => (
                   <th key={c}>{c}</th>
                 ))}
@@ -66,7 +65,7 @@ export function LocalView({
                 ))}
             </tbody>
           </table>
-          <p className="muted text-[11px]">free / total courts</p>
+          <p className="muted text-[11px]">{t("freeTotal")}</p>
         </div>
       )}
       {data.nearbyTennis && data.nearbyTennis.length > 0 && (

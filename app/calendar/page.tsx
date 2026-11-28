@@ -39,9 +39,16 @@ export default async function CalendarPage({
   const sel =
     crowd.find((c) => c.date === sp.day) ??
     [...crowd].sort((a, b) => b.score - a.score)[0];
-  const wd = ["일", "월", "화", "수", "목", "금", "토"];
-  // 고른 날의 공연 상세(포스터·시각·가격·예매처) — 누르면 요약 창. 상세가 없는 항목(제목만)은 그대로 보여 준다
   const lang = (await getLocale()) as Lang;
+  // 요일 머리글: 언어에 맞게(2023-01-01 = 일요일부터)
+  const wdFmt = new Intl.DateTimeFormat(lang, {
+    weekday: "short",
+    timeZone: "UTC",
+  });
+  const wd = Array.from({ length: 7 }, (_, i) =>
+    wdFmt.format(new Date(Date.UTC(2023, 0, 1 + i))),
+  );
+  // 고른 날의 공연 상세(포스터·시각·가격·예매처) — 누르면 요약 창. 상세가 없는 항목(제목만)은 그대로 보여 준다
   const dayEvents = sel
     ? (await listEvents(sel.date, sel.date, lang)).data.events
     : [];

@@ -187,7 +187,9 @@
     "tripHowNote": "걷기·역 혼잡·배차는 가정값이고, 더 짧은 쪽을 추천해요.",
     "showTime": "이날은 {start} 시작 · 러닝타임 약 {rt}분 → {end}쯤 끝나요(KOPIS 일정).",
     "leaveAt": "추천 출발은 {time}쯤이에요.",
-    "showTimeAssumed": "이날은 {start} 시작 · 러닝타임 정보가 없어 2시간 30분으로 잡으면 {end}쯤 끝나요(KOPIS 일정)."
+    "showTimeAssumed": "이날은 {start} 시작 · 러닝타임 정보가 없어 2시간 30분으로 잡으면 {end}쯤 끝나요(KOPIS 일정).",
+    "formulaLegend": "N: 종료 후 120분 초과 출차, S(t): 누적 실제 출차",
+    "error": "예측을 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요."
   },
   "calendar": {
     "title": "붐빔 캘린더",
@@ -253,7 +255,12 @@
     "nearbyPrivate": "근처 민간 체육시설 {n}곳 (종류별)",
     "nearbyTennis": "근처 공공 테니스장 (실제 위치·연락처)",
     "km": "{n}km",
-    "map": "지도"
+    "map": "지도",
+    "searchBooks": "도서명/저자",
+    "searchCourses": "종목·강좌명 (예: 수영, 요가)",
+    "winterNote": "공개 데이터의 이벤트는 2012~2015년, 공지는 2021 시즌까지예요",
+    "dateCol": "날짜",
+    "freeTotal": "빈 코트 / 전체 코트"
   },
   "admin": {
     "title": "운영자 대시보드",
@@ -293,7 +300,8 @@
     "hourlyParked": "시간대별 평균 주차 중 차량(2025 연계 데이터)",
     "visitorsEstimated": "연계 데이터의 '방문객'은 주차대수에 3(평일)이나 5(주말·휴일)를 곱한 추정치라서 쓰지 않았어요.",
     "devDesc": "외부 AI(Claude·ChatGPT 등)가 올팍메이트 데이터 도구를 쓰게 하는 MCP 서버 연결 방법과 공개 API 안내예요. 이 안내 페이지는 외부 개발자도 볼 수 있게 비밀번호 없이 열려 있어요.",
-    "devOpen": "개발자 · MCP 안내 열기"
+    "devOpen": "개발자 · MCP 안내 열기",
+    "disabled": "관리자 비밀번호(ADMIN_PASSWORD)가 설정되지 않아 로그인을 막아 두었어요. 배포 환경변수에 ADMIN_PASSWORD 를 넣어 주세요."
   },
   "developers": {
     "title": "개발자 · MCP",
@@ -302,7 +310,8 @@
     "setup": "연결 방법",
     "tools": "도구 목록",
     "datasets": "활용 공공데이터 및 연결 상태",
-    "count": "한국체육산업개발 데이터 {n}종을 연결했어요"
+    "count": "한국체육산업개발 데이터 {n}종을 연결했어요",
+    "otherClients": "ChatGPT · 기타 MCP 클라이언트"
   },
   "more": {
     "title": "더보기",

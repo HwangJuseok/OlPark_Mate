@@ -187,7 +187,9 @@
     "tripHowNote": "步行、拥挤、候车为假设值，推荐用时更短的方式。",
     "showTime": "当天{start}开始·时长约{rt}分钟 → 约{end}结束(KOPIS日程)。",
     "leaveAt": "建议出发时间约{time}。",
-    "showTimeAssumed": "当天{start}开始·无时长信息，按2.5小时估算约{end}结束(KOPIS日程)。"
+    "showTimeAssumed": "当天{start}开始·无时长信息，按2.5小时估算约{end}结束(KOPIS日程)。",
+    "formulaLegend": "N: 结束后120分钟内的超额出场，S(t): 累计实际出场",
+    "error": "无法加载预测，请稍后再试。"
   },
   "calendar": {
     "title": "拥挤日历",
@@ -253,7 +255,12 @@
     "nearbyPrivate": "附近民营体育设施 {n}处(按类型)",
     "nearbyTennis": "附近公共网球场(实际位置·联系方式)",
     "km": "{n}公里",
-    "map": "地图"
+    "map": "地图",
+    "searchBooks": "书名/作者",
+    "searchCourses": "项目·课程名(例: 游泳、瑜伽)",
+    "winterNote": "公开数据中的活动为2012~2015年，公告截至2021赛季",
+    "dateCol": "日期",
+    "freeTotal": "空闲场地 / 全部场地"
   },
   "admin": {
     "title": "运营者看板",
@@ -293,7 +300,8 @@
     "hourlyParked": "Average cars parked by hour (2025 linked data)",
     "visitorsEstimated": "'Visitors' in the linked data equal parked cars ×3 (weekdays) / ×5 (weekends) — an estimate, so it is not shown or used.",
     "devDesc": "介绍外部AI(Claude、ChatGPT等)如何连接OlPark Mate的MCP服务器及公开API。为方便外部开发者查看，此说明页无需密码即可打开。",
-    "devOpen": "打开开发者・MCP说明"
+    "devOpen": "打开开发者・MCP说明",
+    "disabled": "未设置管理员密码(ADMIN_PASSWORD)，已禁用登录。请在部署环境变量中添加。"
   },
   "developers": {
     "title": "开发者 · MCP",
@@ -302,7 +310,8 @@
     "setup": "连接方法",
     "tools": "工具列表",
     "datasets": "使用的公共数据及连接状态",
-    "count": "已连接韩国体育产业开发数据 {n} 种"
+    "count": "已连接韩国体育产业开发数据 {n} 种",
+    "otherClients": "ChatGPT·其他MCP客户端"
   },
   "more": {
     "title": "更多",

@@ -187,7 +187,9 @@
     "tripHowNote": "徒歩・混雑・待ち時間は仮定値で、短い方をおすすめします。",
     "showTime": "この日は{start}開始・上演時間約{rt}分 → {end}ごろ終演(KOPIS日程)。",
     "leaveAt": "おすすめ出発は{time}ごろです。",
-    "showTimeAssumed": "この日は{start}開始・上演時間の情報がないため2時間30分とすると{end}ごろ終演(KOPIS日程)。"
+    "showTimeAssumed": "この日は{start}開始・上演時間の情報がないため2時間30分とすると{end}ごろ終演(KOPIS日程)。",
+    "formulaLegend": "N: 終演後120分間の超過出庫、S(t): 累積の実際の出庫",
+    "error": "予測を読み込めませんでした。しばらくしてから再度お試しください。"
   },
   "calendar": {
     "title": "混雑カレンダー",
@@ -253,7 +255,12 @@
     "nearbyPrivate": "近くの民間体育施設 {n}か所(種類別)",
     "nearbyTennis": "近くの公共テニスコート(実際の場所・連絡先)",
     "km": "{n}km",
-    "map": "地図"
+    "map": "地図",
+    "searchBooks": "書名/著者",
+    "searchCourses": "種目・講座名(例: 水泳、ヨガ)",
+    "winterNote": "公開データのイベントは2012〜2015年、お知らせは2021シーズンまで",
+    "dateCol": "日付",
+    "freeTotal": "空きコート / 全コート"
   },
   "admin": {
     "title": "運営者ダッシュボード",
@@ -293,7 +300,8 @@
     "hourlyParked": "Average cars parked by hour (2025 linked data)",
     "visitorsEstimated": "'Visitors' in the linked data equal parked cars ×3 (weekdays) / ×5 (weekends) — an estimate, so it is not shown or used.",
     "devDesc": "外部AI(Claude・ChatGPTなど)がオルパクメイトのデータツールを使えるMCPサーバーの接続方法と公開APIの案内です。外部の開発者も見られるよう、この案内ページはパスワードなしで開けます。",
-    "devOpen": "開発者・MCP案内を開く"
+    "devOpen": "開発者・MCP案内を開く",
+    "disabled": "管理者パスワード(ADMIN_PASSWORD)が設定されていないため、ログインを停止しています。デプロイ環境変数に追加してください。"
   },
   "developers": {
     "title": "開発者 · MCP",
@@ -302,7 +310,8 @@
     "setup": "接続方法",
     "tools": "ツール一覧",
     "datasets": "活用公共データと接続状態",
-    "count": "韓国体育産業開発データ {n}種を連携"
+    "count": "韓国体育産業開発データ {n}種を連携",
+    "otherClients": "ChatGPT・その他のMCPクライアント"
   },
   "more": {
     "title": "その他",

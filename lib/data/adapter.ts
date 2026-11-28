@@ -55,6 +55,11 @@ const BACKGROUND_KEYS = new Set([
   "sportsEvents",
   "sportsItems",
   "nearbyFacilities",
+  // 홈 첫 로딩(3초) 원인: 올팍소식 6.3초, 운영현황 5.7초(늘 응답 형식 이상 → 샘플), 공연정보(KSCperf, 2024-11 이후 갱신 없음) 2.4초, 공지 1.3초
+  "news",
+  "operations",
+  "events",
+  "notices",
 ]);
 
 /** 응답을 보낸 뒤에도 실시간 갱신이 끝날 때까지 서버리스 함수를 살려 둔다(Vercel waitUntil). 요청 밖(스크립트)에선 무시 */
@@ -133,7 +138,10 @@ export function createAdapter<Raw, T>(spec: AdapterSpec<Raw, T>) {
           processed.note,
         ),
       };
-    return refresh(); // 저장본도 없으면 기다린다
+    // 저장본이 없으면 샘플을 먼저(출처에 '예시'로 표시) — 실시간이 되면 다음 요청부터 바뀐다
+    const fixture = await readJson<T>(`data/fixtures/${spec.key}.json`);
+    if (fixture && fixture.items.length) return { items: fixture.items, source: meta("fixture", fixture.fetchedAt ?? new Date().toISOString(), fixture.note) };
+    return refresh(); // 저장본·샘플 모두 없으면 기다린다
   }
 
   async function loadFresh(): Promise<Dataset<T>> {

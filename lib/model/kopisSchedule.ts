@@ -47,3 +47,25 @@ export function startTimesOn(text: string | undefined, date: string): string[] {
   const wd = weekday(date);
   return [...new Set(rules.filter((r) => r.days !== "HOL" && r.days.includes(wd)).flatMap((r) => r.times))].sort();
 }
+
+/**
+ * 그 날짜에 실제 공연이 있는지 — 일정 문구를 해석할 수 있을 때만 판단하고, 모르면 true(기존처럼 기간으로만 판단).
+ * 예: '백 번째 리뷰'(2026-04-04~12-27, 화~일) 는 월요일엔 공연이 없어 '오늘 공연'·붐빔 지수에서 빠진다.
+ */
+export function performsOn(text: string | undefined, date: string): boolean {
+  if (!parseSchedule(text).length) return true;
+  return startTimesOn(text, date).length > 0;
+}
+
+/** from~to(포함) 중 하루라도 공연이 있는지 (기간이 길면 최대 400일까지만 확인) */
+export function performsBetween(text: string | undefined, from: string, to: string): boolean {
+  if (!parseSchedule(text).length) return true;
+  let d = from;
+  for (let i = 0; i < 400 && d <= to; i++) {
+    if (startTimesOn(text, d).length) return true;
+    const t = new Date(`${d}T00:00:00Z`);
+    t.setUTCDate(t.getUTCDate() + 1);
+    d = t.toISOString().slice(0, 10);
+  }
+  return false;
+}

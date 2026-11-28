@@ -73,8 +73,8 @@ export default async function ExitPage({
                       .join(" · ")}
                   </li>
                   <li>
-                    wait(t) = (N·(1−e<sup>−t/τ</sup>) − S(t)) / capacity — N:
-                    종료 후 120분 초과출차, S(t): 누적 실제 출차
+                    wait(t) = (N·(1−e<sup>−t/τ</sup>) − S(t)) / capacity —{" "}
+                    {t("formulaLegend")}
                   </li>
                 </ul>
               </details>

@@ -187,7 +187,9 @@
     "tripHowNote": "Walking, crowding and headway are assumptions; the shorter option is recommended.",
     "showTime": "Starts {start} · runtime ~{rt} min → ends around {end} (KOPIS schedule).",
     "leaveAt": "Suggested departure: around {time}.",
-    "showTimeAssumed": "Starts {start} · no runtime listed, assuming 2.5 h → ends around {end} (KOPIS schedule)."
+    "showTimeAssumed": "Starts {start} · no runtime listed, assuming 2.5 h → ends around {end} (KOPIS schedule).",
+    "formulaLegend": "N: excess exits within 120 min after the end, S(t): cumulative actual exits",
+    "error": "Could not load the forecast. Please try again shortly."
   },
   "calendar": {
     "title": "Crowd Calendar",
@@ -253,7 +255,12 @@
     "nearbyPrivate": "Private facilities nearby ({n}, by type)",
     "nearbyTennis": "Public tennis courts nearby (real locations)",
     "km": "{n} km",
-    "map": "Map"
+    "map": "Map",
+    "searchBooks": "Title / author",
+    "searchCourses": "Sport or class (e.g. swimming, yoga)",
+    "winterNote": "open data covers events 2012–2015 and notices up to the 2021 season",
+    "dateCol": "Date",
+    "freeTotal": "free / total courts"
   },
   "admin": {
     "title": "Operator Dashboard",
@@ -293,7 +300,8 @@
     "hourlyParked": "Average cars parked by hour (2025 linked data)",
     "visitorsEstimated": "'Visitors' in the linked data equal parked cars ×3 (weekdays) / ×5 (weekends) — an estimate, so it is not shown or used.",
     "devDesc": "How to connect external AI (Claude, ChatGPT, etc.) to the OlPark Mate MCP server and public APIs. This guide stays open without a password so outside developers can read it.",
-    "devOpen": "Open developer · MCP guide"
+    "devOpen": "Open developer · MCP guide",
+    "disabled": "Admin login is disabled because ADMIN_PASSWORD is not set. Add it to the deployment environment variables."
   },
   "developers": {
     "title": "Developers · MCP",
@@ -302,7 +310,8 @@
     "setup": "How to connect",
     "tools": "Tools",
     "datasets": "Public datasets and connection status",
-    "count": "{n} KSPO&CO datasets connected"
+    "count": "{n} KSPO&CO datasets connected",
+    "otherClients": "ChatGPT · other MCP clients"
   },
   "more": {
     "title": "More",

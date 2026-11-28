@@ -160,7 +160,7 @@ export const planTripHome = defineTool({
     event_date: z.string().optional(),
     lang: LangSchema,
   }),
-  async run({ venue, mode, event_date, lang }) {
+  async run({ venue, event_date, lang }) {
     const { pred, sources } = await predictExit({ venue, event_date, minutes_after_end: 10 });
     const st = STATION_WALK[pred.venue] ?? STATION_WALK.kspodome;
     await import("@/lib/data/seoul"); // 지하철 실시간 공급자 등록
