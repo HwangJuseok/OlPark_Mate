@@ -1,6 +1,6 @@
 # 배포 MCP 직접 호출 확인
 
-`scripts/mcp-check.ts` 실행 기록(2026-11-28T21:09:51.545Z) · 서버 `https://opmate.vercel.app/api/mcp` · LLM 없이 공식 SDK 클라이언트로 호출했다.
+`scripts/mcp-check.ts` 실행 기록(2026-11-28T21:51:03.429Z) · 서버 `https://opmate.vercel.app/api/mcp` · LLM 없이 공식 SDK 클라이언트로 호출했다.
 
 ## `predict_exit_wait` `{"venue":"kspodome","event_date":"2026-11-29","minutes_after_end":0,"lang":"ko"}`
 
@@ -41,11 +41,11 @@ KSPO DOME(체조경기장) 공연이 끝나고 25분 뒤에 공연장을 나서�
 ## `get_ops_forecast` `{"date":"2026-11-29","lang":"ko"}`
 
 ```text
-2026-11-29 행사 4건(규모 large). 만차 예상 없음, 임시주차장 필요 없음. 인력 제안: 15:00~17:00 2명, 19:10~21:10 3명. ⚠ 공연 겹침: 2026 다이나믹 듀오 단독 콘서트 ＂가끔씩 오래 보자＂ - 서울 @ 올림픽홀 17:00 / [서울] 2026 조용필 ＆ 위대한탄생 콘서트 @ KSPO DOME(체조경기장) 17:00 (좌석 합 17,452석). 임시주차장 15:00 개방, 안내 인력 +2명 권고(가정). 만차 확률 85%(이 확률대 홀드아웃 실제 만차율 0.697, 33일; 모델 L2(λ=10), 학습 243일, 평균 대비 개선 유의하지 않음).
+2026-11-29 행사 4건(규모 large). 만차 예상 없음, 임시주차장 필요 없음. 인력 제안: 15:00~17:00 2명, 19:10~21:10 3명. ⚠ 공연 겹침: 2026 다이나믹 듀오 단독 콘서트 ＂가끔씩 오래 보자＂ - 서울 @ 올림픽홀 17:00 / [서울] 2026 조용필 ＆ 위대한탄생 콘서트 @ KSPO DOME(체조경기장) 17:00 (좌석 합 17,452석). 임시주차장 15:00 개방, 안내 인력 +2명 — 규칙: 첫 공연 시작 120분 전 개방·겹친 공연장 1곳당 +2명(운영자가 정하는 기본값 예시, 데이터 근거 없음). 고점유일(공원 전체 재차가 하루 중 한 번이라도 1,766대 이상, 주차장이 꽉 찼다는 뜻은 아님) 비율: 공연 있는 날 82%(2025 학습 기간, 위 '만차 예상'과 기준이 다름).
 
 출처: 한국체육산업개발(주) 공연정보 통합(올림픽공원 예정 공연) [file], (재)예술경영지원센터 공연예술통합전산망(KOPIS) 공연예술통합전산망(KOPIS) 공연정보 — 올림픽공원 [file], 한국체육산업개발(주) 올림픽공원 공연정보 [file], 한국체육산업개발(주) 영문 공연정보 [live], 한국체육산업개발(주) 주차장 혼잡도 정보 [live], 한국체육산업개발(주) 올림픽공원 입출차정보(전체구역, 2025, 약 240만 건) [file], 한국체육산업개발(주) 올림픽공원 차량입출차·공연·날씨 연계 데이터 [file], 한국체육산업개발(주) 영문 공연정보 [file]
 ```
 
 ```json
-{"overlap":{"shows":[{"title":"2026 다이나믹 듀오 단독 콘서트 ＂가끔씩 오래 보자＂ - 서울","venue":"olympichall","venueName":"올림픽홀","start":"17:00","seats":2452},{"title":"[서울] 2026 조용필 ＆ 위대한탄생 콘서트","venue":"kspodome","venueName":"KSPO DOME(체조경기장)","start":"17:00","seats":15000}],"seatsSum":17452,"overflowOpenAt":"15:00","extraStaff":2},"fullProb":{"probability":0.85,"calibration":{"bin":"0.8–1.0","n":33,"observed":0.697},"inputs":{"대형 공연 수":2,"좌석 합/1000":18.87,"동시 공연":1,"주말·공휴일":1,"첫 시작 시각":17,"강수":0},"basis":{"model":"L2(λ=10)","trainDays":243,"holdoutBrier":0.232,"baseBrier":0.244,"holdoutAuc":0.542,"significant":false,"doc":"docs/ops-validation.md"}}}
+{"overlap":{"shows":[{"title":"2026 다이나믹 듀오 단독 콘서트 ＂가끔씩 오래 보자＂ - 서울","venue":"olympichall","venueName":"올림픽홀","start":"17:00","seats":2452},{"title":"[서울] 2026 조용필 ＆ 위대한탄생 콘서트","venue":"kspodome","venueName":"KSPO DOME(체조경기장)","start":"17:00","seats":15000}],"seatsSum":17452,"overflowOpenAt":"15:00","extraStaff":2,"rule":{"overflowLeadMin":120,"extraStaffPerVenue":2,"custom":false}},"fullProb":{"threshold":1766,"baseRate":0.82,"doc":"docs/ops-validation.md"}}
 ```
