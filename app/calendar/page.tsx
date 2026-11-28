@@ -8,6 +8,9 @@ import { crowdForDates } from "@/lib/tools/crowd";
 import { listEvents } from "@/lib/tools/events";
 import type { Lang } from "@/lib/tools/types";
 import { monthDays, todayKST, weekday } from "@/lib/time";
+import { navMeta } from "@/lib/meta";
+
+export const generateMetadata = navMeta("calendar");
 
 export const dynamic = "force-dynamic";
 

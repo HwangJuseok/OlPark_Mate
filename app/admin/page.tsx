@@ -17,6 +17,9 @@ import { loadExitModel, modelSources } from "@/lib/model/load";
 import { getDataQualityReport, opsForecast } from "@/lib/tools/ops";
 import type { Lang } from "@/lib/tools/types";
 import { todayKST, weekday } from "@/lib/time";
+import { navMeta } from "@/lib/meta";
+
+export const generateMetadata = navMeta("admin");
 
 export const dynamic = "force-dynamic";
 

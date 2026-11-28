@@ -8,6 +8,7 @@ import { BottomTabs } from "@/components/layout/BottomTabs";
 import { PageWidth } from "@/components/layout/PageWidth";
 import { SwRegister } from "@/components/layout/SwRegister";
 import { PageSources, SourcesProvider } from "@/components/ui/SourceBadge";
+import { SITE_URL } from "@/lib/meta";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("common");
@@ -17,6 +18,10 @@ export async function generateMetadata(): Promise<Metadata> {
     applicationName: "올팍메이트",
     appleWebApp: { capable: true, title: "올팍메이트", statusBarStyle: "default" },
     icons: { icon: "/icons/icon.svg", apple: "/icons/icon-192.png" },
+    metadataBase: new URL(SITE_URL),
+    // 카카오톡·메신저 링크 미리보기
+    openGraph: { type: "website", siteName: t("appName"), title: t("appName"), description: t("tagline"), images: [{ url: "/icons/icon-512.png", width: 512, height: 512 }] },
+    twitter: { card: "summary", title: t("appName"), description: t("tagline"), images: ["/icons/icon-512.png"] },
   };
 }
 

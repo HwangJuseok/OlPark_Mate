@@ -4,6 +4,9 @@ import { cookies } from "next/headers";
 import { ContrastSwitch } from "@/components/layout/PrefsControls";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { PageTitle } from "@/components/ui/PageTitle";
+import { navMeta } from "@/lib/meta";
+
+export const generateMetadata = navMeta("more");
 
 export default async function MorePage() {
   const t = await getTranslations("nav");

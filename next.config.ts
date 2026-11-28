@@ -21,8 +21,19 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/**": ["./data/processed/**/*.json", "./data/fixtures/**/*.json"],
   },
+  poweredByHeader: false,
   async headers() {
     return [
+      {
+        // 기본 보안 헤더(외부 지도·이미지 링크는 새 창으로 열기만 하므로 막을 것 없음)
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(self)" },
+        ],
+      },
       {
         source: "/sw.js",
         headers: [

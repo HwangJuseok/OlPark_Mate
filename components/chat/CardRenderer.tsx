@@ -9,7 +9,7 @@ import type { EventsData } from "@/lib/tools/events";
 import type { ParkingData } from "@/lib/tools/parking";
 import { ExtraCard } from "./ExtraCards";
 
-/** 도구 결과 → 카드 (공연·주차·날씨·붐빔·유실물·FAQ; 출차·코스·주민 등은 ExtraCards) */
+/** 도구 결과 → 카드 (공연·주차·날씨·붐빔·유실물·FAQ; 출차·코스·생활체육 등은 ExtraCards) */
 export function CardRenderer({ card }: { card: ChatCard }) {
   const d = card.data as Record<string, unknown>;
   const box = (child: React.ReactNode) => <div className="mt-2 rounded-xl border border-[var(--line)] bg-[var(--card)] p-3">{child}</div>;

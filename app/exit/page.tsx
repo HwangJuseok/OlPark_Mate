@@ -7,6 +7,9 @@ import { VENUE_MAP } from "@/lib/data/venues";
 import { listEvents } from "@/lib/tools/events";
 import type { Lang } from "@/lib/tools/types";
 import { addDays, todayKST } from "@/lib/time";
+import { navMeta } from "@/lib/meta";
+
+export const generateMetadata = navMeta("exit");
 
 export const dynamic = "force-dynamic";
 

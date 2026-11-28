@@ -1,6 +1,6 @@
-# 진행 현황과 남은 일 (2026-11-27 기준)
+# 진행 현황과 남은 일 (2026-11-28 기준)
 
-다음에 이어서 작업할 때 이 문서부터 읽으면 됩니다. 지금까지의 작업 내역 전체는 [WORKLOG.md](WORKLOG.md)에 있습니다. 결정 이유는 [decisions.md](decisions.md)(D-001~D-037), 데이터 문제는 [data-feedback.md](data-feedback.md), 데이터별 상태는 [../DATA_STATUS.md](../DATA_STATUS.md)에 있습니다.
+다음에 이어서 작업할 때 이 문서부터 읽으면 됩니다. 지금까지의 작업 내역 전체는 [WORKLOG.md](WORKLOG.md)에 있습니다. 결정 이유는 [decisions.md](decisions.md)(D-001~D-046), 데이터 문제는 [data-feedback.md](data-feedback.md), 데이터별 상태는 [../DATA_STATUS.md](../DATA_STATUS.md)에 있습니다.
 
 ## 1. 지금 상태
 
@@ -8,7 +8,7 @@
 - **로컬 실행**: `npm run build` → `node node_modules/next/dist/bin/next start -p 3000` → http://localhost:3000
 - **원격 저장소**: https://github.com/HwangJuseok/OlPark_Mate (2026-11-28 첫 push, 전체 기록 키 검사 0건).
 - **배포**: https://opmate.vercel.app (Vercel Hobby, 서울 리전 icn1, 2026-11-28). 환경변수는 `.env` 가져오기 + `ADMIN_PASSWORD`·`CRON_SECRET`. 매일 `/api/cron/refresh`. `git push` 하면 자동 재배포.
-- **데이터 연결**: 49개(한국체육산업개발 41 + 다른 기관 8) 중 실시간 36 · 저장 파일 3 · 행 수 초과→파일 3 · 응답 없음 2(유실물·공연정보 통합 → 저장본, 간헐적 타임아웃) · 응답 형식 이상→샘플 2(운영현황·월회원) · 키 없음→샘플 1(테니스장) · 미연결 1 · 보조 1 (`data/processed/_api-status.json`, 2026-11-28 점검). 한국체육산업개발 41종만 보면 실시간 29.
+- **데이터 연결**: 49개(한국체육산업개발 41 + 다른 기관 8, 그 밖에 송파구·강동구 주차장정보 파일 2) 중 실시간 36 · 저장 파일 3 · 행 수 초과→파일 3 · 응답 없음 2(유실물·공연정보 통합 → 저장본, 간헐적 타임아웃) · 응답 형식 이상→샘플 2(운영현황·월회원) · 키 없음→샘플 1(테니스장) · 미연결 1 · 보조 1 (`data/processed/_api-status.json`, 2026-11-28 점검). 한국체육산업개발 41종만 보면 실시간 29.
 
 ### 화면
 | 화면 | 내용 |
@@ -50,13 +50,14 @@
 
 ## 4. 남은 일 (우선순위)
 
-1. **배포 마무리**: Vercel 배포 완료(https://opmate.vercel.app). 남은 것 — GitHub 저장소 Settings > Secrets 에 같은 키 등록(`refresh-data.yml` 이 매월 저장본 갱신, 키가 없으면 그 단계는 건너뜀), 유실물·주민 모드 첫 응답이 느림(15~25초: 실시간 API 대기 → 저장본 먼저 보여 주기 검토).
+1. **배포 마무리**: Vercel 배포 완료(https://opmate.vercel.app). 남은 것 — GitHub 저장소 Settings > Secrets 에 `refresh-data.yml` env 에 적힌 이름 그대로 키 등록(없는 키의 데이터는 건너뜀). 배지가 다른 사람에게도 보이려면 저장소를 공개로, 유실물·주민 모드 첫 응답이 느림(15~25초: 실시간 API 대기 → 저장본 먼저 보여 주기 검토).
 2. **출차 모델**: KOPIS 공연장 좌석 수로 규모를 정해 홀드아웃 MAE 51.6→50.9(기준 51.7) — D-040. 남은 것: 관객 수·종료 시각이 기록에 없어 개선 폭이 작음. 재제공 받으면 재학습.
 3. **데이터 재요청**: 2025 입출차 8·9·11·12월 전체 행 — 보낼 문구 [data-request-inout2025.md](data-request-inout2025.md)(이름·이메일만 채워 공공데이터포털 오류신고 또는 문화데이터광장 1:1 문의). 받으면 `scripts/fetch-inout2025.ts` → `build-exit-model.ts` → `process-linked.ts` → `calibrate-parking.ts` 다시 실행.
 4. **키 없음 → 1종 남음** (2026-11-28 문화데이터광장 4종 키 발급·연결: 분당·평생교육원은 옛 글뿐이라 화면에서 뺌, 월회원은 숫자 없음. 남은 것은 테니스장 예약현황 `KSPO_TENNIS_API_KEY`). 원래 항목: 문화데이터광장 활용신청 4종(bundang·ilsan 스포츠센터, courses 교육강좌, monthlyMembers 월회원) + 테니스장 예약현황(`KSPO_TENNIS_API_KEY`, 별도 신청). 받으면 `.env`와 Vercel 환경변수에 넣고 재배포.
 5. **응답 이상 4종**: 운영현황(수치 없음), 수영장·분당·일산 강좌(행 수가 실시간 상한 초과 → 파일 사용). 유실물 API 는 자주 타임아웃(저장본 사용).
-6. **선택 기능**: 정식 브랜드 로고(600×600 각진 정사각형), 운영자 대시보드·생활체육의 넓은 화면 전용 배치 다듬기.
-7. **운영 점검**: KOPIS 키 연장(2027-11), Anthropic 크레딧 잔액, 월간 데이터 갱신 워크플로 결과.
+6. **선택**: 전국주차장정보표준데이터 API 활용신청(좌표가 끝내 없는 방이동 공영주차장·방이고분의 거리) — 지금은 송파·강동구 파일(2026-04 기준)을 받아 `scripts/process-parking-files.ts`. 테니스장 예약 키.
+7. **선택 기능**: 정식 브랜드 로고(600×600 각진 정사각형), 운영자 대시보드·생활체육의 넓은 화면 전용 배치 다듬기.
+8. **운영 점검**: KOPIS 키 연장(2027-11), Anthropic 크레딧 잔액, 월간 데이터 갱신 워크플로 결과.
 
 ## 5. 사용자 요청 이력(요약)
 

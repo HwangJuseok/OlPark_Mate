@@ -158,7 +158,62 @@ async function main() {
     }
     await ctx.close();
   }
+  await mobile(browser);
   await browser.close();
   writeFileSync("docs/a11y-report.md", a11y.join("\n") + "\n");
+}
+
+/** README 첫머리용 휴대폰 화면 4장(390×844, 2배 해상도, 첫 화면만): 홈 · 출차 예보 · 좌석 1인칭 시야 · AI 도우미 → screenshots/mobile */
+async function mobile(browser: Awaited<ReturnType<typeof chromium.launch>>) {
+  mkdirSync("screenshots/mobile", { recursive: true });
+  const ctx = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 2,
+    isMobile: true,
+    hasTouch: true,
+    locale: "ko-KR",
+  });
+  await ctx.addCookies([{ name: "olpark_locale", value: "ko", url: BASE }]);
+  const shot = async (
+    name: string,
+    path: string,
+    prep?: (p: Page) => Promise<void>,
+  ) => {
+    const page = await ctx.newPage();
+    await page.goto(BASE + path, { waitUntil: "networkidle" });
+    if (prep) await prep(page);
+    await page.waitForTimeout(500);
+    await page.screenshot({ path: `screenshots/mobile/${name}.png` });
+    await page.close();
+    console.log("mobile", name);
+  };
+  await shot("1-home", "/");
+  await shot("2-exit", "/exit", async (p) => {
+    await p
+      .waitForSelector(".recharts-surface", { timeout: 15000 })
+      .catch(() => {});
+  });
+  await shot("3-seats", "/seats", async (p) => {
+    const s = SEAT_TEXT.ko;
+    await p.getByRole("button", { name: s.load }).click();
+    await p.waitForFunction(
+      () =>
+        !!document.querySelector("canvas") &&
+        !document.querySelector("[aria-live] .animate-pulse"),
+      null,
+      { timeout: 180000 },
+    );
+    await p.waitForTimeout(2500);
+    await p.locator("button[aria-pressed]").filter({ hasText: s.rep }).click();
+    await p.waitForTimeout(2500);
+    await p.evaluate(() => window.scrollTo(0, 0));
+  });
+  await shot("4-chat", "/chat", async (p) => {
+    await p.fill("#chat-input", CHAT_Q.ko);
+    await p.keyboard.press("Enter");
+    await p.waitForSelector("li .card", { timeout: 20000 }).catch(() => {});
+    await p.waitForTimeout(800);
+  });
+  await ctx.close();
 }
 void main();

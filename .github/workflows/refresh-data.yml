@@ -20,11 +20,32 @@ jobs:
       KCISA_KEY_INOUT2025: ${{ secrets.KCISA_KEY_INOUT2025 }}
       KCISA_KEY_PERF: ${{ secrets.KCISA_KEY_PERF }}
       KOPIS_API_KEY: ${{ secrets.KOPIS_API_KEY }}
+      SEOUL_OPEN_API_KEY: ${{ secrets.SEOUL_OPEN_API_KEY }}
+      # 문화데이터광장 API 별 키(없는 것은 비워 둬도 됨 — 그 데이터만 저장본을 그대로 둔다)
+      KCISA_KEY_RENTALS: ${{ secrets.KCISA_KEY_RENTALS }}
+      KCISA_KEY_LOSTITEMS: ${{ secrets.KCISA_KEY_LOSTITEMS }}
+      KCISA_KEY_LIBRARY: ${{ secrets.KCISA_KEY_LIBRARY }}
+      KCISA_KEY_ROSES: ${{ secrets.KCISA_KEY_ROSES }}
+      KCISA_KEY_ROSESQUARE: ${{ secrets.KCISA_KEY_ROSESQUARE }}
+      KCISA_KEY_OPERATIONS: ${{ secrets.KCISA_KEY_OPERATIONS }}
+      KCISA_KEY_SPORTSCENTER: ${{ secrets.KCISA_KEY_SPORTSCENTER }}
+      KCISA_KEY_EVENTS: ${{ secrets.KCISA_KEY_EVENTS }}
+      KCISA_KEY_ECOGALLERY: ${{ secrets.KCISA_KEY_ECOGALLERY }}
+      KCISA_KEY_SKATING: ${{ secrets.KCISA_KEY_SKATING }}
+      KCISA_KEY_PHOTOGALLERY: ${{ secrets.KCISA_KEY_PHOTOGALLERY }}
+      KCISA_KEY_POOL: ${{ secrets.KCISA_KEY_POOL }}
+      KCISA_KEY_SOCCER: ${{ secrets.KCISA_KEY_SOCCER }}
+      KCISA_KEY_NOTICES: ${{ secrets.KCISA_KEY_NOTICES }}
+      KCISA_KEY_NEWS: ${{ secrets.KCISA_KEY_NEWS }}
+      KCISA_KEY_BUNDANG: ${{ secrets.KCISA_KEY_BUNDANG }}
+      KCISA_KEY_ILSAN: ${{ secrets.KCISA_KEY_ILSAN }}
+      KCISA_KEY_COURSES: ${{ secrets.KCISA_KEY_COURSES }}
+      KCISA_KEY_MONTHLYMEMBERS: ${{ secrets.KCISA_KEY_MONTHLYMEMBERS }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
       - run: npm ci
       - name: Download file datasets (data.go.kr)
@@ -40,6 +61,12 @@ jobs:
       - name: Snapshot upcoming shows (KCISA API_CCA_144)
         if: env.KCISA_KEY_PERF != ''
         run: npx tsx --conditions=react-server scripts/snapshot-live.ts perf kopis
+      - name: Snapshot live APIs (KCISA notices etc., sports facilities, public parking)
+        # 키가 없거나 응답이 없는 데이터는 건너뛰고 기존 저장본을 그대로 둔다
+        continue-on-error: true
+        run: |
+          npx tsx --conditions=react-server scripts/snapshot-live.ts
+          npx tsx --conditions=react-server scripts/snapshot-live.ts nearbyFacilities publicParking
       - name: Build exit model & parking calibration
         run: npx tsx scripts/build-exit-model.ts && npx tsx scripts/calibrate-parking.ts
       - name: Fixtures & docs

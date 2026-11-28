@@ -16,5 +16,11 @@ export default function manifest(): MetadataRoute.Manifest {
       { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
       { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
+    // 홈 화면 아이콘을 길게 누르면 바로 가는 메뉴
+    shortcuts: [
+      { name: "AI 도우미", url: "/chat", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
+      { name: "출차 예보", url: "/exit", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
+      { name: "좌석 시야", url: "/seats", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
+    ],
   };
 }

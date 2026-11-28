@@ -1,5 +1,8 @@
 import { getTranslations } from "next-intl/server";
 import { ChatClient } from "@/components/chat/ChatClient";
+import { navMeta } from "@/lib/meta";
+
+export const generateMetadata = navMeta("chat");
 
 export default async function ChatPage({
   searchParams,

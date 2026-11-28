@@ -15,6 +15,22 @@ import { addDays, todayKST } from "@/lib/time";
 
 export const dynamic = "force-dynamic";
 
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const { data } = await listEvents(
+    "2010-01-01",
+    addDays(todayKST(), 365),
+    (await getLocale()) as Lang,
+  );
+  const ev = [...data.events, ...data.recent].find(
+    (e) => e.id === decodeURIComponent(id),
+  );
+  return { title: ev?.title };
+}
 
 export default async function EventPage({
   params,
@@ -141,7 +157,10 @@ export default async function EventPage({
           {seatVenue ? (
             <>
               <SeatExplorer initialVenue={seatVenue} venues={[seatVenue]} />
-              <Link href={`/seats?venue=${seatVenue}`} className="mt-3 inline-block text-[14px] font-semibold text-brand-600">
+              <Link
+                href={`/seats?venue=${seatVenue}`}
+                className="mt-3 inline-block text-[14px] font-semibold text-brand-600"
+              >
                 {ts("more")} ›
               </Link>
               <SourceBadge sources={[realisticSource]} />
