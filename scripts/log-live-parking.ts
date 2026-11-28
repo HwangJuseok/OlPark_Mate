@@ -52,7 +52,8 @@ async function main() {
     appendFileSync(out, "collected_at_kst,parking_sum,status,note\n");
   if (Date.now() < from) {
     console.log(`수집 시작 ${kst(from)} 까지 기다립니다…`);
-    await sleep(from - Date.now());
+    // 한 번에 길게 자지 않고 1분마다 확인(노트북 잠자기·시계 변경에도 제때 시작)
+    while (Date.now() < from) await sleep(Math.min(60_000, from - Date.now()));
   }
   console.log(
     `수집: ${kst(Math.max(from, Date.now()))} ~ ${kst(until)} → ${out}`,
@@ -70,7 +71,9 @@ async function main() {
     console.log(line);
     // 다음 5분 경계(…:00, :05, :10 …)
     const step = 5 * 60e3;
-    await sleep(Math.ceil((Date.now() + 1000) / step) * step - Date.now());
+    const nextAt = Math.ceil((Date.now() + 1000) / step) * step;
+    while (Date.now() < nextAt)
+      await sleep(Math.min(30_000, nextAt - Date.now()));
   }
   console.log("수집 끝");
   process.exit(0);

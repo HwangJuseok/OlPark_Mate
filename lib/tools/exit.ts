@@ -243,7 +243,7 @@ export const planTripHome = defineTool({
   name: "plan_trip_home",
   title: "귀가 플랜 비교",
   description:
-    "공연 후 귀가 방법을 비교합니다: 차(주차장 출차 대기) vs 지하철(가까운 역 도보 + 역 혼잡 + 배차). Compares driving out (exit wait) vs taking the subway after a show.",
+    "공연 후 귀가 방법을 비교합니다: 차(주차장 출차 대기) vs 지하철(가까운 역 도보 + 역 혼잡 + 배차). 역에서 공연장까지 걷는 시간(TMAP)과 ♿ 엘리베이터·휠체어 리프트에서 계단 없이 가는 길(휠체어·유모차·교통약자)도 함께 줍니다. Compares driving out (exit wait) vs taking the subway after a show, and gives the walk from the nearest subway station to the venue, including a step-free (wheelchair-accessible) route from the station elevator or lift.",
   input: z.object({
     venue: z.string().default("kspodome"),
     mode: z
