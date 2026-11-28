@@ -10,6 +10,9 @@ const NV = J("data/processed/nowcast-validation.json");
 const OV = J("data/processed/ops-validation.json");
 const RB = J("data/processed/robustness.json");
 const RC = J("data/processed/review-checks.json");
+const CE = J("eval/chat/results-llm.json") as { rows: { trap: boolean; correct: boolean; hasSource: boolean; toolOk: boolean; langOk: boolean }[] };
+const ceNT = CE.rows.filter((r) => !r.trap);
+const frac = (a: number, b: number) => `${a}/${b}`;
 const DOC: Record<string, string> = {
   README: readFileSync("README.md", "utf8"),
   rules: readFileSync("docs/live-scoring/2026-11-29-nowcast.md", "utf8"),
@@ -42,6 +45,10 @@ const claims: [string, keyof typeof DOC, string, string][] = [
   ["투어 기존 T 오차", "README", `${RB.tour.errT.prior}`, "robustness"],
   ["투어 대상 건수", "README", `${RB.tour.n}건`, "robustness"],
   ["계획한 누출 점검 수", "README", `누출 점검 ${RB.checks.length}개`, "robustness"],
+  ["챗봇 정답(함정 제외)", "README", frac(ceNT.filter((r) => r.correct).length, ceNT.length), "eval-chat"],
+  ["챗봇 출처 표시", "README", `출처 표시 ${frac(CE.rows.filter((r) => r.hasSource).length, CE.rows.length)}`, "eval-chat"],
+  ["챗봇 기대 도구 호출", "README", `기대 도구 호출 ${frac(CE.rows.filter((r) => r.toolOk).length, CE.rows.length)}`, "eval-chat"],
+  ["챗봇 언어 일치", "README", frac(CE.rows.filter((r) => r.langOk).length, CE.rows.length), "eval-chat"],
   ["채점 규칙 문서의 홀드아웃 T 오차", "rules", `${NV.holdout.errT[ch]}`, "validate-nowcast"],
   ["채점 규칙 문서의 Holm p", "rules", `${nvMean.pHolm}`, "validate-nowcast"],
 ];

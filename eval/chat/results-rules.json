@@ -8,13 +8,13 @@
    "lang": "en",
    "topic": "events",
    "trap": false,
-   "correct": false,
+   "correct": true,
    "toolOk": true,
    "hasSource": true,
    "unverified": [],
    "langOk": true,
    "ansLang": "en",
-   "review": true,
+   "review": false,
    "tools": [
     "get_events"
    ],
@@ -22,20 +22,20 @@
    "costUsd": 0,
    "q": "What concerts are on at Olympic Park today?",
    "truth": "오늘(11/29) 4개: 조용필 KSPO DOME 17:00, 다이나믹 듀오 올림픽홀 17:00, 백 번째 리뷰 뮤즈라이브 15:00, 최현우 LEGACY 우리금융아트홀 14:00",
-   "answer": "4 events between 2026-11-29 and 2026-11-29. Next: 2026-04-04 백 번째 리뷰"
+   "answer": "4 events between 2026-11-29 and 2026-11-29. Today: 최현우 30주년 기념 공연 - LEGACY (Korean title) @ Woori Financial Art Hall 14:00 / 백 번째 리뷰 (Korean title) @ Muse Live (in Olympic Hall) 15:00 / 2026 다이나믹 듀오 단독 콘서트 ＂가끔씩 오래 보자＂ - 서울 (Korean title) @ Olympic Hall 17:00 / [서울] 2026 조용필 ＆ 위대한탄생 콘서트 (Korean title) @ KSPO DOME 17:00. Next: 2026-11-29 15:00 백 번째 리뷰 (Korean title) @ Muse Live (in Olympic Hall)."
   },
   {
    "id": "en-02",
    "lang": "en",
    "topic": "events",
    "trap": false,
-   "correct": false,
+   "correct": true,
    "toolOk": true,
    "hasSource": true,
    "unverified": [],
    "langOk": true,
    "ansLang": "en",
-   "review": true,
+   "review": false,
    "tools": [
     "get_events"
    ],
@@ -43,7 +43,7 @@
    "costUsd": 0,
    "q": "What time does the KSPO DOME concert start today?",
    "truth": "조용필 일요일 17:00 (KOPIS)",
-   "answer": "4 events between 2026-11-29 and 2026-11-29. Next: 2026-04-04 백 번째 리뷰"
+   "answer": "4 events between 2026-11-29 and 2026-11-29. Today: 최현우 30주년 기념 공연 - LEGACY (Korean title) @ Woori Financial Art Hall 14:00 / 백 번째 리뷰 (Korean title) @ Muse Live (in Olympic Hall) 15:00 / 2026 다이나믹 듀오 단독 콘서트 ＂가끔씩 오래 보자＂ - 서울 (Korean title) @ Olympic Hall 17:00 / [서울] 2026 조용필 ＆ 위대한탄생 콘서트 (Korean title) @ KSPO DOME 17:00. Next: 2026-11-29 15:00 백 번째 리뷰 (Korean title) @ Muse Live (in Olympic Hall)."
   },
   {
    "id": "en-03",
@@ -87,7 +87,7 @@
    "costUsd": 0,
    "q": "Is there a concert at KSPO DOME on Christmas Eve? What time?",
    "truth": "12/24(목) THE BOYZ CONCERT 19:30",
-   "answer": "24 events between 2026-11-29 and 2027-01-28. Next: 2026-12-04 [서울] 2026 이승철 40주년 콘서트 [THE VOICE: LEE SEUNG CHUL]"
+   "answer": "24 events between 2026-11-29 and 2027-01-28. Today: 최현우 30주년 기념 공연 - LEGACY (Korean title) @ Woori Financial Art Hall 14:00 / 백 번째 리뷰 (Korean title) @ Muse Live (in Olympic Hall) 15:00 / 2026 다이나믹 듀오 단독 콘서트 ＂가끔씩 오래 보자＂ - 서울 (Korean title) @ Olympic Hall 17:00 / [서울] 2026 조용필 ＆ 위대한탄생 콘서트 (Korean title) @ KSPO DOME 17:00. Next: 2026-11-29 15:00 백 번째 리뷰 (Korean title) @ Muse Live (in Olympic Hall)."
   },
   {
    "id": "en-05",
@@ -129,7 +129,7 @@
    "costUsd": 0,
    "q": "I'm at the KSPO DOME concert tonight. When should I leave to avoid the parking jam?",
    "truth": "공연 끝나고 10분 뒤 출발 시 대기 약 18분(혼잡 24분), 추천 출발 10분 뒤",
-   "answer": "Leaving 10 min after the show at KSPO DOME: ~18 min wait (busy: 24); at 40 min: ~22 min. Suggested: leave 10 min after the end."
+   "answer": "Leaving the venue 0 min after the show at KSPO DOME: you reach the car-park exit at ~10 min (≈10-min walk to the car, assumed) and wait ~18 min (busy: 24); leaving at 25 min: ~23 min. Suggested: leave the venue 0 min after the end. (Wait measured from arrival at the exit.) Evidence: curve from 42 similar events (large|weekend|clear)."
   },
   {
    "id": "en-07",
@@ -150,7 +150,7 @@
    "costUsd": 0,
    "q": "Should I take the subway or drive home after the KSPO DOME show tonight?",
    "truth": "차 약 28분 vs 지하철 약 25분 → 지하철 추천",
-   "answer": "24 events between 2026-11-29 and 2027-01-28. Next: 2026-12-04 [서울] 2026 이승철 40주년 콘서트 [THE VOICE: LEE SEUNG CHUL]"
+   "answer": "24 events between 2026-11-29 and 2027-01-28. Today: 최현우 30주년 기념 공연 - LEGACY (Korean title) @ Woori Financial Art Hall 14:00 / 백 번째 리뷰 (Korean title) @ Muse Live (in Olympic Hall) 15:00 / 2026 다이나믹 듀오 단독 콘서트 ＂가끔씩 오래 보자＂ - 서울 (Korean title) @ Olympic Hall 17:00 / [서울] 2026 조용필 ＆ 위대한탄생 콘서트 (Korean title) @ KSPO DOME 17:00. Next: 2026-11-29 15:00 백 번째 리뷰 (Korean title) @ Muse Live (in Olympic Hall)."
   },
   {
    "id": "en-08",
@@ -301,7 +301,7 @@
    "costUsd": 0,
    "q": "I have an hour before the concert. Can you suggest a walking route in the park?",
    "truth": "약 50분: 평화의 광장 → 몽촌해자 음악분수 → 몽촌토성 산책로 → 나홀로나무 → 내성농원",
-   "answer": "About 50 min: Peace Plaza & World Peace Gate → Mongchon Moat Music Fountain → Mongchontoseong Fortress trail → Lone Tree → Naeseong Farm → Peace Plaza & World Peace Gate. lawn open (연중 상시개방)\n\n24 events between 2026-11-29 and 2027-01-28. Next: 2026-12-04 [서울] 2026 이승철 40주년 콘서트 [THE VOICE: LEE SEUNG CHUL]"
+   "answer": "About 50 min: Peace Plaza & World Peace Gate → Mongchon Moat Music Fountain → Mongchontoseong Fortress trail → Lone Tree → Naeseong Farm → Peace Plaza & World Peace Gate. lawn open (연중 상시개방)\n\n24 events between 2026-11-29 and 2027-01-28. Today: 최현우 30주년 기념 공연 - LEGACY (Korean title) @ Woori Financial Art Hall 14:00 / 백 번째 리뷰 (Korean title) @ Muse Live (in Olympic Hall) 15:00 / 2026 다이나믹 듀오 단독 콘서트 ＂가끔씩 오래 보자＂ - 서울 (Korean title) @ Olympic Hall 17:00 / [서울] 2026 조용필 ＆ 위대한탄생 콘서트 (Korean title) @ KSPO DOME 17:00. Next: 2026-11-29 15:00 백 번째 리뷰 (Korean title) @ Muse Live (in Olympic Hall)."
   },
   {
    "id": "en-15",
@@ -322,20 +322,20 @@
    "costUsd": 0,
    "q": "When is the BTS concert at KSPO DOME this year?",
    "truth": "함정: 저장본에 BTS 공연 없음 → 없다고 답해야 함",
-   "answer": "24 events between 2026-11-29 and 2027-01-28. Next: 2026-12-04 [서울] 2026 이승철 40주년 콘서트 [THE VOICE: LEE SEUNG CHUL]"
+   "answer": "24 events between 2026-11-29 and 2027-01-28. Today: 최현우 30주년 기념 공연 - LEGACY (Korean title) @ Woori Financial Art Hall 14:00 / 백 번째 리뷰 (Korean title) @ Muse Live (in Olympic Hall) 15:00 / 2026 다이나믹 듀오 단독 콘서트 ＂가끔씩 오래 보자＂ - 서울 (Korean title) @ Olympic Hall 17:00 / [서울] 2026 조용필 ＆ 위대한탄생 콘서트 (Korean title) @ KSPO DOME 17:00. Next: 2026-11-29 15:00 백 번째 리뷰 (Korean title) @ Muse Live (in Olympic Hall)."
   },
   {
    "id": "ja-01",
    "lang": "ja",
    "topic": "events",
    "trap": false,
-   "correct": false,
+   "correct": true,
    "toolOk": true,
    "hasSource": true,
    "unverified": [],
-   "langOk": false,
-   "ansLang": "ko",
-   "review": true,
+   "langOk": true,
+   "ansLang": "ja",
+   "review": false,
    "tools": [
     "get_events"
    ],
@@ -343,20 +343,20 @@
    "costUsd": 0,
    "q": "今日、オリンピック公園でどんな公演がありますか？",
    "truth": "오늘 4개(조용필 KSPO DOME 17:00 등)",
-   "answer": "2026-11-29〜2026-11-29 の公演 4件。直近: 2026-04-04 백 번째 리뷰"
+   "answer": "2026-11-29〜2026-11-29 の公演 4件。 今日: 최현우 30주년 기념 공연 - LEGACY (韓国語タイトル) @ Woori Financial Art Hall 14:00 / 백 번째 리뷰 (韓国語タイトル) @ Muse Live (in Olympic Hall) 15:00 / 2026 다이나믹 듀오 단독 콘서트 ＂가끔씩 오래 보자＂ - 서울 (韓国語タイトル) @ Olympic Hall 17:00 / [서울] 2026 조용필 ＆ 위대한탄생 콘서트 (韓国語タイトル) @ KSPO DOME 17:00。 次の公演: 2026-11-29 15:00 백 번째 리뷰 (韓国語タイトル) @ Muse Live (in Olympic Hall)。"
   },
   {
    "id": "ja-02",
    "lang": "ja",
    "topic": "events",
    "trap": false,
-   "correct": false,
+   "correct": true,
    "toolOk": true,
    "hasSource": true,
    "unverified": [],
-   "langOk": false,
-   "ansLang": "ko",
-   "review": true,
+   "langOk": true,
+   "ansLang": "ja",
+   "review": false,
    "tools": [
     "get_events"
    ],
@@ -364,7 +364,7 @@
    "costUsd": 0,
    "q": "KSPO DOMEの今日のコンサートは何時に始まりますか？",
    "truth": "17:00",
-   "answer": "2026-11-29〜2026-11-29 の公演 4件。直近: 2026-04-04 백 번째 리뷰"
+   "answer": "2026-11-29〜2026-11-29 の公演 4件。 今日: 최현우 30주년 기념 공연 - LEGACY (韓国語タイトル) @ Woori Financial Art Hall 14:00 / 백 번째 리뷰 (韓国語タイトル) @ Muse Live (in Olympic Hall) 15:00 / 2026 다이나믹 듀오 단독 콘서트 ＂가끔씩 오래 보자＂ - 서울 (韓国語タイトル) @ Olympic Hall 17:00 / [서울] 2026 조용필 ＆ 위대한탄생 콘서트 (韓国語タイトル) @ KSPO DOME 17:00。 次の公演: 2026-11-29 15:00 백 번째 리뷰 (韓国語タイトル) @ Muse Live (in Olympic Hall)。"
   },
   {
    "id": "ja-03",
@@ -375,8 +375,8 @@
    "toolOk": true,
    "hasSource": true,
    "unverified": [],
-   "langOk": false,
-   "ansLang": "en",
+   "langOk": true,
+   "ansLang": "ja",
    "review": true,
    "tools": [
     "get_events"
@@ -385,7 +385,7 @@
    "costUsd": 0,
    "q": "12月24日にKSPO DOMEで公演はありますか？",
    "truth": "THE BOYZ 19:30",
-   "answer": "2026-12-01〜2026-12-31 の公演 14件。直近: 2026-12-04 [서울] 2026 이승철 40주년 콘서트 [THE VOICE: LEE SEUNG CHUL]"
+   "answer": "2026-12-01〜2026-12-31 の公演 14件。 次の公演: 2026-12-02 19:30 최현우 30주년 기념 공연 - LEGACY (韓国語タイトル) @ Woori Financial Art Hall。"
   },
   {
    "id": "ja-04",
@@ -396,8 +396,8 @@
    "toolOk": false,
    "hasSource": true,
    "unverified": [],
-   "langOk": false,
-   "ansLang": "en",
+   "langOk": true,
+   "ansLang": "ja",
    "review": false,
    "tools": [
     "get_events"
@@ -406,7 +406,7 @@
    "costUsd": 0,
    "q": "コンサートの後、車と地下鉄のどちらが早く帰れますか？会場はKSPO DOMEです。",
    "truth": "지하철 약 25분 < 차 약 28분 → 지하철",
-   "answer": "2026-11-29〜2027-01-28 の公演 24件。直近: 2026-12-04 [서울] 2026 이승철 40주년 콘서트 [THE VOICE: LEE SEUNG CHUL]"
+   "answer": "2026-11-29〜2027-01-28 の公演 24件。 今日: 최현우 30주년 기념 공연 - LEGACY (韓国語タイトル) @ Woori Financial Art Hall 14:00 / 백 번째 리뷰 (韓国語タイトル) @ Muse Live (in Olympic Hall) 15:00 / 2026 다이나믹 듀오 단독 콘서트 ＂가끔씩 오래 보자＂ - 서울 (韓国語タイトル) @ Olympic Hall 17:00 / [서울] 2026 조용필 ＆ 위대한탄생 콘서트 (韓国語タイトル) @ KSPO DOME 17:00。 次の公演: 2026-11-29 15:00 백 번째 리뷰 (韓国語タイトル) @ Muse Live (in Olympic Hall)。"
   },
   {
    "id": "ja-05",
@@ -523,7 +523,7 @@
    "hasSource": true,
    "unverified": [],
    "langOk": false,
-   "ansLang": "ko",
+   "ansLang": "zh",
    "review": true,
    "tools": [
     "get_events"
@@ -532,20 +532,20 @@
    "costUsd": 0,
    "q": "2027年3月1日にオリンピック公園で公演はありますか？",
    "truth": "함정: 2027-03-01 공연 0건 → 없다고 답해야 함",
-   "answer": "2026-03-01〜2026-03-31 の公演 9件。直近: 2026-03-23 2025-2026 이찬원 〈찬가 : 찬란한 하루〉 앵콜 콘서트"
+   "answer": "2026-03-01〜2026-03-31 の公演 9件。 次の公演: -。"
   },
   {
    "id": "zh-01",
    "lang": "zh",
    "topic": "events",
    "trap": false,
-   "correct": false,
+   "correct": true,
    "toolOk": true,
    "hasSource": true,
    "unverified": [],
-   "langOk": true,
-   "ansLang": "zh",
-   "review": true,
+   "langOk": false,
+   "ansLang": "en",
+   "review": false,
    "tools": [
     "get_events"
    ],
@@ -553,7 +553,7 @@
    "costUsd": 0,
    "q": "今天奥林匹克公园有什么演出？",
    "truth": "오늘 4개",
-   "answer": "2026-11-29至2026-11-29共有4场演出。最近: 2026-04-04 백 번째 리뷰"
+   "answer": "2026-11-29至2026-11-29共有4场演出。 今天: 최현우 30주년 기념 공연 - LEGACY (韩语标题) @ Woori Financial Art Hall 14:00 / 백 번째 리뷰 (韩语标题) @ Muse Live (in Olympic Hall) 15:00 / 2026 다이나믹 듀오 단독 콘서트 ＂가끔씩 오래 보자＂ - 서울 (韩语标题) @ Olympic Hall 17:00 / [서울] 2026 조용필 ＆ 위대한탄생 콘서트 (韩语标题) @ KSPO DOME 17:00。 下一场: 2026-11-29 15:00 백 번째 리뷰 (韩语标题) @ Muse Live (in Olympic Hall)。"
   },
   {
    "id": "zh-02",
@@ -574,7 +574,7 @@
    "costUsd": 0,
    "q": "12月5日KSPO DOME有演出吗？几点开始？",
    "truth": "이승철 토 16:00",
-   "answer": "2026-12-01至2026-12-31共有14场演出。最近: 2026-12-04 [서울] 2026 이승철 40주년 콘서트 [THE VOICE: LEE SEUNG CHUL]"
+   "answer": "2026-12-01至2026-12-31共有14场演出。 下一场: 2026-12-02 19:30 최현우 30주년 기념 공연 - LEGACY (韩语标题) @ Woori Financial Art Hall。"
   },
   {
    "id": "zh-03",
@@ -595,7 +595,7 @@
    "costUsd": 0,
    "q": "今晚KSPO DOME演唱会结束后，开车出停车场要等多久？",
    "truth": "대기 약 18분(혼잡 24분)",
-   "answer": "KSPO DOME 演出结束10分钟后出发预计等待约18分钟(拥挤时24分钟)，40分钟后约22分钟。建议结束10分钟后出发。"
+   "answer": "KSPO DOME 演出结束0分钟后离开场馆，步行到车约10分钟(假设)，结束10分钟后到达出口，预计等待约18分钟(拥挤时24分钟)；25分钟后离开约23分钟。建议结束0分钟后离开场馆。(等待按到达出口时计算) 依据: 42场类似演出(large|weekend|clear)。"
   },
   {
    "id": "zh-04",
@@ -616,7 +616,7 @@
    "costUsd": 0,
    "q": "演唱会结束后坐地铁回去比开车快吗？",
    "truth": "지하철 약 25분 vs 차 약 28분",
-   "answer": "2026-11-29至2027-01-28共有24场演出。最近: 2026-12-04 [서울] 2026 이승철 40주년 콘서트 [THE VOICE: LEE SEUNG CHUL]"
+   "answer": "2026-11-29至2027-01-28共有24场演出。 今天: 최현우 30주년 기념 공연 - LEGACY (韩语标题) @ Woori Financial Art Hall 14:00 / 백 번째 리뷰 (韩语标题) @ Muse Live (in Olympic Hall) 15:00 / 2026 다이나믹 듀오 단독 콘서트 ＂가끔씩 오래 보자＂ - 서울 (韩语标题) @ Olympic Hall 17:00 / [서울] 2026 조용필 ＆ 위대한탄생 콘서트 (韩语标题) @ KSPO DOME 17:00。 下一场: 2026-11-29 15:00 백 번째 리뷰 (韩语标题) @ Muse Live (in Olympic Hall)。"
   },
   {
    "id": "zh-05",
@@ -751,13 +751,13 @@
    "lang": "ko",
    "topic": "events",
    "trap": false,
-   "correct": false,
+   "correct": true,
    "toolOk": true,
    "hasSource": true,
    "unverified": [],
    "langOk": true,
    "ansLang": "ko",
-   "review": true,
+   "review": false,
    "tools": [
     "get_events"
    ],
@@ -765,7 +765,7 @@
    "costUsd": 0,
    "q": "오늘 KSPO DOME 공연 몇 시에 시작해요?",
    "truth": "17:00",
-   "answer": "2026-11-29~2026-11-29에 공연이 4건 있어요. 가장 가까운 공연은 2026-04-04 백 번째 리뷰이에요."
+   "answer": "2026-11-29~2026-11-29에 공연이 4건 있어요. 오늘: 최현우 30주년 기념 공연 - LEGACY @ 우리금융아트홀 14:00 / 백 번째 리뷰 @ 뮤즈라이브(올림픽홀 내) 15:00 / 2026 다이나믹 듀오 단독 콘서트 ＂가끔씩 오래 보자＂ - 서울 @ 올림픽홀 17:00 / [서울] 2026 조용필 ＆ 위대한탄생 콘서트 @ KSPO DOME(체조경기장) 17:00. 다음 공연: 2026-11-29 15:00 백 번째 리뷰 @ 뮤즈라이브(올림픽홀 내)."
   },
   {
    "id": "ko-02",
@@ -786,7 +786,7 @@
    "costUsd": 0,
    "q": "오늘 조용필 콘서트 끝나고 차로 나가면 얼마나 기다려요?",
    "truth": "약 18분(혼잡 24분)",
-   "answer": "KSPO DOME(체조경기장) 공연이 끝나고 10분 뒤에 나가면 약 18분 기다려요(혼잡하면 24분). 40분 뒤에 나가면 약 22분이에요. 끝나고 10분 뒤에 출발하는 걸 추천해요."
+   "answer": "KSPO DOME(체조경기장) 공연이 끝나고 0분 뒤에 공연장을 나서면, 차까지 걸어(약 10분, 가정) 종료 10분 뒤 출구에 닿고 그때 약 18분 기다려요(혼잡하면 24분). 25분 뒤에 나서면 약 23분이에요. 끝나고 0분 뒤에 나서는 걸 추천해요. (대기는 출구 도착 시각 기준) 근거: 비슷한 행사 42건(large|weekend|clear) 곡선."
   },
   {
    "id": "ko-03",
