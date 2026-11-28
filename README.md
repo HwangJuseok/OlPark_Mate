@@ -244,8 +244,9 @@ claude mcp add --transport http olpark https://opmate.vercel.app/api/mcp
 > **Q.** Is there step-free access from the subway to KSPO DOME?<br />
 > **도구** `plan_trip_home` → **A.** Yes, there is a step-free route. Take Line 5 or 9 to Olympic Park Station and use the station elevator. From there it's about a 10-minute walk (753 m) to KSPO DOME. *(출처: 한국체육산업개발 데이터, TMAP 보행자 경로)*
 
-<!-- Claude 데스크톱에서 MCP 를 연결해 질문하는 화면 녹화: 아래 파일을 넣으면 보인다 -->
-<!-- ![Claude 데스크톱에서 올팍메이트 MCP 사용](screenshots/mcp-desktop.gif) -->
+**Claude 데스크톱에 커넥터로 연결해 같은 질문을 한 화면**(도구 `get_station_access` 호출):
+
+<img src="screenshots/mcp-desktop.gif" width="560" alt="Claude 데스크톱에서 올팍메이트 MCP 로 계단 없는 길을 묻고 답을 받는 화면" />
 
 ## 실행
 
