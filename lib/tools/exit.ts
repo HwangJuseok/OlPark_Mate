@@ -213,7 +213,17 @@ export const predictExitWait = defineTool({
       ja: `${vn} 終了${pred.at.minute}分後に出発すると待ち約${pred.at.p50}分(混雑時${pred.at.p90}分)、${pred.later.minute}分後なら約${pred.later.p50}分。おすすめ: 終了${pred.best.minute}分後。${syn ? "(デモ用合成データ)" : ""}`,
       zh: `${vn} 演出结束${pred.at.minute}分钟后出发预计等待约${pred.at.p50}分钟(拥挤时${pred.at.p90}分钟)，${pred.later.minute}分钟后约${pred.later.p50}分钟。建议结束${pred.best.minute}分钟后出发。${syn ? "(演示用合成数据)" : ""}`,
     });
-    return { data: pred, sources, summary, card: "exit" };
+    // 10분 미만: 모델상 종료 직후엔 대기열이 아직 없어 대기가 0에 가깝지만, 공연장→차량 이동(약 10분, 가정)이 먼저 필요하다
+    const walkNote =
+      pred.at.minute < 10
+        ? L(lang, {
+            ko: " 다만 공연장에서 차까지 보통 10분쯤 걸려(가정) 10분 전에는 출구에 닿기 어려워요.",
+            en: " Note: walking from the venue to your car usually takes about 10 min (assumption), so leaving earlier than that is rarely possible.",
+            ja: " ただし会場から車まで通常約10分かかるため(仮定)、それより早い出庫は難しいです。",
+            zh: " 注意：从场馆走到车上通常约需10分钟(假设)，更早出场通常做不到。",
+          })
+        : "";
+    return { data: pred, sources, summary: summary + walkNote, card: "exit" };
   },
 });
 
