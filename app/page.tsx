@@ -88,9 +88,25 @@ export default async function Home() {
           <p className="text-xs font-semibold text-brand-700">
             {t("home.briefing")} · {today}
           </p>
-          <p className="mt-1.5 text-[18px] leading-snug font-bold tracking-tight text-ink-900 lg:text-[22px]">
-            {briefing}
+          <p className="mt-1.5 text-[20px] leading-snug font-bold tracking-tight text-ink-900 lg:text-[24px]">
+            {briefing.head}
           </p>
+          {briefing.lines.length > 0 && (
+            <ul className="mt-2.5 space-y-1.5">
+              {briefing.lines.map((l) => (
+                <li
+                  key={l.text}
+                  className="flex items-start gap-2 text-[15px] leading-snug text-ink-800 lg:text-base"
+                >
+                  <Icon
+                    name={l.icon}
+                    className="mt-0.5 h-[18px] w-[18px] shrink-0 text-brand-700"
+                  />
+                  <span>{l.text}</span>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
         <Link
           href="/chat"

@@ -78,7 +78,7 @@
   },
   "home": {
     "greeting": "欢迎来到奥林匹克公园",
-    "briefing": "今日一句话简报",
+    "briefing": "今日简报",
     "todayEvents": "今日演出·活动",
     "upcoming": "即将上演",
     "noEventsToday": "今天没有演出信息",

@@ -78,7 +78,7 @@
   },
   "home": {
     "greeting": "올림픽공원에 온 걸 환영해요",
-    "briefing": "오늘 한 줄 요약",
+    "briefing": "오늘 요약",
     "todayEvents": "오늘 공연·행사",
     "upcoming": "다가오는 공연",
     "noEventsToday": "오늘은 공연이 없는 날이에요",
