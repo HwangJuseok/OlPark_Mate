@@ -15,6 +15,7 @@ import { adapters } from "@/lib/data";
 import type { InoutDay } from "@/lib/data/adapters/inout";
 import { loadExitModel, modelSources } from "@/lib/model/load";
 import { getDataQualityReport, opsForecast } from "@/lib/tools/ops";
+import { OpsAlerts } from "@/components/ops/OpsAlerts";
 import type { Lang } from "@/lib/tools/types";
 import { todayKST, weekday } from "@/lib/time";
 import { navMeta } from "@/lib/meta";
@@ -238,6 +239,7 @@ export default async function AdminPage({
               : t("noEvent")}{" "}
             · <b>{f.scale}</b> · {f.dayType}
           </p>
+          <OpsAlerts f={f} lang={lang} />
           <div className="my-2 grid grid-cols-2 gap-2 text-center">
             <div className="rounded-xl bg-ink-50 p-2">
               <p className="muted text-xs">{t("fullAt")}</p>

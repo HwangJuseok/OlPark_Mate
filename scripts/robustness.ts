@@ -110,6 +110,11 @@ async function main() {
 
   const out = { generatedAt: new Date().toISOString(), command: CMD, repro, tour, positiveNowcast: { sdRes: r1(sdRes), errT: r1(mean(posErr)), vsMean: { diff: r1(posB.diff), lo: r1(posB.lo), hi: r1(posB.hi), p: r3(posB.p) } }, sensitivity: sensRows, intervals, checks };
   writeFileSync("data/processed/robustness.json", JSON.stringify(out, null, 1) + "\n");
+  // 앱 적용용: 나우캐스트 M2 예측 구간(학습 기간 교차검증 잔차 분위) — nowcast-model.json 은 해시 고정이라 따로 둔다
+  writeFileSync(
+    "data/processed/nowcast-interval.json",
+    JSON.stringify({ generatedBy: CMD, residualQuantiles: { q05: Math.round(q(0.05)), q10: Math.round(q(0.1)), q90: Math.round(q(0.9)), q95: Math.round(q(0.95)) }, holdoutCoverage: { pi80: intervals.M2.pi80, pi90: intervals.M2.pi90, n: intervals.n }, cvEvents: cv.length }) + "\n",
+  );
 
   const T = tour;
   writeFileSync(

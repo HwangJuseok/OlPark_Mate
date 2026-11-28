@@ -96,6 +96,8 @@ export interface ExitPrediction {
   later: { minute: number; arrive: number; p50: number; p90: number };
   basisNote: "exit-arrival";
   walkToCarMin: number;
+  /** 공연 중(시작 +30분 ~ 종료)·오늘일 때만: 실시간 세 구역 재차로 보정한 종료 후 3시간 출차량(대기 곡선은 사전 모델 그대로) */
+  nowcast?: import("@/lib/model/opsModels").Nowcast | null;
   best: { minute: number; p50: number };
   /** 대기 3분 이하로 나갈 수 있는 가장 이른 시점 */
   clearAt: number | null;
@@ -202,7 +204,7 @@ export const predictExitWait = defineTool({
   name: "predict_exit_wait",
   title: "공연 후 출차 대기 예보",
   description:
-    "공연장·공연일·종료 후 경과 분을 받아 주차장 출차 예상 대기시간(p50/p90)과 '지금 vs 25분 뒤' 비교, 추천 출발 시각을 반환합니다. Predicts parking-exit wait after a show at Olympic Park.",
+    "공연장·공연일·종료 후 경과 분을 받아 주차장 출차 예상 대기시간(p50/p90)과 '지금 vs 25분 뒤' 비교, 추천 출발 시각을 반환합니다. 대기는 공연장을 나선 뒤 차까지 걸어(10분 가정) 출구에 닿는 시각 기준입니다. 오늘 공연 중(시작 +30분~종료)에는 실시간 주차 대수로 보정한 종료 후 3시간 출차량(80% 구간)도 줍니다. Predicts parking-exit wait after a show at Olympic Park (measured from arrival at the exit after an assumed 10-min walk to the car); during today's show it adds a live nowcast of post-show exits.",
   input: z.object({
     venue: z
       .string()
@@ -223,6 +225,11 @@ export const predictExitWait = defineTool({
   }),
   async run({ lang, ...args }) {
     const { pred, sources } = await predictExit(args);
+    // 모델 선택: 공연 시작 +30분 전 = 사전 모델만, 이후(종료 전까지) = 실시간 보정 나우캐스트를 함께(docs/nowcast-validation.md)
+    if ((args.event_date ?? todayKST()) === todayKST()) {
+      const { opsForecast } = await import("./ops");
+      pred.nowcast = (await opsForecast(todayKST(), lang).catch(() => null))?.data.nowcast ?? null;
+    }
     const vn = lang === "ko" ? pred.venueName : VENUE_MAP[pred.venue].nameEn;
     const syn = pred.basis === "synthetic";
     const summary = L(lang, {
@@ -231,7 +238,22 @@ export const predictExitWait = defineTool({
       ja: `${vn} 終了${pred.at.minute}分後に会場を出ると、車まで徒歩約${pred.walkToCarMin}分(仮定)で終了${pred.at.arrive}分後に出口に着き、待ち約${pred.at.p50}分(混雑時${pred.at.p90}分)。${pred.later.minute}分後なら約${pred.later.p50}分。おすすめ: 終了${pred.best.minute}分後に会場を出る。(待ちは出口到着時点基準)${syn ? "(デモ用合成データ)" : ""}`,
       zh: `${vn} 演出结束${pred.at.minute}分钟后离开场馆，步行到车约${pred.walkToCarMin}分钟(假设)，结束${pred.at.arrive}分钟后到达出口，预计等待约${pred.at.p50}分钟(拥挤时${pred.at.p90}分钟)；${pred.later.minute}分钟后离开约${pred.later.p50}分钟。建议结束${pred.best.minute}分钟后离开场馆。(等待按到达出口时计算)${syn ? "(演示用合成数据)" : ""}`,
     });
-    return { data: pred, sources, summary, card: "exit" };
+    const nc = pred.nowcast;
+    const ncTxt = nc
+      ? L(lang, {
+          ko: ` 실시간 보정(${nc.input.at} 세 구역 ${nc.input.parkingSum}대, 평소 ${nc.input.typical}대): 종료 후 3시간 출차 약 ${nc.total3h}대(80% 구간 ${nc.pi80[0]}~${nc.pi80[1]}, 모델 ${nc.basis.model}).`,
+          en: ` Live nowcast (${nc.input.at}: ${nc.input.parkingSum} cars in 3 zones vs usual ${nc.input.typical}): ~${nc.total3h} cars leave in the 3 h after the end (80% interval ${nc.pi80[0]}–${nc.pi80[1]}, model ${nc.basis.model}).`,
+          ja: ` 実時間補正: 終了後3時間の出庫 約${nc.total3h}台(80%区間 ${nc.pi80[0]}~${nc.pi80[1]})。`,
+          zh: ` 实时修正: 结束后3小时驶出约${nc.total3h}辆(80%区间 ${nc.pi80[0]}~${nc.pi80[1]})。`,
+        })
+      : "";
+    const evidence = L(lang, {
+      ko: ` 근거: 비슷한 행사 ${pred.n}건(${pred.curveFrom}) 곡선.`,
+      en: ` Evidence: curve from ${pred.n} similar events (${pred.curveFrom}).`,
+      ja: ` 根拠: 類似公演${pred.n}件(${pred.curveFrom})。`,
+      zh: ` 依据: ${pred.n}场类似演出(${pred.curveFrom})。`,
+    });
+    return { data: pred, sources, summary: summary + evidence + ncTxt, card: "exit" };
   },
 });
 

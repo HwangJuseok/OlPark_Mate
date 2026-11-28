@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-28T20:56:53.765Z",
+ "generatedAt": "2026-11-28T20:59:36.174Z",
  "command": "`npx tsx scripts/validate-ops.ts`",
  "capacity": 2559,
  "main": {

@@ -53,11 +53,14 @@ function fitAll(pool: Day[]) {
   const z = (d: Day) => [1, ...d.x.map((v, j) => (v - mu[j]) / sd[j])];
   const X = pool.map(z), y = pool.map((d) => d.y);
   const m: Record<string, Fitted> = {};
+  const betas: Record<string, number[]> = {};
   for (const l of [0.01, 0.1, 1, 10]) {
     const b = logistic(X, y, { l2: l });
+    betas[`L2(λ=${l})`] = b;
     m[`L2(λ=${l})`] = (d) => sig(z(d).reduce((s, v, j) => s + v * b[j], 0));
   }
   const bf = logistic(X, y, { firth: true });
+  betas.Firth = bf;
   m.Firth = (d) => sig(z(d).reduce((s, v, j) => s + v * bf[j], 0));
   // 단순 규칙: 좌석 합 ≥ t (Youden 최대)
   const ts = [...new Set(pool.map((d) => d.seatsSum))].sort((a, b) => a - b);
@@ -74,7 +77,7 @@ function fitAll(pool: Day[]) {
   const ev = pool.filter((d) => d.event), ne = pool.filter((d) => !d.event);
   const rEv = ev.length ? mean(ev.map((d) => d.y)) : 0, rNe = ne.length ? mean(ne.map((d) => d.y)) : 0;
   m.base = (d) => (d.event ? rEv : rNe);
-  return { m, params: { mu, sd, firth: bf, rule: { t: best.t, rHi, rLo }, base: { rEv, rNe } } };
+  return { m, params: { mu, sd, betas, rule: { t: best.t, rHi, rLo }, base: { rEv, rNe } } };
 }
 
 async function main() {
@@ -208,7 +211,7 @@ async function main() {
   const P = main69.F.params;
   writeFileSync(
     "data/processed/full-model.json",
-    JSON.stringify({ plan: "docs/analysis-plan/ops-targets.md", chosen: main69.chosen, threshold: 0.69, capacity: Math.round(cap), features: FEAT, mu: P.mu, sd: P.sd, firth: P.firth, rule: P.rule, base: P.base, holdout: main69.holdout[main69.chosen], generatedBy: CMD, fittedOn: `연계 데이터 완전한 날 ${main69.n.train}일(~${TRAIN_END})` }) + "\n",
+    JSON.stringify({ plan: "docs/analysis-plan/ops-targets.md", chosen: main69.chosen, threshold: 0.69, capacity: Math.round(cap), features: FEAT, mu: P.mu, sd: P.sd, beta: P.betas[main69.chosen] ?? null, rule: P.rule, base: P.base, holdout: main69.holdout[main69.chosen], holdoutBase: main69.holdout.base, test: main69.brierTests.find((x) => x.base === "base"), calibration: main69.calibration, nTrain: main69.n.train, generatedBy: CMD, fittedOn: `연계 데이터 완전한 날 ${main69.n.train}일(~${TRAIN_END})` }) + "\n",
   );
 
   const nm = (k: string) => ({ base: "기준 0: 행사일 평균 만차율", rule: "단순 규칙(좌석 합 임계값)" })[k] ?? k;

@@ -13,6 +13,9 @@ import { listEvents } from "./events";
 import { LangSchema } from "./events";
 import { defineTool, L } from "./types";
 import { startTimesOn } from "@/lib/model/kopisSchedule";
+import { fullProbability, nowcast, overlapping, showsOn, VENUE_SEATS, type FullProb, type Nowcast } from "@/lib/model/opsModels";
+import { loadWeather } from "@/lib/data/weather";
+import { nowKST } from "@/lib/time";
 
 const SCALE_RANK: Record<Scale, number> = { small: 0, medium: 1, large: 2 };
 /** 안내 인력 산정(가정): 종료 후 10분 출차 p90 100대당 1명, 최소 2명 / 임시주차장: 점유 p50 이 추정 최대치의 90% 초과 시 */
@@ -31,6 +34,17 @@ export interface OpsForecast {
   zones: { zone: string; fullFromHour: number | null; fullShare: number; near: boolean }[];
   staffing: { from: string; to: string; staff: number; reason: string }[];
   basis: "real" | "synthetic";
+  /** 만차 확률(그날 아침 정보만 쓰는 사전 모델) */
+  fullProb: FullProb | null;
+  /** 공연 겹침 경고: 서로 다른 공연장 시작 시각 ±60분 이내 */
+  overlap: {
+    shows: { title: string; venue: string; venueName: string; start: string; seats: number }[];
+    seatsSum: number;
+    overflowOpenAt: string;
+    extraStaff: number;
+  } | null;
+  /** 실시간 보정(공연 시작 +30분 ~ 종료 사이, 오늘만) */
+  nowcast: Nowcast | null;
 }
 
 export async function opsForecast(date: string, lang: "ko" | "en" | "ja" | "zh") {
@@ -82,7 +96,40 @@ export async function opsForecast(date: string, lang: "ko" | "en" | "ja" | "zh")
     staffing.push({ from: clock(endMin), to: clock(endMin + 120), staff: Math.max(2, Math.ceil(peak / 100) * STAFF_PER_100_CARS), reason: (lang === "ko" ? `출차 유도(종료 후 10분 최대 ${peak}대 예상)` : `Exit guidance (up to ${peak} cars/10 min)`) + basisNote });
     if (ovIdx >= 0) staffing.push({ from: hh(Math.max(0, ovIdx - 1)), to: clock(endMin), staff: 2, reason: lang === "ko" ? "임시주차장 개방·안내" : "Open overflow lot" });
   }
-  const data: OpsForecast = { date, dayType: dt, events: evs, scale, occupancy: occ, capacityEst: cap, fullAt: fullIdx >= 0 ? hh(fullIdx) : null, overflowAt: ovIdx >= 0 ? hh(ovIdx) : null, zones, staffing, basis: model.basis };
+  // 만차 확률·겹침 경고·나우캐스트(docs/ops-validation.md · docs/nowcast-validation.md)
+  const shows = showsOn(date, ev.data.events);
+  const w = await loadWeather().catch(() => null);
+  const wd = w?.data.days.find((x) => x.date === date);
+  const rain = !!wd && (wd.sky === "rain" || wd.sky === "snow" || (wd.rainProb ?? 0) >= 60);
+  const fullProb = await fullProbability(date, shows, rain).catch(() => null);
+  // 겹침 경고는 대형 공연장(좌석 2,000석 이상)끼리만 — 만차 모델의 '동시 공연' 입력과 같은 정의
+  const ov = overlapping(shows.filter((x) => x.venue && (VENUE_SEATS[x.venue] ?? 0) >= 2000));
+  const clk = (m: number) => `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+  const ovStarts = ov.flatMap((s) => s.starts).sort();
+  const ovVenues = [...new Set(ov.map((s) => s.venue!))];
+  const overlap = ov.length
+    ? {
+        shows: ov.map((s) => ({ title: s.title, venue: s.venue!, venueName: (lang === "ko" ? VENUE_MAP[s.venue!]?.nameKo : VENUE_MAP[s.venue!]?.nameEn) ?? s.venue!, start: s.starts.join("·"), seats: VENUE_SEATS[s.venue!] ?? 0 })),
+        seatsSum: ovVenues.reduce((a, v) => a + (VENUE_SEATS[v] ?? 0), 0),
+        // 권고(가정): 임시주차장은 첫 공연 시작 2시간 전 개방, 안내 인력은 공연장 1곳 추가마다 2명 가산
+        overflowOpenAt: clk(Math.max(0, +ovStarts[0].slice(0, 2) * 60 + +ovStarts[0].slice(3, 5) - 120)),
+        extraStaff: 2 * (ovVenues.length - 1),
+      }
+    : null;
+  let nc: Nowcast | null = null;
+  if (date === todayKST()) {
+    const now = nowKST();
+    const nowMin = now.getUTCHours() * 60 + now.getUTCMinutes();
+    const target = shows.filter((s) => s.venue && s.starts.length && (VENUE_SEATS[s.venue] ?? 0) >= 2000).sort((a, b) => (VENUE_SEATS[b.venue!] ?? 0) - (VENUE_SEATS[a.venue!] ?? 0))[0];
+    if (target) {
+      const live = await adapters.parkingLive.load().catch(() => null);
+      const sum = live?.source.mode === "live" ? (live.items[0]?.total ?? null) : null;
+      const start = target.starts[target.starts.length - 1];
+      const seats = overlap && overlap.shows.some((s) => s.venue === target.venue) ? overlap.seatsSum : (VENUE_SEATS[target.venue!] ?? 0);
+      nc = await nowcast({ date, start, runtimeMin: target.runtimeMin ?? 150, seats, parkingSum: sum, nowMin }).catch(() => null);
+    }
+  }
+  const data: OpsForecast = { date, dayType: dt, events: evs, scale, occupancy: occ, capacityEst: cap, fullAt: fullIdx >= 0 ? hh(fullIdx) : null, overflowAt: ovIdx >= 0 ? hh(ovIdx) : null, zones, staffing, basis: model.basis, fullProb, overlap, nowcast: nc };
   return { data, sources: [...ev.sources, cong.source, ...modelSources(model)] as SourceMeta[] };
 }
 
@@ -90,17 +137,45 @@ export const getOpsForecast = defineTool({
   name: "get_ops_forecast",
   title: "운영자 수요 예보",
   description:
-    "운영자용: 날짜별 행사 규모로 시간대별 주차 점유·만차 예상시각, 주차구역별 만차 시작 시간대(혼잡도 이력), 안내 인력·임시주차장 필요 시점을 제안합니다. Operator demand forecast for a date.",
+    "운영자용: 날짜별 행사 규모로 시간대별 주차 점유·만차 예상시각, 주차구역별 만차 시작 시간대(혼잡도 이력), 안내 인력·임시주차장 필요 시점을 제안합니다. 공연 겹침 경고(좌석 2,000석 이상 공연장끼리 시작 ±60분), 만차 확률(근거·보정 포함), 공연 중에는 실시간 세 구역 재차로 보정한 종료 후 3시간 출차량(80% 구간)도 줍니다. Operator demand forecast for a date: overlap warning for concurrent shows, full-capacity probability with its evidence, and a live nowcast of post-show exits during a show.",
   input: z.object({ date: z.string().optional().describe("YYYY-MM-DD"), lang: LangSchema }),
   async run({ date, lang }) {
     const d = date ?? todayKST();
     const { data, sources } = await opsForecast(d, lang);
-    const summary = L(lang, {
+    const fp = data.fullProb;
+    const ov = data.overlap;
+    const ovTxt = ov
+      ? L(lang, {
+          ko: ` ⚠ 공연 겹침: ${ov.shows.map((s) => `${s.title} @ ${s.venueName} ${s.start}`).join(" / ")} (좌석 합 ${ov.seatsSum.toLocaleString()}석). 임시주차장 ${ov.overflowOpenAt} 개방, 안내 인력 +${ov.extraStaff}명 권고(가정).`,
+          en: ` ⚠ Overlapping shows: ${ov.shows.map((s) => `${s.title} @ ${s.venueName} ${s.start}`).join(" / ")} (${ov.seatsSum.toLocaleString()} seats combined). Suggest opening the overflow lot at ${ov.overflowOpenAt} and +${ov.extraStaff} staff (assumption).`,
+          ja: ` ⚠ 公演重複: ${ov.shows.map((s) => `${s.title} @ ${s.venueName} ${s.start}`).join(" / ")} (座席計${ov.seatsSum.toLocaleString()})。臨時駐車場${ov.overflowOpenAt}開放、案内+${ov.extraStaff}名(仮定)。`,
+          zh: ` ⚠ 演出重叠: ${ov.shows.map((s) => `${s.title} @ ${s.venueName} ${s.start}`).join(" / ")} (座位合计${ov.seatsSum.toLocaleString()})。建议${ov.overflowOpenAt}开放临时停车场，引导人员+${ov.extraStaff}(假设)。`,
+        })
+      : "";
+    const fpTxt = fp
+      ? L(lang, {
+          ko: ` 만차 확률 ${Math.round(fp.probability * 100)}%(이 확률대 홀드아웃 실제 만차율 ${fp.calibration.observed ?? "-"}, ${fp.calibration.n}일; 모델 ${fp.basis.model}, 학습 ${fp.basis.trainDays}일, 평균 대비 개선 ${fp.basis.significant ? "유의" : "유의하지 않음"}).`,
+          en: ` Full-capacity probability ${Math.round(fp.probability * 100)}% (holdout full rate in this band ${fp.calibration.observed ?? "-"}, ${fp.calibration.n} days; ${fp.basis.model}, ${fp.basis.trainDays} training days; improvement over the event-day average ${fp.basis.significant ? "significant" : "not significant"}).`,
+          ja: ` 満車確率${Math.round(fp.probability * 100)}%(平均比の改善は${fp.basis.significant ? "有意" : "有意でない"})。`,
+          zh: ` 满车概率${Math.round(fp.probability * 100)}%(相对平均的改进${fp.basis.significant ? "显著" : "不显著"})。`,
+        })
+      : "";
+    const nc = data.nowcast;
+    const ncTxt = nc
+      ? L(lang, {
+          ko: ` 실시간 보정(${nc.input.at} 세 구역 ${nc.input.parkingSum}대, 평소 ${nc.input.typical}대): 종료 후 3시간(${nc.window}) 출차 약 ${nc.total3h}대(80% 구간 ${nc.pi80[0]}~${nc.pi80[1]}).`,
+          en: ` Live nowcast (${nc.input.at}: ${nc.input.parkingSum} cars in 3 zones vs usual ${nc.input.typical}): ~${nc.total3h} cars leave in the 3 h after the end (${nc.window}; 80% interval ${nc.pi80[0]}–${nc.pi80[1]}).`,
+          ja: ` 実時間補正: 終了後3時間の出庫 約${nc.total3h}台(80%区間 ${nc.pi80[0]}~${nc.pi80[1]})。`,
+          zh: ` 实时修正: 结束后3小时驶出约${nc.total3h}辆(80%区间 ${nc.pi80[0]}~${nc.pi80[1]})。`,
+        })
+      : "";
+    const summary0 = L(lang, {
       ko: `${d} 행사 ${data.events.length}건(규모 ${data.scale}). 만차 예상 ${data.fullAt ?? "없음"}, 임시주차장 필요 ${data.overflowAt ?? "없음"}. 인력 제안: ${data.staffing.map((s) => `${s.from}~${s.to} ${s.staff}명`).join(", ") || "기본 운영"}.`,
       en: `${d}: ${data.events.length} events (scale ${data.scale}). Expected full: ${data.fullAt ?? "no"}, overflow lot: ${data.overflowAt ?? "no"}. Staff: ${data.staffing.map((s) => `${s.from}-${s.to} ×${s.staff}`).join(", ") || "standard"}.`,
       ja: `${d} 公演${data.events.length}件。満車予想 ${data.fullAt ?? "なし"}、臨時駐車場 ${data.overflowAt ?? "不要"}。`,
       zh: `${d} 活动${data.events.length}场。预计满车 ${data.fullAt ?? "无"}，临时停车场 ${data.overflowAt ?? "不需要"}。`,
     });
+    const summary = summary0 + ovTxt + fpTxt + ncTxt;
     return { data, sources, summary, card: "ops" };
   },
 });

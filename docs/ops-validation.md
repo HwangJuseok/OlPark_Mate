@@ -1,6 +1,6 @@
 # 운영 목표 지표 검증 결과
 
-모든 수치는 `npx tsx scripts/validate-ops.ts` 출력이다(2026-11-28T20:56:53.765Z). 계획: [analysis-plan/ops-targets.md](analysis-plan/ops-targets.md)(계산 전 커밋).
+모든 수치는 `npx tsx scripts/validate-ops.ts` 출력이다(2026-11-28T20:59:36.174Z). 계획: [analysis-plan/ops-targets.md](analysis-plan/ops-targets.md)(계산 전 커밋).
 
 ## 1. 만차 확률 (하루 단위, 만차 = 그날 최대 재차 ≥ 용량 × 69%)
 

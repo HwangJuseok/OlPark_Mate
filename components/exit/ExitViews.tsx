@@ -46,6 +46,19 @@ export function CompareView({ pred }: { pred: ExitPrediction }) {
       <p className="muted mt-1 text-center text-[11px]">
         {t("arrivalBasis", { walk: pred.walkToCarMin ?? 10 })}
       </p>
+      <p className="muted text-center text-[11px]">
+        {t("evidence", { n: pred.n })}
+      </p>
+      {pred.nowcast && (
+        <p className="mt-1 rounded-lg bg-brand-50 p-2 text-center text-xs">
+          {t("nowcast", {
+            at: pred.nowcast.input.at,
+            n: pred.nowcast.total3h,
+            lo: pred.nowcast.pi80[0],
+            hi: pred.nowcast.pi80[1],
+          })}
+        </p>
+      )}
       {pred.clearAt !== null && pred.clearAt > pred.at.minute && (
         <p className="muted text-center text-xs">
           {t("clearAt", { n: pred.clearAt })}

@@ -1,0 +1,1 @@
+{"generatedBy":"`npx tsx scripts/robustness.ts`","residualQuantiles":{"q05":-719,"q10":-543,"q90":408,"q95":450},"holdoutCoverage":{"pi80":0.833,"pi90":0.889,"n":18},"cvEvents":60}
