@@ -43,7 +43,7 @@
       "busy": "有点拥挤，建议早点来",
       "full": "快满了，建议乘公共交通"
     },
-    "parkingScale": "相当于最拥挤时({cap}辆)的{pct}%",
+    "parkingScale": "约为三个区域(东2·南2·北2)最拥挤时({cap}辆)的{pct}%",
     "howCalc": "计算方法",
     "occupancyHow": "以2025年同时停车最多的{cap}辆为100%。与各区拥挤记录对比，超过{busy}%时多为拥挤，超过{full}%时多为满位。这是估算值，不是官方车位数。",
     "zonesTitle": "各区拥挤度",
@@ -340,7 +340,7 @@
     "nearVenue": "near venue",
     "hourFrom": "often full from {h}:00",
     "neverFull": "rarely full",
-    "occupancy": "Parked cars by hour (median)",
+    "occupancy": "Parked cars by hour (median) — 全园(所有入口)",
     "overflow": "Overflow lot needed",
     "visitors": "Monthly visitors",
     "weekdayExits": "Average exits by weekday",

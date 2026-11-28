@@ -1,36 +1,41 @@
 {
-  "generatedAt": "2026-11-27T14:15:44.440Z",
-  "capacityEst": 3279,
-  "basis": "inout(입출차 실데이터) 동시주차 98분위",
-  "linked": {
-    "max": 4359,
-    "p99": 3126,
-    "maxAt": "2025-04-06T15:00"
-  },
+  "generatedAt": "2026-11-28T22:49:42.858Z",
+  "scope": "3zone",
+  "scopeLabel": "동2·남2·북2 세 구역(실시간 API parking_sum 과 같은 범위)",
+  "capacityEst": 3073,
+  "basis": "2025 입출차 중 동2문·남2문·북2문 입구 차량의 10분 재차, 완전한 날 248일의 하루 최대값 98분위",
   "thresholds": {
-    "busyPct": 55,
-    "fullPct": 69,
-    "method": "혼잡도 CSV 등급별 같은 시각 주차대수 중앙값의 중간점"
+    "busyPct": 42,
+    "fullPct": 55,
+    "method": "주차장 혼잡도 CSV 등급별 같은 시각(그 시간 끝) 세 구역 재차 중앙값의 인접 등급 중간점"
   },
   "congestionJoin": {
-    "matched": 494,
+    "matched": 514,
     "perLevel": {
       "smooth": {
-        "n": 147,
-        "median": 1615,
-        "medianPct": 49
+        "n": 150,
+        "median": 1180,
+        "medianPct": 38
       },
       "busy": {
-        "n": 161,
-        "median": 2010,
-        "medianPct": 61
+        "n": 165,
+        "median": 1410,
+        "medianPct": 46
       },
       "full": {
-        "n": 186,
-        "median": 2510,
-        "medianPct": 77
+        "n": 199,
+        "median": 1940,
+        "medianPct": 63
       }
     }
   },
-  "caveat": "실시간 parking_sum 은 동2·남2·북2 구역 합계이고 연계 '주차대수'는 전체구역 기준일 수 있어 범위가 다를 수 있음(추정)"
+  "previous": {
+    "capacityEst": 3279,
+    "busyPct": 55,
+    "fullPct": 69,
+    "basis": "inout(입출차 실데이터) 동시주차 98분위",
+    "scope": "공원 전체 입구"
+  },
+  "note": "혼잡도 CSV 등급은 주차구역(P1~P11)별 기록이고, 세 구역 합계와 1:1 대응하지 않는다. 기준은 '그 시각 어느 구역이 그 등급이었을 때의 세 구역 합계' 분포에서 나온 근사다.",
+  "generatedBy": "npx tsx scripts/calibrate-parking.ts"
 }

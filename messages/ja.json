@@ -43,7 +43,7 @@
       "busy": "やや混んでいます。早めの来場がおすすめ",
       "full": "ほぼ満車です。公共交通がおすすめ"
     },
-    "parkingScale": "最も混んだ時({cap}台)の{pct}%の水準です",
+    "parkingScale": "3区域(東2・南2・北2)の最も混んだ時({cap}台)の約{pct}%です",
     "howCalc": "計算方法",
     "occupancyHow": "2025年に同時に最も多く駐車した{cap}台を100%としました。区域別の混雑記録と比べると、{busy}%を超えると混雑、{full}%を超えると満車の区域が多くありました。公式の駐車台数ではなく推定値です。",
     "zonesTitle": "区域別の混雑度",
@@ -340,7 +340,7 @@
     "nearVenue": "near venue",
     "hourFrom": "often full from {h}:00",
     "neverFull": "rarely full",
-    "occupancy": "Parked cars by hour (median)",
+    "occupancy": "Parked cars by hour (median) — 公園全体(全入口)",
     "overflow": "Overflow lot needed",
     "visitors": "Monthly visitors",
     "weekdayExits": "Average exits by weekday",

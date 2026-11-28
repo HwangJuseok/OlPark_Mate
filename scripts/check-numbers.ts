@@ -10,6 +10,7 @@ const NV = J("data/processed/nowcast-validation.json");
 const OV = J("data/processed/ops-validation.json");
 const RB = J("data/processed/robustness.json");
 const RC = J("data/processed/review-checks.json");
+const PC = J("data/processed/parking-calibration.json");
 const CE = J("eval/chat/results-deployed.json") as { rows: { trap: boolean; correct: boolean; hasSource: boolean; toolOk: boolean; langOk: boolean; route?: string }[] };
 const ceNT = CE.rows.filter((r) => !r.trap);
 const frac = (a: number, b: number) => `${a}/${b}`;
@@ -51,6 +52,8 @@ const claims: [string, keyof typeof DOC, string, string][] = [
   ["챗봇 언어 일치", "README", `질문 언어로 답한 비율은 ${frac(CE.rows.filter((r) => r.langOk).length, CE.rows.length)}`, "eval-chat"],
   ["챗봇 함정", "README", `'없다/모른다' ${frac(CE.rows.filter((r) => r.trap && r.correct).length, CE.rows.filter((r) => r.trap).length)}`, "eval-chat"],
   ["챗봇 규칙 경로 문항 수", "README", `규칙 ${CE.rows.filter((r) => r.route === "rules").length}문항`, "eval-chat"],
+  ["세 구역 주차 분모", "README", `${PC.capacityEst.toLocaleString("en-US")}대`, "calibrate-parking"],
+  ["세 구역 혼잡·만차 기준", "README", `혼잡 ${PC.thresholds.busyPct}% · 만차 ${PC.thresholds.fullPct}%`, "calibrate-parking"],
   ["채점 규칙 문서의 홀드아웃 T 오차", "rules", `${NV.holdout.errT[ch]}`, "validate-nowcast"],
   ["채점 규칙 문서의 Holm p", "rules", `${nvMean.pHolm}`, "validate-nowcast"],
 ];

@@ -9,7 +9,7 @@
     "lint": "eslint",
     "test": "vitest run",
     "build:validation-data": "tsx scripts/build-validation-data.ts",
-    "validate:all": "tsx scripts/data-coverage.ts && tsx scripts/validate-exit-model.ts && tsx scripts/validate-nowcast.ts && tsx scripts/validate-ops.ts && tsx scripts/robustness.ts && tsx scripts/review-checks.ts && tsx scripts/build-validation-summary.ts",
+    "validate:all": "tsx scripts/data-coverage.ts && tsx scripts/calibrate-parking.ts && tsx scripts/validate-exit-model.ts && tsx scripts/validate-nowcast.ts && tsx scripts/validate-ops.ts && tsx scripts/robustness.ts && tsx scripts/review-checks.ts && tsx scripts/build-validation-summary.ts",
     "typecheck": "tsc --noEmit -p ."
   },
   "dependencies": {

@@ -43,7 +43,7 @@
       "busy": "Getting busy, come early",
       "full": "Almost full, take transit"
     },
-    "parkingScale": "{pct}% of the busiest level seen ({cap} cars)",
+    "parkingScale": "About {pct}% of the busiest level for these three zones (East 2·South 2·North 2, {cap} cars)",
     "howCalc": "How this is calculated",
     "occupancyHow": "100% = the most cars parked at once in 2025 ({cap}). Compared with per-zone congestion records, zones were often busy above {busy}% and full above {full}%. This is an estimate, not official capacity.",
     "zonesTitle": "Congestion by zone",
@@ -340,7 +340,7 @@
     "nearVenue": "near venue",
     "hourFrom": "often full from {h}:00",
     "neverFull": "rarely full",
-    "occupancy": "Parked cars by hour (median)",
+    "occupancy": "Parked cars by hour (median) — whole park (all gates)",
     "overflow": "Overflow lot needed",
     "visitors": "Monthly visitors",
     "weekdayExits": "Average exits by weekday",

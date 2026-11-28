@@ -184,8 +184,8 @@ export const getParkingStatus = defineTool({
       };
     }
     const summary = L(lang, {
-      ko: `${liveTotal == null ? "지금 실시간 주차 대수는 받을 수 없어요" : `지금 ${liveTotal}대가 주차 중이에요`}(동2·남2·북2 합계${data.state === "maintenance" ? ", 점검 중이라 마지막 값" : data.state === "stale" ? ", 마지막 값" : ", 실시간"})${occ !== null ? `. 가장 붐볐던 때의 약 ${occ}% 수준이에요(추정)` : ""}. ${dt === "weekend" ? "주말" : "평일"} ${hour}시 무렵에는 구역의 ${pct ?? "-"}%가 만차였어요.`,
-      en: `${liveTotal == null ? "Live parking count unavailable" : `${liveTotal} cars parked now`} (East2/South2/North2${data.state === "ok" ? ", live" : ", last known"})${occ !== null ? `, est. occupancy ~${occ}%` : ""}. Historically ${pct ?? "-"}% of lot records are 'full' at ${hour}:00 on ${dt}s.`,
+      ko: `${liveTotal == null ? "지금 실시간 주차 대수는 받을 수 없어요" : `지금 ${liveTotal}대가 주차 중이에요`}(동2·남2·북2 합계${data.state === "maintenance" ? ", 점검 중이라 마지막 값" : data.state === "stale" ? ", 마지막 값" : ", 실시간"})${occ !== null ? `. 세 구역 기준 가장 붐볐던 때의 약 ${occ}% 수준이에요(추정)` : ""}. ${dt === "weekend" ? "주말" : "평일"} ${hour}시 무렵에는 구역의 ${pct ?? "-"}%가 만차였어요.`,
+      en: `${liveTotal == null ? "Live parking count unavailable" : `${liveTotal} cars parked now`} (East2/South2/North2${data.state === "ok" ? ", live" : ", last known"})${occ !== null ? `, est. occupancy ~${occ}% of the busiest level for these three zones` : ""}. Historically ${pct ?? "-"}% of lot records are 'full' at ${hour}:00 on ${dt}s.`,
       ja: `${liveTotal == null ? "現在、リアルタイムの駐車台数は取得できません" : `現在 ${liveTotal}台 駐車中`}(東2・南2・北2)。過去記録ではこの時間帯(${hour}時)の満車割合 ${pct ?? "-"}%。`,
       zh: `${liveTotal == null ? "目前无法获取实时停车数量" : `当前停车 ${liveTotal} 辆`}(东2·南2·北2)。历史记录显示该时段(${hour}点)满车比例 ${pct ?? "-"}%。`,
     });
