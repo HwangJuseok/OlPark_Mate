@@ -1,0 +1,1030 @@
+{
+ "generatedBy": "`npx tsx scripts/data-coverage.ts`",
+ "holdoutFrom": "2025-09-13",
+ "eventDays": [
+  {
+   "date": "2025-01-10",
+   "title": "나훈아 2024 고마웠습니다-라스트 콘서트(LAST CONCERT)",
+   "set": "train",
+   "scale": "medium",
+   "seats": 15000
+  },
+  {
+   "date": "2025-01-11",
+   "title": "나훈아 2024 고마웠습니다-라스트 콘서트(LAST CONCERT)",
+   "set": "train",
+   "scale": "medium",
+   "seats": 16184
+  },
+  {
+   "date": "2025-01-12",
+   "title": "나훈아 2024 고마웠습니다-라스트 콘서트(LAST CONCERT) / 벤슨 분 첫 단독 내한공연 / 벤슨 분 첫 단독 내한공연, 나훈아 2024 고마웠습니다-라스트 콘서트(LAST CONCERT)",
+   "set": "train",
+   "scale": "large",
+   "seats": 17452
+  },
+  {
+   "date": "2025-01-17",
+   "title": "GFRIEND 10th Anniversary < Season of Memories >, I.M WORLD TOUR 〈Off The Beat〉 FINAL IN SEOUL",
+   "set": "train",
+   "scale": "medium",
+   "seats": 5003
+  },
+  {
+   "date": "2025-01-18",
+   "title": "GFRIEND 10th Anniversary < Season of Memories >, I.M WORLD TOUR 〈Off The Beat〉 FINAL IN SEOUL / 2025 DAVICHI CONCERT 〈A Stitch in Time〉",
+   "set": "train",
+   "scale": "large",
+   "seats": 23639
+  },
+  {
+   "date": "2025-01-19",
+   "title": "2025 DAVICHI CONCERT 〈A Stitch in Time〉, GFRIEND 10th Anniversary < Season of Memories >, I.M WORLD TOUR 〈Off The Beat〉 FINAL IN SEOUL",
+   "set": "train",
+   "scale": "large",
+   "seats": 22455
+  },
+  {
+   "date": "2025-01-25",
+   "title": "2025 SUHO CONCERT 〈SU:HOMME〉 ENCORE / 터치드(TOUCHED) 단독 콘서트 HIGHLIGHT Ⅲ / 2025 BABYMONSTER 1st WORLD TOUR 〈HELLO MONSTERS〉 IN SEOUL",
+   "set": "train",
+   "scale": "large",
+   "seats": 23639
+  },
+  {
+   "date": "2025-01-26",
+   "title": "2025 SUHO CONCERT 〈SU:HOMME〉 ENCORE / 터치드(TOUCHED) 단독 콘서트 HIGHLIGHT Ⅲ / 2025 BABYMONSTER 1st WORLD TOUR 〈HELLO MONSTERS〉 IN SEOUL",
+   "set": "train",
+   "scale": "large",
+   "seats": 22455
+  },
+  {
+   "date": "2025-02-02",
+   "title": "THE BOYZ FAN-CON 〈THE B LAND〉",
+   "set": "train",
+   "scale": "medium",
+   "seats": 20003
+  },
+  {
+   "date": "2025-02-07",
+   "title": "2025 검정치마 단독공연 SONGS TO BRING YOU HOME / 2025 LEECHANGSUB SOLO CONCERT 〈The Wayfarer〉 ENCORE",
+   "set": "train",
+   "scale": "medium",
+   "seats": 7455
+  },
+  {
+   "date": "2025-02-08",
+   "title": "2025 황영웅 앨범 발매 쇼케이스 PANORAMA : SHOWKING / 2025 LEECHANGSUB SOLO CONCERT 〈The Wayfarer〉 ENCORE / 2025 검정치마 단독공연 SONGS TO BRING YOU HOME",
+   "set": "train",
+   "scale": "large",
+   "seats": 23639
+  },
+  {
+   "date": "2025-02-09",
+   "title": "2025 황영웅 앨범 발매 쇼케이스 PANORAMA : SHOWKING / 2025 LEECHANGSUB SOLO CONCERT 〈The Wayfarer〉 ENCORE / 2025 검정치마 단독공연 SONGS TO BRING YOU HOME",
+   "set": "train",
+   "scale": "large",
+   "seats": 22455
+  },
+  {
+   "date": "2025-02-14",
+   "title": "2025 TWS 1ST FANMEETING 〈42:CLUB〉 IN SEOUL / 2025 윤하 앵콜 콘서트 〈GROWTH THEORY : Final Edition〉",
+   "set": "train",
+   "scale": "large",
+   "seats": 15000
+  },
+  {
+   "date": "2025-02-15",
+   "title": "2025 박지현 콘서트 쇼맨쉽 SHOWMANSHIP / 2025 TWS 1ST FANMEETING 〈42:CLUB〉 IN SEOUL / 2025 윤하 앵콜 콘서트 〈GROWTH THEORY : Final Edition〉",
+   "set": "train",
+   "scale": "large",
+   "seats": 18636
+  },
+  {
+   "date": "2025-02-16",
+   "title": "2025 박지현 콘서트 쇼맨쉽 SHOWMANSHIP / 2025 TWS 1ST FANMEETING 〈42:CLUB〉 IN SEOUL / 2025 윤하 앵콜 콘서트 〈GROWTH THEORY : Final Edition〉",
+   "set": "train",
+   "scale": "large",
+   "seats": 17452
+  },
+  {
+   "date": "2025-02-22",
+   "title": "2025 영탁 단독 콘서트 TAK SHOW3 - 앙코르 / 2025 ONEW CONCERT [ONEW THE LIVE : CONNECTION] IN SEOUL",
+   "set": "train",
+   "scale": "large",
+   "seats": 18636
+  },
+  {
+   "date": "2025-02-23",
+   "title": "2025 영탁 단독 콘서트 TAK SHOW3 - 앙코르 / 2025 ONEW CONCERT [ONEW THE LIVE : CONNECTION] IN SEOUL",
+   "set": "train",
+   "scale": "large",
+   "seats": 18636
+  },
+  {
+   "date": "2025-03-01",
+   "title": "j-hope Tour HOPE ON THE STAGE in SEOUL / j-hope Tour HOPE ON THE STAGE in SEOUL, keshi: REQUIEM TOUR IN SEOU / keshi: REQUIEM TOUR IN SEOU",
+   "set": "train",
+   "scale": "large",
+   "seats": 18636
+  },
+  {
+   "date": "2025-03-02",
+   "title": "j-hope Tour HOPE ON THE STAGE in SEOUL",
+   "set": "train",
+   "scale": "large",
+   "seats": 16184
+  },
+  {
+   "date": "2025-03-07",
+   "title": "TAEYEON CONCERT - The TENSE",
+   "set": "train",
+   "scale": "medium",
+   "seats": 15000
+  },
+  {
+   "date": "2025-03-08",
+   "title": "TAEYEON CONCERT - The TENSE",
+   "set": "train",
+   "scale": "medium",
+   "seats": 16184
+  },
+  {
+   "date": "2025-03-09",
+   "title": "TAEYEON CONCERT - The TENSE",
+   "set": "train",
+   "scale": "medium",
+   "seats": 16184
+  },
+  {
+   "date": "2025-03-15",
+   "title": "2025년 이승환 콘서트 〈HEAVEN〉 - 서울 / 2024-25 aespa LIVE TOUR－SYNK：PARALLEL LINE－ENCORE / 보이위드우크 첫 단독 내한공연 BoyWithUke BURNOUT WORLD TOUR 2025",
+   "set": "train",
+   "scale": "large",
+   "seats": 23639
+  },
+  {
+   "date": "2025-03-16",
+   "title": "2025년 이승환 콘서트 〈HEAVEN〉 - 서울 / 2024-25 aespa LIVE TOUR－SYNK：PARALLEL LINE－ENCORE",
+   "set": "train",
+   "scale": "large",
+   "seats": 21187
+  },
+  {
+   "date": "2025-03-21",
+   "title": "2025 NCT WISH ASIA TOUR LOG in SEOUL, 2025 BTOB FAN-CON 3,2,1 GO! MELympic 콘서트 주간 3위",
+   "set": "train",
+   "scale": "medium",
+   "seats": 7455
+  },
+  {
+   "date": "2025-03-22",
+   "title": "2025 ATEEZ WORLD TOUR [TOWARDS THE LIGHT : WILL TO POWER] FINALE IN SEOUL / 2025 ATEEZ WORLD TOUR [TOWARDS THE LIGHT : WILL TO POWER] FINALE IN SEOUL, 2025 NCT WISH ASIA TOUR LOG in SEOUL, 2025 BTOB FAN-CON 3,2,1 GO! MELympic 콘서트 주간 3위 / 2025 NCT WISH ASIA TOUR LOG in SEOUL, 2025 BTOB FAN-CON 3,2,1 GO! MELympic 콘서트 주간 3위",
+   "set": "train",
+   "scale": "large",
+   "seats": 23639
+  },
+  {
+   "date": "2025-03-23",
+   "title": "2025 NCT WISH ASIA TOUR LOG in SEOUL / 2025 NCT WISH ASIA TOUR LOG in SEOUL, 2025 ATEEZ WORLD TOUR [TOWARDS THE LIGHT : WILL TO POWER] FINALE IN SEOUL, 2025 BTOB FAN-CON 3,2,1 GO! MELympic 콘서트 주간 3위 / 2025 ATEEZ WORLD TOUR [TOWARDS THE LIGHT : WILL TO POWER] FINALE IN SEOUL, 2025 BTOB FAN-CON 3,2,1 GO! MELympic 콘서트 주간 3위",
+   "set": "train",
+   "scale": "large",
+   "seats": 23639
+  },
+  {
+   "date": "2025-03-28",
+   "title": "정동원棟동 이야기話화 3rd 전국투어 콘서트 - 서울",
+   "set": "train",
+   "scale": "small",
+   "seats": 2452
+  },
+  {
+   "date": "2025-03-29",
+   "title": "〈미스터트롯3〉 전국투어 콘서트 / 정동원棟동 이야기話화 3rd 전국투어 콘서트 - 서울",
+   "set": "train",
+   "scale": "medium",
+   "seats": 7455
+  },
+  {
+   "date": "2025-03-30",
+   "title": "〈미스터트롯3〉 전국투어 콘서트 / 〈미스터트롯3〉 전국투어 콘서트, 정동원棟동 이야기話화 3rd 전국투어 콘서트 - 서울 / 정동원棟동 이야기話화 3rd 전국투어 콘서트 - 서울",
+   "set": "train",
+   "scale": "medium",
+   "seats": 7455
+  },
+  {
+   "date": "2025-04-05",
+   "title": "EUNHYUK LIVE TOUR 2025 -Limitless: Time- Special in SEOUL, 2025 IVE THE 3RD FAN CONCERT 〈IVE SCOUT〉",
+   "set": "train",
+   "scale": "large",
+   "seats": 18636
+  },
+  {
+   "date": "2025-04-06",
+   "title": "EUNHYUK LIVE TOUR 2025 -Limitless: Time- Special in SEOUL, 2025 IVE THE 3RD FAN CONCERT 〈IVE SCOUT〉",
+   "set": "train",
+   "scale": "large",
+   "seats": 18636
+  },
+  {
+   "date": "2025-04-11",
+   "title": "쇼뮤지컬 어게인, 드림하이",
+   "set": "train",
+   "scale": "small",
+   "seats": 1184
+  },
+  {
+   "date": "2025-04-12",
+   "title": "2025 STAYC TOUR STAY TUNED, 2025 2NE1 CONCERT ［WELCOME BACK］ ENCORE IN SEOUL",
+   "set": "train",
+   "scale": "large",
+   "seats": 18636
+  },
+  {
+   "date": "2025-04-13",
+   "title": "2025 STAYC TOUR STAY TUNED, 2025 2NE1 CONCERT ［WELCOME BACK］ ENCORE IN SEOUL",
+   "set": "train",
+   "scale": "large",
+   "seats": 18636
+  },
+  {
+   "date": "2025-04-18",
+   "title": "2025 ZEROBASEONE FAN-CON［BLUE MANSION］ / [서울] 2025 멜로망스 전국투어 콘서트 〈Romance Station〉 / DAY6 3RD WORLD TOUR〈FOREVER YOUNG〉FINALE in SEOUL",
+   "set": "train",
+   "scale": "medium",
+   "seats": 16184
+  },
+  {
+   "date": "2025-04-19",
+   "title": "2025 OH MY GIRL CONCERT [Milky Way], 2025 ZEROBASEONE FAN-CON［BLUE MANSION］",
+   "set": "train",
+   "scale": "medium",
+   "seats": 18636
+  },
+  {
+   "date": "2025-04-20",
+   "title": "2025 OH MY GIRL CONCERT [Milky Way], 2025 ZEROBASEONE FAN-CON［BLUE MANSION］",
+   "set": "train",
+   "scale": "medium",
+   "seats": 18636
+  },
+  {
+   "date": "2025-04-26",
+   "title": "2024-25 TAEMIN WORLD TOUR [Ephemeral Gaze] Finale / 2024-25 TAEMIN WORLD TOUR [Ephemeral Gaze] Finale, DAESUNG 2025 ASIA TOUR：D’s WAVE IN SEOUL / DAESUNG 2025 ASIA TOUR：D’s WAVE IN SEOUL",
+   "set": "train",
+   "scale": "large",
+   "seats": 18636
+  },
+  {
+   "date": "2025-04-27",
+   "title": "2024-25 TAEMIN WORLD TOUR [Ephemeral Gaze] Finale / 2024-25 TAEMIN WORLD TOUR [Ephemeral Gaze] Finale, DAESUNG 2025 ASIA TOUR：D’s WAVE IN SEOUL / DAESUNG 2025 ASIA TOUR：D’s WAVE IN SEOUL",
+   "set": "train",
+   "scale": "large",
+   "seats": 18636
+  },
+  {
+   "date": "2025-05-03",
+   "title": "YUURI ARENA LIVE 2025 at SEOUL, Xdinary Heroes〈Beautiful Mind〉World Tour in SEOUL",
+   "set": "train",
+   "scale": "large",
+   "seats": 18873
+  },
+  {
+   "date": "2025-05-04",
+   "title": "YUURI ARENA LIVE 2025 at SEOUL, Xdinary Heroes〈Beautiful Mind〉World Tour in SEOUL",
+   "set": "train",
+   "scale": "large",
+   "seats": 18873
+  },
+  {
+   "date": "2025-05-09",
+   "title": "DAY6 3RD WORLD TOUR〈FOREVER YOUNG〉FINALE in SEOUL / [서울 앵콜] 2025 박지현 콘서트 쇼맨쉽 ‘SHOWMANSHIP’",
+   "set": "train",
+   "scale": "large",
+   "seats": 18636
+  },
+  {
+   "date": "2025-05-10",
+   "title": "DAY6 3RD WORLD TOUR〈FOREVER YOUNG〉FINALE in SEOUL, 2025 N.Flying LIVE ＆CON4 : FULL CIRCLE",
+   "set": "train",
+   "scale": "large",
+   "seats": 18873
+  },
+  {
+   "date": "2025-05-11",
+   "title": "2025 N.Flying LIVE ＆CON4 : FULL CIRCLE / 2025 N.Flying LIVE ＆CON4 : FULL CIRCLE, DAY6 3RD WORLD TOUR〈FOREVER YOUNG〉FINALE in SEOUL / DAY6 3RD WORLD TOUR〈FOREVER YOUNG〉FINALE in SEOUL",
+   "set": "train",
+   "scale": "large",
+   "seats": 18873
+  },
+  {
+   "date": "2025-05-16",
+   "title": "DAY6 3RD WORLD TOUR〈FOREVER YOUNG〉FINALE in SEOUL / DAY6 3RD WORLD TOUR〈FOREVER YOUNG〉FINALE in SEOUL, 2025 BIBI 1st WORLD TOUR ［EVE］ IN SEOUL / 2025 BIBI 1st WORLD TOUR ［EVE］ IN SEOUL",
+   "set": "train",
+   "scale": "large",
+   "seats": 18636
+  },
+  {
+   "date": "2025-05-17",
+   "title": "DAY6 3RD WORLD TOUR〈FOREVER YOUNG〉FINALE in SEOUL, 2025 BIBI 1st WORLD TOUR ［EVE］ IN SEOUL / DAY6 3RD WORLD TOUR〈FOREVER YOUNG〉FINALE in SEOUL, 2025 BIBI 1st WORLD TOUR ［EVE］ IN SEOUL, 2025 KAI SOLO CONCERT TOUR 〈KAION〉 IN SEOUL / 2025 KAI SOLO CONCERT TOUR 〈KAION〉 IN SEOUL",
+   "set": "train",
+   "scale": "large",
+   "seats": 23876
+  },
+  {
+   "date": "2025-05-18",
+   "title": "2025 KAI SOLO CONCERT TOUR 〈KAION〉 IN SEOUL / 2025 KAI SOLO CONCERT TOUR 〈KAION〉 IN SEOUL, DAY6 3RD WORLD TOUR〈FOREVER YOUNG〉FINALE in SEOUL, 2025 BIBI 1st WORLD TOUR ［EVE］ IN SEOUL / DAY6 3RD WORLD TOUR〈FOREVER YOUNG〉FINALE in SEOUL, 2025 BIBI 1st WORLD TOUR ［EVE］ IN SEOUL",
+   "set": "train",
+   "scale": "large",
+   "seats": 23876
+  },
+  {
+   "date": "2025-05-23",
+   "title": "SHINee WORLD Ⅶ [E.S.S.A.Y] (Every Stage Shines Around You) / SHINee WORLD Ⅶ [E.S.S.A.Y] (Every Stage Shines Around You), [서울] 2025 멜로망스 전국투어 콘서트 〈Romance Station〉 / [서울] 2025 멜로망스 전국투어 콘서트 〈Romance Station〉",
+   "set": "train",
+   "scale": "large",
+   "seats": 18636
+  },
+  {
+   "date": "2025-05-24",
+   "title": "2025 Jay Park World Tour [Serenades & Body Rolls], SHINee WORLD Ⅶ [E.S.S.A.Y] (Every Stage Shines Around You), [서울] 2025 멜로망스 전국투어 콘서트 〈Romance Station〉",
+   "set": "train",
+   "scale": "large",
+   "seats": 23876
+  },
+  {
+   "date": "2025-05-25",
+   "title": "2025 Jay Park World Tour [Serenades & Body Rolls], [서울] 2025 멜로망스 전국투어 콘서트 〈Romance Station〉 / 2025 Jay Park World Tour [Serenades & Body Rolls], [서울] 2025 멜로망스 전국투어 콘서트 〈Romance Station〉, SHINee WORLD Ⅶ [E.S.S.A.Y] (Every Stage Shines Around You)",
+   "set": "train",
+   "scale": "large",
+   "seats": 23876
+  },
+  {
+   "date": "2025-05-30",
+   "title": "제17회 서울재즈페스티벌 2025",
+   "set": "train",
+   "scale": "large",
+   "seats": 1184
+  },
+  {
+   "date": "2025-06-01",
+   "title": "제17회 서울재즈페스티벌 2025",
+   "set": "train",
+   "scale": "large",
+   "seats": 1421
+  },
+  {
+   "date": "2025-06-07",
+   "title": "윤종신 전국투어 콘서트 그때 - 서울 / 윤종신 전국투어 콘서트 그때 - 서울, 2025 BAEKHYUN WORLD TOUR 〈Reverie〉 in SEOUL, 2025 ILLIT GLITTER DAY IN SEOUL / 2025 BAEKHYUN WORLD TOUR 〈Reverie〉 in SEOUL, 2025 ILLIT GLITTER DAY IN SEOUL",
+   "set": "train",
+   "scale": "large",
+   "seats": 16421
+  },
+  {
+   "date": "2025-06-08",
+   "title": "윤종신 전국투어 콘서트 그때 - 서울, 2025 BAEKHYUN WORLD TOUR 〈Reverie〉 in SEOUL / 윤종신 전국투어 콘서트 그때 - 서울, 2025 BAEKHYUN WORLD TOUR 〈Reverie〉 in SEOUL, 2025 ILLIT GLITTER DAY IN SEOUL / 2025 ILLIT GLITTER DAY IN SEOUL",
+   "set": "train",
+   "scale": "large",
+   "seats": 16421
+  },
+  {
+   "date": "2025-06-13",
+   "title": "공연명 미상(출차 급증 감지)",
+   "set": "train",
+   "scale": "small",
+   "seats": null
+  },
+  {
+   "date": "2025-06-14",
+   "title": "뷰티풀 민트 라이프 2025 / 뷰티풀 민트 라이프 2025, 2025 IRENE & SEULGI Concert Tour [ BALANCE ] in SEOUL",
+   "set": "train",
+   "scale": "large",
+   "seats": 2689
+  },
+  {
+   "date": "2025-06-15",
+   "title": "뷰티풀 민트 라이프 2025 / 뷰티풀 민트 라이프 2025, 2025 IRENE & SEULGI Concert Tour [ BALANCE ] in SEOUL",
+   "set": "train",
+   "scale": "large",
+   "seats": 2689
+  },
+  {
+   "date": "2025-06-19",
+   "title": "MyK FESTA [서울]",
+   "set": "train",
+   "scale": "large",
+   "seats": 15000
+  },
+  {
+   "date": "2025-06-20",
+   "title": "［서울］뮤지컬 번개맨 시즌2 - 여름맞이 특별공연 / [서울 앵콜] 2025 박지현 콘서트 쇼맨쉽 SHOWMANSHIP",
+   "set": "train",
+   "scale": "small",
+   "seats": 3636
+  },
+  {
+   "date": "2025-06-21",
+   "title": "[서울 앵콜] 2025 박지현 콘서트 쇼맨쉽 SHOWMANSHIP",
+   "set": "train",
+   "scale": "small",
+   "seats": 18873
+  },
+  {
+   "date": "2025-06-22",
+   "title": "[서울 앵콜] 2025 박지현 콘서트 쇼맨쉽 SHOWMANSHIP, ［서울］뮤지컬 번개맨 시즌2 - 여름맞이 특별공연 / [서울 앵콜] 2025 박지현 콘서트 쇼맨쉽 SHOWMANSHIP",
+   "set": "train",
+   "scale": "medium",
+   "seats": 3873
+  },
+  {
+   "date": "2025-06-27",
+   "title": "2025 PALMTREE ISLAND 3rd GALA CONCERT",
+   "set": "train",
+   "scale": "small",
+   "seats": 2452
+  },
+  {
+   "date": "2025-06-28",
+   "title": "2025 서울파크뮤직페스티벌 / 2025 서울파크뮤직페스티벌, 2025 PALMTREE ISLAND 3rd GALA CONCERT",
+   "set": "train",
+   "scale": "large",
+   "seats": 3873
+  },
+  {
+   "date": "2025-06-29",
+   "title": "2025 서울파크뮤직페스티벌, 2025 PALMTREE ISLAND 3rd GALA CONCERT / 2025 서울파크뮤직페스티벌",
+   "set": "train",
+   "scale": "large",
+   "seats": 3873
+  },
+  {
+   "date": "2025-07-04",
+   "title": "2025 RIIZE CONCERT TOUR [RIIZING LOUD] IN SEOUL",
+   "set": "train",
+   "scale": "large",
+   "seats": 20003
+  },
+  {
+   "date": "2025-07-05",
+   "title": "2025 RIIZE CONCERT TOUR [RIIZING LOUD] IN SEOUL",
+   "set": "train",
+   "scale": "large",
+   "seats": 22692
+  },
+  {
+   "date": "2025-07-06",
+   "title": "2025 RIIZE CONCERT TOUR [RIIZING LOUD] IN SEOUL",
+   "set": "train",
+   "scale": "large",
+   "seats": 22692
+  },
+  {
+   "date": "2025-07-11",
+   "title": "HIGHLIGHT LIVE 2025 [RIDE OR DIE] / https://www.ticketlink.co.kr/global/en/product/56356",
+   "set": "train",
+   "scale": "large",
+   "seats": 16184
+  },
+  {
+   "date": "2025-07-12",
+   "title": "HIGHLIGHT LIVE 2025 [RIDE OR DIE]",
+   "set": "train",
+   "scale": "large",
+   "seats": 23876
+  },
+  {
+   "date": "2025-07-13",
+   "title": "HIGHLIGHT LIVE 2025 [RIDE OR DIE]",
+   "set": "train",
+   "scale": "large",
+   "seats": 23876
+  },
+  {
+   "date": "2025-07-18",
+   "title": "2025 MONSTA X CONNECT X",
+   "set": "train",
+   "scale": "large",
+   "seats": 18636
+  },
+  {
+   "date": "2025-07-19",
+   "title": "2025 MONSTA X CONNECT X",
+   "set": "train",
+   "scale": "large",
+   "seats": 18873
+  },
+  {
+   "date": "2025-07-20",
+   "title": "2025 MONSTA X CONNECT X",
+   "set": "train",
+   "scale": "large",
+   "seats": 18873
+  },
+  {
+   "date": "2025-07-25",
+   "title": "BOYNEXTDOOR TOUR [KNOCK ON Vol.1] FINAL / BOYNEXTDOOR TOUR [KNOCK ON Vol.1] FINAL, 2025 WINNER CONCERT ［IN OUR CIRCLE］ / 2025 WINNER CONCERT ［IN OUR CIRCLE］",
+   "set": "train",
+   "scale": "large",
+   "seats": 16184
+  },
+  {
+   "date": "2025-07-26",
+   "title": "BOYNEXTDOOR TOUR [KNOCK ON Vol.1] FINAL, 2025 WINNER CONCERT ［IN OUR CIRCLE］",
+   "set": "train",
+   "scale": "large",
+   "seats": 18873
+  },
+  {
+   "date": "2025-07-27",
+   "title": "BOYNEXTDOOR TOUR [KNOCK ON Vol.1] FINAL, 2025 WINNER CONCERT ［IN OUR CIRCLE］",
+   "set": "train",
+   "scale": "large",
+   "seats": 18873
+  },
+  {
+   "date": "2025-10-03",
+   "title": "허용별 콘서트 : 보컬 전쟁 시즌2 The War of Vocalists II - 서울 앵콜 / 2025 QWER 1ST WORLDTOUR [ROCKATION] / 2025 QWER 1ST WORLDTOUR [ROCKATION], 허용별 콘서트 : 보컬 전쟁 시즌2 The War of Vocalists II - 서울 앵콜 / 2025 ZEROBASEONE WORLD TOUR ［HERE ＆ NOW］ IN SEOUL",
+   "set": "holdout",
+   "scale": "large",
+   "seats": 22692
+  },
+  {
+   "date": "2025-10-04",
+   "title": "2025 QWER 1ST WORLDTOUR [ROCKATION] / 2025 QWER 1ST WORLDTOUR [ROCKATION], 2025 ZEROBASEONE WORLD TOUR ［HERE ＆ NOW］ IN SEOUL / 2025 ZEROBASEONE WORLD TOUR ［HERE ＆ NOW］ IN SEOUL",
+   "set": "holdout",
+   "scale": "large",
+   "seats": 20240
+  },
+  {
+   "date": "2025-10-05",
+   "title": "2025 QWER 1ST WORLDTOUR [ROCKATION], 2025 ZEROBASEONE WORLD TOUR ［HERE ＆ NOW］ IN SEOUL",
+   "set": "holdout",
+   "scale": "large",
+   "seats": 20240
+  },
+  {
+   "date": "2025-10-08",
+   "title": "폭풍우 치는 밤에",
+   "set": "holdout",
+   "scale": "small",
+   "seats": 237
+  },
+  {
+   "date": "2025-10-10",
+   "title": "2025-26 TREASURE TOUR［PULSE ON］IN SEOUL / 2025 하현상 콘서트 〈Navy Horizon〉",
+   "set": "holdout",
+   "scale": "large",
+   "seats": 20003
+  },
+  {
+   "date": "2025-10-11",
+   "title": "2025 쎄시봉 ［The Last］ 콘서트 - 서울 / 2025-26 TREASURE TOUR［PULSE ON］IN SEOUL / 2025 하현상 콘서트 〈Navy Horizon〉",
+   "set": "holdout",
+   "scale": "large",
+   "seats": 22692
+  },
+  {
+   "date": "2025-10-12",
+   "title": "2025 쎄시봉 ［The Last］ 콘서트 - 서울 / 2025-26 TREASURE TOUR［PULSE ON］IN SEOUL / 2025 하현상 콘서트 〈Navy Horizon〉",
+   "set": "holdout",
+   "scale": "large",
+   "seats": 22692
+  },
+  {
+   "date": "2025-10-17",
+   "title": "비보쇼 with Friends",
+   "set": "holdout",
+   "scale": "small",
+   "seats": 1000
+  },
+  {
+   "date": "2025-10-18",
+   "title": "그랜드 민트 페스티벌 2025 / 비보쇼 with Friends",
+   "set": "holdout",
+   "scale": "large",
+   "seats": 1421
+  },
+  {
+   "date": "2025-10-19",
+   "title": "그랜드 민트 페스티벌 2025 / 비보쇼 with Friends",
+   "set": "holdout",
+   "scale": "large",
+   "seats": 1421
+  },
+  {
+   "date": "2025-10-24",
+   "title": "ENHYPEN WORLD TOUR, WALK THE LINE: FINAL [서울]",
+   "set": "holdout",
+   "scale": "large",
+   "seats": 15000
+  },
+  {
+   "date": "2025-10-25",
+   "title": "NEXZ SPECIAL CONCERT〈ONE BEAT〉",
+   "set": "holdout",
+   "scale": "small",
+   "seats": 18873
+  },
+  {
+   "date": "2025-10-27",
+   "title": "공연명 미상(출차 급증 감지)",
+   "set": "holdout",
+   "scale": "small",
+   "seats": null
+  },
+  {
+   "date": "2025-11-01",
+   "title": "IVE WORLD TOUR [SHOW WHAT I AM], 2025 THE신승훈SHOW 〈SINCERELY 35〉",
+   "set": "holdout",
+   "scale": "large",
+   "seats": 17689
+  },
+  {
+   "date": "2025-11-02",
+   "title": "IVE WORLD TOUR [SHOW WHAT I AM] / IVE WORLD TOUR [SHOW WHAT I AM], 2025 THE신승훈SHOW 〈SINCERELY 35〉 / 2025 THE신승훈SHOW 〈SINCERELY 35〉",
+   "set": "holdout",
+   "scale": "large",
+   "seats": 17689
+  },
+  {
+   "date": "2025-12-05",
+   "title": "2025 god CONCERT < ICONIC BOX > - 서울, 2025 정승환의 안녕, 겨울",
+   "set": "holdout",
+   "scale": "large",
+   "seats": 20003
+  },
+  {
+   "date": "2025-12-06",
+   "title": "2025 god CONCERT < ICONIC BOX > - 서울, 2025 정승환의 안녕, 겨울, 2025 손태진 전국투어 콘서트 〈It‘s Son Time〉",
+   "set": "holdout",
+   "scale": "large",
+   "seats": 23876
+  },
+  {
+   "date": "2025-12-07",
+   "title": "2025 손태진 전국투어 콘서트 〈It‘s Son Time〉 / 2025 손태진 전국투어 콘서트 〈It‘s Son Time〉, 2025 god CONCERT < ICONIC BOX > - 서울, 2025 정승환의 안녕, 겨울 / 2025 god CONCERT < ICONIC BOX > - 서울, 2025 정승환의 안녕, 겨울",
+   "set": "holdout",
+   "scale": "large",
+   "seats": 23876
+  }
+ ],
+ "holdout": [
+  "2025-10-03",
+  "2025-10-04",
+  "2025-10-05",
+  "2025-10-08",
+  "2025-10-10",
+  "2025-10-11",
+  "2025-10-12",
+  "2025-10-17",
+  "2025-10-18",
+  "2025-10-19",
+  "2025-10-24",
+  "2025-10-25",
+  "2025-10-27",
+  "2025-11-01",
+  "2025-11-02",
+  "2025-12-05",
+  "2025-12-06",
+  "2025-12-07"
+ ],
+ "truncated": [
+  "2025-01-05",
+  "2025-01-27",
+  "2025-01-28",
+  "2025-01-29",
+  "2025-01-30",
+  "2025-01-31",
+  "2025-02-28",
+  "2025-03-31",
+  "2025-04-30",
+  "2025-05-31",
+  "2025-06-30",
+  "2025-07-31",
+  "2025-08-01",
+  "2025-08-02",
+  "2025-08-03",
+  "2025-08-04",
+  "2025-08-05",
+  "2025-08-06",
+  "2025-08-07",
+  "2025-08-08",
+  "2025-08-09",
+  "2025-08-10",
+  "2025-08-11",
+  "2025-08-12",
+  "2025-08-13",
+  "2025-08-14",
+  "2025-08-15",
+  "2025-08-16",
+  "2025-08-17",
+  "2025-08-18",
+  "2025-08-19",
+  "2025-08-20",
+  "2025-08-21",
+  "2025-08-22",
+  "2025-08-23",
+  "2025-08-24",
+  "2025-08-25",
+  "2025-08-26",
+  "2025-08-27",
+  "2025-08-28",
+  "2025-08-29",
+  "2025-08-30",
+  "2025-08-31",
+  "2025-09-01",
+  "2025-09-02",
+  "2025-09-03",
+  "2025-09-04",
+  "2025-09-05",
+  "2025-09-06",
+  "2025-09-07",
+  "2025-09-08",
+  "2025-09-09",
+  "2025-09-10",
+  "2025-09-11",
+  "2025-09-12",
+  "2025-09-13",
+  "2025-09-14",
+  "2025-09-15",
+  "2025-09-16",
+  "2025-09-17",
+  "2025-09-18",
+  "2025-09-19",
+  "2025-09-20",
+  "2025-09-21",
+  "2025-09-22",
+  "2025-09-23",
+  "2025-09-24",
+  "2025-09-25",
+  "2025-09-26",
+  "2025-09-27",
+  "2025-09-28",
+  "2025-09-29",
+  "2025-09-30",
+  "2025-10-06",
+  "2025-10-07",
+  "2025-10-31",
+  "2025-11-07",
+  "2025-11-08",
+  "2025-11-09",
+  "2025-11-10",
+  "2025-11-11",
+  "2025-11-12",
+  "2025-11-13",
+  "2025-11-14",
+  "2025-11-15",
+  "2025-11-16",
+  "2025-11-17",
+  "2025-11-18",
+  "2025-11-19",
+  "2025-11-20",
+  "2025-11-21",
+  "2025-11-23",
+  "2025-11-24",
+  "2025-11-25",
+  "2025-11-26",
+  "2025-11-27",
+  "2025-11-28",
+  "2025-12-08",
+  "2025-12-09",
+  "2025-12-10",
+  "2025-12-11",
+  "2025-12-12",
+  "2025-12-13",
+  "2025-12-14",
+  "2025-12-15",
+  "2025-12-16",
+  "2025-12-17",
+  "2025-12-18",
+  "2025-12-19",
+  "2025-12-20",
+  "2025-12-22",
+  "2025-12-23",
+  "2025-12-24",
+  "2025-12-26",
+  "2025-12-29",
+  "2025-12-30",
+  "2025-12-31",
+  "2026-01-02",
+  "2026-01-05",
+  "2026-01-06",
+  "2026-01-07",
+  "2026-01-08",
+  "2026-01-09",
+  "2026-01-12",
+  "2026-01-19",
+  "2026-01-27",
+  "2026-01-28",
+  "2026-01-30",
+  "2026-01-31",
+  "2026-02-11",
+  "2026-02-17"
+ ],
+ "tours": [
+  {
+   "title": "나훈아 2024 고마웠습니다-라스트 콘서트(LAST CONCERT)",
+   "dates": [
+    "2025-01-10",
+    "2025-01-11"
+   ],
+   "sets": [
+    "train",
+    "train"
+   ]
+  },
+  {
+   "title": "2025 SUHO CONCERT 〈SU:HOMME〉 ENCORE / 터치드(TOUCHED) 단독 콘서트 HIGHLIGHT Ⅲ / 2025 BABYMONSTER 1st WORLD TOUR 〈HELLO MONSTERS〉 IN SEOUL",
+   "dates": [
+    "2025-01-25",
+    "2025-01-26"
+   ],
+   "sets": [
+    "train",
+    "train"
+   ]
+  },
+  {
+   "title": "2025 황영웅 앨범 발매 쇼케이스 PANORAMA : SHOWKING / 2025 LEECHANGSUB SOLO CONCERT 〈The Wayfarer〉 ENCORE / 2025 검정치마 단독공연 SONGS TO BRING YOU HOME",
+   "dates": [
+    "2025-02-08",
+    "2025-02-09"
+   ],
+   "sets": [
+    "train",
+    "train"
+   ]
+  },
+  {
+   "title": "2025 박지현 콘서트 쇼맨쉽 SHOWMANSHIP / 2025 TWS 1ST FANMEETING 〈42:CLUB〉 IN SEOUL / 2025 윤하 앵콜 콘서트 〈GROWTH THEORY : Final Edition〉",
+   "dates": [
+    "2025-02-15",
+    "2025-02-16"
+   ],
+   "sets": [
+    "train",
+    "train"
+   ]
+  },
+  {
+   "title": "2025 영탁 단독 콘서트 TAK SHOW3 - 앙코르 / 2025 ONEW CONCERT [ONEW THE LIVE : CONNECTION] IN SEOUL",
+   "dates": [
+    "2025-02-22",
+    "2025-02-23"
+   ],
+   "sets": [
+    "train",
+    "train"
+   ]
+  },
+  {
+   "title": "TAEYEON CONCERT - The TENSE",
+   "dates": [
+    "2025-03-07",
+    "2025-03-08",
+    "2025-03-09"
+   ],
+   "sets": [
+    "train",
+    "train",
+    "train"
+   ]
+  },
+  {
+   "title": "EUNHYUK LIVE TOUR 2025 -Limitless: Time- Special in SEOUL, 2025 IVE THE 3RD FAN CONCERT 〈IVE SCOUT〉",
+   "dates": [
+    "2025-04-05",
+    "2025-04-06"
+   ],
+   "sets": [
+    "train",
+    "train"
+   ]
+  },
+  {
+   "title": "2025 STAYC TOUR STAY TUNED, 2025 2NE1 CONCERT ［WELCOME BACK］ ENCORE IN SEOUL",
+   "dates": [
+    "2025-04-12",
+    "2025-04-13"
+   ],
+   "sets": [
+    "train",
+    "train"
+   ]
+  },
+  {
+   "title": "2025 OH MY GIRL CONCERT [Milky Way], 2025 ZEROBASEONE FAN-CON［BLUE MANSION］",
+   "dates": [
+    "2025-04-19",
+    "2025-04-20"
+   ],
+   "sets": [
+    "train",
+    "train"
+   ]
+  },
+  {
+   "title": "2024-25 TAEMIN WORLD TOUR [Ephemeral Gaze] Finale / 2024-25 TAEMIN WORLD TOUR [Ephemeral Gaze] Finale, DAESUNG 2025 ASIA TOUR：D’s WAVE IN SEOUL / DAESUNG 2025 ASIA TOUR：D’s WAVE IN SEOUL",
+   "dates": [
+    "2025-04-26",
+    "2025-04-27"
+   ],
+   "sets": [
+    "train",
+    "train"
+   ]
+  },
+  {
+   "title": "YUURI ARENA LIVE 2025 at SEOUL, Xdinary Heroes〈Beautiful Mind〉World Tour in SEOUL",
+   "dates": [
+    "2025-05-03",
+    "2025-05-04"
+   ],
+   "sets": [
+    "train",
+    "train"
+   ]
+  },
+  {
+   "title": "뷰티풀 민트 라이프 2025 / 뷰티풀 민트 라이프 2025, 2025 IRENE & SEULGI Concert Tour [ BALANCE ] in SEOUL",
+   "dates": [
+    "2025-06-14",
+    "2025-06-15"
+   ],
+   "sets": [
+    "train",
+    "train"
+   ]
+  },
+  {
+   "title": "2025 RIIZE CONCERT TOUR [RIIZING LOUD] IN SEOUL",
+   "dates": [
+    "2025-07-04",
+    "2025-07-05",
+    "2025-07-06"
+   ],
+   "sets": [
+    "train",
+    "train",
+    "train"
+   ]
+  },
+  {
+   "title": "HIGHLIGHT LIVE 2025 [RIDE OR DIE]",
+   "dates": [
+    "2025-07-12",
+    "2025-07-13"
+   ],
+   "sets": [
+    "train",
+    "train"
+   ]
+  },
+  {
+   "title": "2025 MONSTA X CONNECT X",
+   "dates": [
+    "2025-07-18",
+    "2025-07-19",
+    "2025-07-20"
+   ],
+   "sets": [
+    "train",
+    "train",
+    "train"
+   ]
+  },
+  {
+   "title": "BOYNEXTDOOR TOUR [KNOCK ON Vol.1] FINAL, 2025 WINNER CONCERT ［IN OUR CIRCLE］",
+   "dates": [
+    "2025-07-26",
+    "2025-07-27"
+   ],
+   "sets": [
+    "train",
+    "train"
+   ]
+  },
+  {
+   "title": "2025 쎄시봉 ［The Last］ 콘서트 - 서울 / 2025-26 TREASURE TOUR［PULSE ON］IN SEOUL / 2025 하현상 콘서트 〈Navy Horizon〉",
+   "dates": [
+    "2025-10-11",
+    "2025-10-12"
+   ],
+   "sets": [
+    "holdout",
+    "holdout"
+   ]
+  },
+  {
+   "title": "그랜드 민트 페스티벌 2025 / 비보쇼 with Friends",
+   "dates": [
+    "2025-10-18",
+    "2025-10-19"
+   ],
+   "sets": [
+    "holdout",
+    "holdout"
+   ]
+  }
+ ]
+}

@@ -10,7 +10,8 @@ const gbin = (s: string) =>
     (Date.parse(s.replace(" ", "T") + "+09:00") - day0) / 60000 / BIN,
   );
 
-export async function buildOcc3(path = "data/raw/inout2025.csv") {
+/** gates=null 이면 모든 입구(공원 전체) */
+export async function buildOcc3(path = "data/raw/inout2025.csv", gates: RegExp | null = GATES) {
   const N = 366 * 144 + 144;
   const delta = new Int32Array(N + 1);
   const rl = createInterface({ input: createReadStream(path, "utf8") });
@@ -30,7 +31,7 @@ export async function buildOcc3(path = "data/raw/inout2025.csv") {
       iGate = head.indexOf("입구");
       continue;
     }
-    if (!GATES.test(c[iGate] ?? "") || !c[iIn] || !c[iOut]) continue;
+    if ((gates && !gates.test(c[iGate] ?? "")) || !c[iIn] || !c[iOut]) continue;
     const a = gbin(c[iIn]) + 1;
     const b = gbin(c[iOut]) + 1;
     if (!(a >= 0 && b <= N && b >= a)) continue;
