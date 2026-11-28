@@ -226,7 +226,13 @@
     "trainCrowd": "演出结束时段(22点)列车拥挤度平均: {list}(SK Geovision Puzzle统计)",
     "transitTitle": "乘公共交通回家 — 主要目的地(奥林匹克公园站出发)",
     "transitLine": "{min}分钟 · {fare}韩元 · 换乘{n}次",
-    "transitNote": "TMAP公共交通路线(截至{date}，因时段而异)"
+    "transitNote": "TMAP公共交通路线(截至{date}，因时段而异)",
+    "transitOpen": "查看{n}处",
+    "transitClose": "关闭",
+    "transitSort": "排序",
+    "transitSort_time": "最快",
+    "transitSort_fare": "最便宜",
+    "transitSort_transfers": "换乘最少"
   },
   "calendar": {
     "title": "拥挤日历",

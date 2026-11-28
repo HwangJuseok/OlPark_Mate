@@ -226,7 +226,13 @@
     "trainCrowd": "Train crowding around 22:00 on this weekday: {list} (SK Geovision Puzzle stats)",
     "transitTitle": "Getting home by transit — major destinations (from Olympic Park Stn)",
     "transitLine": "{min} min · ₩{fare} · {n} transfer(s)",
-    "transitNote": "TMAP transit route (as of {date}; varies by time of day)"
+    "transitNote": "TMAP transit route (as of {date}; varies by time of day)",
+    "transitOpen": "See {n}",
+    "transitClose": "Close",
+    "transitSort": "Sort",
+    "transitSort_time": "Fastest",
+    "transitSort_fare": "Cheapest",
+    "transitSort_transfers": "Fewest transfers"
   },
   "calendar": {
     "title": "Crowd Calendar",

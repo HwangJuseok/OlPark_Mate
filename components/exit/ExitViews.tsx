@@ -2,7 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { TRANSIT_HOME } from "@/lib/data/venueAccess";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import type { ExitPrediction, TripPlan } from "@/lib/tools/exit";
 
@@ -166,41 +166,118 @@ export function TripView({ plan }: { plan: TripPlan }) {
 /** 올림픽공원역에서 주요 목적지까지 대중교통(TMAP, 한 번 계산해 저장 — 실행 중 호출 없음) */
 function TransitHomeList() {
   const t = useTranslations("exit");
+  const dlg = useRef<HTMLDialogElement>(null);
+  const [sort, setSort] = useState<"time" | "fare" | "transfers">("time");
   const dests = Object.entries(TRANSIT_HOME);
   if (!dests.length) return null;
   const mode = (m: string) =>
     m === "SUBWAY" ? "🚇" : m === "BUS" ? "🚌" : m === "WALK" ? "🚶" : "•";
+  const key = (r: (typeof dests)[number][1]) =>
+    sort === "time"
+      ? r.minutes
+      : sort === "fare"
+        ? (r.fare ?? Infinity)
+        : (r.transfers ?? 9);
+  const sorted = [...dests].sort(
+    (a, b) => key(a[1]) - key(b[1]) || a[1].minutes - b[1].minutes,
+  );
+  const fastest = [...dests]
+    .sort((a, b) => a[1].minutes - b[1].minutes)
+    .slice(0, 3);
+  const label = (name: string) => (name.endsWith("역") ? name : `${name}역`);
   return (
-    <details className="rounded-xl border border-[var(--line)] px-3 py-2">
-      <summary className="cursor-pointer text-sm font-semibold text-ink-800">
-        {t("transitTitle")}
-      </summary>
-      <ul className="mt-1 divide-y divide-[var(--line)]">
-        {dests.map(([name, r]) => (
-          <li key={name} className="py-2 text-sm">
-            <p className="font-semibold text-ink-900">
-              {name.endsWith("역") ? name : `${name}역`} ·{" "}
-              {t("transitLine", {
-                min: r.minutes,
-                fare: (r.fare ?? 0).toLocaleString(),
-                n: r.transfers ?? 0,
-              })}
-            </p>
-            <p className="muted text-xs">
-              {r.legs
-                .filter((l) => l.mode !== "WALK")
-                .map(
-                  (l) =>
-                    `${mode(l.mode)} ${l.route ?? ""} ${l.from ?? ""}→${l.to ?? ""} ${l.minutes}′`,
-                )
-                .join("  ·  ")}
-            </p>
-          </li>
-        ))}
-      </ul>
-      <p className="muted text-[11px]">
-        {t("transitNote", { date: dests[0][1].fetchedAt })}
-      </p>
-    </details>
+    <>
+      <button
+        type="button"
+        onClick={() => dlg.current?.showModal()}
+        aria-haspopup="dialog"
+        className="flex w-full items-center justify-between gap-2 rounded-xl border border-[var(--line)] px-3 py-2.5 text-left hover:bg-ink-50"
+      >
+        <span className="min-w-0">
+          <span className="block text-sm font-semibold text-ink-800">
+            {t("transitTitle")}
+          </span>
+          <span className="muted block truncate text-xs">
+            {fastest.map(([n, r]) => `${label(n)} ${r.minutes}′`).join(" · ")} …
+          </span>
+        </span>
+        <span className="shrink-0 text-xs font-semibold text-brand-700">
+          {t("transitOpen", { n: dests.length })}
+        </span>
+      </button>
+      <dialog
+        ref={dlg}
+        aria-labelledby="transit-title"
+        onClick={(e) => {
+          if (e.target === dlg.current) dlg.current?.close(); // 바깥(배경)을 누르면 닫기
+        }}
+        className="m-auto max-h-[85dvh] w-[min(100%-1.5rem,34rem)] overflow-hidden rounded-2xl bg-[var(--card)] p-0 text-ink-900 shadow-xl backdrop:bg-black/45"
+      >
+        <div className="flex max-h-[85dvh] flex-col">
+          <div className="border-b border-[var(--line)] p-4 pb-3">
+            <div className="flex items-center justify-between gap-3">
+              <h2 id="transit-title" className="text-[17px] font-bold">
+                {t("transitTitle")}
+              </h2>
+              <button
+                type="button"
+                onClick={() => dlg.current?.close()}
+                className="chip shrink-0 px-3 py-1.5 text-sm"
+              >
+                ✕ {t("transitClose")}
+              </button>
+            </div>
+            <div
+              role="radiogroup"
+              aria-label={t("transitSort")}
+              className="mt-3 flex flex-wrap gap-1.5"
+            >
+              {(["time", "fare", "transfers"] as const).map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  role="radio"
+                  aria-checked={sort === k}
+                  onClick={() => setSort(k)}
+                  className={`chip px-3 py-1.5 text-[13px] ${sort === k ? "btn-primary border-transparent" : ""}`}
+                >
+                  {t(`transitSort_${k}`)}
+                </button>
+              ))}
+            </div>
+          </div>
+          <ul
+            tabIndex={0}
+            aria-label={t("transitTitle")}
+            className="divide-y divide-[var(--line)] overflow-y-auto px-4"
+          >
+            {sorted.map(([name, r]) => (
+              <li key={name} className="py-2.5 text-sm">
+                <p className="font-semibold text-ink-900">
+                  {label(name)} ·{" "}
+                  {t("transitLine", {
+                    min: r.minutes,
+                    fare: (r.fare ?? 0).toLocaleString(),
+                    n: r.transfers ?? 0,
+                  })}
+                </p>
+                <p className="muted text-xs leading-relaxed">
+                  {r.legs
+                    .filter((l) => l.mode !== "WALK")
+                    .map(
+                      (l) =>
+                        `${mode(l.mode)} ${l.route ?? ""} ${l.from ?? ""}→${l.to ?? ""} ${l.minutes}′`,
+                    )
+                    .join("  ·  ")}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <p className="muted border-t border-[var(--line)] px-4 py-2 text-[11px]">
+            {t("transitNote", { date: dests[0][1].fetchedAt })}
+          </p>
+        </div>
+      </dialog>
+    </>
   );
 }

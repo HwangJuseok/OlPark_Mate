@@ -226,7 +226,13 @@
     "trainCrowd": "공연 끝나는 시간대(22시) 열차 혼잡도 평균: {list} (SK 지오비전 퍼즐 통계)",
     "transitTitle": "집까지 대중교통 — 주요 목적지(올림픽공원역 출발)",
     "transitLine": "{min}분 · {fare}원 · 환승 {n}번",
-    "transitNote": "TMAP 대중교통 경로({date} 기준, 시간대에 따라 달라질 수 있어요)"
+    "transitNote": "TMAP 대중교통 경로({date} 기준, 시간대에 따라 달라질 수 있어요)",
+    "transitOpen": "{n}곳 보기",
+    "transitClose": "닫기",
+    "transitSort": "정렬",
+    "transitSort_time": "빠른 순",
+    "transitSort_fare": "요금 낮은 순",
+    "transitSort_transfers": "환승 적은 순"
   },
   "calendar": {
     "title": "붐빔 캘린더",

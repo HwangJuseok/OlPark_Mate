@@ -226,7 +226,13 @@
     "trainCrowd": "公演終了時間帯(22時)の列車混雑度平均: {list}(SK ジオビジョン・パズル統計)",
     "transitTitle": "公共交通で帰る — 主な目的地(オリンピック公園駅発)",
     "transitLine": "{min}分 · {fare}ウォン · 乗換{n}回",
-    "transitNote": "TMAP公共交通ルート({date}時点、時間帯で変わります)"
+    "transitNote": "TMAP公共交通ルート({date}時点、時間帯で変わります)",
+    "transitOpen": "{n}か所を見る",
+    "transitClose": "閉じる",
+    "transitSort": "並べ替え",
+    "transitSort_time": "早い順",
+    "transitSort_fare": "安い順",
+    "transitSort_transfers": "乗換が少ない順"
   },
   "calendar": {
     "title": "混雑カレンダー",
