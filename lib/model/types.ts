@@ -24,7 +24,7 @@ export interface PostEvent {
   dayType: DayKind;
   weather: Weather;
   estEnd: string; // HH:MM (출차 급증 시점에서 역추정)
-  endMethod: "surge" | "linked-window" | "assumed";
+  endMethod: "surge" | "kopis" | "linked-window" | "assumed";
   actual: number[];
   predicted: number[];
   mae: number;
@@ -58,6 +58,12 @@ export interface ExitModel {
     maeExitsPer10min: number;
     baselineMae: number;
     maeClearMin: number;
+    /** 고른 예측 방법(kopisScale | seatScaled) — 학습 기간 안 검증으로 고름 */
+    method?: string;
+    /** 홀드아웃에서 방법별 10분당 출차 MAE (mean=기준 모델, old=KOPIS 이전) */
+    comparison?: { method: string; mae: number }[];
+    /** 방법 고르기에 쓴 학습 기간 안 검증 MAE */
+    innerValidation?: Record<string, number>;
   };
   postEvents: PostEvent[];
 }

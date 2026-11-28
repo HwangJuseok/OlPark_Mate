@@ -184,7 +184,10 @@
     "tripHowIntro": "공연이 끝나고 10분 뒤 출발 기준이에요.",
     "tripHowCar": "차 = 차까지 걷기 10분 + 예상 출차 대기(2025년 실제 입출차 기록으로 예측)",
     "tripHowSubway": "지하철 = 역까지 걷기 + 역 혼잡(공연 규모별 2·5·12분) + 배차 대기 4분",
-    "tripHowNote": "걷기·역 혼잡·배차는 가정값이고, 더 짧은 쪽을 추천해요."
+    "tripHowNote": "걷기·역 혼잡·배차는 가정값이고, 더 짧은 쪽을 추천해요.",
+    "showTime": "이날은 {start} 시작 · 러닝타임 약 {rt}분 → {end}쯤 끝나요(KOPIS 일정).",
+    "leaveAt": "추천 출발은 {time}쯤이에요.",
+    "showTimeAssumed": "이날은 {start} 시작 · 러닝타임 정보가 없어 2시간 30분으로 잡으면 {end}쯤 끝나요(KOPIS 일정)."
   },
   "calendar": {
     "title": "붐빔 캘린더",

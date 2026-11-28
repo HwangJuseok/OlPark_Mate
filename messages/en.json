@@ -184,7 +184,10 @@
     "tripHowIntro": "Based on leaving 10 min after the show.",
     "tripHowCar": "Car = 10 min walk to the car + predicted exit wait (from 2025 entry/exit records)",
     "tripHowSubway": "Subway = walk to the station + station crowding (2/5/12 min by show size) + 4 min headway",
-    "tripHowNote": "Walking, crowding and headway are assumptions; the shorter option is recommended."
+    "tripHowNote": "Walking, crowding and headway are assumptions; the shorter option is recommended.",
+    "showTime": "Starts {start} · runtime ~{rt} min → ends around {end} (KOPIS schedule).",
+    "leaveAt": "Suggested departure: around {time}.",
+    "showTimeAssumed": "Starts {start} · no runtime listed, assuming 2.5 h → ends around {end} (KOPIS schedule)."
   },
   "calendar": {
     "title": "Crowd Calendar",

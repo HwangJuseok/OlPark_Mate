@@ -6,16 +6,18 @@
  *   2) data/raw/inout.jsonl : scripts/fetch-kcisa.ts 로 받은 API 원문 (DESCRIPTION/SUB_DESCRIPTION 에서 일시 2개 추출)
  *   3) 둘 다 없으면 --synthetic : 시연용 합성 데이터 (연 약 240만 건 규모로 보정, basis="synthetic" 로 명시)
  * 공연 일정: data/processed/eventsEn.json (실데이터, 2025년분) + data/processed/events.json(있으면)
+ *          + data/processed/kopis-history-<연도>.json (KOPIS: 그날 저녁 공연이 열린 공연장의 좌석 수·시작 시각 — scripts/fetch-kopis-history.ts)
  *
  * 출력: data/processed/exit-model.json, data/processed|fixtures/inout.json(일별 요약), docs/model-results.md
  * 사용: npx tsx scripts/build-exit-model.ts
  */
-import { createReadStream, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { createInterface } from "node:readline";
 import type { EventItem, LinkedRow } from "../lib/data/types";
 import { VENUE_MAP, inferVenue } from "../lib/data/venues";
 import type { DayKind, ExitCurve, ExitModel, PostEvent, Scale, Weather } from "../lib/model/types";
-import { dayType } from "../lib/time";
+import { startTimesOn } from "../lib/model/kopisSchedule";
+import { addDays, dayType } from "../lib/time";
 
 const BIN = 10;
 const BINS = 144; // 하루 10분 x 144
@@ -79,6 +81,13 @@ interface DayEvent extends Partial<EventItem> {
   audience?: number;
   /** 연계 데이터에서 공연명이 붙은 마지막 시각+1h (분) — 종료시각 보조 추정 */
   windowEndMin?: number;
+  /** KOPIS 없이 정한 규모(비교용) */
+  scaleNoKopis?: Scale;
+  /** KOPIS: 그날 저녁(15시 이후 시작) 공연이 열린 공연장 좌석 수 합 */
+  seats?: number;
+  /** KOPIS: 그날 마지막 공연 시작 시각(HH:MM)과 러닝타임(분) */
+  kopisStart?: string;
+  kopisRuntime?: number;
 }
 const loadEvents = (p: string): EventItem[] => (existsSync(p) ? JSON.parse(readFileSync(p, "utf8")).items : []);
 const eventsByDay = new Map<string, DayEvent[]>();
@@ -116,6 +125,38 @@ const rainDays = new Set<string>();
   const sum = new Map<string, number>();
   linkedRows.forEach((r) => sum.set(r.date, (sum.get(r.date) ?? 0) + (r.rainMm ?? 0)));
   for (const [d, mm] of sum) if (mm >= 1) rainDays.add(d);
+}
+
+/* ───────── KOPIS 공연 이력: 날짜별 저녁 공연의 공연장 좌석 수·시작 시각 ───────── */
+interface KopisDay {
+  seats: number;
+  halls: Set<string>;
+  lastStart: string;
+  runtimeMin?: number;
+  titles: string[];
+}
+const kopisDays = new Map<string, KopisDay>();
+let kopisShows = 0;
+for (const f of readdirSync("data/processed").filter((x) => /^kopis-history-\d{4}\.json$/.test(x))) {
+  const h = JSON.parse(readFileSync(`data/processed/${f}`, "utf8")) as { shows: { title: string; hallId: string; seats: number; from: string; to: string; schedule: string; runtimeMin?: number }[] };
+  kopisShows += h.shows.length;
+  for (const sh of h.shows)
+    for (let d = sh.from; d && d <= sh.to; d = addDays(d, 1)) {
+      // 저녁 출차에 영향을 주는 공연만: 15시 이후 시작 회차가 있는 날(오전·이른 오후 어린이 공연은 제외)
+      const starts = startTimesOn(sh.schedule, d).filter((t) => t >= "15:00");
+      if (!starts.length) continue;
+      const k = kopisDays.get(d) ?? kopisDays.set(d, { seats: 0, halls: new Set(), lastStart: "00:00", titles: [] }).get(d)!;
+      if (!k.halls.has(sh.hallId)) {
+        k.halls.add(sh.hallId);
+        k.seats += sh.seats; // 같은 공연장은 한 번만(하루 여러 회차여도 좌석 수는 한 번)
+      }
+      const last = starts[starts.length - 1];
+      if (last >= k.lastStart) {
+        k.lastStart = last;
+        k.runtimeMin = sh.runtimeMin ?? k.runtimeMin;
+      }
+      if (!k.titles.includes(sh.title)) k.titles.push(sh.title);
+    }
 }
 
 /* ───────── 1) 실데이터 로드 ───────── */
@@ -277,10 +318,24 @@ function detectEventDays() {
   for (const f of found) {
     const ks = known.get(f.date) ?? [];
     const k = ks.length ? { ...ks[0], title: ks.map((x) => x.title).join(" / ") } : undefined;
-    const scale: Scale = k?.audience ? k.scale : k?.venue && VENUE_MAP[k.venue] ? VENUE_MAP[k.venue].scale : f.peak >= t2 ? "large" : f.peak >= t1 ? "medium" : "small";
-    eventsByDay.set(f.date, [{ ...(k ?? {}), title: k?.title ?? "공연명 미상(출차 급증 감지)", scale }]);
+    const kd = kopisDays.get(f.date);
+    // 규모 우선순위: 실제 관람객 수(연계 데이터) > KOPIS 공연장 좌석 수 > 공연장 > 그날 출차 피크 3분위(가정)
+    const scaleNoKopis: Scale = k?.audience ? k.scale : k?.venue && VENUE_MAP[k.venue] ? VENUE_MAP[k.venue].scale : f.peak >= t2 ? "large" : f.peak >= t1 ? "medium" : "small";
+    const scale: Scale = k?.audience ? k.scale : kd && kd.seats > 0 ? scaleFromAudience(kd.seats) : scaleNoKopis;
+    eventsByDay.set(f.date, [
+      {
+        ...(k ?? {}),
+        title: k?.title ?? (kd ? kd.titles.join(" / ") : "공연명 미상(출차 급증 감지)"),
+        scale,
+        scaleNoKopis,
+        seats: kd?.seats || undefined,
+        kopisStart: kd?.lastStart,
+        kopisRuntime: kd?.runtimeMin,
+      },
+    ]);
   }
-  eventSource = `실데이터 저녁 출차 급증으로 감지(${found.length}일, 공연명 매칭 ${found.filter((f) => known.has(f.date)).length}일) + 영문 공연정보·연계 데이터`;
+  const kopisMatched = found.filter((f) => kopisDays.has(f.date)).length;
+  eventSource = `실데이터 저녁 출차 급증으로 감지(${found.length}일, 공연명 매칭 ${found.filter((f) => known.has(f.date) || kopisDays.has(f.date)).length}일) + 영문 공연정보·연계 데이터 + KOPIS 공연 이력 ${kopisShows}건(감지한 날 중 ${kopisMatched}일 일치 — 공연장 좌석 수·시작 시각)`;
 }
 
 /* ───────── 모델 ───────── */
@@ -301,9 +356,11 @@ interface EvSample {
   dayType: DayKind;
   weather: Weather;
   endBin: number;
-  endMethod: "surge" | "linked-window" | "assumed";
+  endMethod: "surge" | "kopis" | "linked-window" | "assumed";
   exc: number[];
   occ: number[];
+  scaleNoKopis: Scale;
+  seats?: number;
 }
 
 function build(): ExitModel {
@@ -348,9 +405,14 @@ function build(): ExitModel {
     let endBin = binOf(dt === "weekend" ? A.startWeekend : A.startWeekday) + Math.round(A.runtimeMin / BIN);
     let endMethod: EvSample["endMethod"] = "assumed";
     const wEnd = evs[0]?.windowEndMin;
+    const ks = evs[0]?.kopisStart;
     if (wEnd) {
       endBin = Math.min(BINS - 2, Math.floor(wEnd / BIN) - 6); // 공연명이 붙은 마지막 시각+1h 의 1시간 전을 종료로 가정
       endMethod = "linked-window";
+    } else if (ks && ks !== "00:00") {
+      // 연계 데이터 시간대가 없을 때: KOPIS 시작 시각 + 러닝타임(없으면 가정값)
+      endBin = Math.min(BINS - 2, binOf(ks) + Math.round((evs[0]?.kopisRuntime ?? A.runtimeMin) / BIN));
+      endMethod = "kopis";
     }
     if (mx > 3 * sd && mx > 20) {
       endBin = winFrom + win.findIndex((v) => v >= A.surgeShare * mx);
@@ -368,6 +430,8 @@ function build(): ExitModel {
       endMethod,
       exc: Array.from({ length: K }, (_, k) => Math.max(0, Math.round(exc[endBin + k] ?? 0))),
       occ: occOf(d),
+      scaleNoKopis: top.scaleNoKopis ?? scaleOf(top),
+      seats: top.seats,
     });
   }
 
@@ -415,23 +479,59 @@ function build(): ExitModel {
         curves[key] = curveFrom(g.items, g.from, (baseline[dt as DayKind][endB] ?? 0) / BIN);
       }
 
-  // 홀드아웃 검증 (train 으로만 만든 p50 곡선 vs 실제)
+  // 홀드아웃 검증 (train 으로만 만든 곡선 vs 실제)
   const clearMin = (ex: number[]) => {
     const tot = ex.reduce((a, b) => a + b, 0);
     let c = 0;
     for (let k = 0; k < ex.length; k++) if ((c += ex[k]) >= 0.9 * tot) return (k + 1) * BIN;
     return K * BIN;
   };
-  const meanCurve = Array.from({ length: K }, (_, k) => train.reduce((s, x) => s + x.exc[k], 0) / Math.max(1, train.length));
+  /* ── 예측 방법 4가지 ──
+   *  mean       : 학습 행사 전체 평균 곡선(기준 모델)
+   *  old        : 규모(KOPIS 없이: 관람객 > 공연장 > 출차 피크 3분위) × 요일유형 × 날씨 그룹 중앙값 — 이전 모델
+   *  kopisScale : 같은 그룹 중앙값, 규모를 KOPIS 공연장 좌석 수로 정함
+   *  seatScaled : 좌석 1석당 출차 곡선(요일유형·날씨 그룹 중앙값) × 그날 좌석 수 (좌석 수를 모르면 kopisScale) */
+  type Predict = (pool: EvSample[], s: EvSample) => number[];
+  const median = (items: EvSample[]) => Array.from({ length: K }, (_, k) => Math.round(pct(items.map((x) => x.exc[k]), 0.5)));
+  const predMean: Predict = (pool) => Array.from({ length: K }, (_, k) => Math.round(pool.reduce((a, x) => a + x.exc[k], 0) / Math.max(1, pool.length)));
+  const predOld: Predict = (pool, s) =>
+    median(
+      groupFor(
+        pool.map((x) => ({ ...x, scale: x.scaleNoKopis })),
+        keyOf({ ...s, scale: s.scaleNoKopis }),
+      ).items,
+    );
+  const predKopis: Predict = (pool, s) => median(groupFor(pool, keyOf(s)).items);
+  const predSeat: Predict = (pool, s) => {
+    const withSeats = pool.filter((x) => x.seats);
+    if (!s.seats || !withSeats.length) return predKopis(pool, s);
+    const tries = [withSeats.filter((x) => x.dayType === s.dayType && x.weather === s.weather), withSeats.filter((x) => x.dayType === s.dayType), withSeats];
+    const g = tries.find((t) => t.length >= A.minGroup) ?? withSeats;
+    return Array.from({ length: K }, (_, k) => Math.round(pct(g.map((x) => x.exc[k] / x.seats!), 0.5) * s.seats!));
+  };
+  const METHODS: Record<string, Predict> = { mean: predMean, old: predOld, kopisScale: predKopis, seatScaled: predSeat };
+  const maeOf = (pred: number[], act: number[]) => pred.reduce((a, v, k) => a + Math.abs(v - act[k]), 0) / K;
+  const evalOn = (tr: EvSample[], te: EvSample[], f: Predict) => (te.length ? te.reduce((a, x) => a + maeOf(f(tr, x), x.exc), 0) / te.length : NaN);
+  const r1 = (x: number) => Math.round(x * 10) / 10;
+  // 방법 고르기: 학습 기간 안에서만(앞 75% 로 만들고 뒤 25% 로 비교) — 홀드아웃은 고를 때 보지 않는다
+  const cut = train[Math.floor(train.length * 0.75)]?.date ?? "";
+  const trA = train.filter((x) => x.date < cut);
+  const vaA = train.filter((x) => x.date >= cut);
+  const inner = { kopisScale: r1(evalOn(trA, vaA, predKopis)), seatScaled: r1(evalOn(trA, vaA, predSeat)) };
+  const chosen = inner.seatScaled < inner.kopisScale ? "seatScaled" : "kopisScale";
+  const predict = METHODS[chosen];
+  const comparison = Object.entries(METHODS).map(([method, f]) => ({ method, mae: r1(evalOn(train, test, f)) }));
+  console.log(`방법 고르기(학습 기간 안 ${trA.length}→${vaA.length}건):`, inner, "→", chosen);
+  console.log(`홀드아웃(${test.length}건) MAE:`, comparison.map((c) => `${c.method} ${c.mae}`).join(" · "));
+
   let mae = 0;
   let base = 0;
   let maeClr = 0;
   const postEvents: PostEvent[] = test.map((s) => {
-    const g = groupFor(train, keyOf(s));
-    const pred = Array.from({ length: K }, (_, k) => Math.round(pct(g.items.map((x) => x.exc[k]), 0.5)));
-    const m = pred.reduce((a, v, k) => a + Math.abs(v - s.exc[k]), 0) / K;
+    const pred = predict(train, s);
+    const m = maeOf(pred, s.exc);
     mae += m;
-    base += meanCurve.reduce((a, v, k) => a + Math.abs(v - s.exc[k]), 0) / K;
+    base += maeOf(predMean(train, s), s.exc);
     maeClr += Math.abs(clearMin(pred) - clearMin(s.exc));
     return { date: s.date, title: s.title, venue: s.venue, scale: s.scale, dayType: s.dayType, weather: s.weather, estEnd: hhmm(s.endBin), endMethod: s.endMethod, actual: s.exc, predicted: pred, mae: Math.round(m * 10) / 10, actualClearMin: clearMin(s.exc), predictedClearMin: clearMin(pred) };
   });
@@ -472,7 +572,7 @@ function build(): ExitModel {
     curves,
     occupancy,
     occupancyCapacityEst,
-    validation: { holdout: `${A.holdoutFrom}~${PERIOD.to}`, events: test.length, maeExitsPer10min: Math.round((mae / nT) * 10) / 10, baselineMae: Math.round((base / nT) * 10) / 10, maeClearMin: Math.round(maeClr / nT) },
+    validation: { holdout: `${A.holdoutFrom}~${PERIOD.to}`, events: test.length, maeExitsPer10min: Math.round((mae / nT) * 10) / 10, baselineMae: Math.round((base / nT) * 10) / 10, maeClearMin: Math.round(maeClr / nT), method: chosen, comparison, innerValidation: inner },
     postEvents,
   };
 }
@@ -541,6 +641,7 @@ const lines = [
   `- 추정 출구 처리용량: ${model.capacityPerMin}대/분 (행사일 저녁 10분 최대 출차량의 75분위 기준)`,
   `- 추정 동시 주차 최대(98분위): ${model.occupancyCapacityEst.toLocaleString()}대`,
   `- 홀드아웃(${v.holdout}, 행사 ${v.events}건): 10분당 출차 MAE **${v.maeExitsPer10min}대** (기준모델 평균곡선 ${v.baselineMae}대), 90% 출차 완료시각 MAE ${v.maeClearMin}분`,
+  `- 예측 방법 비교(홀드아웃 MAE): ${(v.comparison ?? []).map((c) => `${{ mean: "평균 곡선(기준)", old: "이전(KOPIS 없이 규모)", kopisScale: "KOPIS 좌석 수로 규모", seatScaled: "좌석 수 비례" }[c.method] ?? c.method} ${c.mae}대`).join(" · ")} → 채택: **${v.method}** (학습 기간 안 검증으로 고름: ${Object.entries(v.innerValidation ?? {}).map(([k, x]) => `${k} ${x}`).join(" · ")})`,
   "",
   "| 그룹 | n | 0분 대기 p50/p90 | 30분 뒤 | 60분 뒤 |",
   "|---|---|---|---|---|",

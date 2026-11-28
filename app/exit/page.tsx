@@ -31,6 +31,8 @@ export default async function ExitPage({
       title: e.title,
       date: e.startDate,
       venue: e.venue,
+      schedule: e.schedule,
+      runtimeMin: e.runtimeMin,
     }));
 
   return (

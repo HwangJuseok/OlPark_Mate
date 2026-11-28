@@ -11,13 +11,19 @@ import type { ExitPrediction, TripPlan } from "@/lib/tools/exit";
 import { CourseView, type CourseData } from "@/components/cards/MoreViews";
 import { CompareView, TripView } from "./ExitViews";
 import { WaitChart } from "./WaitChart";
+import { startTimesOn } from "@/lib/model/kopisSchedule";
 
 export interface EventOption {
   id: string;
   title: string;
   date: string;
   venue?: string;
+  /** KOPIS 요일별 시작 시각 문구(dtguidance)와 러닝타임 — 있으면 종료 예상 시각을 보여 준다 */
+  schedule?: string;
+  runtimeMin?: number;
 }
+
+const toClock = (min: number) => `${String(Math.floor(min / 60) % 24).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`;
 
 export function ExitClient({
   events,
@@ -100,6 +106,19 @@ export function ExitClient({
     }
   };
 
+  // 고른 공연의 그날 마지막 회차 시작 시각(KOPIS) + 러닝타임 → 종료 예상 시각
+  const picked = events.find((x) => x.id === eventId);
+  const starts = picked?.schedule ? startTimesOn(picked.schedule, date) : [];
+  const showTime =
+    starts.length
+      ? (() => {
+          const start = starts[starts.length - 1];
+          const runtimeMin = picked?.runtimeMin ?? 150; // KOPIS 러닝타임이 없으면 모델과 같은 가정(2시간 30분)
+          const endMin = +start.slice(0, 2) * 60 + +start.slice(3, 5) + runtimeMin;
+          return { start, endMin, runtimeMin, assumedRuntime: !picked?.runtimeMin };
+        })()
+      : null;
+
   const sel =
     "w-full rounded-lg border border-[var(--line)] bg-[var(--card)] px-2 py-2 text-sm";
   // 넓은 화면: 왼쪽 [조건·비교·그래프], 오른쪽 [차 vs 지하철·기다리는 동안 산책 코스]
@@ -123,6 +142,12 @@ export function ExitClient({
               </option>
             ))}
           </select>
+          {showTime && (
+            <p className="mt-2 rounded-lg bg-brand-50 px-3 py-2 text-[13px] leading-relaxed text-ink-800">
+              {t(showTime.assumedRuntime ? "showTimeAssumed" : "showTime", { start: showTime.start, end: toClock(showTime.endMin), rt: showTime.runtimeMin })}
+              {res ? ` ${t("leaveAt", { time: toClock(showTime.endMin + res.pred.best.minute) })}` : ""}
+            </p>
+          )}
           <div className="mt-3 grid grid-cols-2 gap-2">
             <div>
               <label

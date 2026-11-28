@@ -51,8 +51,8 @@
 ## 4. 남은 일 (우선순위)
 
 1. **배포 마무리**: Vercel 배포 완료(https://opmate.vercel.app). 남은 것 — GitHub 저장소 Settings > Secrets 에 같은 키 등록(`refresh-data.yml` 이 매월 저장본 갱신, 키가 없으면 그 단계는 건너뜀), 유실물·주민 모드 첫 응답이 느림(15~25초: 실시간 API 대기 → 저장본 먼저 보여 주기 검토).
-2. **출차 모델 개선**: KOPIS 요일별 시작 시각(`schedule`)과 공연장 좌석 수를 모델 입력으로 넣어 기준 모델보다 나아지게 하기. 지금은 평일 19:30·주말 17:00 가정.
-3. **데이터 재요청**: 2025 입출차 8·9·11·12월 전체 행(data-feedback 7-1). 받으면 `scripts/fetch-inout2025.ts` → `build-exit-model.ts` → `process-linked.ts` → `calibrate-parking.ts` 다시 실행.
+2. **출차 모델**: KOPIS 공연장 좌석 수로 규모를 정해 홀드아웃 MAE 51.6→50.9(기준 51.7) — D-040. 남은 것: 관객 수·종료 시각이 기록에 없어 개선 폭이 작음. 재제공 받으면 재학습.
+3. **데이터 재요청**: 2025 입출차 8·9·11·12월 전체 행 — 보낼 문구 [data-request-inout2025.md](data-request-inout2025.md)(이름·이메일만 채워 공공데이터포털 오류신고 또는 문화데이터광장 1:1 문의). 받으면 `scripts/fetch-inout2025.ts` → `build-exit-model.ts` → `process-linked.ts` → `calibrate-parking.ts` 다시 실행.
 4. **키 없음 6종**: 문화데이터광장 활용신청 5종(roseSquare 장미광장, bundang·ilsan 스포츠센터, courses 교육강좌, monthlyMembers 월회원) + 테니스장 예약현황(`KSPO_TENNIS_API_KEY`, 별도 신청). 받으면 `.env`와 Vercel 환경변수에 넣고 재배포.
 5. **응답 이상 4종**: 운영현황(수치 없음), 수영장·분당·일산 강좌(행 수가 실시간 상한 초과 → 파일 사용). 유실물 API 는 자주 타임아웃(저장본 사용).
 6. **선택 기능**: 정식 브랜드 로고(600×600 각진 정사각형), 운영자 대시보드·주민 모드의 넓은 화면 전용 배치 다듬기.

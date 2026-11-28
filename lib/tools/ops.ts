@@ -12,6 +12,7 @@ import { dayType, todayKST } from "@/lib/time";
 import { listEvents } from "./events";
 import { LangSchema } from "./events";
 import { defineTool, L } from "./types";
+import { startTimesOn } from "@/lib/model/kopisSchedule";
 
 const SCALE_RANK: Record<Scale, number> = { small: 0, medium: 1, large: 2 };
 /** 안내 인력 산정(가정): 종료 후 10분 출차 p90 100대당 1명, 최소 2명 / 임시주차장: 점유 p50 이 추정 최대치의 90% 초과 시 */
@@ -65,12 +66,21 @@ export async function opsForecast(date: string, lang: "ko" | "en" | "ja" | "zh")
   const staffing: OpsForecast["staffing"] = [];
   if (scale !== "none") {
     const c = model.curves[`${scale}|${dt}|clear`];
-    const start = dt === "weekend" ? 17 : 19;
-    const endH = dt === "weekend" ? 19 : 22;
+    // 시작·종료: 그날 공연의 KOPIS 요일별 시작 시각(마지막 회차) + 러닝타임, 없으면 가정(평일 19시·주말 17시 시작, 22시·19시 종료)
+    const timed = ev.data.events
+      .map((e) => ({ st: startTimesOn(e.schedule, date), rt: e.runtimeMin }))
+      .filter((x) => x.st.length)
+      .map((x) => ({ start: x.st[x.st.length - 1], rt: x.rt }))
+      .sort((a, b) => a.start.localeCompare(b.start));
+    const last = timed[timed.length - 1];
+    const startMin = last ? +last.start.slice(0, 2) * 60 + +last.start.slice(3, 5) : (dt === "weekend" ? 17 : 19) * 60;
+    const endMin = last ? startMin + (last.rt ?? 150) : (dt === "weekend" ? 19 : 22) * 60;
+    const clock = (m: number) => `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+    const basisNote = last ? (lang === "ko" ? " · KOPIS 일정" : " · KOPIS schedule") : lang === "ko" ? " · 시작 시각 가정" : " · assumed start";
     const peak = Math.max(...c.exits.p90);
-    staffing.push({ from: hh(start - 2), to: hh(start), staff: Math.max(2, Math.ceil((peak * 0.6) / 100) * STAFF_PER_100_CARS), reason: lang === "ko" ? "입차 안내(공연 시작 전 2시간)" : "Entry guidance (2h before start)" });
-    staffing.push({ from: `${String(endH).padStart(2, "0")}:00`, to: hh(endH + 2), staff: Math.max(2, Math.ceil(peak / 100) * STAFF_PER_100_CARS), reason: lang === "ko" ? `출차 유도(종료 후 10분 최대 ${peak}대 예상)` : `Exit guidance (up to ${peak} cars/10 min)` });
-    if (ovIdx >= 0) staffing.push({ from: hh(Math.max(0, ovIdx - 1)), to: hh(endH), staff: 2, reason: lang === "ko" ? "임시주차장 개방·안내" : "Open overflow lot" });
+    staffing.push({ from: clock(startMin - 120), to: clock(startMin), staff: Math.max(2, Math.ceil((peak * 0.6) / 100) * STAFF_PER_100_CARS), reason: (lang === "ko" ? "입차 안내(공연 시작 전 2시간)" : "Entry guidance (2h before start)") + basisNote });
+    staffing.push({ from: clock(endMin), to: clock(endMin + 120), staff: Math.max(2, Math.ceil(peak / 100) * STAFF_PER_100_CARS), reason: (lang === "ko" ? `출차 유도(종료 후 10분 최대 ${peak}대 예상)` : `Exit guidance (up to ${peak} cars/10 min)`) + basisNote });
+    if (ovIdx >= 0) staffing.push({ from: hh(Math.max(0, ovIdx - 1)), to: clock(endMin), staff: 2, reason: lang === "ko" ? "임시주차장 개방·안내" : "Open overflow lot" });
   }
   const data: OpsForecast = { date, dayType: dt, events: evs, scale, occupancy: occ, capacityEst: cap, fullAt: fullIdx >= 0 ? hh(fullIdx) : null, overflowAt: ovIdx >= 0 ? hh(ovIdx) : null, zones, staffing, basis: model.basis };
   return { data, sources: [...ev.sources, cong.source, ...modelSources(model)] as SourceMeta[] };

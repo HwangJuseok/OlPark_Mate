@@ -184,7 +184,10 @@
     "tripHowIntro": "以演出结束10分钟后出发为准。",
     "tripHowCar": "开车 = 走到车旁10分钟 + 预计出场等待(基于2025年出入车记录)",
     "tripHowSubway": "地铁 = 步行到站 + 车站拥挤(按演出规模2/5/12分钟) + 候车4分钟",
-    "tripHowNote": "步行、拥挤、候车为假设值，推荐用时更短的方式。"
+    "tripHowNote": "步行、拥挤、候车为假设值，推荐用时更短的方式。",
+    "showTime": "当天{start}开始·时长约{rt}分钟 → 约{end}结束(KOPIS日程)。",
+    "leaveAt": "建议出发时间约{time}。",
+    "showTimeAssumed": "当天{start}开始·无时长信息，按2.5小时估算约{end}结束(KOPIS日程)。"
   },
   "calendar": {
     "title": "拥挤日历",
