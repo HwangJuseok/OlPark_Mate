@@ -46,3 +46,19 @@ describe("performsOn / performsBetween", () => {
     expect(performsBetween(WEEKEND_ONLY, "2026-11-30", "2026-12-05")).toBe(true);
   });
 });
+
+describe("내 공연(lib/myshow)", () => {
+  it("휴연일을 뺀 관람 가능일, 그날 시작·종료, .ics", async () => {
+    const { showDates, showTimes, icsFor } = await import("@/lib/myshow");
+    // 2026-12-05 토, 12-06 일, 12-07 월
+    const s = { startDate: "2026-12-04", endDate: "2026-12-07", schedule: "토요일(18:00), 일요일(15:00)" };
+    expect(showDates(s, "2026-12-01")).toEqual(["2026-12-05", "2026-12-06"]);
+    expect(showTimes({ schedule: s.schedule, runtimeMin: 120 }, "2026-12-05")).toMatchObject({ start: "18:00", end: "20:00", assumed: false });
+    expect(showTimes({ schedule: s.schedule }, "2026-12-06")).toMatchObject({ start: "15:00", end: "17:30", assumed: true });
+    const ics = icsFor({ id: "PF1", title: "테스트, 공연", ...s, date: "2026-12-05", venueName: "KSPO DOME" }, { url: "https://x", alarm: "a", note: "n" });
+    expect(ics).toContain("DTSTART;TZID=Asia/Seoul:20261205T180000");
+    expect(ics).toContain("DTEND;TZID=Asia/Seoul:20261205T203000");
+    expect(ics).toContain("SUMMARY:테스트\\, 공연"); // .ics 규칙: 쉼표 앞에 역슬래시
+    expect(ics).toContain("TRIGGER:-PT2H");
+  });
+});

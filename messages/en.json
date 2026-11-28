@@ -68,7 +68,9 @@
       "asOf": "as of {t}",
       "map": "Map",
       "more": "Show {n} more",
-      "less": "Show less"
+      "less": "Show less",
+      "onlyDisabled": "♿ Only lots with accessible spaces ({n})",
+      "disabled": "Has accessible parking spaces"
     },
     "notFound": {
       "title": "Page not found",
@@ -473,5 +475,27 @@
     "smaller": "Shrink",
     "cardClose": "Close card",
     "overviewBtn": "Overview"
+  },
+  "myshow": {
+    "title": "My show",
+    "save": "★ Save as my show",
+    "saved": "★ My show (saved · tap again to remove)",
+    "pickDate": "Date I'm going",
+    "calendar": "Add to calendar",
+    "today": "Today",
+    "dday": "In {n} days",
+    "past": "Past show",
+    "times": "Starts {start} · ends around {end}",
+    "timesAssumed": "Starts {start} · ends around {end} (assuming {rt} min)",
+    "noTime": "No start time available",
+    "exit": "Exit forecast",
+    "seats": "View from my seat",
+    "route": "Directions",
+    "info": "Show info",
+    "remove": "Remove",
+    "savedNote": "Saved shows appear at the top of the home screen. Stored only in this browser.",
+    "noDates": "This show has already ended.",
+    "icsNote": "Created by OlPark Mate. If parking is busy around the show, take the subway (Olympic Park Stn, Lines 5·9; Mongchontoseong Stn, Line 8).",
+    "icsAlarm": "Your show starts in 2 hours. Check parking in OlPark Mate."
   }
 }

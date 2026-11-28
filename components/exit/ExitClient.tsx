@@ -31,10 +31,13 @@ export function ExitClient({
   today,
   initialVenue,
   initialDate,
+  initialEventId,
   methodSlot,
 }: {
   events: EventOption[];
   today: string;
+  /** '내 공연' 카드에서 넘어오면 그 공연을 골라 둔다 */
+  initialEventId?: string;
   initialVenue?: string;
   initialDate?: string;
   /** 왼쪽 열 맨 아래에 둘 카드(예측 방법) */
@@ -42,7 +45,7 @@ export function ExitClient({
 }) {
   const t = useTranslations("exit");
   const lang = useLocale();
-  const [eventId, setEventId] = useState<string>("");
+  const [eventId, setEventId] = useState<string>(initialEventId ?? "");
   const [venue, setVenue] = useState(initialVenue ?? "kspodome");
   const [date, setDate] = useState(initialDate ?? today);
   const [scale, setScale] = useState<"" | "small" | "medium" | "large">("");

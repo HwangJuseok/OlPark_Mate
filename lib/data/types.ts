@@ -275,6 +275,8 @@ export interface PublicParkingLot {
   weekday?: string;
   weekend?: string;
   tel?: string;
+  /** 장애인 전용 주차구역 보유(구청 주차장정보 파일 '장애인전용주차구역보유여부'). 서울시 API 에는 없어 모르면 undefined */
+  disabled?: boolean;
 }
 
 /** 공원 근처 체육시설 — 국민체육진흥공단 전국체육시설 정보(송파구, 정상운영) */

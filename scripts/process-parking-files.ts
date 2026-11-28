@@ -40,27 +40,49 @@ function parseCsv(text: string): string[][] {
   return rows.filter((r) => r.some((c) => c.trim()));
 }
 
-const files = readdirSync("data/raw").filter((f) => /^parking-.+\.csv$/.test(f));
+const files = readdirSync("data/raw").filter((f) =>
+  /^parking-.+\.csv$/.test(f),
+);
 const items: Record<string, unknown>[] = [];
 const sources: { file: string; rows: number; baseDate?: string }[] = [];
 for (const f of files) {
-  const [head, ...rows] = parseCsv(readFileSync(`data/raw/${f}`, "utf8").replace(/^﻿/, ""));
+  const [head, ...rows] = parseCsv(
+    readFileSync(`data/raw/${f}`, "utf8").replace(/^﻿/, ""),
+  );
   const ix = (n: string) => {
     const i = head.indexOf(n);
     if (i < 0) throw new Error(`${f}: '${n}' 열 없음`);
     return i;
   };
   const C = {
-    id: ix("주차장관리번호"), name: ix("주차장명"), kind: ix("주차장유형"), road: ix("소재지도로명주소"), jibun: ix("소재지지번주소"),
-    total: ix("주차구획수"), wdS: ix("평일운영시작시각"), wdE: ix("평일운영종료시각"), satS: ix("토요일운영시작시각"), satE: ix("토요일운영종료시각"),
-    fee: ix("요금정보"), baseMin: ix("주차기본시간"), baseWon: ix("주차기본요금"), tel: ix("전화번호"), lat: ix("위도"), lon: ix("경도"), date: ix("데이터기준일자"),
+    id: ix("주차장관리번호"),
+    name: ix("주차장명"),
+    kind: ix("주차장유형"),
+    road: ix("소재지도로명주소"),
+    jibun: ix("소재지지번주소"),
+    total: ix("주차구획수"),
+    wdS: ix("평일운영시작시각"),
+    wdE: ix("평일운영종료시각"),
+    satS: ix("토요일운영시작시각"),
+    satE: ix("토요일운영종료시각"),
+    fee: ix("요금정보"),
+    baseMin: ix("주차기본시간"),
+    baseWon: ix("주차기본요금"),
+    tel: ix("전화번호"),
+    lat: ix("위도"),
+    lon: ix("경도"),
+    date: ix("데이터기준일자"),
+    disabled: ix("장애인전용주차구역보유여부"),
   };
   let base: string | undefined;
   for (const r of rows) {
     const lat = Number(r[C.lat]);
     const lon = Number(r[C.lon]);
     if (!(lat > 0 && lon > 0)) continue;
-    const time = (s: string, e: string) => (s && e && !(s === "00:00" && e === "00:00") ? `${s}~${e === "23:59" ? "24:00" : e}` : undefined);
+    const time = (s: string, e: string) =>
+      s && e && !(s === "00:00" && e === "00:00")
+        ? `${s}~${e === "23:59" ? "24:00" : e}`
+        : undefined;
     base = r[C.date] || base;
     items.push({
       id: `${r[C.id]}-${r[C.name]}`, // 관리번호가 겹치는 행이 있다(강남구 파일 122-3-000002 등)
@@ -76,9 +98,27 @@ for (const f of files) {
       weekday: time(r[C.wdS], r[C.wdE]),
       weekend: time(r[C.satS], r[C.satE]),
       tel: r[C.tel].trim() || undefined,
+      // 장애인 전용 주차구역 보유(Y/N). 송파·강동 41곳 중 36곳 Y
+      disabled:
+        r[C.disabled].trim() === "Y"
+          ? true
+          : r[C.disabled].trim() === "N"
+            ? false
+            : undefined,
     });
   }
   sources.push({ file: f, rows: rows.length, baseDate: base });
 }
-writeFileSync("data/processed/parkingFiles.json", JSON.stringify({ note: "구청 주차장정보 파일(공공데이터포털) — scripts/process-parking-files.ts", sources, items }, null, 1));
+writeFileSync(
+  "data/processed/parkingFiles.json",
+  JSON.stringify(
+    {
+      note: "구청 주차장정보 파일(공공데이터포털) — scripts/process-parking-files.ts",
+      sources,
+      items,
+    },
+    null,
+    1,
+  ),
+);
 console.log(sources, "items", items.length);

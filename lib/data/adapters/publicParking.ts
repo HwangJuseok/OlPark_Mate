@@ -138,6 +138,7 @@ export const publicParking = createAdapter<
             lon: f.lon,
             distanceKm: round1(d),
           });
+        if (same.disabled === undefined) same.disabled = f.disabled;
         continue;
       }
       if (d > MAX_KM) continue;
@@ -155,6 +156,7 @@ export const publicParking = createAdapter<
         weekday: f.weekday,
         weekend: f.weekend,
         tel: f.tel,
+        disabled: f.disabled,
       });
     }
     // 1.5km 안(거리 앎) → 공원과 같은 방이·오륜동(거리 모름) → 나머지 거리순 → 강동구 맞닿은 동(거리 모름). 같은 묶음 안에서는 가까운 순·큰 주차장 먼저

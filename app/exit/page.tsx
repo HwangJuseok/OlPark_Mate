@@ -16,7 +16,7 @@ export const dynamic = "force-dynamic";
 export default async function ExitPage({
   searchParams,
 }: {
-  searchParams: Promise<{ venue?: string; date?: string }>;
+  searchParams: Promise<{ venue?: string; date?: string; event?: string }>;
 }) {
   const sp = await searchParams;
   const t = await getTranslations("exit");
@@ -26,8 +26,14 @@ export default async function ExitPage({
     listEvents("2025-01-01", addDays(today, 60), lang),
     loadExitModel(),
   ]);
-  const options: EventOption[] = [...data.events]
-    .reverse()
+  // '내 공연' 카드에서 ?event= 로 오면 그 공연을 골라 둔다(목록 80건 밖이어도 넣는다)
+  const picked = sp.event
+    ? data.events.find((e) => e.id === sp.event)
+    : undefined;
+  const options: EventOption[] = [
+    ...(picked ? [picked] : []),
+    ...[...data.events].reverse().filter((e) => e.id !== picked?.id),
+  ]
     .slice(0, 80)
     .map((e) => ({
       id: e.id,
@@ -86,7 +92,10 @@ export default async function ExitPage({
         }
         events={options}
         today={today}
-        initialVenue={sp.venue && VENUE_MAP[sp.venue] ? sp.venue : undefined}
+        initialEventId={picked?.id}
+        initialVenue={
+          sp.venue && VENUE_MAP[sp.venue] ? sp.venue : picked?.venue
+        }
         initialDate={
           /^\d{4}-\d{2}-\d{2}$/.test(sp.date ?? "") ? sp.date : undefined
         }

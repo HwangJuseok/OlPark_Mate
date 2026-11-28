@@ -7,7 +7,7 @@
 **공연 보러 온 관객 · 산책하는 시민 · 근처 주민 · 공원 운영자**<br />
 올림픽공원 공공데이터를 한데 모아, 공연 날 주차와 출차부터 내 좌석 시야·산책·생활체육까지 묻고 바로 답을 받는 웹 서비스
 
-[서비스 바로 쓰기](https://opmate.vercel.app) · [출차 예측은 이렇게 검증했어요](#출차-모델-정확도) · [데이터가 실제로 도는지 확인하기](#실제-데이터로-도는지-확인하기) · [MCP로 데이터 쓰기](#mcp-서버)
+[서비스 바로 쓰기](https://opmate.vercel.app) · [40초 시연](#시연) · [출차 예측은 이렇게 검증했어요](#출차-모델-정확도) · [데이터가 실제로 도는지 확인하기](#실제-데이터로-도는지-확인하기) · [MCP로 데이터 쓰기](#mcp-서버)
 
 [![검증 (린트·타입·테스트)](https://github.com/HwangJuseok/OlPark_Mate/actions/workflows/ci.yml/badge.svg)](https://github.com/HwangJuseok/OlPark_Mate/actions/workflows/ci.yml)
 [![데이터 월간 자동 갱신](https://github.com/HwangJuseok/OlPark_Mate/actions/workflows/refresh-data.yml/badge.svg)](https://github.com/HwangJuseok/OlPark_Mate/actions/workflows/refresh-data.yml)
@@ -35,16 +35,24 @@
 
 ---
 
+## 시연
+
+<div align="center">
+<img src="screenshots/demo.gif" width="300" alt="시연: 오늘 요약 → 근처 공영주차장 → 내 공연 저장 → 출차 예보 → 내 좌석 시야 → AI 도우미 → 생활체육 공지" />
+<br /><sub>오늘 요약 → 근처 공영주차장 → '내 공연' 저장 → 출차 예보 → 내 좌석에서 본 무대 → AI 도우미 → 생활체육 공지 (약 40초, <code>scripts/demo-gif.ts</code>로 자동 녹화)</sub>
+</div>
+
 ## 무엇을 하나요
 
 올림픽공원 공공데이터를 하나의 데이터 엔진으로 모으고, 이를 **MCP 서버로도 개방**해서 하나의 웹앱(PWA, 홈 화면에 설치 가능)으로 제공합니다.
 
 | | 기능 | 쓰는 데이터 |
 |---|---|---|
+| ⭐ | **내 공연** — 공연 상세에서 보러 가는 날을 골라 저장하면 홈 맨 위에 그 공연 카드: 그날 시작·종료 예상 시각, 출차 예보·내 좌석 시야·길찾기(카카오맵) 바로가기, 휴대폰 캘린더에 추가(.ics, 2시간 전 알림). 서버에 저장하지 않음(이 브라우저에만) | KOPIS 요일별 시작 시각·러닝타임 |
 | 🏠 | **오늘 요약** — 오늘 공연 수, 주차·교통·날씨를 한 줄씩. 공원 주차장이 붐비면 근처 공영주차장을 바로 권함 | 공연정보·KOPIS, 실시간 주차, 기상청, 서울시 공영주차장 |
 | 💬 | **AI 도우미** (한국어·영어·일본어·중국어) — 공연·주차·날씨·유실물·산책 코스·생활체육을 물으면 데이터로 답하고, 답에 쓴 출처를 함께 보여 줌 | 도구 15종(아래 MCP와 같은 도구) |
 | 🚗 | **공연 후 출차 예보** — "지금 출발 vs 25분 뒤" 대기시간을 비교하고 차·지하철 중 귀가 방법 추천. 공연을 고르면 그날 시작·종료 예상 시각과 추천 출발 시각 | 2025 입출차 기록 2,259,594건, KOPIS 공연 일정·좌석 수, 날씨 |
-| 🅿️ | **근처 공영주차장 추천** — 공원 주차장이 '혼잡·만차'면 3km 안 공영주차장 22곳을 가까운 순으로. 시영 주차장은 실시간 빈자리 | 서울시 공영주차장 안내·실시간 주차대수, 송파구·강동구 주차장정보 |
+| 🅿️ | **근처 공영주차장 추천** — 공원 주차장이 '혼잡·만차'면 3km 안 공영주차장 22곳을 가까운 순으로. 시영 주차장은 실시간 빈자리, ♿ 장애인 전용 주차구역이 있는 곳만 골라 보기 | 서울시 공영주차장 안내·실시간 주차대수, 송파구·강동구 주차장정보 |
 | 💺 | **좌석 시야** — 예매한 자리(층·구역·열·번호)를 넣으면 KSPO DOME·핸드볼경기장·우리금융아트홀 3D 모델 위에서 1인칭 시야와 가림 정도, 끝무대·돌출무대 비교 | 실감형 콘텐츠(공연장 3D) |
 | 📅 | **붐빔 캘린더** — 날짜별 예상 붐빔과 그 이유(행사·주말·계절), 서울시 실시간 인구 | 공연·대관, 서울시 도시데이터 |
 | 🔎 | **유실물 찾기** — 습득물 공고를 물건·장소·날짜로 검색(개인정보는 가려서) | 유실물 공고 |
@@ -185,7 +193,7 @@ claude mcp add --transport http olpark https://opmate.vercel.app/api/mcp
 npm install
 cp .env.example .env.local        # 키는 없어도 됩니다(저장본·샘플로 동작)
 npm run dev                        # http://localhost:3000
-npm test                           # 단위 테스트 33개(vitest)
+npm test                           # 단위 테스트 35개(vitest)
 npm run lint && npm run typecheck
 ```
 
@@ -199,6 +207,7 @@ npx tsx scripts/fetch-kcisa.ts inout linked     # (키 필요) 입출차 240만 
 npx tsx scripts/build-exit-model.ts             # 출차 모델 학습·검증
 npx tsx --conditions=react-server --env-file=.env scripts/check-apis.ts && npx tsx scripts/gen-docs.ts   # DATA_STATUS.md, docs/datasets
 BASE_URL=http://localhost:3000 npx tsx --env-file=.env scripts/screenshots.ts   # README 스크린샷 + 접근성 점검
+BASE_URL=http://localhost:3000 npx tsx scripts/demo-gif.ts                       # 시연 GIF(screenshots/demo.gif)
 ```
 
 ## 운영
@@ -243,7 +252,7 @@ Next.js 16(App Router) + TypeScript + Tailwind CSS 4, next-intl, three.js(좌석
 - [docs/data-feedback.md](docs/data-feedback.md): 발견한 데이터 문제와 추가 개방 요청
 - [docs/data-request-inout2025.md](docs/data-request-inout2025.md): 잘린 입출차 원본 재제공 요청서
 - [docs/ops-plan.md](docs/ops-plan.md): 2028년까지 운영 계획(무료 호스팅, LLM 비용 상한, 자동 갱신, 폴백)
-- [docs/decisions.md](docs/decisions.md): 설계 결정 기록(D-001 ~ D-046)
+- [docs/decisions.md](docs/decisions.md): 설계 결정 기록(D-001 ~ D-047)
 - [docs/a11y-report.md](docs/a11y-report.md): 접근성 자동 점검 결과
 
 ---

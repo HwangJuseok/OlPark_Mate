@@ -68,7 +68,9 @@
       "asOf": "{t} 更新",
       "map": "地图",
       "more": "再显示{n}处",
-      "less": "收起"
+      "less": "收起",
+      "onlyDisabled": "♿ 仅显示有无障碍车位的停车场({n}处)",
+      "disabled": "设有无障碍专用车位"
     },
     "notFound": {
       "title": "找不到页面",
@@ -473,5 +475,27 @@
     "smaller": "缩小",
     "cardClose": "关闭卡片",
     "overviewBtn": "全景"
+  },
+  "myshow": {
+    "title": "我的演出",
+    "save": "★ 保存为我的演出",
+    "saved": "★ 我的演出(已保存·再点一次取消)",
+    "pickDate": "观看日期",
+    "calendar": "添加到日历",
+    "today": "今天",
+    "dday": "还有{n}天",
+    "past": "已结束",
+    "times": "{start}开始 · 约{end}结束",
+    "timesAssumed": "{start}开始 · 约{end}结束(假设时长{rt}分钟)",
+    "noTime": "没有开演时间信息",
+    "exit": "离场预报",
+    "seats": "我的座位视野",
+    "route": "路线",
+    "info": "演出信息",
+    "remove": "删除",
+    "savedNote": "保存后首页顶部会显示此演出卡片。仅保存在此浏览器中。",
+    "noDates": "演出已结束。",
+    "icsNote": "由OlPark Mate创建。演出前后停车场拥挤时，请乘地铁(5·9号线奥林匹克公园站、8号线梦村土城站)。",
+    "icsAlarm": "距演出开始还有2小时。停车情况请在OlPark Mate查看。"
   }
 }

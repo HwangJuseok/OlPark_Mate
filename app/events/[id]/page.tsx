@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
+import { MyShowActions } from "@/components/myshow/MyShowActions";
 import { SeatExplorer } from "@/components/seats/SeatExplorer";
 import { Card } from "@/components/ui/Card";
 import { PageTitle } from "@/components/ui/PageTitle";
@@ -52,6 +53,7 @@ export default async function EventPage({
   const v = ev.venue ? VENUE_MAP[ev.venue] : undefined;
   const seatVenue = ev.venue ? EVENT_VENUE_TO_SEATVIEW[ev.venue] : undefined;
   const ts = await getTranslations("seats");
+  const tm = await getTranslations("myshow");
   const info = datasetInfo("realistic");
   const realisticSource: SourceMeta = {
     key: info.key,
@@ -66,6 +68,21 @@ export default async function EventPage({
     <>
       <PageTitle title={ev.title} />
       <div className="space-y-3">
+        <Card title={tm("title")} icon="calendar">
+          <MyShowActions
+            today={todayKST()}
+            show={{
+              id: ev.id,
+              title: ev.title,
+              venue: ev.venue,
+              venueName: v ? (lang === "ko" ? v.nameKo : v.nameEn) : undefined,
+              startDate: ev.startDate,
+              endDate: ev.endDate,
+              schedule: ev.schedule,
+              runtimeMin: ev.runtimeMin,
+            }}
+          />
+        </Card>
         <Card>
           <div className="flex gap-3">
             {ev.imageUrl && (
