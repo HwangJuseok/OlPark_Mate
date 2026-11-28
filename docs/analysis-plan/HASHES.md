@@ -10,3 +10,4 @@
 | ops-targets.md | `1ca2caa1811ba41658b31a7ef8d73f1bd000998f69cb6a617be5905b90060964` | 2026-11-29 KST, 계산 전 |
 | tour-day1.md | `353b7aa6b5d02f3c84436fa430845119a9541ad147c17a03daa7ef32057c7e66` | 2026-11-29 KST, 계산 전 |
 | robustness.md | `7b4f557f4781f71b38d2fcb577177fd705eac85734ae8c34f83de59b82afe823` | 2026-11-29 KST, 계산 전 |
+| chat-holdout.md | `9e79ecad52595716e2d7cf5c0dfe328520369d9275251f098dbf9850ffd9ce9d` | 2026-11-29 KST, 실행 전 |

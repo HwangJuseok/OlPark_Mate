@@ -12,8 +12,10 @@
  *  - 자동 판정이 애매한 문항(정답 실패인데 기대 도구를 불렀고 출처가 있음)은 '검토 필요'로 따로 적는다
  * 출력: eval/chat/results-<path>.json, docs/chat-eval.md
  * 사용: npx tsx --conditions=react-server --env-file=.env scripts/eval-chat.ts [--budget=0.5] [--only=rules|llm|deployed]
+ *   새 평가 세트(오염 없는 검증, 계획 docs/analysis-plan/chat-holdout.md): --set=holdout → eval/chat/holdout/questions.jsonl 을
+ *   실제 배포 라우팅으로 한 번만 돌린다(결과 파일이 이미 있으면 멈춘다) → eval/chat/holdout/results-deployed.json, docs/chat-eval-holdout.md
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 process.env.OLPARK_OFFLINE = "1";
 process.env.OLPARK_NOW = "2026-11-29T15:00:00+09:00";
@@ -21,6 +23,9 @@ const arg = (n: string) =>
   process.argv.find((a) => a.startsWith(`--${n}=`))?.split("=")[1];
 const BUDGET = Number(arg("budget") ?? 0.5);
 const ONLY = arg("only");
+const SET = arg("set") === "holdout" ? "holdout" : "dev";
+const QFILE = SET === "holdout" ? "eval/chat/holdout/questions.jsonl" : "eval/chat/questions.jsonl";
+const RES = (p: string) => (SET === "holdout" ? `eval/chat/holdout/results-${p}.json` : `eval/chat/results-${p}.json`);
 
 type Q = {
   id: string;
@@ -32,7 +37,7 @@ type Q = {
   truth: string;
   trap: boolean;
 };
-const QS = readFileSync("eval/chat/questions.jsonl", "utf8")
+const QS = readFileSync(QFILE, "utf8")
   .trim()
   .split(/\r?\n/)
   .map((l) => JSON.parse(l) as Q);
@@ -86,7 +91,8 @@ async function main() {
   const { llmReply } = await import("../lib/chat/llm");
   const { routeFor } = await import("../lib/chat/routing");
   const { todayKST } = await import("../lib/time");
-  const paths = (ONLY ? [ONLY] : ["rules", "llm", "deployed"]) as ("rules" | "llm" | "deployed")[];
+  const paths = (SET === "holdout" ? ["deployed"] : ONLY ? [ONLY] : ["rules", "llm", "deployed"]) as ("rules" | "llm" | "deployed")[];
+  if (SET === "holdout" && existsSync(RES("deployed")) && !process.argv.includes("--force")) throw new Error("새 평가 세트는 한 번만 돌린다(계획): 결과 파일이 이미 있다");
   const report: Record<string, unknown> = {};
   for (const p of paths) {
     let spent = 0;
@@ -169,7 +175,7 @@ async function main() {
       );
     }
     writeFileSync(
-      `eval/chat/results-${p}.json`,
+      RES(p),
       JSON.stringify(
         {
           path: p,
@@ -190,7 +196,7 @@ function writeReport() {
   const load = (p: string) => {
     try {
       return JSON.parse(
-        readFileSync(`eval/chat/results-${p}.json`, "utf8"),
+        readFileSync(RES(p), "utf8"),
       ) as { spentUsd: number; rows: Record<string, unknown>[] };
     } catch {
       return null;
@@ -278,6 +284,21 @@ function writeReport() {
     ...sec("LLM 경로 (Claude tool use)", load("llm")),
     ...sec("규칙 기반 폴백 경로 (LLM 없이)", load("rules")),
   ];
+  if (SET === "holdout") {
+    const hd = [
+      "# AI 도우미 새 평가 세트(오염 없는 검증) 결과",
+      "",
+      `\`scripts/eval-chat.ts --set=holdout\` 출력(${new Date().toISOString()}). 문항: [eval/chat/holdout/questions.jsonl](../eval/chat/holdout/questions.jsonl) — 규칙 코드·개발용 40문항·이전 결과를 보지 않은 별도 에이전트가 만든 ${QS.length}문항. 계획(문항·판정 기준·주 지표)은 [analysis-plan/chat-holdout.md](analysis-plan/chat-holdout.md)에 sha256과 함께 먼저 커밋했다.`,
+      "",
+      "- 재현 조건은 개발용 세트와 같다: 저장본만, '지금' = 2026-11-29 15:00 KST, 고정 예보. 판정기(정답 정규식·함정 '없다/모른다' 탐지)도 같다.",
+      "- **실제 배포 라우팅으로 한 번만** 돌렸다. 이 결과를 본 뒤 규칙·도구를 고치지 않는다.",
+      "",
+      ...sec("실제 배포 라우팅 (새 세트, 대표 수치)", load("deployed")),
+    ];
+    writeFileSync("docs/chat-eval-holdout.md", hd.join("\n") + "\n");
+    console.log("→ docs/chat-eval-holdout.md");
+    return;
+  }
   writeFileSync("docs/chat-eval.md", md.join("\n") + "\n");
   console.log("→ docs/chat-eval.md");
 }
