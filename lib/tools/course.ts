@@ -164,7 +164,7 @@ export async function buildCourse(
     adapters.lawn.load(),
     adapters.ecoPhotos.load(),
   ]);
-  // 장미광장은 KCISA 키가 아직 없어 샘플(fixture)일 수 있다 → 샘플은 실제 안내에 섞지 않는다
+  // 장미광장 키(KCISA_KEY_ROSESQUARE)가 없는 환경에서는 샘플(fixture)이다 → 샘플은 실제 안내에 섞지 않는다
   const rose =
     roseAll.source.mode === "fixture" ? { ...roseAll, items: [] } : roseAll;
   const today = todayKST();

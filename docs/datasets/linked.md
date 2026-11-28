@@ -4,7 +4,7 @@
 - 엔드포인트: `https://api.kcisa.kr/openapi/API_CPM_009/request`
 - 요청: serviceKey, numOfRows, pageNo (XML 권장 — JSON 은 CDATA 필드를 null 로 반환)
 - 키 환경변수: `KCISA_KEY_LINKED` (없으면 KCISA_API_KEY)
-- 점검(2026-11-27): **file** → file 폴백 · 7803건 · 최신 데이터 2025-07-28
+- 점검(2026-11-28): **file** → file 폴백 · 7803건 · 최신 데이터 2025-07-28
 - 활용: 출차·수요 예측 모델 학습
 ## 확인한 필드
 근거: 실제 호출(XML) 7,803건 전량

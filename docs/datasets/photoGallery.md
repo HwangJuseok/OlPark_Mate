@@ -4,7 +4,7 @@
 - 엔드포인트: `https://api.kcisa.kr/openapi/service/rest/meta/KSCphot`
 - 요청: serviceKey, numOfRows, pageNo (XML 권장 — JSON 은 CDATA 필드를 null 로 반환)
 - 키 환경변수: `KCISA_KEY_PHOTOGALLERY` (없으면 KCISA_API_KEY)
-- 점검(2026-11-27): **live** · 50건 · 최신 데이터 2026-11-27
+- 점검(2026-11-28): **live** · 50건 · 최신 데이터 2026-11-28
 - 활용: 공원 소식 사진
 ## 확인한 필드
 근거: 실제 호출(XML)

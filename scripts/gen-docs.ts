@@ -39,7 +39,7 @@ const S: Record<string, Spec> = {
   news: { verified: "실제 호출(XML)", fields: `${DC}, spatialCoverage, temporal, person, language, sourceTitle, rights, copyrightOthers, uci, contributor` },
   posters: { verified: "data.go.kr 목록 링크", fields: "링크(culture.go.kr/info/apiGuideB.do)가 404 오류 페이지", notes: ["공연 카드 이미지는 영문 공연정보의 공연이미지로 대체"] },
   roses: { verified: "실제 호출(XML, KCISA_KEY_ROSES)", fields: `${DC}, subDescription, spatial, temporalCoverage, person, language, reference, referenceIdentifier, rights, copyrightOthers, url, contributor`, notes: ["data.go.kr 명칭은 '수목정보'지만 응답은 장미 품종(collectionDb '올림픽공원 장미정보', 182건)", "같은 키로 장미광장(KSCrose) 호출 시 401"] },
-  roseSquare: { verified: "문화데이터광장 명세", fields: `${DC}, spatial, temporalCoverage, person, language, reference, rights, copyrightOthers, uci, contributor`, notes: ["키 `KCISA_KEY_ROSESQUARE` 미보유"] },
+  roseSquare: { verified: "실제 호출(XML, 2026-11-28)", fields: `${DC}, spatial, temporalCoverage, person, language, reference, rights, copyrightOthers, uci, contributor`, notes: ["182건 모두 title(품종명)·creator·regDate·collectionDb 만 값이 있고 나머지 칸(설명·이미지·장소)은 비어 있음", "품종 182개가 장미정보(roses, meta13/getKSCD0801)와 이름까지 같음"] },
   ecoGallery: { verified: "실제 호출(XML)", fields: `${DC}, spatial, temporalCoverage, person, language, reference, rights, copyrightOthers, uci, contributor`, notes: ["totalCount 268, 사진 제목만 있고 이미지 URL 없음 → 사진은 비정형데이터(ecoPhotos) 사용"] },
   photoGallery: { verified: "실제 호출(XML)", fields: `${DC}, spatialCoverage, temporal, person, language, sourceTitle, rights, copyrightOthers, uci, contributor` },
   lawn: { verified: "CSV 실제 헤더(odcloud 401)", fields: "순서, 장소, 개방시간, 개방내용, 링크" },

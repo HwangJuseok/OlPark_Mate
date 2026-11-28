@@ -3,7 +3,7 @@
 - 출처: http://www.culture.go.kr/info/apiGuideB.do
 - 요청: serviceKey, numOfRows, pageNo (XML 권장 — JSON 은 CDATA 필드를 null 로 반환)
 - 키 환경변수: `KCISA_KEY_POSTERS` (없으면 KCISA_API_KEY)
-- 점검(2026-11-27): **어댑터 없음** · 0건
+- 점검(2026-11-28): **어댑터 없음** · 0건
 - 활용: 공연 카드 이미지
 ## 확인한 필드
 근거: data.go.kr 목록 링크

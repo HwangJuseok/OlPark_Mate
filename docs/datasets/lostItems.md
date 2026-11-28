@@ -4,7 +4,7 @@
 - 엔드포인트: `https://api.kcisa.kr/openapi/service/rest/meta/KSClost`
 - 요청: serviceKey, numOfRows, pageNo (XML 권장 — JSON 은 CDATA 필드를 null 로 반환)
 - 키 환경변수: `KCISA_KEY_LOSTITEMS` (없으면 KCISA_API_KEY)
-- 점검(2026-11-27): **응답없음** → file 폴백 · 50건 · 최신 데이터 2024-12-17 · 응답 없음(타임아웃)
+- 점검(2026-11-28): **응답없음** → file 폴백 · 50건 · 최신 데이터 2024-12-17 · 응답 없음(타임아웃)
 - 활용: 유실물 다국어 검색
 ## 확인한 필드
 근거: 실제 호출(XML)

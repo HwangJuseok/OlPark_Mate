@@ -3,7 +3,7 @@
 - 출처: https://www.data.go.kr/data/15164156/fileData.do
 - 실시간: odcloud `https://api.odcloud.kr/api/15164156/v1/{uddi}` (Swagger 로 최신 uddi 선택) — serviceKey(DATA_GO_KR_KEY), page, perPage (응답 {currentCount, data[], matchCount, page, perPage, totalCount})
 - 키 환경변수: `DATA_GO_KR_KEY`
-- 점검(2026-11-27): **live** · 699건 · 최신 데이터 2026-08-12
+- 점검(2026-11-28): **live** · 699건 · 최신 데이터 2026-08-12
 - 활용: 주차장별 원활/혼잡/만차 패턴
 ## 확인한 필드
 근거: CSV 실제 헤더(odcloud 401)
