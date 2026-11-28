@@ -154,8 +154,8 @@ export const getOpsForecast = defineTool({
       : "";
     const fpTxt = fp
       ? L(lang, {
-          ko: ` 만차 확률 ${Math.round(fp.probability * 100)}%(이 확률대 홀드아웃 실제 만차율 ${fp.calibration.observed ?? "-"}, ${fp.calibration.n}일; 모델 ${fp.basis.model}, 학습 ${fp.basis.trainDays}일, 평균 대비 개선 ${fp.basis.significant ? "유의" : "유의하지 않음"}).`,
-          en: ` Full-capacity probability ${Math.round(fp.probability * 100)}% (holdout full rate in this band ${fp.calibration.observed ?? "-"}, ${fp.calibration.n} days; ${fp.basis.model}, ${fp.basis.trainDays} training days; improvement over the event-day average ${fp.basis.significant ? "significant" : "not significant"}).`,
+          ko: ` 만차 확률 ${Math.round(fp.probability * 100)}%(하루 중 한 번이라도 공원 전체 재차가 2025 용량 추정의 69% 이상일 확률 — 위 '만차 예상'(시간대별 평균 점유 95%)과 기준이 다름; 이 확률대 홀드아웃 실제 만차율 ${fp.calibration.observed ?? "-"}, ${fp.calibration.n}일; 모델 ${fp.basis.model}, 학습 ${fp.basis.trainDays}일, 평균 대비 개선 ${fp.basis.significant ? "유의" : "유의하지 않음"}).`,
+          en: ` Full-capacity probability ${Math.round(fp.probability * 100)}% (chance that park-wide occupancy reaches 69% of estimated capacity at any hour — a different definition from 'expected full' above, which uses the 95% average-occupancy curve; holdout full rate in this band ${fp.calibration.observed ?? "-"}, ${fp.calibration.n} days; ${fp.basis.model}, ${fp.basis.trainDays} training days; improvement over the event-day average ${fp.basis.significant ? "significant" : "not significant"}).`,
           ja: ` 満車確率${Math.round(fp.probability * 100)}%(平均比の改善は${fp.basis.significant ? "有意" : "有意でない"})。`,
           zh: ` 满车概率${Math.round(fp.probability * 100)}%(相对平均的改进${fp.basis.significant ? "显著" : "不显著"})。`,
         })
