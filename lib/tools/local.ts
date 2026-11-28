@@ -18,7 +18,6 @@ export const LOCAL_TYPES = [
   "pool",
   "center",
   "soccer",
-  "course",
   "library",
   "nearby",
 ] as const;
@@ -44,16 +43,20 @@ export interface LocalData {
   /** 근처 공공 테니스장(테니스장 예약 데이터 키가 없을 때도 실제 위치·연락처를 보여 줌) */
   nearbyTennis?: NearbyFacility[];
   /** 제공 데이터가 지난 자료뿐이라 목록에서 뺀 출처(이름 · 제목에 적힌 가장 최근 연도) */
-  archived?: { name: "bundang" | "ilsan" | "course"; year: number }[];
+  archived?: { name: "bundang" | "ilsan"; year: number }[];
 }
 
-const curEvents = (items: CenterEvent[], center?: RegExp) =>
-  items
+/** 이벤트: 끝난 지 1년이 넘은 것은 뺀다(스케이트장 이벤트 데이터는 2012~2015년뿐 — 지금 행사처럼 보이면 안 됨) */
+const curEvents = (items: CenterEvent[], center?: RegExp) => {
+  const cutoff = addDays(todayKST(), -365);
+  return items
     .filter((e) => !center || center.test(e.center))
+    .filter((e) => (e.end ?? e.start ?? e.date ?? "") >= cutoff)
     .sort((a, b) =>
       (b.start ?? b.date ?? "").localeCompare(a.start ?? a.date ?? ""),
     )
     .slice(0, 6);
+};
 
 export async function localSports(
   type: LocalType,
@@ -97,9 +100,11 @@ export async function localSports(
       const nearbyTennis = nf.items.filter(
         (f) => /테니스/.test(f.type) && f.kind === "공공",
       );
+      // 예약현황 키(KSPO_TENNIS_API_KEY)가 없으면 샘플 표는 보여 주지 않는다 — 근처 공공 테니스장 실제 정보만
+      const sample = t.source.mode === "fixture";
       return {
-        data: { ...base, tennis, nearbyTennis },
-        sources: [t.source, nf.source],
+        data: { ...base, tennis: sample ? undefined : tennis, nearbyTennis },
+        sources: sample ? [nf.source] : [t.source, nf.source],
       };
     }
     case "nearby": {
@@ -165,7 +170,7 @@ export async function localSports(
         data: {
           ...base,
           notices: [
-            ...n.items,
+            ...n.items.map((p) => ({ ...p, category: "올림픽" })),
             ...(skip.has("bundang")
               ? []
               : bn.items.map((p) => ({ ...p, category: "분당" }))),
@@ -199,25 +204,6 @@ export async function localSports(
       const n = await adapters.soccer.load();
       return { data: { ...base, notices: n.items }, sources: [n.source] };
     }
-    case "course": {
-      const c = await adapters.courses.load();
-      // 평생교육원 강좌 API 는 2015년 스케이트 강습·이벤트 글뿐(2026-11-28 실측) → 진행 중 강좌로 보이지 않게 뺀다
-      const year =
-        c.source.mode === "fixture"
-          ? undefined
-          : archiveYear(
-              c.items.map((x) => x.name),
-              today,
-            );
-      return {
-        data: {
-          ...base,
-          courses: year === undefined ? c.items : [],
-          archived: year === undefined ? undefined : [{ name: "course", year }],
-        },
-        sources: [c.source],
-      };
-    }
     case "library": {
       const b = await adapters.library.load();
       const books = (
@@ -234,9 +220,9 @@ export async function localSports(
 
 export const getLocalSports = defineTool({
   name: "get_local_sports",
-  title: "주민 생활체육 정보",
+  title: "생활체육 정보",
   description:
-    "주민 모드: 스케이트장(겨울)·테니스장 빈 코트·올림픽수영장·스포츠센터(올림픽/분당/일산) 강좌·축구장·평생교육 강좌·지샘터 도서·공원 근처 공공 체육시설(nearby, 거리순) 정보를 반환합니다. Community sports info for residents, incl. public sports facilities near the park.",
+    "생활체육: 스케이트장(겨울)·테니스장 빈 코트·올림픽수영장·스포츠센터(올림픽/분당/일산) 강좌·축구장·지샘터 도서·공원 근처 공공 체육시설(nearby, 거리순) 정보를 반환합니다. Community sports info for residents, incl. public sports facilities near the park.",
   input: z.object({
     type: z.enum(LOCAL_TYPES).default("center"),
     query: z.string().optional().describe("강좌/도서 검색어"),
@@ -256,7 +242,6 @@ export const getLocalSports = defineTool({
       ],
       center: ["스포츠센터", "Sports centers", "スポーツセンター", "体育中心"],
       soccer: ["올팍축구장", "Football pitch", "サッカー場", "足球场"],
-      course: ["평생교육원", "Lifelong learning", "生涯教育院", "终身教育院"],
       library: ["지샘터 도서관", "Library", "図書館", "图书馆"],
       nearby: [
         "공원 근처 체육시설",

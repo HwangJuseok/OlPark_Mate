@@ -10,7 +10,7 @@ import { todayKST } from "@/lib/time";
 
 export const dynamic = "force-dynamic";
 
-const ICON: Record<LocalType, IconName> = { skating: "skate", tennis: "ball", pool: "swim", center: "people", soccer: "ball", course: "music", library: "book", nearby: "search" };
+const ICON: Record<LocalType, IconName> = { skating: "skate", tennis: "ball", pool: "swim", center: "people", soccer: "ball", library: "book", nearby: "search" };
 
 export default async function LocalPage({ searchParams }: { searchParams: Promise<{ tab?: string; q?: string }> }) {
   const t = await getTranslations("local");
@@ -40,16 +40,7 @@ export default async function LocalPage({ searchParams }: { searchParams: Promis
         </form>
       )}
       <Card title={t(tab)} icon={ICON[tab]}>
-        <LocalView data={data} limit={20} />
-        {data.courseSports && data.courseSports.length > 0 && (
-          <p className="mt-2 flex flex-wrap gap-1">
-            {data.courseSports.map((s) => (
-              <Link key={s} href={`/local?tab=${tab}&q=${encodeURIComponent(s)}`} className="chip text-xs">
-                {s}
-              </Link>
-            ))}
-          </p>
-        )}
+        <LocalView data={data} limit={6} />
         <SourceBadge sources={sources} />
         <FixtureNotice sources={sources} />
       </Card>

@@ -12,7 +12,6 @@ const LINKS: { href: string; key: string }[] = [
   { href: "/calendar", key: "calendar" },
   { href: "/seats", key: "seats" },
   { href: "/lost", key: "lost" },
-  { href: "/local", key: "local" },
   { href: "/more", key: "more" },
 ];
 
@@ -28,7 +27,9 @@ export function TopNav() {
               ? path === "/"
               : path.startsWith(l.href) ||
                 (l.href === "/more" &&
-                  ["/admin", "/developers"].some((p) => path.startsWith(p)));
+                  ["/admin", "/developers", "/local"].some((p) =>
+                    path.startsWith(p),
+                  ));
           return (
             <li key={l.href}>
               <Link

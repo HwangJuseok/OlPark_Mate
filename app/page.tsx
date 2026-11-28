@@ -66,7 +66,7 @@ export default async function Home() {
     { href: "/chat", key: "chat", icon: "chat" },
     { href: "/exit", key: "exit", icon: "car" },
     { href: "/lost", key: "lost", icon: "bag" },
-    { href: "/local", key: "local", icon: "people" },
+    { href: "/seats", key: "seats", icon: "seat" },
   ];
 
   // 오늘 공연 외에 다가오는 공연도 함께(이미 오늘 목록에 있는 공연은 제외)
