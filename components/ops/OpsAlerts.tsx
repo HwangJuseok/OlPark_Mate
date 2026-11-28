@@ -10,7 +10,13 @@ const T = {
     ja: (o: string, s: number) => `推奨(仮定): 臨時駐車場 ${o} 開放 · 案内 +${s}名`,
     zh: (o: string, s: number) => `建议(假设): ${o} 开放临时停车场 · 引导人员 +${s}`,
   },
-  full: { ko: "만차 확률", en: "Full-capacity probability", ja: "満車確率", zh: "满车概率" },
+  full: { ko: "고점유일 비율(공연 있는 날)", en: "High-occupancy day rate (show days)", ja: "高占有日の割合(公演日)", zh: "高占用日比例(演出日)" },
+  fullDef: {
+    ko: (t: number, p: number) => `공원 전체 재차가 하루 중 한 번이라도 ${t.toLocaleString()}대 이상인 날입니다(주차장이 꽉 찼다는 뜻은 아님). 모델 확률 ${p}%는 이 비율보다 낫지 않아 참고용입니다.`,
+    en: (t: number, p: number) => `Days when park-wide occupancy reaches ${t.toLocaleString()} cars at any hour (not a full lot). The model's ${p}% is not better than this rate — reference only.`,
+    ja: (t: number, p: number) => `全体の在車が一度でも${t.toLocaleString()}台以上の日(満車の意味ではない)。モデル${p}%は改善なし(参考)。`,
+    zh: (t: number, p: number) => `全园在车曾达${t.toLocaleString()}辆以上的日子(不代表停满)。模型${p}%无改进(仅供参考)。`,
+  },
   fullBasis: {
     ko: (b: number, n: number, m: string, d: number, hb: number, bb: number, sig: boolean) => `이 확률대 홀드아웃 실제 만차율 ${b}(${n}일) · ${m}, 학습 ${d}일 · 홀드아웃 Brier ${hb} vs 평균 ${bb} — ${sig ? "유의한 개선" : "유의하지 않음"}`,
     en: (b: number, n: number, m: string, d: number, hb: number, bb: number, sig: boolean) => `Holdout full rate in this band ${b} (${n} days) · ${m}, ${d} training days · holdout Brier ${hb} vs average ${bb} — ${sig ? "significant" : "not significant"}`,
@@ -45,8 +51,9 @@ export function OpsAlerts({ f, lang }: { f: OpsForecast; lang: Lang }) {
       {p && (
         <div className="rounded-xl bg-ink-50 p-2">
           <p>
-            <b>{T.full[lang]} {Math.round(p.probability * 100)}%</b>
+            <b>{T.full[lang]} {Math.round(p.baseRate * 100)}%</b>
           </p>
+          <p className="muted text-[11px]">{T.fullDef[lang](p.threshold, Math.round(p.probability * 100))}</p>
           <p className="muted text-[11px]">{T.fullBasis[lang](p.calibration.observed ?? 0, p.calibration.n, p.basis.model, p.basis.trainDays, p.basis.holdoutBrier, p.basis.baseBrier, p.basis.significant)}</p>
         </div>
       )}

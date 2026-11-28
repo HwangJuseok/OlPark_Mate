@@ -101,7 +101,16 @@ export function groupOf(pool: R[], key: string) {
 
 /** KOPIS 2025: 그날 대형 공연장(좌석 2,000 이상) 공연 정보 */
 type Show = { hallId: string; hall: string; seats: number; from: string; to: string; schedule?: string };
-const kop = JSON.parse(readFileSync("data/processed/kopis-history-2025.json", "utf8")) as { shows: Show[] };
+type ShowR = Show & { runtimeMin?: number; title?: string };
+const kop = JSON.parse(readFileSync("data/processed/kopis-history-2025.json", "utf8")) as { shows: ShowR[] };
+/** KOPIS 예정 종료(그날 좌석이 가장 많은 대형 공연장의 마지막 회차 시작 + 러닝타임) → 10분 칸. 정보가 없으면 null */
+export function scheduledEndBin(d: string): number | null {
+  const on = kop.shows.filter((x) => x.seats >= 2000 && x.from <= d && d <= x.to && performsOn(x.schedule, d) && x.runtimeMin && startTimesOn(x.schedule, d).length);
+  if (!on.length) return null;
+  const top = on.sort((a, b) => b.seats - a.seats)[0];
+  const st = startTimesOn(top.schedule, d).at(-1)!;
+  return Math.round((toMin(st) + top.runtimeMin!) / 10);
+}
 const toMin = (t: string) => +t.slice(0, 2) * 60 + +t.slice(3, 5);
 export function dayShows(d: string) {
   const on = kop.shows.filter((x) => x.from <= d && d <= x.to && performsOn(x.schedule, d));
@@ -137,7 +146,8 @@ export function concurrent5(d: string) {
 
 export type TypicalMode = "train" | "prev4w" | "prev8w";
 let occCache: Awaited<ReturnType<typeof buildOcc3>> | null = null;
-export async function buildRows(mode: TypicalMode = "train") {
+/** opts.endOverride: 날짜 → 종료 칸(예: KOPIS 예정 종료), 없으면 표본 endBin(출차 급증 판정). opts.shift: 종료 칸에 더할 칸 수. opts.lead: 입력 시점(종료 몇 칸 전) */
+export async function buildRows(mode: TypicalMode = "train", opts: { endOverride?: Map<string, number>; shift?: number; lead?: number; only?: boolean } = {}) {
   const { occAt, used } = (occCache ??= await buildOcc3());
   const ex = JSON.parse(readFileSync("data/processed/exit-samples.json", "utf8")) as { holdoutFrom: string; samples: S[] };
   const cut = new Set<string>(JSON.parse(readFileSync("data/processed/_inout-incomplete-days.json", "utf8")).days);
@@ -166,7 +176,7 @@ export async function buildRows(mode: TypicalMode = "train") {
     return Math.round(med(use.map((x) => occAt(x, bb))));
   };
   const rows: R[] = ex.samples.map((s) => {
-    const e = s.endBin;
+    const e = (opts.endOverride?.get(s.date) ?? s.endBin) + (opts.shift ?? 0);
     const drop = Array.from({ length: K }, (_, k) => occAt(s.date, e + k) - occAt(s.date, e + k + 1));
     let pk = e - 6;
     for (let b = e - 6; b <= e + 3; b++) if (occAt(s.date, b) > occAt(s.date, pk)) pk = b;
@@ -177,7 +187,7 @@ export async function buildRows(mode: TypicalMode = "train") {
     while (done <= 156 && occAt(s.date, done) > target) done++;
     return {
       ...s,
-      X: occAt(s.date, e - LEAD) - typ(s.date, e - LEAD),
+      X: occAt(s.date, e - (opts.lead ?? LEAD)) - typ(s.date, e - (opts.lead ?? LEAD)),
       Xpos: occAt(s.date, e) - typ(s.date, e),
       T: occAt(s.date, e) - occAt(s.date, e + H3),
       drop,
@@ -188,7 +198,8 @@ export async function buildRows(mode: TypicalMode = "train") {
       conc: concurrent5(s.date) ? 1 : 0,
     };
   });
-  return { rows, train: rows.filter((s) => s.set === "train"), test: rows.filter((s) => s.set !== "train"), quiet, used };
+  const kept = opts.only && opts.endOverride ? rows.filter((s) => opts.endOverride!.has(s.date)) : rows;
+  return { rows: kept, train: kept.filter((s) => s.set === "train"), test: kept.filter((s) => s.set !== "train"), quiet, used };
 }
 
 export type Pred = { T: number; curve: number[] };

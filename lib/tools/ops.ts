@@ -137,7 +137,7 @@ export const getOpsForecast = defineTool({
   name: "get_ops_forecast",
   title: "운영자 수요 예보",
   description:
-    "운영자용: 날짜별 행사 규모로 시간대별 주차 점유·만차 예상시각, 주차구역별 만차 시작 시간대(혼잡도 이력), 안내 인력·임시주차장 필요 시점을 제안합니다. 공연 겹침 경고(좌석 2,000석 이상 공연장끼리 시작 ±60분), 만차 확률(근거·보정 포함), 공연 중에는 실시간 세 구역 재차로 보정한 종료 후 3시간 출차량(80% 구간)도 줍니다. Operator demand forecast for a date: overlap warning for concurrent shows, full-capacity probability with its evidence, and a live nowcast of post-show exits during a show.",
+    "운영자용: 날짜별 행사 규모로 시간대별 주차 점유·만차 예상시각, 주차구역별 만차 시작 시간대(혼잡도 이력), 안내 인력·임시주차장 필요 시점을 제안합니다. 공연 겹침 경고(좌석 2,000석 이상 공연장끼리 시작 ±60분), 고점유일 비율(공원 전체 재차 기준, 모델은 평균을 못 이겨 참고용), 공연 중에는 실시간 세 구역 재차로 보정한 종료 후 3시간 출차량(80% 구간)도 줍니다. Operator demand forecast for a date: overlap warning for concurrent shows, full-capacity probability with its evidence, and a live nowcast of post-show exits during a show.",
   input: z.object({ date: z.string().optional().describe("YYYY-MM-DD"), lang: LangSchema }),
   async run({ date, lang }) {
     const d = date ?? todayKST();
@@ -154,10 +154,10 @@ export const getOpsForecast = defineTool({
       : "";
     const fpTxt = fp
       ? L(lang, {
-          ko: ` 만차 확률 ${Math.round(fp.probability * 100)}%(하루 중 한 번이라도 공원 전체 재차가 2025 용량 추정의 69% 이상일 확률 — 위 '만차 예상'(시간대별 평균 점유 95%)과 기준이 다름; 이 확률대 홀드아웃 실제 만차율 ${fp.calibration.observed ?? "-"}, ${fp.calibration.n}일; 모델 ${fp.basis.model}, 학습 ${fp.basis.trainDays}일, 평균 대비 개선 ${fp.basis.significant ? "유의" : "유의하지 않음"}).`,
-          en: ` Full-capacity probability ${Math.round(fp.probability * 100)}% (chance that park-wide occupancy reaches 69% of estimated capacity at any hour — a different definition from 'expected full' above, which uses the 95% average-occupancy curve; holdout full rate in this band ${fp.calibration.observed ?? "-"}, ${fp.calibration.n} days; ${fp.basis.model}, ${fp.basis.trainDays} training days; improvement over the event-day average ${fp.basis.significant ? "significant" : "not significant"}).`,
-          ja: ` 満車確率${Math.round(fp.probability * 100)}%(平均比の改善は${fp.basis.significant ? "有意" : "有意でない"})。`,
-          zh: ` 满车概率${Math.round(fp.probability * 100)}%(相对平均的改进${fp.basis.significant ? "显著" : "不显著"})。`,
+          ko: ` 고점유일(공원 전체 재차가 하루 중 한 번이라도 ${fp.threshold.toLocaleString()}대 이상, 주차장이 꽉 찼다는 뜻은 아님) 비율: 공연 있는 날 ${Math.round(fp.baseRate * 100)}%(2025 학습 기간). 모델 확률 ${Math.round(fp.probability * 100)}%는 이 비율보다 낫지 않아 참고용이에요(위 '만차 예상'과 기준이 다름; 이 확률대 홀드아웃 실제 만차율 ${fp.calibration.observed ?? "-"}, ${fp.calibration.n}일; 모델 ${fp.basis.model}, 학습 ${fp.basis.trainDays}일, 평균 대비 개선 ${fp.basis.significant ? "유의" : "유의하지 않음"}).`,
+          en: ` High-occupancy day (park-wide ≥ ${fp.threshold.toLocaleString()} cars at any hour; not a full lot) base rate on show days: ${Math.round(fp.baseRate * 100)}% (2025 training period). The model's ${Math.round(fp.probability * 100)}% is not better than this rate, so it is for reference only (different from 'expected full' above; holdout full rate in this band ${fp.calibration.observed ?? "-"}, ${fp.calibration.n} days; ${fp.basis.model}, ${fp.basis.trainDays} training days; improvement over the event-day average ${fp.basis.significant ? "significant" : "not significant"}).`,
+          ja: ` 高占有日(全体${fp.threshold.toLocaleString()}台以上)の公演日の割合 ${Math.round(fp.baseRate * 100)}%。モデル${Math.round(fp.probability * 100)}%は改善なし(参考)。`,
+          zh: ` 高占用日(全园${fp.threshold.toLocaleString()}辆以上)演出日比例 ${Math.round(fp.baseRate * 100)}%。模型${Math.round(fp.probability * 100)}%无改进(仅供参考)。`,
         })
       : "";
     const nc = data.nowcast;

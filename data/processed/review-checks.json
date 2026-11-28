@@ -1,0 +1,336 @@
+{
+ "generatedAt": "2026-11-28T21:19:05.444Z",
+ "command": "`npx tsx scripts/review-checks.ts`",
+ "posthoc": true,
+ "orig": {
+  "n": 18,
+  "errT": {
+   "M2": 320.3,
+   "mean": 473.3,
+   "prior": 479.2
+  },
+  "wins": 12,
+  "vsMean": {
+   "diff": 153.1,
+   "lo": -7.3,
+   "hi": 337.1,
+   "p": 0.065,
+   "clusters": 8
+  },
+  "vsPrior": {
+   "diff": 158.9,
+   "lo": -11.7,
+   "hi": 322.9,
+   "p": 0.072,
+   "clusters": 8
+  }
+ },
+ "sched": [
+  {
+   "shiftMin": -30,
+   "train": 64,
+   "holdout": 10,
+   "n": 10,
+   "errT": {
+    "M2": 335.3,
+    "mean": 648.3,
+    "prior": 648.5
+   },
+   "wins": 9,
+   "vsMean": {
+    "diff": 313,
+    "lo": 66.9,
+    "hi": 559.2,
+    "p": 0,
+    "clusters": 4
+   },
+   "vsPrior": {
+    "diff": 313.2,
+    "lo": 143.5,
+    "hi": 493.9,
+    "p": 0,
+    "clusters": 4
+   }
+  },
+  {
+   "shiftMin": -20,
+   "train": 64,
+   "holdout": 10,
+   "n": 10,
+   "errT": {
+    "M2": 319.8,
+    "mean": 633,
+    "prior": 640.6
+   },
+   "wins": 9,
+   "vsMean": {
+    "diff": 313.2,
+    "lo": 59.3,
+    "hi": 567.1,
+    "p": 0,
+    "clusters": 4
+   },
+   "vsPrior": {
+    "diff": 320.8,
+    "lo": 163.6,
+    "hi": 509.4,
+    "p": 0,
+    "clusters": 4
+   }
+  },
+  {
+   "shiftMin": -10,
+   "train": 64,
+   "holdout": 10,
+   "n": 10,
+   "errT": {
+    "M2": 299.6,
+    "mean": 633.4,
+    "prior": 640.3
+   },
+   "wins": 9,
+   "vsMean": {
+    "diff": 333.8,
+    "lo": 55.6,
+    "hi": 612,
+    "p": 0,
+    "clusters": 4
+   },
+   "vsPrior": {
+    "diff": 340.6,
+    "lo": 173.3,
+    "hi": 543.3,
+    "p": 0,
+    "clusters": 4
+   }
+  },
+  {
+   "shiftMin": 0,
+   "train": 64,
+   "holdout": 10,
+   "n": 10,
+   "errT": {
+    "M2": 295.8,
+    "mean": 640.6,
+    "prior": 648.2
+   },
+   "wins": 9,
+   "vsMean": {
+    "diff": 344.8,
+    "lo": 44,
+    "hi": 645.6,
+    "p": 0,
+    "clusters": 4
+   },
+   "vsPrior": {
+    "diff": 352.4,
+    "lo": 153.9,
+    "hi": 570.4,
+    "p": 0,
+    "clusters": 4
+   }
+  },
+  {
+   "shiftMin": 10,
+   "train": 64,
+   "holdout": 10,
+   "n": 10,
+   "errT": {
+    "M2": 290.1,
+    "mean": 647,
+    "prior": 658.6
+   },
+   "wins": 9,
+   "vsMean": {
+    "diff": 356.9,
+    "lo": 31.2,
+    "hi": 682.5,
+    "p": 0.01,
+    "clusters": 4
+   },
+   "vsPrior": {
+    "diff": 368.5,
+    "lo": 156.7,
+    "hi": 600.5,
+    "p": 0,
+    "clusters": 4
+   }
+  },
+  {
+   "shiftMin": 20,
+   "train": 64,
+   "holdout": 10,
+   "n": 10,
+   "errT": {
+    "M2": 294.5,
+    "mean": 659.5,
+    "prior": 671.6
+   },
+   "wins": 9,
+   "vsMean": {
+    "diff": 365,
+    "lo": 3.2,
+    "hi": 726.8,
+    "p": 0.046,
+    "clusters": 4
+   },
+   "vsPrior": {
+    "diff": 377,
+    "lo": 144.3,
+    "hi": 642.6,
+    "p": 0,
+    "clusters": 4
+   }
+  },
+  {
+   "shiftMin": 30,
+   "train": 64,
+   "holdout": 10,
+   "n": 10,
+   "errT": {
+    "M2": 277.4,
+    "mean": 659.8,
+    "prior": 670.2
+   },
+   "wins": 8,
+   "vsMean": {
+    "diff": 382.4,
+    "lo": -19.1,
+    "hi": 784,
+    "p": 0.097,
+    "clusters": 4
+   },
+   "vsPrior": {
+    "diff": 392.8,
+    "lo": 98.6,
+    "hi": 712.3,
+    "p": 0,
+    "clusters": 4
+   }
+  }
+ ],
+ "surgeMinusSched": {
+  "n": 74,
+  "median": 20,
+  "p10": -160,
+  "p90": 70
+ },
+ "pooled": [
+  {
+   "test": "출차 곡선 MAE 대 mean",
+   "p": 0.866,
+   "pHolmAll": 1
+  },
+  {
+   "test": "출차 곡선 MAE 대 prev",
+   "p": 0.008,
+   "pHolmAll": 0.088
+  },
+  {
+   "test": "출차 곡선 MAE 대 seat",
+   "p": 0.025,
+   "pHolmAll": 0.2
+  },
+  {
+   "test": "나우캐스트 T 대 mean",
+   "p": 0.016,
+   "pHolmAll": 0.16
+  },
+  {
+   "test": "나우캐스트 T 대 prior",
+   "p": 0.016,
+   "pHolmAll": 0.16
+  },
+  {
+   "test": "나우캐스트 T 대 seat",
+   "p": 0,
+   "pHolmAll": 0
+  },
+  {
+   "test": "만차 Brier 대 base",
+   "p": 0.233,
+   "pHolmAll": 1
+  },
+  {
+   "test": "만차 Brier 대 rule",
+   "p": 0.561,
+   "pHolmAll": 1
+  },
+  {
+   "test": "사전 총 출차량 대 mean",
+   "p": 0.975,
+   "pHolmAll": 1
+  },
+  {
+   "test": "사전 총 출차량 대 prior",
+   "p": 0.9,
+   "pHolmAll": 1
+  },
+  {
+   "test": "투어 첫날 대 prior",
+   "p": 0.212,
+   "pHolmAll": 1
+  },
+  {
+   "test": "투어 첫날 대 M2",
+   "p": 0.329,
+   "pHolmAll": 1
+  }
+ ],
+ "profile": [
+  {
+   "leadMin": 0,
+   "holdM2": 368.5,
+   "cvLike": 261.1
+  },
+  {
+   "leadMin": 20,
+   "holdM2": 358.1,
+   "cvLike": 261.7
+  },
+  {
+   "leadMin": 40,
+   "holdM2": 352.6,
+   "cvLike": 260.7
+  },
+  {
+   "leadMin": 60,
+   "holdM2": 341.7,
+   "cvLike": 256.3
+  },
+  {
+   "leadMin": 80,
+   "holdM2": 330.8,
+   "cvLike": 254.3
+  },
+  {
+   "leadMin": 100,
+   "holdM2": 320.3,
+   "cvLike": 249.3
+  },
+  {
+   "leadMin": 120,
+   "holdM2": 307.1,
+   "cvLike": 240.1
+  }
+ ],
+ "cover": {
+  "pi80": {
+   "x": 15,
+   "n": 18,
+   "ci": [
+    0.586,
+    0.964
+   ]
+  },
+  "pi90": {
+   "x": 16,
+   "n": 18,
+   "ci": [
+    0.653,
+    0.986
+   ]
+  }
+ },
+ "cvGainPct": 5.3
+}

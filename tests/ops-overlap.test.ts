@@ -18,7 +18,9 @@ describe("get_ops_forecast 공연 겹침 경고", () => {
     expect(d.fullProb?.probability).toBeGreaterThan(0);
     expect(d.fullProb?.basis.significant).toBe(false);
     expect(r.summary).toMatch(/공연 겹침/);
-    expect(r.summary).toMatch(/만차 확률/);
+    expect(r.summary).toMatch(/고점유일/);
+    expect(d.fullProb?.threshold).toBe(1766);
+    expect(d.fullProb?.baseRate).toBeGreaterThan(0);
     // 시작 +30분 전(15:00)이라 나우캐스트는 없다 → 사전 모델
     expect(d.nowcast).toBeNull();
   });

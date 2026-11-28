@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-28T20:59:57.249Z",
+ "generatedAt": "2026-11-28T21:22:37.648Z",
  "command": "`npx tsx scripts/robustness.ts`",
  "repro": {
   "M2": 320.3,

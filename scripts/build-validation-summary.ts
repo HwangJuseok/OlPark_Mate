@@ -9,6 +9,8 @@ const EV = J("data/processed/exit-validation.json");
 const NV = J("data/processed/nowcast-validation.json");
 const OV = J("data/processed/ops-validation.json");
 const RB = J("data/processed/robustness.json");
+const RC = existsSync("data/processed/review-checks.json") ? J("data/processed/review-checks.json") : null;
+const fp = (p: number) => (p === 0 ? "< 0.00025" : `${p}`);
 const LIVE = existsSync("data/live-scoring/2026-11-29.result.json") ? J("data/live-scoring/2026-11-29.result.json") : null;
 const hashes = readFileSync("docs/analysis-plan/HASHES.md", "utf8").split("\n").filter((l) => l.startsWith("| ") && !l.startsWith("| 파일") && !l.startsWith("|---"));
 
@@ -19,7 +21,6 @@ const pctDrop = Math.round((1 - NV.holdout.errT[NV.cv.chosen] / NV.holdout.errT.
 const evMean = EV.tests.mae.find((x: { base: string }) => x.base === "mean");
 const m = OV.main;
 const fullBase = m.brierTests.find((x: { base: string }) => x.base === "base");
-const sensOk = RB.sensitivity.every((r: { p: number; diff: number }) => r.p < 0.05 && r.diff > 0);
 const checksOk = RB.checks.filter((c: { ok: boolean }) => c.ok).length;
 
 const md = [
@@ -29,9 +30,12 @@ const md = [
   "",
   "## 결론 (3줄)",
   "",
-  `1. **사전 정보만 쓰는 모델은 단순한 방법을 이기지 못했다.** 출차 곡선 10분 MAE는 ${EV.methods.chosen.mae} 대 평균 ${EV.methods.mean.mae}(95% CI [${evMean.lo.toFixed(1)}, ${evMean.hi.toFixed(1)}], ${sig(evMean.pHolm)})다. 총 출차량, 피크 시각, 만차 확률(Brier ${m.holdout[m.chosen].brier} 대 ${m.holdout.base.brier}, ${sig(fullBase.pHolm)})도 모두 유의하지 않다.`,
-  `2. **공연 중 실시간 재차를 넣은 나우캐스트(${NV.cv.chosen})는 평균보다 나았다.** 종료 후 3시간 총 출차량 오차가 ${NV.holdout.errT.mean}에서 ${NV.holdout.errT[NV.cv.chosen]}로 ${pctDrop}% 줄었다(차이 ${nvMean.diff}, 95% CI [${nvMean.lo}, ${nvMean.hi}], p(Holm) ${nvMean.pHolm} → ${sig(nvMean.pHolm)}).`,
-  `   - 평소값 정의·블록 단위를 바꾼 민감도 ${RB.sensitivity.length}조합에서 ${sensOk ? "모두 유지" : "일부 뒤집힘"}됐다. 누출 점검은 ${checksOk}/${RB.checks.length} 통과다.`,
+  `1. **사전 정보만 쓰는 모델은 단순한 방법을 이기지 못했다.** 출차 곡선 10분 MAE는 ${EV.methods.chosen.mae} 대 평균 ${EV.methods.mean.mae}(95% CI [${evMean.lo.toFixed(1)}, ${evMean.hi.toFixed(1)}], ${sig(evMean.pHolm)})다. 총 출차량, 피크 시각, 고점유일 확률(Brier ${m.holdout[m.chosen].brier} 대 ${m.holdout.base.brier}, ${sig(fullBase.pHolm)})도 모두 유의하지 않다.`,
+  `2. **공연 중 실시간 재차를 넣은 나우캐스트(${NV.cv.chosen})는 유망하지만 확정되지 않았다.** 사전 고정 분석에서는 종료 후 3시간 총 출차량 오차가 ${NV.holdout.errT.mean}에서 ${NV.holdout.errT[NV.cv.chosen]}로 줄었다(점추정 ${pctDrop}%, 차이 ${nvMean.diff}, 95% CI [${nvMean.lo}, ${nvMean.hi}], 같은 가설 안 p(Holm) ${nvMean.pHolm}).`,
+  RC
+    ? `   - 독립 검토 뒤 사후 분석에서는 근거가 약해졌다. 연속 공연 ${RC.orig.vsMean.clusters}묶음 군집 부트스트랩 p ${RC.orig.vsMean.p}, 주 가설 5개 전체 Holm p ${RC.pooled.find((x: { test: string }) => x.test === "나우캐스트 T 대 mean").pHolmAll}, 학습 기간 교차검증 개선 ${RC.cvGainPct}%. M2가 평균보다 나은 행사는 ${RC.orig.wins}/${RC.orig.n}건이다([review-checks.md](review-checks.md)).`
+    : "   - (사후 분석 없음)",
+  `   - 평소값 정의 3가지에서는 방향이 유지됐다(블록 단위 월/2주는 결과가 같다, 보정 없음). 계획한 누출 점검 ${checksOk}/${RB.checks.length}는 통과했지만, 검토에서 계획 밖 누출 경로 3개(종료 시각·표본·규모 라벨이 결과에서 정해짐)가 나왔다([review-log.md](review-log.md)).`,
   `   - 보조 지표인 10분 MAE는 ${sig(NV.holdout.secondary.find((x: { base: string }) => x.base === "mean").pHolm)}이다.`,
   LIVE
     ? `3. **실전 채점(2026-11-29, 단일 공연일·두 공연 합산)**: ${LIVE.headline}`
@@ -83,7 +87,7 @@ const md = [
   "",
   `- 나우캐스트 음성(입력 섞기): 평균 대비 차이 ${NV.controls.negative.vsMean.diff} [${NV.controls.negative.vsMean.lo}, ${NV.controls.negative.vsMean.hi}] → 나아지지 않음(통과).`,
   `- 나우캐스트 양성 ①(원 계획, 종료 시각 초과 재차): 차이 ${NV.controls.positive.vsMean.diff} [${NV.controls.positive.vsMean.lo}, ${NV.controls.positive.vsMean.hi}] → **실패**. 이 결과도 그대로 공개한다.`,
-  `- 나우캐스트 양성 ②(정답 + 잡음, 추가 계획): 차이 ${RB.positiveNowcast.vsMean.diff} [${RB.positiveNowcast.vsMean.lo}, ${RB.positiveNowcast.vsMean.hi}], p ${RB.positiveNowcast.vsMean.p} → 통과(검증 절차에 차이를 잡을 힘이 있음).`,
+  `- 나우캐스트 양성 ②(정답 + 잡음, 추가 계획): 차이 ${RB.positiveNowcast.vsMean.diff} [${RB.positiveNowcast.vsMean.lo}, ${RB.positiveNowcast.vsMean.hi}], p ${fp(RB.positiveNowcast.vsMean.p)} → 통과. 다만 효과가 주장한 효과의 약 2.4배라 **큰 효과만 잡을 수 있다**는 것만 보여 준다. 150대 수준 효과에 대한 검정력은 확인하지 않았다.`,
   `- 만차 음성: Brier ${OV.controls.negative.holdout[OV.controls.negative.chosen].brier}(기준0 ${OV.controls.negative.holdout.base.brier}) → 나아지지 않음. 만차 양성: Brier ${OV.controls.positive.holdout[OV.controls.positive.chosen].brier}, AUC ${OV.controls.positive.holdout[OV.controls.positive.chosen].auc} → 통과.`,
   `- 누출 점검 ${checksOk}/${RB.checks.length} 통과: ${RB.checks.map((c: { item: string; ok: boolean }) => `${c.ok ? "✓" : "✗"} ${c.item}`).join(" · ")}`,
   "",
@@ -95,7 +99,9 @@ const md = [
   "",
   `만차 기준 65/69/73%에서 채택 모델과 기준0의 Brier 차이: ${[OV.sensitivity[0], m, OV.sensitivity[1]].map((r: { thr: number; brierTests: { base: string; diff: number; p: number }[] }) => `${Math.round(r.thr * 100)}% ${r.brierTests.find((x) => x.base === "base")!.diff}(p ${r.brierTests.find((x) => x.base === "base")!.p})`).join(" · ")} → 모두 유의하지 않음(결론 유지).`,
   "",
-  `예측 구간(홀드아웃 ${RB.intervals.n}건): M2의 80%·90% 구간은 실제로 ${RB.intervals.M2.pi80}·${RB.intervals.M2.pi90}를 담았다. 기존 그룹 분위 구간은 ${RB.intervals.prior.pi80}·${RB.intervals.prior.pi90}를 담아 좁게 잡힌다.`,
+  RC
+    ? `예측 구간(홀드아웃 ${RB.intervals.n}건): M2의 80%·90% 구간은 ${RC.cover.pi80.x}/${RC.cover.pi80.n}·${RC.cover.pi90.x}/${RC.cover.pi90.n}를 담았다(이항 95% CI [${RC.cover.pi80.ci.join(", ")}]·[${RC.cover.pi90.ci.join(", ")}]). 80% 구간 폭 ${RB.intervals.M2.width80}대는 평균 T(${NV.holdout.meanT})에 가까워 넓다.`
+    : `예측 구간: M2 80%·90% 포함 ${RB.intervals.M2.pi80}·${RB.intervals.M2.pi90}.`,
   "",
   "## 5. 한계",
   "",
@@ -104,8 +110,22 @@ const md = [
   "  - 연계 데이터(전체 입구)는 원본과 같은 값으로 확인했다([data-coverage.md](data-coverage.md)).",
   "- 학습 기간에 공연 없는 일요일이 없어 일요일 평소값을 전체 요일 중앙값으로 대신했다(계획 변경 1).",
   "- 만차 모델의 강수는 실측을 예보 대신 썼다(실제 운영보다 유리).",
-  "- 나우캐스트는 공연 시작 +30분 이후에만 쓸 수 있다. 그 전에는 사전 모델(평균과 같은 수준)이다.",
+  "- 나우캐스트는 공연 중에만 쓸 수 있다. 입력은 '종료 100분 전'이며, 러닝타임 130분인 오늘 공연에서만 '시작 +30분'과 같다.",
+  "- **표본·종료 시각·규모 라벨이 결과에서 정해졌다**(검토 지적 1·3·4). 행사 표본은 저녁 출차 급증이 있는 날만 골랐고, 종료 시각은 급증 시점이다. 규모 라벨에는 실제 관객 수가 먼저 쓰인다. 그래서 사전 모델과 '기존' 기준이 실제 운영보다 좋게 보일 수 있다.",
+  "- 홀드아웃은 연속 공연 8묶음이고, 18건 중 13건이 10월(추석 연휴 포함)이며 9월 행사는 없다. 출차 곡선 검증이 같은 18건으로 먼저 공개되어, 나우캐스트 계획을 세울 때 기준 모델의 홀드아웃 오차는 이미 알려져 있었다.",
+  "- '고점유일'(공원 전체 재차 ≥ 용량 추정 2,559대의 69%)은 학습일의 78%가 해당해 '만차'가 아니다. README의 혼잡도 기준(3,279대의 69%)과도 용량 정의가 다르다.",
   "",
+  ...(RC
+    ? [
+        "## 6. 검토 후 사후 분석(홀드아웃을 본 뒤) — `scripts/review-checks.ts` → [review-checks.md](review-checks.md)",
+        "",
+        `- 군집 부트스트랩(연속 공연 ${RC.orig.vsMean.clusters}묶음): M2 대 평균 ${RC.orig.vsMean.diff} [${RC.orig.vsMean.lo}, ${RC.orig.vsMean.hi}], p ${RC.orig.vsMean.p}.`,
+        `- 주 가설 5개 전체 Holm(12개 검정): 나우캐스트 대 평균 p ${RC.pooled.find((x: { test: string }) => x.test === "나우캐스트 T 대 mean").pHolmAll}. 전체에서 0.05 아래인 것은 기준 c(좌석 비례) 대비뿐이다.`,
+        `- KOPIS 예정 종료로 다시 맞추면 홀드아웃이 ${RC.sched.find((x: { shiftMin: number }) => x.shiftMin === 0).holdout}건(${RC.sched.find((x: { shiftMin: number }) => x.shiftMin === 0).vsMean.clusters}묶음)으로 줄어든다. 이때 M2 ${RC.sched.find((x: { shiftMin: number }) => x.shiftMin === 0).errT.M2} 대 평균 ${RC.sched.find((x: { shiftMin: number }) => x.shiftMin === 0).errT.mean}이다. 묶음이 너무 적어 p 값은 쓰지 않는다.`,
+        `- 입력 시점 프로파일: 종료 0~120분 전 초과 재차를 넣은 M2의 홀드아웃 오차는 ${RC.profile.map((x: { leadMin: number; holdM2: number }) => `${x.leadMin}분 ${x.holdM2}`).join(" · ")}이다. 종료에 가까울수록 나빠지는데, 이는 급증으로 정한 종료 시각과 평소값이 어긋난 결과로 보인다(양성 대조 ① 실패와 같은 원인으로 추정).`,
+        "",
+      ]
+    : []),
 ];
 writeFileSync("docs/model-validation.md", md.join("\n"));
 console.log("→ docs/model-validation.md");

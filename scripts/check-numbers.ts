@@ -9,12 +9,12 @@ const EV = J("data/processed/exit-validation.json");
 const NV = J("data/processed/nowcast-validation.json");
 const OV = J("data/processed/ops-validation.json");
 const RB = J("data/processed/robustness.json");
+const RC = J("data/processed/review-checks.json");
 const DOC: Record<string, string> = {
   README: readFileSync("README.md", "utf8"),
   rules: readFileSync("docs/live-scoring/2026-11-29-nowcast.md", "utf8"),
 };
 const f1 = (x: number) => x.toFixed(1);
-const pctOf = (x: number) => `${Math.round(x * 100)}%`;
 const nvMean = NV.holdout.primary.find((x: { base: string }) => x.base === "mean");
 const ch = NV.cv.chosen as string;
 
@@ -30,8 +30,12 @@ const claims: [string, keyof typeof DOC, string, string][] = [
   ["나우캐스트 Holm p", "README", `${nvMean.pHolm}`, "validate-nowcast"],
   ["나우캐스트 10분 MAE(채택)", "README", `${NV.holdout.mae[ch]}`, "validate-nowcast"],
   ["나우캐스트 10분 MAE(평균)", "README", `${NV.holdout.mae.mean}`, "validate-nowcast"],
-  ["나우캐스트 80% 구간 포함률", "README", pctOf(RB.intervals.M2.pi80), "robustness"],
-  ["나우캐스트 90% 구간 포함률", "README", pctOf(RB.intervals.M2.pi90), "robustness"],
+  ["나우캐스트 80% 구간 포함", "README", `${RC.cover.pi80.x}/${RC.cover.pi80.n}`, "review-checks"],
+  ["나우캐스트 90% 구간 포함", "README", `${RC.cover.pi90.x}/${RC.cover.pi90.n}`, "review-checks"],
+  ["군집 부트스트랩 묶음 수", "README", `${RC.orig.vsMean.clusters}묶음`, "review-checks"],
+  ["군집 부트스트랩 p", "README", `p ${RC.orig.vsMean.p}`, "review-checks"],
+  ["주 가설 전체 Holm p", "README", `${RC.pooled.find((x: { test: string }) => x.test === "나우캐스트 T 대 mean").pHolmAll}`, "review-checks"],
+  ["교차검증 개선", "README", `${RC.cvGainPct}%`, "review-checks"],
   ["만차 Brier(채택)", "README", `${OV.main.holdout[OV.main.chosen].brier}`, "validate-ops"],
   ["만차 Brier(기준0)", "README", `${OV.main.holdout.base.brier}`, "validate-ops"],
   ["만차 AUC(채택)", "README", `${OV.main.holdout[OV.main.chosen].auc}`, "validate-ops"],
@@ -39,7 +43,7 @@ const claims: [string, keyof typeof DOC, string, string][] = [
   ["투어 첫날 T 오차", "README", `${RB.tour.errT.D1}`, "robustness"],
   ["투어 기존 T 오차", "README", `${RB.tour.errT.prior}`, "robustness"],
   ["투어 대상 건수", "README", `${RB.tour.n}건`, "robustness"],
-  ["누출 점검 통과", "README", `${RB.checks.filter((c: { ok: boolean }) => c.ok).length}/${RB.checks.length}`, "robustness"],
+  ["계획한 누출 점검 수", "README", `누출 점검 ${RB.checks.length}개`, "robustness"],
   ["채점 규칙 문서의 홀드아웃 T 오차", "rules", `${NV.holdout.errT[ch]}`, "validate-nowcast"],
   ["채점 규칙 문서의 Holm p", "rules", `${nvMean.pHolm}`, "validate-nowcast"],
 ];

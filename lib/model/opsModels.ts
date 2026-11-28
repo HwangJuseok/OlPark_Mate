@@ -38,6 +38,7 @@ type FullModel = {
   test?: { diff: number; lo: number; hi: number; p: number; pHolm: number };
   calibration: { bin: string; n: number; meanP: number | null; observed: number | null }[];
   nTrain: number;
+  base: { rEv: number; rNe: number };
 };
 type NowcastModel = { chosen: string; params: { b: number[] }; typical: { byDow: number[][] } };
 type NowcastInterval = { residualQuantiles: { q05: number; q10: number; q90: number; q95: number }; holdoutCoverage: { pi80: number; pi90: number; n: number }; cvEvents: number };
@@ -71,6 +72,10 @@ export function overlapping(shows: DayShow[]) {
 }
 
 export interface FullProb {
+  /** 고점유일(공원 전체 재차가 하루 중 한 번이라도 threshold 대 이상) — '만차'라고 불렀지만 주차장이 꽉 찬다는 뜻이 아니다 */
+  threshold: number;
+  /** 학습 기간 같은 유형(공연 있는 날/없는 날) 고점유일 비율 — 모델이 이것을 이기지 못해 화면에는 이것을 먼저 보인다 */
+  baseRate: number;
   probability: number;
   calibration: { bin: string; n: number; observed: number | null };
   inputs: Record<string, number>;
@@ -93,6 +98,8 @@ export async function fullProbability(date: string, shows: DayShow[], rain: bool
     return p >= lo && (hi >= 1 ? p <= 1 : p < hi);
   }) ?? M.calibration.at(-1)!;
   return {
+    threshold: Math.round(M.capacity * M.threshold),
+    baseRate: Math.round((bigVenues.length ? M.base.rEv : M.base.rNe) * 100) / 100,
     probability: Math.round(p * 100) / 100,
     calibration: { bin: cal.bin, n: cal.n, observed: cal.observed },
     inputs: Object.fromEntries(M.features.map((f, j) => [f, Math.round(x[j] * 100) / 100])),

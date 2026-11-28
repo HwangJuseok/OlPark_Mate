@@ -258,7 +258,7 @@ async function main() {
     `- 음성(홀드아웃 입력을 날짜 사이에서 섞음): 채택 Brier ${neg.holdout[neg.chosen].brier}, 기준0 ${neg.holdout.base.brier}, 차이 ${neg.brierTests.find((x) => x.base === "base")?.diff} [${neg.brierTests.find((x) => x.base === "base")?.lo}, ${neg.brierTests.find((x) => x.base === "base")?.hi}] — 나아지면 안 된다.`,
     `- 양성(그날 최대 재차/용량을 입력에 넣음): 채택 Brier ${pos.holdout[pos.chosen].brier}, AUC ${pos.holdout[pos.chosen].auc}, 기준0 대비 차이 ${pos.brierTests.find((x) => x.base === "base")?.diff} [${pos.brierTests.find((x) => x.base === "base")?.lo}, ${pos.brierTests.find((x) => x.base === "base")?.hi}], p ${pos.brierTests.find((x) => x.base === "base")?.p} — 크게 나아져야 한다.`,
     "",
-    "**비교 주의**: 다른 작품(예: 만차 AUC 0.934)과는 만차 정의·데이터·기간이 달라 직접 비교할 수 없다. 강수는 실측을 예보 대신 써서 실제 운영보다 유리하다.",
+    "**비교 주의**: 다른 작품과는 만차 정의·데이터·기간이 달라 직접 비교할 수 없다. 강수는 실측을 예보 대신 써서 실제 운영보다 유리하다.",
     "",
     `## 2. 총 출차량·피크 시각(사전 정보만, 행사 표본 홀드아웃 ${exitRes.n}건)`,
     "",

@@ -1,6 +1,6 @@
 # 같은 투어 첫날 보정 결과
 
-모든 수치는 `npx tsx scripts/robustness.ts` 출력이다(2026-11-28T20:59:57.249Z). 계획: [analysis-plan/tour-day1.md](analysis-plan/tour-day1.md)(계산 전 커밋).
+모든 수치는 `npx tsx scripts/robustness.ts` 출력이다(2026-11-28T21:22:37.648Z). 계획: [analysis-plan/tour-day1.md](analysis-plan/tour-day1.md)(계산 전 커밋).
 
 - 대상: 연속 공연 2일 차 이후 행사 중 표본 밖 예측이 있는 **16건**. 같은 묶음의 날은 서로 독립이 아니다.
 - T 오차(3시간 총 출차량): 첫날 재사용 D1 **299.9** · 기존 212.8 · 나우캐스트 M2 233.7

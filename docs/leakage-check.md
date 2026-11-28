@@ -1,6 +1,6 @@
 # 누출 점검·대조 실험·민감도·구간 보정
 
-모든 수치는 `npx tsx scripts/robustness.ts` 출력이다(2026-11-28T20:59:57.249Z). 계획: [analysis-plan/robustness.md](analysis-plan/robustness.md)(계산 전 커밋).
+모든 수치는 `npx tsx scripts/robustness.ts` 출력이다(2026-11-28T21:22:37.648Z). 계획: [analysis-plan/robustness.md](analysis-plan/robustness.md)(계산 전 커밋).
 
 재현 확인: 공용 모듈로 다시 계산한 홀드아웃 T 오차 M2 320.3 · 평균 473.3 = `validate-nowcast.ts` 결과(320.3 · 473.3) → 일치.
 
