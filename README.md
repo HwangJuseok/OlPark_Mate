@@ -52,7 +52,7 @@
 
 올림픽공원 공공데이터를 하나의 데이터 엔진으로 모으고, 이를 **MCP 서버로도 개방**합니다. 사용자는 하나의 웹앱(PWA, 홈 화면에 설치 가능)으로 씁니다.
 
-1. **외국인 관객을 위한 4개 언어 AI 도우미 + MCP 개방** — 공연·주차·귀가·역에서 가는 길(♿ 계단 없는 길)·유실물·날씨를 묻으면 공공데이터 도구로 답하고 출처를 붙입니다. 같은 도구 15종을 MCP로 열어 Claude·ChatGPT 같은 외부 AI도 그대로 씁니다.
+1. **외국인 관객을 위한 4개 언어 AI 도우미 + MCP 개방** — 공연·주차·귀가·역에서 가는 길(♿ 계단 없는 길)·유실물·날씨를 묻으면 공공데이터 도구로 답하고 출처를 붙입니다. 같은 도구 16종을 MCP로 열어 Claude·ChatGPT 같은 외부 AI도 그대로 씁니다.
 2. **공연일 출차 예보** — 2025 입출차 226만 건으로 "지금 출발 vs 25분 뒤" 대기시간을 비교하고, 차와 지하철 중 귀가 방법을 추천합니다. 붐비면 근처 공영주차장(22곳, ♿ 거르기)을 권합니다.
 3. **운영자 대시보드** — 행사일 수요 예보(만차 예상, 안내 인력·임시주차장 제안), 운영현황 추이, 사후 리포트, 데이터 품질 리포트.
 
@@ -63,7 +63,7 @@
 |---|---|---|
 | ⭐ | **내 공연** — 공연 상세에서 보러 가는 날(휴연일 제외)을 골라 저장하면 홈 맨 위에 그 공연 카드가 뜹니다. 그날 시작·종료 예상 시각과 **역에서 가는 길**(가까운 역별 도보 시간, ♿ 엘리베이터·리프트에서 계단 없이 가는 길, 카카오맵 길 보기)을 보여 주고, 출차 예보·내 좌석 시야로 바로 갑니다. 휴대폰 캘린더에 추가(.ics, 2시간 전 알림)도 됩니다. 서버에 저장하지 않고 이 브라우저에만 둡니다 | KOPIS 요일별 시작 시각·러닝타임, TMAP 보행자 경로, 서울시 지하철 엘리베이터·출입구 리프트 위치 |
 | 🏠 | **오늘 요약** — 오늘 공연 수를 크게, 주차·교통·날씨는 한 줄씩. 공원 주차장이 붐비면 근처 공영주차장을 바로 권합니다 | 공연정보·KOPIS, 실시간 주차, 기상청, 공영주차장 |
-| 💬 | **AI 도우미** (한국어·영어·일본어·중국어) — 공연·주차·날씨·유실물·산책 코스·생활체육을 물으면 데이터로 답하고, 답에 쓴 출처를 함께 보여 줍니다 | 도구 15종(아래 MCP와 같은 도구) |
+| 💬 | **AI 도우미** (한국어·영어·일본어·중국어) — 공연·주차·날씨·유실물·산책 코스·생활체육을 물으면 데이터로 답하고, 답에 쓴 출처를 함께 보여 줍니다 | 도구 16종(아래 MCP와 같은 도구) |
 | 🚗 | **공연 후 출차 예보** — "지금 출발 vs 25분 뒤" 대기시간 비교, 차와 지하철 중 귀가 방법 추천. 공연을 고르면 그날 시작·종료 예상 시각과 추천 출발 시각. 역까지 걷기는 TMAP 실제 경로이고, **집까지 대중교통**은 주요 목적지 9곳을 창으로 띄워 빠른 순·요금순·환승 적은 순으로 볼 수 있습니다 | 2025 입출차 기록 2,259,594건, KOPIS 공연 일정·좌석 수, 날씨, TMAP 보행자·대중교통 |
 | 🅿️ | **근처 공영주차장** — 공원 주차장이 '혼잡·만차'면 카드에서 펼쳐 추천순 4곳을 먼저 보여 줍니다. '전체 보기' 창에서 22곳을 추천순·가까운 순·요금 낮은 순·자리 많은 순으로 정렬하고, ♿ 장애인 전용 주차구역이 있는 곳만 거를 수 있습니다. 시영 주차장은 실시간 빈자리가 나옵니다 | 서울시 공영주차장 안내·실시간 주차대수, 전국주차장정보표준데이터(송파구·강동구) |
 | 💺 | **좌석 시야** — 예매한 자리(층·구역·열·번호)를 넣으면 KSPO DOME·핸드볼경기장·우리금융아트홀 3D 모델에서 1인칭 시야와 가림 정도, 끝무대·돌출무대 비교를 보여 줍니다 | 실감형 콘텐츠(공연장 3D) |
@@ -204,7 +204,7 @@ flowchart LR
   FX[(data/fixtures<br/>키 없을 때 샘플)]
   subgraph App[Next.js 16 on Vercel]
     AD[lib/data/adapters<br/>live → 저장본 → 샘플<br/>+ 출처 메타]
-    TL[lib/tools<br/>도구 15종]
+    TL[lib/tools<br/>도구 16종]
     AD --> TL
     TL --> MCP[/api/mcp<br/>MCP 서버/]
     TL --> CHAT[/api/chat<br/>Claude tool use<br/>+ 규칙 기반 폴백/]
@@ -233,7 +233,7 @@ flowchart LR
 
 `https://opmate.vercel.app/api/mcp` (Streamable HTTP, 인증 없음). 연결 방법은 [/developers](https://opmate.vercel.app/developers)에 있습니다.
 
-`get_events` · `get_parking_status` · `predict_exit_wait` · `plan_trip_home` · `get_weather` · `get_crowd_calendar` · `search_lost_items` · `search_faq` · `get_notices` · `get_park_news` · `suggest_park_course` · `get_local_sports` · `find_facilities` · `get_ops_forecast` · `get_data_quality_report`
+`get_events` · `get_parking_status` · `predict_exit_wait` · `plan_trip_home` · `get_station_access` · `get_weather` · `get_crowd_calendar` · `search_lost_items` · `search_faq` · `get_notices` · `get_park_news` · `suggest_park_course` · `get_local_sports` · `find_facilities` · `get_ops_forecast` · `get_data_quality_report`
 
 ```bash
 claude mcp add --transport http olpark https://opmate.vercel.app/api/mcp
