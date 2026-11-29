@@ -1,0 +1,13 @@
+[
+  {
+    "antipattern": "skipped-heading",
+    "name": "Skipped heading level",
+    "description": "Heading levels should not skip (e.g. h1 then h3 with no h2). Screen readers use heading hierarchy for navigation. Skipping levels breaks the document outline.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:3101/seats",
+    "line": 0,
+    "snippet": "<h1> \"좌석 시야\" followed by <h3> \"내 자세\" (missing h2)",
+    "selector": "body"
+  }
+]

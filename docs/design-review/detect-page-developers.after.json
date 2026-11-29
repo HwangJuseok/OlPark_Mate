@@ -1,0 +1,38 @@
+[
+  {
+    "antipattern": "straggler",
+    "name": "Straggler",
+    "description": "The last line of this paragraph holds one word, which leaves a hole under the block. Set text-wrap: pretty on body copy (Chrome, Safari) to pull a word down beside it. Where a browser ignores it, edit the last sentence or bind the last two words with a no-break space. Keep it if the break is intended.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "http://localhost:3101/developers",
+    "line": 0,
+    "snippet": "\"lift.\" alone on the last of 6 lines (4% of the measure)",
+    "advisory": true,
+    "selector": "li.py-2:nth-of-type(4) > p.muted.max-w-prose"
+  },
+  {
+    "antipattern": "straggler",
+    "name": "Straggler",
+    "description": "The last line of this paragraph holds one word, which leaves a hole under the block. Set text-wrap: pretty on body copy (Chrome, Safari) to pull a word down beside it. Where a browser ignores it, edit the last sentence or bind the last two words with a no-break space. Keep it if the break is intended.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "http://localhost:3101/developers",
+    "line": 0,
+    "snippet": "\"events.\" alone on the last of 3 lines (9% of the measure)",
+    "advisory": true,
+    "selector": "li.py-2:nth-of-type(6) > p.muted.max-w-prose"
+  },
+  {
+    "antipattern": "straggler",
+    "name": "Straggler",
+    "description": "The last line of this paragraph holds one word, which leaves a hole under the block. Set text-wrap: pretty on body copy (Chrome, Safari) to pull a word down beside it. Where a browser ignores it, edit the last sentence or bind the last two words with a no-break space. Keep it if the break is intended.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "http://localhost:3101/developers",
+    "line": 0,
+    "snippet": "\"names).\" alone on the last of 3 lines (10% of the measure)",
+    "advisory": true,
+    "selector": "li.py-2:nth-of-type(8) > p.muted.max-w-prose"
+  }
+]
