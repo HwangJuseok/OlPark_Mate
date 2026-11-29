@@ -531,5 +531,65 @@
     "stepFreeLift": "휠체어 리프트에서 계단 없이 {min}분",
     "route": "길 보기",
     "note": "TMAP 보행자 경로 기준 · 엘리베이터·리프트 위치는 서울시 공개 데이터"
+  },
+  "journey": {
+    "timeline": "공연 여정",
+    "estimateNote": "시각은 KOPIS 시작 시각·러닝타임으로 계산한 예상이에요",
+    "cta": {
+      "title": "공연 보러 가요",
+      "sub": "공연을 고르면 역에서 가는 길·입장·좌석·출차를 한 번에 준비해요",
+      "pick": "어떤 공연이에요?",
+      "today": "오늘",
+      "upcoming": "다가오는 공연",
+      "chooseDate": "{title} — 보러 가는 날을 골라요",
+      "close": "닫기",
+      "none": "저장본에 다가오는 공연이 없어요",
+      "note": "고른 공연은 이 브라우저에만 저장돼요"
+    },
+    "stepFree": {
+      "label": "♿ 계단 없는 길로 안내",
+      "note": "지도와 역 안내에 엘리베이터·리프트에서 가는 길을 먼저 보여 줘요"
+    },
+    "steps": {
+      "arrive": "도착",
+      "arriveWhen": "{start} 시작 · 예상",
+      "noRoute": "이 공연장의 역 경로 저장본이 없어요",
+      "byCar": "차로 올 때",
+      "parkingNow": "지금 주차 현황",
+      "gate": "입장 게이트",
+      "gateDesc": "{venue} 입구 — ♿ 계단 없는 길은 {from}에서 약 {min}분이에요",
+      "gateDescPlain": "{venue} 입구",
+      "gateNone": "공연장 입구 정보가 저장본에 없어요",
+      "seat": "내 좌석",
+      "seatDesc": "예매한 자리에서 무대가 어떻게 보이는지 미리 봐요",
+      "seatBtn": "내 좌석 시야 보기",
+      "seatNone": "이 공연장은 좌석 시야 3D가 아직 없어요",
+      "after": "공연 후",
+      "afterWhen": "{end}쯤 끝나요 · 예상",
+      "assumed": "(러닝타임 {rt}분 가정)",
+      "afterDesc": "끝나자마자 나갈지 25분 기다릴지, 차와 지하철 중 뭐가 빠른지 비교해요",
+      "exitBtn": "출차 예보 보기",
+      "transitBtn": "대중교통으로 귀가",
+      "nearGate": "{gate}으로 나가요",
+      "zoneNote": "구역별 예측 없음 — 공원 전체 예보예요"
+    },
+    "parking": {
+      "save": "내 주차 위치 저장",
+      "saved": "{zone}에 세웠어요",
+      "savedLine": "저장한 주차 구역: {zone}",
+      "title": "내 주차 위치",
+      "note": "이 브라우저에만 저장하고 서버로 보내지 않아요",
+      "zone": "주차 구역",
+      "memo": "메모 (예: P2 B열 기둥 근처)",
+      "saveBtn": "저장",
+      "cancel": "취소",
+      "remove": "지우기",
+      "zones": {
+        "east2": "동2문 쪽",
+        "south2": "남2문 쪽",
+        "north2": "북2문 쪽",
+        "other": "그 밖의 구역"
+      }
+    }
   }
 }

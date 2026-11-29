@@ -24,42 +24,45 @@ html.hc .chip { border: 2px solid #fff !important; background: #000 !important; 
 html.hc a { text-decoration: underline; }
 html.hc .btn-primary { background: #ffd400 !important; color: #000 !important; }
 
-/* 카드: 회색 배경 위 흰 면 + 큼직한 둥근 모서리, 테두리 없음(라이트), 다크에서는 한 단계 밝은 면 */
-.card {
-  background: var(--card);
-  border-radius: var(--radius-card);
-}
-.muted { color: var(--muted); }
-.chip {
-  display: inline-flex;
-  max-width: 100%;
-  align-items: center;
-  gap: 0.25rem;
-  border-radius: 999px;
-  padding: 0.125rem 0.5rem;
-  font-size: var(--text-xs);
-  line-height: 1.25rem;
-  border: 1px solid var(--line);
-  background: var(--card);
-}
+/* 재사용 클래스는 components 층에 — Tailwind 유틸리티(bg-brand-50 등)가 이길 수 있게 */
+@layer components {
+  /* 카드: 회색 배경 위 흰 면 + 큼직한 둥근 모서리, 테두리 없음(라이트), 다크에서는 한 단계 밝은 면 */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius-card);
+  }
+  .muted { color: var(--muted); }
+  .chip {
+    display: inline-flex;
+    max-width: 100%;
+    align-items: center;
+    gap: 0.25rem;
+    border-radius: 999px;
+    padding: 0.125rem 0.5rem;
+    font-size: var(--text-xs);
+    line-height: 1.25rem;
+    border: 1px solid var(--line);
+    background: var(--card);
+  }
 
-/* 주 행동 버튼: 다크 모드에서도 같은 초록 + 흰 글자 (대비 4.7:1). 전환은 짧게 */
-.btn-primary {
-  background: var(--color-brand-solid);
-  color: #fff;
-  font-weight: 600;
-  transition: filter var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+  /* 주 행동 버튼: 다크 모드에서도 같은 초록 + 흰 글자 (대비 4.7:1). 전환은 짧게 */
+  .btn-primary {
+    background: var(--color-brand-solid);
+    color: #fff;
+    font-weight: 600;
+    transition: filter var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+  }
+  .btn-primary:hover { filter: brightness(1.06); }
+  .btn-primary:active { transform: scale(0.98); }
+
+  /* 상태 알약 (원활·혼잡·만차 / 여유·보통·붐빔) */
+  .pill { display: inline-flex; align-items: center; gap: 0.25rem; border-radius: 999px; padding: 0.125rem 0.625rem; font-size: var(--text-xs); font-weight: 700; }
+  .pill-ok { background: var(--ok-bg); color: var(--ok); }
+  .pill-warn { background: var(--warn-bg); color: var(--warn); }
+  .pill-bad { background: var(--bad-bg); color: var(--bad); }
+
+  .code-block { background: var(--code-bg); color: var(--code-fg); }
 }
-.btn-primary:hover { filter: brightness(1.06); }
-.btn-primary:active { transform: scale(0.98); }
-
-/* 상태 알약 (원활·혼잡·만차 / 여유·보통·붐빔) */
-.pill { display: inline-flex; align-items: center; gap: 0.25rem; border-radius: 999px; padding: 0.125rem 0.625rem; font-size: var(--text-xs); font-weight: 700; }
-.pill-ok { background: var(--ok-bg); color: var(--ok); }
-.pill-warn { background: var(--warn-bg); color: var(--warn); }
-.pill-bad { background: var(--bad-bg); color: var(--bad); }
-
-.code-block { background: var(--code-bg); color: var(--code-fg); }
 
 /* 포커스 표시(KRDS: 모든 조작 요소에 눈에 띄는 외곽선) */
 :focus-visible {
@@ -84,8 +87,12 @@ html.hc .btn-primary { background: #ffd400 !important; color: #000 !important; }
 .pb-safe { padding-bottom: calc(env(safe-area-inset-bottom) + 6rem); }
 @media (min-width: 1024px) { .pb-safe { padding-bottom: 2.5rem; } } /* 넓은 화면은 하단 탭이 없음 */
 
-/* 바텀시트(선택지)·전환 — 짧고 부드럽게, 줄인 동작 설정이면 즉시 */
-.sheet-enter { animation: sheet-up var(--dur) var(--ease); }
+/* 바텀시트(선택지): 좁은 화면은 아래에서 올라오고, 넓은 화면은 가운데 창. 전환은 짧게, 줄인 동작 설정이면 즉시 */
+dialog.sheet { border: 0; padding: 0; margin: auto; width: min(100%, 40rem); max-height: 85dvh; background: var(--card); color: var(--fg); border-radius: var(--radius-sheet); box-shadow: var(--shadow-sheet); }
+dialog.sheet::backdrop { background: rgba(21, 27, 34, 0.45); }
+dialog.sheet[open] { animation: sheet-up var(--dur) var(--ease); }
+@media (max-width: 639px) { dialog.sheet { margin: auto 0 0 0; width: 100%; max-width: 100%; border-radius: var(--radius-sheet) var(--radius-sheet) 0 0; } }
+html.hc dialog.sheet { border: 2px solid #fff; }
 @keyframes sheet-up { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
 
 /* 지도 패널 표식(components/map) — 색만으로 구분하지 않도록 글자(EV·LIFT)와 모양(●·★)을 함께 쓴다 */

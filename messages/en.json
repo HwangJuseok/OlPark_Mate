@@ -531,5 +531,65 @@
     "stepFreeLift": "Step-free from the wheelchair lift: {min} min",
     "route": "Route",
     "note": "TMAP pedestrian routes · elevator/lift locations from Seoul open data"
+  },
+  "journey": {
+    "timeline": "Show journey",
+    "estimateNote": "Times are estimates from the KOPIS start time and running time",
+    "cta": {
+      "title": "Going to a show?",
+      "sub": "Pick a show and we prepare the way from the station, the gate, your seat and the exit in one place",
+      "pick": "Which show?",
+      "today": "Today",
+      "upcoming": "Upcoming",
+      "chooseDate": "{title} — pick your day",
+      "close": "Close",
+      "none": "No upcoming shows in the saved data",
+      "note": "Your choice is stored only in this browser"
+    },
+    "stepFree": {
+      "label": "♿ Step-free directions",
+      "note": "Maps and station directions show elevator/lift routes first"
+    },
+    "steps": {
+      "arrive": "Arrive",
+      "arriveWhen": "Starts {start} · estimate",
+      "noRoute": "No saved station route for this venue",
+      "byCar": "By car",
+      "parkingNow": "Parking now",
+      "gate": "Entrance gate",
+      "gateDesc": "{venue} entrance — ♿ step-free from {from}, about {min} min",
+      "gateDescPlain": "{venue} entrance",
+      "gateNone": "No entrance data for this venue",
+      "seat": "My seat",
+      "seatDesc": "Preview the stage from your booked seat",
+      "seatBtn": "View my seat",
+      "seatNone": "No 3D seat view for this venue yet",
+      "after": "After the show",
+      "afterWhen": "Ends around {end} · estimate",
+      "assumed": "(running time {rt} min assumed)",
+      "afterDesc": "Compare leaving right away vs waiting 25 min, and car vs subway",
+      "exitBtn": "Exit forecast",
+      "transitBtn": "Home by transit",
+      "nearGate": "Leave via {gate}",
+      "zoneNote": "No per-zone forecast — park-wide forecast shown"
+    },
+    "parking": {
+      "save": "Save my parking spot",
+      "saved": "Parked at {zone}",
+      "savedLine": "Saved parking zone: {zone}",
+      "title": "My parking spot",
+      "note": "Stored only in this browser, never sent to a server",
+      "zone": "Parking zone",
+      "memo": "Note (e.g. near pillar B2)",
+      "saveBtn": "Save",
+      "cancel": "Cancel",
+      "remove": "Remove",
+      "zones": {
+        "east2": "East Gate 2 side",
+        "south2": "South Gate 2 side",
+        "north2": "North Gate 2 side",
+        "other": "Other"
+      }
+    }
   }
 }

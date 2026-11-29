@@ -531,5 +531,65 @@
     "stepFreeLift": "从轮椅升降机无台阶{min}分钟",
     "route": "路线",
     "note": "基于TMAP步行路线 · 电梯/升降机位置来自首尔市公开数据"
+  },
+  "journey": {
+    "timeline": "观演行程",
+    "estimateNote": "时间为根据KOPIS开演时间和时长计算的预估",
+    "cta": {
+      "title": "要去看演出吗？",
+      "sub": "选好演出后，从车站步行、入场、座位到散场出车一次准备好",
+      "pick": "看哪场演出？",
+      "today": "今天",
+      "upcoming": "即将到来",
+      "chooseDate": "{title} — 选择观演日期",
+      "close": "关闭",
+      "none": "保存的数据中没有即将到来的演出",
+      "note": "所选演出只保存在此浏览器中"
+    },
+    "stepFree": {
+      "label": "♿ 按无台阶路线引导",
+      "note": "地图和车站指引优先显示电梯·升降机路线"
+    },
+    "steps": {
+      "arrive": "到达",
+      "arriveWhen": "{start} 开演 · 预估",
+      "noRoute": "没有该场馆的车站路线数据",
+      "byCar": "开车前来",
+      "parkingNow": "当前停车状况",
+      "gate": "入场门",
+      "gateDesc": "{venue} 入口 — ♿ 无台阶路线从{from}出发约{min}分钟",
+      "gateDescPlain": "{venue} 入口",
+      "gateNone": "没有场馆入口数据",
+      "seat": "我的座位",
+      "seatDesc": "预览从所订座位看到的舞台",
+      "seatBtn": "查看座位视野",
+      "seatNone": "该场馆暂无3D座位视野",
+      "after": "演出后",
+      "afterWhen": "约{end}结束 · 预估",
+      "assumed": "(假设时长{rt}分钟)",
+      "afterDesc": "比较立即离开与等25分钟，以及开车与地铁哪个更快",
+      "exitBtn": "查看出车预报",
+      "transitBtn": "坐公共交通回家",
+      "nearGate": "从{gate}离开",
+      "zoneNote": "无分区预测 — 显示全园预报"
+    },
+    "parking": {
+      "save": "保存我的停车位置",
+      "saved": "停在{zone}",
+      "savedLine": "已保存的停车区域: {zone}",
+      "title": "我的停车位置",
+      "note": "只保存在此浏览器中，不会发送到服务器",
+      "zone": "停车区域",
+      "memo": "备注(例: P2 B排柱子旁)",
+      "saveBtn": "保存",
+      "cancel": "取消",
+      "remove": "删除",
+      "zones": {
+        "east2": "东2门一侧",
+        "south2": "南2门一侧",
+        "north2": "北2门一侧",
+        "other": "其他区域"
+      }
+    }
   }
 }

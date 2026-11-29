@@ -20,6 +20,7 @@ import { getEvents, type EventsData } from "@/lib/tools/events";
 import { getParkingStatus, type ParkingData } from "@/lib/tools/parking";
 import type { Lang } from "@/lib/tools/types";
 import { MyShowCard } from "@/components/myshow/MyShowCard";
+import { GoToShow } from "@/components/home/GoToShow";
 import { withoutOldPosts } from "@/lib/data/freshness";
 import { addDays, todayKST } from "@/lib/time";
 
@@ -85,7 +86,11 @@ export default async function Home() {
    */
   return (
     <>
-      {/* 저장한 공연이 있을 때만 보이는 '내 공연' 카드(브라우저 저장) */}
+      {/* 첫 화면 행동 문구: 공연을 고르면 '내 공연' 여정. 저장한 공연이 있으면 여정 카드가 대신 보인다(브라우저 저장) */}
+      <GoToShow
+        today={today}
+        shows={[...ev.events, ...nextUp.events].map((e) => ({ id: e.id, title: e.title, venue: e.venue, venueName: e.venueName, startDate: e.startDate, endDate: e.endDate, schedule: e.schedule, runtimeMin: e.runtimeMin }))}
+      />
       <MyShowCard today={today} />
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:items-start lg:gap-4">
         {/* 넓은 화면: 왼쪽(2칸)과 오른쪽 열이 따로 쌓인다 — 주차 카드가 길어져도 왼쪽 카드에 빈칸이 생기지 않게.
@@ -118,9 +123,9 @@ export default async function Home() {
             </div>
             <Link
               href="/chat"
-              className="btn-primary mt-4 flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-3 text-sm lg:w-auto lg:self-start lg:px-6"
+              className="mt-4 inline-flex items-center gap-1.5 self-start text-sm font-semibold text-brand-700 underline-offset-2 hover:underline"
             >
-              <Icon name="chat" className="h-5 w-5" /> {t("home.askAi")}
+              <Icon name="chat" className="h-5 w-5" /> {t("home.askAi")} →
             </Link>
           </section>
           <Card
@@ -232,6 +237,7 @@ export default async function Home() {
             {weather && <SourceBadge sources={[weather.source]} />}
           </Card>
           <Card
+            id="parking"
             title={t("home.parking")}
             icon="parking"
             className="order-3 lg:order-none"

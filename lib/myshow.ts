@@ -153,3 +153,29 @@ export function downloadIcs(
   a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
+
+/** 내 주차 위치(D-4) — 주차 구역·메모를 이 브라우저에만 저장한다. 서버로 보내지 않는다 */
+export const PARKING_KEY = "olpark_parking";
+export const PARKING_ZONES = ["east2", "south2", "north2", "other"] as const;
+export interface ParkingSpot {
+  zone: (typeof PARKING_ZONES)[number] | string;
+  memo: string;
+  savedAt: string;
+}
+export function readParking(): ParkingSpot | null {
+  try {
+    const v = localStorage.getItem(PARKING_KEY);
+    return v ? (JSON.parse(v) as ParkingSpot) : null;
+  } catch {
+    return null;
+  }
+}
+export function writeParking(p: ParkingSpot | null) {
+  try {
+    if (p) localStorage.setItem(PARKING_KEY, JSON.stringify(p));
+    else localStorage.removeItem(PARKING_KEY);
+    window.dispatchEvent(new Event("olpark-parking"));
+  } catch {
+    /* 저장 불가 — 조용히 무시 */
+  }
+}

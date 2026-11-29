@@ -300,7 +300,7 @@ export function ExitClient({
       </div>
       {res && (
         <div className="min-w-0 space-y-3 lg:space-y-4">
-          <Card title={`${t("car")} vs ${t("subway")}`} icon="train">
+          <Card id="transit" title={`${t("car")} vs ${t("subway")}`} icon="train">
             <TripView plan={res.plan} />
           </Card>
           <Card title={t("routeMap")} icon="train">

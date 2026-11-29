@@ -531,5 +531,65 @@
     "stepFreeLift": "車いすリフトから段差なしで{min}分",
     "route": "ルート",
     "note": "TMAP歩行者ルート基準 · エレベーター・リフト位置はソウル市公開データ"
+  },
+  "journey": {
+    "timeline": "公演の行程",
+    "estimateNote": "時刻はKOPISの開演時刻と上演時間から計算した予想です",
+    "cta": {
+      "title": "公演を観に行きますか？",
+      "sub": "公演を選ぶと、駅からの行き方・入場・座席・出庫まで一度に準備します",
+      "pick": "どの公演ですか？",
+      "today": "今日",
+      "upcoming": "これからの公演",
+      "chooseDate": "{title} — 観に行く日を選んでください",
+      "close": "閉じる",
+      "none": "保存データにこれからの公演がありません",
+      "note": "選んだ公演はこのブラウザにのみ保存されます"
+    },
+    "stepFree": {
+      "label": "♿ 段差のない道で案内",
+      "note": "地図と駅案内でエレベーター・リフトからの道を先に表示します"
+    },
+    "steps": {
+      "arrive": "到着",
+      "arriveWhen": "{start} 開演 · 予想",
+      "noRoute": "この会場の駅経路データがありません",
+      "byCar": "車で来る場合",
+      "parkingNow": "現在の駐車状況",
+      "gate": "入場ゲート",
+      "gateDesc": "{venue} 入口 — ♿ 段差のない道は{from}から約{min}分",
+      "gateDescPlain": "{venue} 入口",
+      "gateNone": "会場入口のデータがありません",
+      "seat": "私の座席",
+      "seatDesc": "予約した席から舞台がどう見えるか確認します",
+      "seatBtn": "座席からの眺めを見る",
+      "seatNone": "この会場の3D座席ビューはまだありません",
+      "after": "公演後",
+      "afterWhen": "{end}ごろ終了 · 予想",
+      "assumed": "(上演時間{rt}分と仮定)",
+      "afterDesc": "すぐ出るか25分待つか、車と地下鉄のどちらが早いかを比べます",
+      "exitBtn": "出庫予報を見る",
+      "transitBtn": "公共交通で帰る",
+      "nearGate": "{gate}から出ます",
+      "zoneNote": "区域別の予測はなく、公園全体の予報です"
+    },
+    "parking": {
+      "save": "駐車位置を保存",
+      "saved": "{zone}に駐車",
+      "savedLine": "保存した駐車区域: {zone}",
+      "title": "私の駐車位置",
+      "note": "このブラウザにのみ保存し、サーバーには送りません",
+      "zone": "駐車区域",
+      "memo": "メモ(例: P2 B列の柱の近く)",
+      "saveBtn": "保存",
+      "cancel": "キャンセル",
+      "remove": "削除",
+      "zones": {
+        "east2": "東2門側",
+        "south2": "南2門側",
+        "north2": "北2門側",
+        "other": "その他"
+      }
+    }
   }
 }
