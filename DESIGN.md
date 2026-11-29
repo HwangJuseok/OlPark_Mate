@@ -22,6 +22,13 @@ colors:
   dot-live: "#22c55e"
   dot-saved: "#1e3a8a"
   dot-fixture: "#d97706"
+  hc-bg: "#000000"
+  hc-fg: "#ffffff"
+  hc-accent: "#ffd400"
+  pin-start: "#1d4ed8"
+  pin-venue: "#b91c1c"
+  pin-elevator: "#334155"
+  pin-lift: "#6d28d9"
 typography:
   display:
     fontFamily: "Pretendard Variable, Pretendard, Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, system-ui, sans-serif"
@@ -55,6 +62,9 @@ rounded:
   control: "0.75rem"
   card: "1.25rem"
   sheet: "1.5rem"
+  pill: "9999px"
+  sm: "0.5rem"
+  pin: "6px"
 spacing:
   xs: "0.25rem"
   sm: "0.5rem"
@@ -131,6 +141,12 @@ components:
 - **보조 글자 Muted** (#5a6572, n-600, `.muted`): 출처·설명·단위예요. 바탕 위 5.48:1, 카드 위 5.93:1.
 - **본문 보조 Ink 700 / 800** (#45505c / #2d3744): 카드 안 본문·강조 설명이에요.
 - **본문 Ink** (#151b22, n-900, `--fg`): 제목·본문·큰 숫자예요.
+
+### 고대비 모드 색
+- **고대비 바탕·글자·강조** (#000000 / #ffffff / #ffd400, `html.hc`): 사용자가 켜는 고대비 모드에서만 쓰는 세 가지 값이에요. 모든 면에 흰 테두리, 주 버튼과 진행 표시줄은 노랑이에요.
+
+### 지도 핀(고정값)
+- **출발 ● / 공연장 ★ / 엘리베이터 EV / 리프트 LIFT** (#1d4ed8 / #b91c1c / #334155 / #6d28d9, `.olpark-pin-*`): 밝은 OSM 타일 위에서 일정한 대비가 필요해 테마와 무관하게 고정한 값이에요(`docs/design-tokens.md`). 지도 밖에서는 쓰지 않아요.
 
 ### 상태색과 출처 점
 - **ok / warn / bad** (#0a7a3b / #b45309 / #c4261b): 주차 원활·붐빔·만차, 경고 상자, 오류 안내에만 써요. 바탕은 `--ok-bg` #e6f6ec · `--warn-bg` #fff4e0 · `--bad-bg` #fdecea.
