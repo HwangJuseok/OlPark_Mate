@@ -30,7 +30,7 @@ async function call(path: string): Promise<Rec[]> {
   try {
     res = await fetch(`https://www.kopis.or.kr/openApi/restful/${path}${path.includes("?") ? "&" : "?"}service=${encodeURIComponent(key)}`, {
       signal: AbortSignal.timeout(20000),
-      next: { revalidate: 6 * 3600 },
+      next: { revalidate: 3600 }, // 공연 일정은 1시간(D-073). Next 데이터 캐시는 인스턴스 간 공유라 상세 호출(~20회)도 시간당 한 번
     } as RequestInit);
   } catch {
     throw new ApiError("no-response", "응답 없음(타임아웃)");
@@ -76,7 +76,7 @@ export function normalizeKopis(d: Rec): EventItem | null {
 
 export const kopis = createAdapter<Rec[], EventItem>({
   key: "kopis",
-  ttl: 6 * 3600,
+  ttl: 3600,
   background: true, // 목록 1회 + 공연별 상세 호출(약 20회) → 저장본을 먼저 보여 주고 뒤에서 갱신
   fetchLive: async () => {
     const today = todayKST();

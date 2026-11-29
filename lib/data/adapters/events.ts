@@ -34,7 +34,7 @@ export function normalizeKcisaEvent(r: KcisaRecord, i: number): EventItem | null
 
 export const events = createAdapter<KcisaRecord[], EventItem>({
   key: "events",
-  ttl: 86400,
+  ttl: 3600, // 공연·행사 일정은 1시간(D-073). 배경 갱신이라 화면을 막지 않는다
   fetchLive: async () => {
     const ep = datasetInfo("events").endpoint!;
     const first = await fetchKcisaPage("events", ep, { numOfRows: 1000, pageNo: 1, revalidate: 86400, timeoutMs: 20000 });

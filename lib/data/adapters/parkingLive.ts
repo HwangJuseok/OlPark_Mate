@@ -11,10 +11,10 @@ import type { ParkingLive } from "../types";
  *  - 정상 응답: HTTP 200, 본문 JSON `[{"parking_sum":1782}]` (Content-Type 은 text/html)
  *  - 문서상 결과코드 0000(정상)/9999(점검중)는 정상 응답 본문에 없음 → 9999·"점검" 문자열이 오면 점검중으로 처리
  *  - 출력은 동2·남2·북2 구역 합계 1개뿐 (주차장별 수치·주차면 수 미제공)
- * 캐시: 2분(기관 서버 부담 최소화). 실패·점검 시 마지막 정상값 + 상태 표시.
+ * 캐시: 60초(D-073 — 실시간 값이라 짧게, 기관 서버 부담은 인스턴스·Next 데이터 캐시 공유로 분당 1회 이내). 실패·점검 시 마지막 정상값 + 상태 표시. 화면의 기준 시각은 observedAt(실제 받은 시각).
  */
 const ENDPOINT = "https://www.ksponco.or.kr/online/main/parkingorsApi.do";
-const TTL_SEC = 120;
+const TTL_SEC = 60;
 
 export interface ParkingLiveEx extends ParkingLive {
   observedAt: string;

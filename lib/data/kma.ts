@@ -54,7 +54,7 @@ export async function fetchKma(): Promise<WeatherData> {
   const qs = new URLSearchParams({ pageNo: "1", numOfRows: "1000", dataType: "JSON", base_date: b.date, base_time: b.time, nx: String(nx), ny: String(ny) });
   // data.go.kr 키는 이미 인코딩된 형태로 발급되는 경우가 있어 그대로 붙인다
   const url = `https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getVilageFcst?ServiceKey=${key.includes("%") ? key : encodeURIComponent(key)}&${qs}`;
-  const j = await (await fetchWithTimeout(url, { revalidate: 1800, timeoutMs: 2500 })).json();
+  const j = await (await fetchWithTimeout(url, { revalidate: 600, timeoutMs: 2500 })).json();
   if (j?.response?.header?.resultCode !== "00") throw new Error(`KMA ${j?.response?.header?.resultCode} ${j?.response?.header?.resultMsg}`);
   const items: Item[] = j.response.body.items.item;
   const byTime = new Map<string, Record<string, string>>();

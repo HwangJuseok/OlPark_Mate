@@ -37,8 +37,8 @@ function wmo(code?: number): WeatherDay["sky"] {
 }
 
 let memo: { at: number; data: WeatherData; source: SourceMeta } | null = null;
-/** 메모리 캐시 수명 */
-const MEMO_TTL_MS = 30 * 60 * 1000;
+/** 메모리 캐시 수명 — 날씨는 10분(D-073). fetchedAt 은 실제 받은 시각이라 화면 기준 시각이 캐시 때문에 어긋나지 않는다 */
+const MEMO_TTL_MS = 10 * 60 * 1000;
 /** 진행 중인 호출(같은 요청 안에서 여러 카드가 동시에 불러도 외부 호출은 한 번) */
 let inflight: Promise<{ data: WeatherData; source: SourceMeta } | null> | null = null;
 
@@ -50,7 +50,7 @@ async function fromOpenMeteo(): Promise<WeatherData> {
     "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code" +
     "&timezone=Asia%2FSeoul&forecast_days=7";
   const j = await (
-    await fetchWithTimeout(url, { revalidate: 1800, timeoutMs: 2500 })
+    await fetchWithTimeout(url, { revalidate: 600, timeoutMs: 2500 })
   ).json();
   return {
     now: {
