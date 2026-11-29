@@ -1,6 +1,6 @@
 # 주차 점유율: 분모·기준의 범위 맞추기
 
-`npx tsx scripts/parking-scope-compare.ts` 출력(2026-11-28T22:48:31.426Z). 보정값은 `npx tsx scripts/calibrate-parking.ts`(→ `data/processed/parking-calibration.json`).
+`npx tsx scripts/parking-scope-compare.ts` 출력(2026-11-29T17:08:58.958Z). 보정값은 `npx tsx scripts/calibrate-parking.ts`(→ `data/processed/parking-calibration.json`).
 
 ## 무엇이 어긋나 있었나
 
@@ -22,10 +22,9 @@
 
 | 값 | 세 구역 재차 | 예전(공원 전체 분모) | 지금(세 구역 분모) |
 |---|---|---|---|
+| 실측 17:00 무렵(2026-11-29 17:00:00) | 3,167대 | 97% 만차 | 103% 만차 |
 | 사전 고정 예측: 공연 중 최대 재차 중앙값 | 2,019대 | 62% 혼잡 | 66% 만차 |
 | 사전 고정 예측: 공연 중 최대 재차 90% 상단 | 3,040대 | 93% 만차 | 99% 만차 |
-
-- 17:00 실측은 아직 수집 전이다. 채점 때 이 스크립트를 다시 돌려 실측 줄을 넣는다.
 
 ## 사전 고정 나우캐스트·채점 규칙과의 관계
 

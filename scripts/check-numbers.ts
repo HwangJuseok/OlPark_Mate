@@ -10,6 +10,8 @@ const NV = J("data/processed/nowcast-validation.json");
 const OV = J("data/processed/ops-validation.json");
 const RB = J("data/processed/robustness.json");
 const RC = J("data/processed/review-checks.json");
+const LV = J("data/live-scoring/2026-11-29.result.json");
+const lvRow = (n: string) => LV.nowcast.rows.find((r: { n: string }) => r.n === n);
 const PC = J("data/processed/parking-calibration.json");
 const C2 = J("eval/chat/holdout2/results-deployed.json") as { rows: { trap: boolean; correct: boolean; hasSource: boolean; langOk: boolean }[] };
 const c2NT = C2.rows.filter((r) => !r.trap);
@@ -69,6 +71,11 @@ const claims: [string, keyof typeof DOC, string, string][] = [
   ["개발용 세트 함정", "README", `| ${frac(CE.rows.filter((r) => r.trap && r.correct).length, CE.rows.filter((r) => r.trap).length)} |`, "eval-chat"],
   ["세 구역 주차 분모", "README", `${PC.capacityEst.toLocaleString("en-US")}대`, "calibrate-parking"],
   ["세 구역 혼잡·만차 기준", "README", `혼잡 ${PC.thresholds.busyPct}% · 만차 ${PC.thresholds.fullPct}%`, "calibrate-parking"],
+  ["실전 채점 실측 T", "README", `실측 ${LV.nowcast.T.toLocaleString("en-US")}대`, "score-live"],
+  ["실전 채점 나우캐스트 오차", "README", `나우캐스트 오차 **${lvRow("나우캐스트 M2").eT.toLocaleString("en-US")}대**`, "score-live"],
+  ["실전 채점 평균 오차", "README", `평균 곡선 ${lvRow("기준 a 평균").eT.toLocaleString("en-US")}대`, "score-live"],
+  ["실전 채점 사전 곡선 MAE", "README", `사전 고정 곡선 ${LV.prior.mae}(평균보다 나쁨)`, "score-live"],
+  ["실전 채점 평균 MAE", "README", `평균 ${LV.baseline.mae}`, "score-live"],
   ["채점 규칙 문서의 홀드아웃 T 오차", "rules", `${NV.holdout.errT[ch]}`, "validate-nowcast"],
   ["채점 규칙 문서의 Holm p", "rules", `${nvMean.pHolm}`, "validate-nowcast"],
 ];
