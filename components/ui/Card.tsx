@@ -18,7 +18,7 @@ export function Card({
     <section className={`card min-w-0 p-5 ${className}`}>
       {title && (
         <div className="mb-3 flex items-center justify-between gap-2">
-          <h2 className="flex items-center gap-1.5 text-[17px] font-bold tracking-tight text-ink-900">
+          <h2 className="flex items-center gap-1.5 text-base font-bold tracking-tight text-ink-900">
             {icon && <Icon name={icon} className="h-5 w-5 text-brand-500" />}
             {title}
           </h2>

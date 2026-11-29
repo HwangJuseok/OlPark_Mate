@@ -36,7 +36,7 @@ export default async function MorePage() {
         ))}
       </ul>
       <section className="card mt-4 p-5" aria-labelledby="settings">
-        <h2 id="settings" className="mb-3 text-[17px] font-bold text-ink-900">
+        <h2 id="settings" className="mb-3 text-base font-bold text-ink-900">
           {tm("settings")}
         </h2>
         <ContrastSwitch initial={c.get("olpark_contrast")?.value === "1"} />

@@ -28,7 +28,7 @@ export function CourseView({ data }: { data: CourseData }) {
                   <figure key={p.src} className="w-28 shrink-0">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={p.src} alt={p.title} loading="lazy" className="h-20 w-28 rounded-md object-cover" />
-                    <figcaption className="muted truncate text-[10px]">
+                    <figcaption className="muted truncate text-2xs">
                       {p.title}
                       {p.inSeason ? " ✓" : ""}
                     </figcaption>
@@ -39,7 +39,7 @@ export function CourseView({ data }: { data: CourseData }) {
           </li>
         ))}
       </ol>
-      <p className="muted text-[11px]">{tc("walkApprox")}</p>
+      <p className="muted text-2xs">{tc("walkApprox")}</p>
     </div>
   );
 }

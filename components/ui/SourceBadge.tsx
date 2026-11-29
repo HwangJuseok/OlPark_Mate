@@ -96,10 +96,10 @@ export function PageSources() {
       className="mt-6 rounded-2xl border border-[var(--line)] px-4 py-3"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-        <h2 id="page-sources" className="text-[13px] font-bold text-ink-900">
+        <h2 id="page-sources" className="text-xs font-bold text-ink-900">
           {t("sourcesTitle")}
         </h2>
-        <p className="muted flex flex-wrap items-center gap-x-3 text-[11px]">
+        <p className="muted flex flex-wrap items-center gap-x-3 text-2xs">
           {modes.map((m) => (
             <span key={m} className="inline-flex items-center gap-1">
               <i
@@ -111,7 +111,7 @@ export function PageSources() {
           ))}
         </p>
       </div>
-      <dl className="mt-1.5 space-y-1 text-[12px] leading-relaxed">
+      <dl className="mt-1.5 space-y-1 text-xs leading-relaxed">
         {[...groups.entries()].map(([provider, items]) => (
           <div key={provider} className="flex flex-wrap items-baseline gap-x-3">
             <dt className="font-semibold text-ink-700">{providerLabel(provider, lang)}</dt>

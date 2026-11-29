@@ -44,7 +44,7 @@ export function LocalView({
       {data.tennis && data.tennis.length > 0 && (
         <Section title={t("tennisFree")}>
           <TennisTable rows={data.tennis} />
-          <p className="muted mt-1 text-[11px]">{t("freeTotal")}</p>
+          <p className="muted mt-1 text-2xs">{t("freeTotal")}</p>
         </Section>
       )}
       {data.nearbyTennis && data.nearbyTennis.length > 0 && (
@@ -121,13 +121,13 @@ export function LocalView({
 
       {data.sportsItems && data.sportsItems.length > 0 && (
         <details className="group">
-          <summary className="flex cursor-pointer list-none items-center justify-between text-[13px] font-bold text-ink-900 [&::-webkit-details-marker]:hidden">
+          <summary className="flex cursor-pointer list-none items-center justify-between text-xs font-bold text-ink-900 [&::-webkit-details-marker]:hidden">
             {t("sportsItems", { n: data.sportsItems.length })}
             <Chevron />
           </summary>
           <p className="mt-2 flex flex-wrap gap-1">
             {data.sportsItems.slice(0, 120).map((n) => (
-              <span key={n} className="chip text-[11px]">
+              <span key={n} className="chip text-2xs">
                 {n}
               </span>
             ))}
@@ -181,7 +181,7 @@ function Section({
 }) {
   return (
     <section>
-      <h3 className="mb-1 flex items-baseline gap-1.5 text-[13px] font-bold text-ink-900">
+      <h3 className="mb-1 flex items-baseline gap-1.5 text-xs font-bold text-ink-900">
         {title}
         {count !== undefined && (
           <span className="muted text-xs font-normal">{count}</span>
@@ -213,7 +213,7 @@ function MoreList({
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          className="mt-1 w-full rounded-lg py-2 text-center text-[13px] font-semibold text-brand-700 hover:bg-brand-50"
+          className="mt-1 w-full rounded-lg py-2 text-center text-xs font-semibold text-brand-700 hover:bg-brand-50"
         >
           {open ? t("showLess") : t("showMore", { n: total - limit })}
         </button>
@@ -285,7 +285,7 @@ function ExpandRow({
       >
         <summary className="flex cursor-pointer list-none items-center gap-2 py-2.5 text-sm [&::-webkit-details-marker]:hidden">
           {label && (
-            <span className="shrink-0 rounded bg-ink-50 px-1.5 py-0.5 text-[11px] font-semibold text-ink-700">
+            <span className="shrink-0 rounded bg-ink-50 px-1.5 py-0.5 text-2xs font-semibold text-ink-700">
               {label}
             </span>
           )}
@@ -298,7 +298,7 @@ function ExpandRow({
           <Chevron />
         </summary>
         {open && (
-          <div className="mb-3 space-y-2 rounded-lg bg-ink-50 px-3 py-2.5 text-[13px] leading-relaxed text-ink-800">
+          <div className="mb-3 space-y-2 rounded-lg bg-ink-50 px-3 py-2.5 text-xs leading-relaxed text-ink-800">
             {summary && <p className="whitespace-pre-line">{summary}</p>}
             {imageUrl && (
               <a href={imageUrl} target="_blank" rel="noreferrer">
@@ -459,7 +459,7 @@ function FacilityList({
                 href={`https://map.kakao.com/link/map/${encodeURIComponent(f.name)},${f.lat},${f.lon}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="chip shrink-0 text-[11px]"
+                className="chip shrink-0 text-2xs"
               >
                 {t("map")} ↗
               </a>

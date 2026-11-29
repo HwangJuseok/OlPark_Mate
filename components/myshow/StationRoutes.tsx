@@ -85,7 +85,7 @@ export function StationRoutes({
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="chip shrink-0 text-[11px]"
+                  className="chip shrink-0 text-2xs"
                   aria-label={`${stName} → ${vName} ${t("route")}`}
                 >
                   {t("route")} ↗
@@ -95,7 +95,7 @@ export function StationRoutes({
           );
         })}
       </ul>
-      <p className="muted mt-0.5 text-[11px]">{t("note")}</p>
+      <p className="muted mt-0.5 text-2xs">{t("note")}</p>
     </div>
   );
 }

@@ -80,7 +80,7 @@ export default async function CalendarPage({
           >
             ‹
           </Link>
-          <h2 className="text-[20px] font-bold tracking-tight text-ink-900">
+          <h2 className="text-xl font-bold tracking-tight text-ink-900">
             {t("calendar.monthTitle", {
               y: Number(month.slice(0, 4)),
               m: Number(month.slice(5, 7)),
@@ -98,7 +98,7 @@ export default async function CalendarPage({
           {wd.map((w, i) => (
             <div
               key={w}
-              className={`pb-1 text-[13px] font-semibold ${i === 0 ? "text-bad" : "text-ink-600"}`}
+              className={`pb-1 text-xs font-semibold ${i === 0 ? "text-bad" : "text-ink-600"}`}
             >
               {w}
             </div>
@@ -123,11 +123,11 @@ export default async function CalendarPage({
                   color: `var(--heat-fg-${s})`,
                 }}
               >
-                <span className="text-[15px] leading-none font-bold sm:text-[19px]">
+                <span className="text-sm leading-none font-bold sm:text-lg">
                   {Number(c.date.slice(8))}
                 </span>
                 {c.events.length > 0 && (
-                  <span className="mt-0.5 text-[11px] leading-4 font-semibold sm:text-[12px]">
+                  <span className="mt-0.5 text-2xs leading-4 font-semibold sm:text-xs">
                     <span className="sm:hidden">●{c.events.length}</span>
                     <span className="hidden sm:inline">
                       {t("calendar.events", { n: c.events.length })}
@@ -165,7 +165,7 @@ export default async function CalendarPage({
           icon="calendar"
         >
           <div className="flex items-center gap-2">
-            <span className="text-[26px] leading-tight font-bold text-ink-900">
+            <span className="text-2xl leading-tight font-bold text-ink-900">
               {sel.score}
             </span>
             <span

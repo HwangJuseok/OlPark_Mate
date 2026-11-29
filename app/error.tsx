@@ -23,7 +23,7 @@ export default function Error({
     >
       <h1 className="text-xl font-bold text-ink-900">{t("error")}</h1>
       {error.digest && (
-        <p className="muted mt-1 font-mono text-[11px]">#{error.digest}</p>
+        <p className="muted mt-1 font-mono text-2xs">#{error.digest}</p>
       )}
       <div className="mt-4 flex justify-center gap-2">
         <button

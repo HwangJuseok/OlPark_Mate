@@ -347,7 +347,7 @@ export default async function AdminPage({
           <SourceBadge sources={[mp.source]} />
           <p className="mt-3 text-xs font-semibold">{t("hourlyParked")}</p>
           <MonthlyBars data={hourly} label={t("hourlyParked")} />
-          <p className="muted text-[11px]">{t("visitorsEstimated")}</p>
+          <p className="muted text-2xs">{t("visitorsEstimated")}</p>
           <SourceBadge sources={[lk.source]} />
           <p className="mt-3 text-xs font-semibold">{t("visitors")}</p>
           <MonthlyBars data={months} label={t("visitors")} />

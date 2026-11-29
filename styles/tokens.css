@@ -1,0 +1,202 @@
+/*
+ * 올팍메이트 디자인 토큰 (D-1) — 색·글자·모서리·그림자·동작을 이 파일 한 곳에 둔다.
+ *  - 방향: 한 화면에 한 가지 일, 큰 제목 한 줄과 넓은 여백, 회색 배경 위 흰 카드, 큼직한 둥근 모서리, 큰 숫자·작은 회색 설명.
+ *  - 접근성 규칙은 KRDS(krds.go.kr, 공공누리 1유형 — 출처 표기)를 따른다: 본문 17px 기준 글자 체계, 대비 WCAG AA 이상, 포커스 표시.
+ *  - 색 값은 모두 올팍메이트가 정한 값이다(다른 서비스의 디자인 시스템 토큰 값을 쓰지 않는다). 브랜드는 올림픽공원 잔디·숲의 초록.
+ *  - 대비(계산값, docs/design-tokens.md): 라이트 보조 글자 n-600 #5a6572 는 배경 #f4f6f8 위 5.5:1 · 카드 위 5.9:1,
+ *    흰 글자를 올리는 버튼색 #0c8541 은 4.7:1. 다크 보조 글자 #a3abb5 는 카드 #1b1f25 위 7.1:1.
+ */
+
+@theme {
+  /* 브랜드(초록) */
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-solid: #0c8541;
+  /* 중립색(ink = 글자·면). 값은 아래 :root 의 --n-* */
+  --color-ink-50: var(--ink-50);
+  --color-ink-100: var(--ink-100);
+  --color-ink-200: var(--ink-200);
+  --color-ink-600: var(--ink-600);
+  --color-ink-700: var(--ink-700);
+  --color-ink-800: var(--ink-800);
+  --color-ink-900: var(--ink-900);
+  --color-ink-950: var(--ink-950);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+
+  /* 서체: Pretendard(SIL OFL 1.1, 셀프 호스팅·동적 서브셋) */
+  --font-sans: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+
+  /* 글자 체계 — 루트 17px 기준(KRDS 표준형). rem 으로 적어 '글자 크게' 설정과 같이 커진다 */
+  --text-2xs: 0.7059rem; /* 12px — 범례·각주 */
+  --text-2xs--line-height: 1rem;
+  --text-xs: 0.7647rem; /* 13px — 보조 설명 */
+  --text-xs--line-height: 1.1rem;
+  --text-sm: 0.8824rem; /* 15px — 작은 본문·버튼 */
+  --text-sm--line-height: 1.35rem;
+  --text-base: 1rem; /* 17px — 본문 */
+  --text-base--line-height: 1.6rem;
+  --text-lg: 1.1176rem; /* 19px */
+  --text-lg--line-height: 1.65rem;
+  --text-xl: 1.2941rem; /* 22px — 카드 제목 */
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.5294rem; /* 26px — 화면 제목 */
+  --text-2xl--line-height: 2rem;
+  --text-3xl: 1.8824rem; /* 32px — 큰 숫자 */
+  --text-3xl--line-height: 2.35rem;
+  --text-4xl: 2.3529rem; /* 40px — 가장 큰 숫자 */
+  --text-4xl--line-height: 2.75rem;
+
+  /* 모서리·그림자 */
+  --radius-card: 1.25rem;
+  --radius-sheet: 1.5rem;
+  --radius-control: 0.75rem;
+  --shadow-card: 0 1px 2px rgba(21, 27, 34, 0.05), 0 8px 24px rgba(21, 27, 34, 0.05);
+  --shadow-sheet: 0 -8px 32px rgba(21, 27, 34, 0.18);
+}
+
+:root {
+  /* 브랜드 */
+  --brand-50: #edfaf2;
+  --brand-100: #d3f3df;
+  --brand-400: #3ccf78;
+  --brand-500: #1aab55;
+  --brand-600: #0a7a3b;
+  --brand-700: #097538;
+
+  /* 중립색(라이트) — 차가운 회색, 올팍메이트 고유 값 */
+  --n-50: #f4f6f8;
+  --n-100: #e7eaee;
+  --n-200: #dde2e8;
+  --n-300: #c3cad3;
+  --n-600: #5a6572;
+  --n-700: #45505c;
+  --n-800: #2d3744;
+  --n-900: #151b22;
+  --ink-50: var(--n-50);
+  --ink-100: var(--n-100);
+  --ink-200: var(--n-200);
+  --ink-600: var(--n-600);
+  --ink-700: var(--n-700);
+  --ink-800: var(--n-800);
+  --ink-900: var(--n-900);
+  --ink-950: var(--n-900);
+
+  /* 상태색 */
+  --ok: #0a7a3b;
+  --warn: #b45309;
+  --bad: #c4261b;
+  --ok-bg: #e6f6ec;
+  --warn-bg: #fff4e0;
+  --bad-bg: #fdecea;
+
+  /* 붐빔 캘린더 5단계(밝음→진함). 글자는 모든 칸에서 같은 색(대비 5.6~15.4:1) (D-033) */
+  --heat-0: #edfaf2; --heat-1: #c6efd5; --heat-2: #8fdfae; --heat-3: #4ccb80; --heat-4: #22ab5c;
+  --heat-fg-0: #151b22; --heat-fg-1: #151b22; --heat-fg-2: #151b22; --heat-fg-3: #151b22; --heat-fg-4: #151b22;
+
+  /* 데이터 출처 상태 점: 실시간 밝은 초록 / 저장본 짙은 남색 / 예시 주황 (D-031) */
+  --dot-live: #22c55e;
+  --dot-saved: #1e3a8a;
+  --dot-fixture: #d97706;
+
+  /* 면·글자·선 */
+  --bg: var(--n-50);
+  --fg: var(--n-900);
+  --card: #ffffff;
+  --muted: var(--n-600);
+  --line: var(--n-200);
+  --code-bg: var(--n-900);
+  --code-fg: var(--n-100);
+
+  /* 로고(O·P 두 그루) 색 — components/ui/LogoMark.tsx */
+  --logo-a: #0c8541;
+  --logo-b: #3fbf6e;
+  --logo-t: #0a4d2b;
+  --logo-g: #b9e3c6;
+
+  /* 동작: 짧고 부드럽게. prefers-reduced-motion 이면 0 */
+  --dur-fast: 150ms;
+  --dur: 220ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  color-scheme: light;
+}
+
+/* 다크 모드: 상단 달 버튼(html.dark). 기본은 밝은 화면 */
+html.dark:not(.hc) {
+  --brand-50: #13291c;
+  --brand-100: #1a3a26;
+  --brand-400: #3ccf78;
+  --brand-500: #3ccf78;
+  --brand-600: #3ccf78;
+  --brand-700: #5ad98c;
+  --n-50: #262c34;
+  --n-100: #333a44;
+  --n-200: #2b323b;
+  --n-300: #4a5361;
+  --n-600: #a3abb5;
+  --n-700: #c5cbd3;
+  --n-800: #e1e5ea;
+  --n-900: #f3f5f7;
+  --ok: #3ccf78;
+  --warn: #f5a524;
+  --bad: #ff7b72;
+  --ok-bg: #143322;
+  --warn-bg: #3a2a0c;
+  --bad-bg: #3d1714;
+  --heat-0: #273129; --heat-1: #1e4329; --heat-2: #1c5832; --heat-3: #1b6e3b; --heat-4: #1a8446;
+  --heat-fg-0: #ffffff; --heat-fg-1: #ffffff; --heat-fg-2: #ffffff; --heat-fg-3: #ffffff; --heat-fg-4: #ffffff;
+  --dot-live: #3ccf78;
+  --dot-saved: #8fa8e0;
+  --dot-fixture: #f5a524;
+  --bg: #121519;
+  --fg: var(--n-900);
+  --card: #1b1f25;
+  --muted: var(--n-600);
+  --line: var(--n-200);
+  --code-bg: #0d1013;
+  --code-fg: var(--n-800);
+  --logo-a: #3fd07a;
+  --logo-b: #9be7b4;
+  --logo-t: #e8f5ec;
+  --logo-g: rgba(255, 255, 255, 0.25);
+  color-scheme: dark;
+}
+
+/* 고대비 모드(사용자 설정): 검정 바탕·흰 글자·노랑 강조, 모든 면에 흰 테두리 */
+html.hc {
+  --bg: #000000;
+  --fg: #ffffff;
+  --card: #000000;
+  --muted: #f0f0f0;
+  --line: #ffffff;
+  --n-50: #000000;
+  --n-100: #ffffff;
+  --n-200: #ffffff;
+  --n-600: #ffffff;
+  --n-700: #ffffff;
+  --n-800: #ffffff;
+  --n-900: #ffffff;
+  --brand-50: #000000;
+  --brand-100: #000000;
+  --brand-600: #ffd400;
+  --brand-700: #ffd400;
+  --code-bg: #000000;
+  --code-fg: #ffffff;
+  --logo-a: #ffffff;
+  --logo-b: #ffffff;
+  --logo-t: #ffffff;
+  --logo-g: rgba(255, 255, 255, 0.5);
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur: 0ms;
+  }
+}

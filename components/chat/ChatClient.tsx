@@ -78,7 +78,7 @@ export function ChatClient({
   return (
     <section className="card flex h-[calc(100dvh-12.5rem)] min-h-[28rem] flex-col overflow-hidden lg:h-[calc(100dvh-9rem)]">
       <header className="border-b border-[var(--line)] px-5 py-4">
-        <h1 className="flex items-center gap-2 text-[20px] font-bold tracking-tight text-ink-900">
+        <h1 className="flex items-center gap-2 text-xl font-bold tracking-tight text-ink-900">
           <Icon name="chat" className="h-6 w-6 text-brand-500" />
           {title}
         </h1>
@@ -97,7 +97,7 @@ export function ChatClient({
             <span className="grid h-14 w-14 place-items-center rounded-2xl bg-brand-50">
               <Icon name="chat" className="h-7 w-7 text-brand-500" />
             </span>
-            <p className="text-[15px] font-semibold text-ink-900">
+            <p className="text-sm font-semibold text-ink-900">
               {t("placeholder")}
             </p>
           </div>
@@ -134,7 +134,7 @@ export function ChatClient({
                       </>
                     )}
                     {m.reply && m.reply.tools.length > 0 && (
-                      <p className="muted mt-1 text-[10px]">
+                      <p className="muted mt-1 text-2xs">
                         {t("toolUsed")}:{" "}
                         {[...new Set(m.reply.tools)].join(", ")}
                       </p>
@@ -179,7 +179,7 @@ export function ChatClient({
             onChange={(e) => setInput(e.target.value)}
             placeholder={t("placeholder")}
             maxLength={500}
-            className="min-w-0 flex-1 bg-transparent px-2 text-[15px] text-ink-900 outline-none"
+            className="min-w-0 flex-1 bg-transparent px-2 text-sm text-ink-900 outline-none"
           />
           <button
             type="submit"

@@ -1,5 +1,6 @@
 "use client";
 
+import { Thumb } from "@/components/ui/Thumb";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
@@ -62,11 +63,10 @@ export function EventList({
         {list.slice(0, limit).map((e) => (
           <li key={e.id} className="flex gap-3">
             {e.imageUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
+              <Thumb
                 src={e.imageUrl}
-                alt=""
-                loading="lazy"
+                width={48}
+                height={64}
                 className="h-16 w-12 shrink-0 rounded-lg bg-ink-100 object-cover"
               />
             ) : (
@@ -77,7 +77,7 @@ export function EventList({
             <div className="min-w-0">
               <Link
                 href={`/events/${encodeURIComponent(e.id)}`}
-                className="line-clamp-2 text-[15px] font-semibold leading-snug text-ink-900 underline-offset-2 hover:underline"
+                className="line-clamp-2 text-sm font-semibold leading-snug text-ink-900 underline-offset-2 hover:underline"
               >
                 {e.title}
               </Link>
@@ -105,7 +105,7 @@ export function EventList({
         ))}
       </ul>
       {list.some((e) => e.venueInferred) && (
-        <p className="muted mt-2 text-[11px]">{t("venueInferred")}</p>
+        <p className="muted mt-2 text-2xs">{t("venueInferred")}</p>
       )}
     </div>
   );
@@ -140,7 +140,7 @@ function LotRow({ l, today }: { l: PublicParkingLot; today: string }) {
         <span className="font-semibold text-ink-900">{l.name}</span>
         {l.disabled && (
           <span
-            className="ml-1 rounded bg-brand-50 px-1 text-[11px] font-bold text-brand-700"
+            className="ml-1 rounded bg-brand-50 px-1 text-2xs font-bold text-brand-700"
             title={tc("pub.disabled")}
           >
             ♿<span className="sr-only">{tc("pub.disabled")}</span>
@@ -190,7 +190,7 @@ function LotRow({ l, today }: { l: PublicParkingLot; today: string }) {
         }
         target="_blank"
         rel="noopener noreferrer"
-        className="chip shrink-0 text-[11px]"
+        className="chip shrink-0 text-2xs"
       >
         {tc("pub.map")} ↗
       </a>
@@ -230,7 +230,7 @@ function PublicLots({
           type="button"
           onClick={() => dlg.current?.showModal()}
           aria-haspopup="dialog"
-          className="mt-1 w-full rounded-lg py-2 text-center text-[13px] font-semibold text-brand-700 hover:bg-brand-50"
+          className="mt-1 w-full rounded-lg py-2 text-center text-xs font-semibold text-brand-700 hover:bg-brand-50"
         >
           {tc("pub.all", { n: lots.length })}
         </button>
@@ -246,7 +246,7 @@ function PublicLots({
         <div className="flex max-h-[85dvh] flex-col">
           <div className="border-b border-[var(--line)] p-4 pb-3">
             <div className="flex items-center justify-between gap-3">
-              <h2 id="lots-title" className="text-[17px] font-bold">
+              <h2 id="lots-title" className="text-base font-bold">
                 {tc("pub.title", { n: lots.length })}
               </h2>
               <button
@@ -269,7 +269,7 @@ function PublicLots({
                   role="radio"
                   aria-checked={sort === k}
                   onClick={() => setSort(k)}
-                  className={`chip px-3 py-1.5 text-[13px] ${sort === k ? "btn-primary border-transparent" : ""}`}
+                  className={`chip px-3 py-1.5 text-xs ${sort === k ? "btn-primary border-transparent" : ""}`}
                 >
                   {tc(`pub.sort_${k}`)}
                 </button>
@@ -286,7 +286,7 @@ function PublicLots({
                 n: lots.filter((l) => l.disabled).length,
               })}
             </label>
-            <p className="muted mt-1 text-[11px] leading-relaxed">
+            <p className="muted mt-1 text-2xs leading-relaxed">
               {tc(`pub.sortNote_${sort}`)}
             </p>
           </div>
@@ -332,7 +332,7 @@ export function ParkingView({ data }: { data: ParkingData }) {
   })).filter((g) => g.zones.length);
   return (
     <div>
-      <p className="text-[26px] font-bold leading-tight text-ink-900">
+      <p className="text-2xl font-bold leading-tight text-ink-900">
         {data.liveTotal !== null
           ? tc("parkingNow", { n: data.liveTotal.toLocaleString() })
           : "—"}
@@ -365,7 +365,7 @@ export function ParkingView({ data }: { data: ParkingData }) {
                   className={`h-2 rounded-full ${k === lv ? LEVEL_COLOR[k] : "bg-ink-100"}`}
                 />
                 <p
-                  className={`mt-1 text-center text-[11px] ${k === lv ? "font-bold text-ink-900" : "muted"}`}
+                  className={`mt-1 text-center text-2xs ${k === lv ? "font-bold text-ink-900" : "muted"}`}
                 >
                   {tc(`level.${k}`)}
                 </p>
@@ -374,7 +374,7 @@ export function ParkingView({ data }: { data: ParkingData }) {
           </div>
           <p className="muted mt-1.5 text-xs">
             {tc("parkingScale", { cap, pct: data.occupancyPct })}{" "}
-            <span className="chip !py-0 text-[10px]">{tc("estimate")}</span>
+            <span className="chip !py-0 text-2xs">{tc("estimate")}</span>
           </p>
           <details className="mt-1.5 text-xs">
             <summary className="cursor-pointer font-medium text-brand-600">
@@ -417,11 +417,11 @@ export function ParkingView({ data }: { data: ParkingData }) {
                   {g.zones.map((z) => (
                     <span
                       key={z.zone}
-                      className="rounded-md bg-ink-50 px-2 py-0.5 text-[13px] font-semibold text-ink-800"
+                      className="rounded-md bg-ink-50 px-2 py-0.5 text-xs font-semibold text-ink-800"
                     >
                       {z.zone}
                       {!z.typicalLevel && (
-                        <span className="muted ml-1 text-[11px] font-normal">
+                        <span className="muted ml-1 text-2xs font-normal">
                           {z.lastDate.slice(5).replace("-", "/")}
                         </span>
                       )}
@@ -431,7 +431,7 @@ export function ParkingView({ data }: { data: ParkingData }) {
               </li>
             ))}
           </ul>
-          <p className="muted mt-2 text-[11px]">
+          <p className="muted mt-2 text-2xs">
             {tc("recordRange", {
               from: data.recordRange.from,
               to: data.recordRange.to,
@@ -481,7 +481,7 @@ export function WeatherView({
           className="h-10 w-10 text-brand-500"
         />
         <div>
-          <p className="text-[26px] font-bold leading-tight text-ink-900">
+          <p className="text-2xl font-bold leading-tight text-ink-900">
             {now?.temp !== undefined
               ? `${Math.round(now.temp)}°C`
               : `${day?.tMax ?? "-"}°C`}
@@ -496,7 +496,7 @@ export function WeatherView({
       </div>
       {hours && hours.length > 0 && (
         <div
-          className="mt-3 flex gap-2 overflow-x-auto pb-1 text-center text-[12px]"
+          className="mt-3 flex gap-2 overflow-x-auto pb-1 text-center text-xs"
           tabIndex={0}
           role="region"
           aria-label={t("hourly")}
@@ -514,7 +514,7 @@ export function WeatherView({
                 <div className="font-semibold text-ink-900">
                   {h.temp !== undefined ? Math.round(h.temp) : "-"}°
                 </div>
-                <div className="text-[11px] text-ink-700">
+                <div className="text-2xs text-ink-700">
                   ☂{h.rainProb ?? 0}%
                 </div>
               </div>
@@ -528,7 +528,7 @@ export function WeatherView({
             {days.map((d) => (
               <li
                 key={d.date}
-                className="flex items-center gap-2 py-1.5 text-[13px]"
+                className="flex items-center gap-2 py-1.5 text-xs"
               >
                 <span className="w-16 shrink-0 font-semibold text-ink-800">
                   {d.date.slice(5).replace("-", "/")} ({wd(d.date)})
@@ -560,7 +560,7 @@ export function CrowdGauge({ day }: { day: CrowdDay }) {
       <p className="muted text-xs">{t("crowdToday")}</p>
       <div className="mt-0.5 flex items-center gap-2">
         <span
-          className={`text-[26px] font-bold leading-tight ${CROWD_COLOR[day.level]}`}
+          className={`text-2xl font-bold leading-tight ${CROWD_COLOR[day.level]}`}
         >
           {day.score}
         </span>
@@ -581,7 +581,7 @@ export function CrowdGauge({ day }: { day: CrowdDay }) {
           style={{ width: `${Math.max(4, day.score)}%` }}
         />
       </div>
-      <p className="muted mt-1 text-[11px]">
+      <p className="muted mt-1 text-2xs">
         {t("crowdParts", {
           e: day.parts.events,
           w: day.parts.weekend,
@@ -634,15 +634,15 @@ export function LostEntries({
     (now - Date.parse(`${e.date}T00:00:00+09:00`)) / 864e5 > 183;
   const status = (e: LostEntry) =>
     e.contacted ? (
-      <span className="pill pill-ok !py-0 !text-[11px] whitespace-nowrap">
+      <span className="pill pill-ok !py-0 !text-2xs whitespace-nowrap">
         {t("contacted")}
       </span>
     ) : expired(e) ? (
-      <span className="pill !py-0 !text-[11px] whitespace-nowrap bg-ink-50 text-ink-600">
+      <span className="pill !py-0 !text-2xs whitespace-nowrap bg-ink-50 text-ink-600">
         {t("expired")}
       </span>
     ) : (
-      <span className="pill pill-warn !py-0 !text-[11px] whitespace-nowrap">
+      <span className="pill pill-warn !py-0 !text-2xs whitespace-nowrap">
         {t("waiting")}
       </span>
     );
@@ -787,7 +787,7 @@ function LostDetail({
             <p className="muted text-xs">{e.date}</p>
             <h2
               id="lost-detail-title"
-              className="mt-0.5 text-[22px] font-bold tracking-tight text-ink-900"
+              className="mt-0.5 text-xl font-bold tracking-tight text-ink-900"
             >
               {e.item}
             </h2>
@@ -814,13 +814,13 @@ function LostDetail({
             e.postTitle ? `${e.postTitle} (${e.postDate ?? ""})` : undefined,
           )}
         </dl>
-        <div className="mt-4 space-y-2 rounded-2xl bg-ink-50 p-4 text-[13px] leading-relaxed text-ink-800">
+        <div className="mt-4 space-y-2 rounded-2xl bg-ink-50 p-4 text-xs leading-relaxed text-ink-800">
           {e.how && <p>{t("howTip", { how: e.how })}</p>}
           {e.center && <p>{t("contactTip", { center: e.center })}</p>}
           <p className="muted text-xs">{t("keepNote")}</p>
         </div>
         <form method="dialog" className="mt-5">
-          <button className="btn-primary w-full rounded-xl py-3 text-[15px]">
+          <button className="btn-primary w-full rounded-xl py-3 text-sm">
             {tc("close")}
           </button>
         </form>

@@ -100,7 +100,7 @@ export default async function LostPage({
                       · {n.foundDate}
                     </span>
                   </summary>
-                  <p className="mt-1.5 text-[13px] leading-relaxed text-ink-800">
+                  <p className="mt-1.5 text-xs leading-relaxed text-ink-800">
                     {n.detail}
                   </p>
                 </details>

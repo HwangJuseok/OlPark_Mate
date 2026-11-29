@@ -153,7 +153,7 @@ export function ExitClient({
             ))}
           </select>
           {showTime && (
-            <p className="mt-2 rounded-lg bg-brand-50 px-3 py-2 text-[13px] leading-relaxed text-ink-800">
+            <p className="mt-2 rounded-lg bg-brand-50 px-3 py-2 text-xs leading-relaxed text-ink-800">
               {t(showTime.assumedRuntime ? "showTimeAssumed" : "showTime", {
                 start: showTime.start,
                 end: toClock(showTime.endMin),
@@ -264,7 +264,7 @@ export function ExitClient({
           <>
             <Card title={t("compare", { n: 25 })} icon="car">
               <CompareView pred={res.pred} />
-              <p className="muted mt-2 text-[11px]">
+              <p className="muted mt-2 text-2xs">
                 {t(`scaleLabel.${res.pred.scale}`)} ·{" "}
                 {res.pred.dayType === "weekend" ? t("weekend") : t("weekday")} ·{" "}
                 {t(res.pred.weather)}
@@ -280,7 +280,7 @@ export function ExitClient({
                 p90={res.pred.waitP90}
                 highlight={Math.round((minute + 10) / 10) * 10} /* 출구 도착 기준(차까지 10분 가정) */
               />
-              <p className="muted mt-1 text-[11px]">
+              <p className="muted mt-1 text-2xs">
                 {t("group", { n: res.pred.n })}
               </p>
               <SourceBadge sources={res.sources} />

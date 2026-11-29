@@ -37,7 +37,7 @@ export function BottomTabs() {
               <Link
                 href={tab.href}
                 aria-current={active ? "page" : undefined}
-                className={`flex flex-col items-center gap-0.5 py-2 text-[11px] font-semibold ${
+                className={`flex flex-col items-center gap-0.5 py-2 text-2xs font-semibold ${
                   active ? "text-brand-600" : "text-ink-600"
                 }`}
               >

@@ -21,6 +21,17 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/**": ["./data/processed/**/*.json", "./data/fixtures/**/*.json"],
   },
+  // 썸네일 최적화(components/ui/Thumb.tsx): 외부 포스터 원본(1MB 넘는 PNG)을 48~150px·WebP 로 줄여 받는다
+  images: {
+    remotePatterns: [
+      { protocol: "https", hostname: "kopis.or.kr" },
+      { protocol: "https", hostname: "www.kopis.or.kr" },
+      { protocol: "https", hostname: "culture.seoul.go.kr" },
+      { protocol: "https", hostname: "**.ksponco.or.kr" },
+    ],
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 86400,
+  },
   poweredByHeader: false,
   async headers() {
     return [

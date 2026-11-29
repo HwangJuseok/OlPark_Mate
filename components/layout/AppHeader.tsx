@@ -14,7 +14,7 @@ export async function AppHeader() {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5 lg:px-6">
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-2 py-1.5 text-[19px] font-bold tracking-tight whitespace-nowrap text-ink-900"
+          className="flex shrink-0 items-center gap-2 py-1.5 text-lg font-bold tracking-tight whitespace-nowrap text-ink-900"
         >
           <LogoMark className="h-7 w-7" />
           {t("appName")}

@@ -1,5 +1,6 @@
 "use client";
 
+import { Thumb } from "@/components/ui/Thumb";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
@@ -33,11 +34,10 @@ export function EventSummaryList({
               className="flex w-full items-center gap-3 rounded-xl bg-ink-50 px-3 py-2 text-left hover:bg-ink-100"
             >
               {e.imageUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
+                <Thumb
                   src={e.imageUrl}
-                  alt=""
-                  loading="lazy"
+                  width={36}
+                  height={48}
                   className="h-12 w-9 shrink-0 rounded-md bg-ink-100 object-cover"
                 />
               ) : (
@@ -95,8 +95,8 @@ function EventSummary({
   const row = (label: string, value?: React.ReactNode) =>
     value ? (
       <div className="flex gap-3 py-1.5">
-        <dt className="muted w-20 shrink-0 text-[13px]">{label}</dt>
-        <dd className="min-w-0 text-[13px] text-ink-900">{value}</dd>
+        <dt className="muted w-20 shrink-0 text-xs">{label}</dt>
+        <dd className="min-w-0 text-xs text-ink-900">{value}</dd>
       </div>
     ) : null;
   const period = `${ev.startDate}${ev.endDate && ev.endDate !== ev.startDate ? ` ~ ${ev.endDate}` : ""}`;
@@ -113,10 +113,10 @@ function EventSummary({
       <div className="max-h-[85dvh] overflow-y-auto p-6">
         <div className="flex gap-4">
           {ev.imageUrl && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
+            <Thumb
               src={ev.imageUrl}
-              alt=""
+              width={104}
+              height={144}
               className="h-36 w-26 shrink-0 rounded-xl bg-ink-100 object-cover"
             />
           )}
@@ -124,12 +124,12 @@ function EventSummary({
             {ev.genre && <p className="muted text-xs">{ev.genre}</p>}
             <h2
               id="ev-summary-title"
-              className="mt-0.5 text-[19px] leading-snug font-bold tracking-tight text-ink-900"
+              className="mt-0.5 text-lg leading-snug font-bold tracking-tight text-ink-900"
             >
               {ev.title}
             </h2>
-            <p className="mt-1 text-[13px] text-ink-700">{period}</p>
-            <p className="text-[13px] text-ink-700">
+            <p className="mt-1 text-xs text-ink-700">{period}</p>
+            <p className="text-xs text-ink-700">
               {ev.venueName ?? t("unknownVenue")}
             </p>
           </div>
@@ -181,10 +181,10 @@ function EventSummary({
           </Link>
         </div>
         {(ev.schedule || ev.price || ev.booking) && (
-          <p className="muted mt-3 text-[11px]">{t("kopisNote")}</p>
+          <p className="muted mt-3 text-2xs">{t("kopisNote")}</p>
         )}
         <form method="dialog" className="mt-4">
-          <button className="w-full rounded-xl bg-ink-50 py-3 text-[15px] font-semibold text-ink-900 hover:bg-ink-100">
+          <button className="w-full rounded-xl bg-ink-50 py-3 text-sm font-semibold text-ink-900 hover:bg-ink-100">
             {tc("close")}
           </button>
         </form>

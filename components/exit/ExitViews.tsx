@@ -19,7 +19,7 @@ export function CompareView({ pred }: { pred: ExitPrediction }) {
           <p className="text-2xl font-bold text-ink-900">
             {t("waitN", { n: pred.at.p50 })}
           </p>
-          <p className="muted text-[11px]">
+          <p className="muted text-2xs">
             {t("p90short", { n: pred.at.p90 })}
           </p>
         </div>
@@ -30,7 +30,7 @@ export function CompareView({ pred }: { pred: ExitPrediction }) {
           <p className="text-2xl font-bold text-brand-600">
             {t("waitN", { n: pred.later.p50 })}
           </p>
-          <p className="muted text-[11px]">
+          <p className="muted text-2xs">
             {t("p90short", { n: pred.later.p90 })}
           </p>
         </div>
@@ -43,10 +43,10 @@ export function CompareView({ pred }: { pred: ExitPrediction }) {
       <p className="mt-1 text-center text-sm">
         {t("best", { n: pred.best.minute })}
       </p>
-      <p className="muted mt-1 text-center text-[11px]">
+      <p className="muted mt-1 text-center text-2xs">
         {t("arrivalBasis", { walk: pred.walkToCarMin ?? 10 })}
       </p>
-      <p className="muted text-center text-[11px]">
+      <p className="muted text-center text-2xs">
         {t("evidence", { n: pred.n })}
       </p>
       {pred.nowcast && (
@@ -158,7 +158,7 @@ export function TripView({ plan }: { plan: TripPlan }) {
             {showRt ? t("hideRealtime") : t("showRealtime")}
           </button>
           {showRt && (
-            <ul className="mt-2 divide-y divide-[var(--line)] rounded-xl border border-[var(--line)] px-3 text-[13px]">
+            <ul className="mt-2 divide-y divide-[var(--line)] rounded-xl border border-[var(--line)] px-3 text-xs">
               {plan.subway.realtime.slice(0, 6).map((r, i) => (
                 <li
                   key={i}
@@ -170,7 +170,7 @@ export function TripView({ plan }: { plan: TripPlan }) {
                   </span>
                 </li>
               ))}
-              <li className="muted py-1.5 text-[11px]">{t("realtimeNote")}</li>
+              <li className="muted py-1.5 text-2xs">{t("realtimeNote")}</li>
             </ul>
           )}
         </div>
@@ -232,7 +232,7 @@ function TransitHomeList() {
         <div className="flex max-h-[85dvh] flex-col">
           <div className="border-b border-[var(--line)] p-4 pb-3">
             <div className="flex items-center justify-between gap-3">
-              <h2 id="transit-title" className="text-[17px] font-bold">
+              <h2 id="transit-title" className="text-base font-bold">
                 {t("transitTitle")}
               </h2>
               <button
@@ -255,7 +255,7 @@ function TransitHomeList() {
                   role="radio"
                   aria-checked={sort === k}
                   onClick={() => setSort(k)}
-                  className={`chip px-3 py-1.5 text-[13px] ${sort === k ? "btn-primary border-transparent" : ""}`}
+                  className={`chip px-3 py-1.5 text-xs ${sort === k ? "btn-primary border-transparent" : ""}`}
                 >
                   {t(`transitSort_${k}`)}
                 </button>
@@ -289,7 +289,7 @@ function TransitHomeList() {
               </li>
             ))}
           </ul>
-          <p className="muted border-t border-[var(--line)] px-4 py-2 text-[11px]">
+          <p className="muted border-t border-[var(--line)] px-4 py-2 text-2xs">
             {t("transitNote", { date: dests[0][1].fetchedAt })}
           </p>
         </div>

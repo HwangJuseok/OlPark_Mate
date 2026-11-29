@@ -22,7 +22,7 @@ function Code({ children }: { children: string }) {
   return (
     <pre
       tabIndex={0}
-      className="mt-1 overflow-x-auto code-block rounded-lg p-3 text-[12px] leading-relaxed"
+      className="mt-1 overflow-x-auto code-block rounded-lg p-3 text-xs leading-relaxed"
     >
       {children}
     </pre>
@@ -179,7 +179,7 @@ async function DatasetStatusCard() {
                   >
                     {lang === "ko" ? s.info.nameKo : s.info.nameEn}
                   </a>
-                  <span className="muted block font-mono text-[10px]">
+                  <span className="muted block font-mono text-2xs">
                     {s.info.key}
                   </span>
                 </td>

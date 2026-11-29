@@ -82,7 +82,7 @@ export function MyShowCard({ today }: { today: string }) {
           </p>
           <h2
             id="myshow-title"
-            className="mt-1 text-[19px] font-bold leading-snug text-ink-900 lg:text-[22px]"
+            className="mt-1 text-lg font-bold leading-snug text-ink-900 lg:text-xl"
           >
             {s.title}
           </h2>
@@ -90,7 +90,7 @@ export function MyShowCard({ today }: { today: string }) {
             {dateText}
             {s.venueName ? ` · ${s.venueName}` : ""}
           </p>
-          <p className="mt-1.5 text-[15px] font-semibold text-ink-900">
+          <p className="mt-1.5 text-sm font-semibold text-ink-900">
             {times
               ? t(times.assumed ? "timesAssumed" : "times", {
                   start: times.start,

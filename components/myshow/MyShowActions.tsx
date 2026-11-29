@@ -96,7 +96,7 @@ export function MyShowActions({
           📅 {t("calendar")}
         </button>
       </div>
-      <p className="muted text-[11px]">{t("savedNote")}</p>
+      <p className="muted text-2xs">{t("savedNote")}</p>
     </div>
   );
 }

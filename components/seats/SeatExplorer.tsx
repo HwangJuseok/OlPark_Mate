@@ -148,7 +148,7 @@ export function SeatExplorer({
               type="button"
               aria-selected={id === venueId}
               onClick={() => switchVenue(id)}
-              className={`flex-1 rounded-lg px-2 py-2 text-[14px] font-semibold whitespace-nowrap transition-colors sm:px-3 sm:text-[15px] ${id === venueId ? "bg-[var(--card)] text-ink-900 shadow-sm" : "text-ink-600 hover:text-ink-900"}`}
+              className={`flex-1 rounded-lg px-2 py-2 text-sm font-semibold whitespace-nowrap transition-colors sm:px-3 sm:text-sm ${id === venueId ? "bg-[var(--card)] text-ink-900 shadow-sm" : "text-ink-600 hover:text-ink-900"}`}
             >
               {t(`venue.${id}`)}
             </button>
@@ -193,7 +193,7 @@ export function SeatExplorer({
               <span className="text-4xl" aria-hidden>
                 🏟️
               </span>
-              <span className="text-[17px] font-bold">
+              <span className="text-base font-bold">
                 {t("load", { venue: t(`venue.${venueId}`) })}
               </span>
               <span className="text-sm text-white/80">
@@ -214,7 +214,7 @@ export function SeatExplorer({
             sel &&
             res &&
             cardClosedFor !== `${venueId}-${sel.key}` && (
-              <div className="absolute top-16 left-3 flex max-w-[calc(100%-1.5rem)] sm:top-3 sm:max-w-[calc(100%-17rem)] items-start gap-2 rounded-xl bg-black/65 py-2.5 pr-2 pl-3.5 text-[13px] leading-snug backdrop-blur-sm">
+              <div className="absolute top-16 left-3 flex max-w-[calc(100%-1.5rem)] sm:top-3 sm:max-w-[calc(100%-17rem)] items-start gap-2 rounded-xl bg-black/65 py-2.5 pr-2 pl-3.5 text-xs leading-snug backdrop-blur-sm">
                 <div className="pointer-events-none min-w-0">
                   <p className="font-bold">
                     {t(`venue.${venueId}`)} · {seatName(sel)} ·{" "}
@@ -242,7 +242,7 @@ export function SeatExplorer({
               type="button"
               onClick={() => setHintClosed(true)}
               aria-label={t("hintClose")}
-              className="absolute top-3 left-3 max-w-[calc(100%-10rem)] rounded-xl bg-black/65 px-3.5 py-2.5 text-left text-[13px] leading-snug backdrop-blur-sm hover:bg-black/75"
+              className="absolute top-3 left-3 max-w-[calc(100%-10rem)] rounded-xl bg-black/65 px-3.5 py-2.5 text-left text-xs leading-snug backdrop-blur-sm hover:bg-black/75"
             >
               <span className="flex items-start gap-3">
                 <span>
@@ -263,7 +263,7 @@ export function SeatExplorer({
               type="button"
               onClick={() => toggleBig(!big)}
               aria-pressed={big}
-              className="flex h-10 items-center gap-1.5 rounded-full bg-black/65 px-3.5 text-[13px] font-semibold backdrop-blur-sm hover:bg-black/80"
+              className="flex h-10 items-center gap-1.5 rounded-full bg-black/65 px-3.5 text-xs font-semibold backdrop-blur-sm hover:bg-black/80"
             >
               <span aria-hidden className="text-base leading-none">
                 {big ? "⤡" : "⤢"}
@@ -275,7 +275,7 @@ export function SeatExplorer({
                 type="button"
                 onClick={() => setMode("overview")}
                 aria-label={t("close")}
-                className="flex h-10 items-center gap-1.5 rounded-full bg-black/65 px-3.5 text-[13px] font-semibold backdrop-blur-sm hover:bg-black/80"
+                className="flex h-10 items-center gap-1.5 rounded-full bg-black/65 px-3.5 text-xs font-semibold backdrop-blur-sm hover:bg-black/80"
               >
                 <span aria-hidden>←</span> {t("overviewBtn")}
               </button>
@@ -284,7 +284,7 @@ export function SeatExplorer({
 
           {/* 아래: 대표 자리 바로 보기 */}
           <div className="absolute inset-x-3 bottom-3 rounded-xl bg-black/65 px-3 py-2 backdrop-blur-sm">
-            <p className="mb-1.5 text-[12px] font-semibold text-white/85">
+            <p className="mb-1.5 text-xs font-semibold text-white/85">
               {t("reps")}
             </p>
             <div className="flex flex-wrap gap-1.5">
@@ -296,7 +296,7 @@ export function SeatExplorer({
                     type="button"
                     onClick={() => goSeat(i)}
                     aria-pressed={on}
-                    className={`rounded-full px-3 py-1.5 text-[13px] font-semibold transition-colors ${on ? "bg-white text-ink-900" : "bg-white/15 text-white hover:bg-white/25"}`}
+                    className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${on ? "bg-white text-ink-900" : "bg-white/15 text-white hover:bg-white/25"}`}
                   >
                     {t(`rep.${id}`)}
                   </button>
@@ -350,7 +350,7 @@ export function SeatExplorer({
           />
         </div>
       </div>
-      <p className="muted mt-3 text-[12px] leading-relaxed">
+      <p className="muted mt-3 text-xs leading-relaxed">
         {t("note")} {v.stage ? t("stageAssumed") : t("stageReal")}
       </p>
     </div>
@@ -381,7 +381,7 @@ function Segmented<T extends string>({
           role="radio"
           aria-checked={o.v === value}
           onClick={() => onChange(o.v)}
-          className={`flex-1 rounded-lg px-2 py-1.5 text-[14px] font-semibold transition-colors ${o.v === value ? "bg-[var(--card)] text-ink-900 shadow-sm" : "text-ink-600 hover:text-ink-900"}`}
+          className={`flex-1 rounded-lg px-2 py-1.5 text-sm font-semibold transition-colors ${o.v === value ? "bg-[var(--card)] text-ink-900 shadow-sm" : "text-ink-600 hover:text-ink-900"}`}
         >
           {o.label}
         </button>
@@ -400,10 +400,10 @@ function PostureToggle({
   const t = useTranslations("seats");
   return (
     <section className="rounded-2xl bg-ink-50 p-4" aria-labelledby="posture-h">
-      <h3 id="posture-h" className="text-[15px] font-bold text-ink-900">
+      <h3 id="posture-h" className="text-sm font-bold text-ink-900">
         {t("posture")}
       </h3>
-      <p className="muted mt-0.5 mb-2.5 text-[13px]">{t("postureDesc")}</p>
+      <p className="muted mt-0.5 mb-2.5 text-xs">{t("postureDesc")}</p>
       <Segmented
         value={posture}
         onChange={setPosture}
@@ -431,11 +431,11 @@ function LayoutCheck({
   const t = useTranslations("seats");
   return (
     <section className="rounded-2xl bg-ink-50 p-4" aria-labelledby="layout-h">
-      <h3 id="layout-h" className="text-[15px] font-bold text-ink-900">
+      <h3 id="layout-h" className="text-sm font-bold text-ink-900">
         {t("layoutTitle")}
       </h3>
       {layouts.length < 2 ? (
-        <p className="muted mt-1 text-[13px] leading-relaxed">
+        <p className="muted mt-1 text-xs leading-relaxed">
           {t("layoutFixed", { p: summary.end.goodPct })}
         </p>
       ) : (
@@ -451,7 +451,7 @@ function LayoutCheck({
                   onClick={() => setLayout(l)}
                   className={`w-full rounded-xl px-3 py-2 text-left transition-colors ${on ? "bg-[var(--card)] shadow-sm ring-2 ring-brand-500" : "hover:bg-[var(--card)]"}`}
                 >
-                  <span className="flex items-baseline justify-between gap-2 text-[14px]">
+                  <span className="flex items-baseline justify-between gap-2 text-sm">
                     <span className="font-semibold text-ink-900">
                       {t(`layout.${l}`)}
                     </span>
@@ -506,7 +506,7 @@ function SeatFinder({
   const rows = ti.rows[sec] ?? 1;
   const max = ti.max[`${sec}-${row}`];
   const field =
-    "w-full rounded-lg border border-[var(--line)] bg-[var(--card)] px-2.5 py-2 text-[15px] text-ink-900";
+    "w-full rounded-lg border border-[var(--line)] bg-[var(--card)] px-2.5 py-2 text-sm text-ink-900";
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     const i = onFind(`${tier}-${sec}-${Number(row)}-${Number(num)}`);
@@ -522,7 +522,7 @@ function SeatFinder({
       className="rounded-2xl bg-ink-50 p-4"
       aria-labelledby="finder-h"
     >
-      <h3 id="finder-h" className="mb-2.5 text-[15px] font-bold text-ink-900">
+      <h3 id="finder-h" className="mb-2.5 text-sm font-bold text-ink-900">
         {t("finder")}
       </h3>
       <Segmented
@@ -538,7 +538,7 @@ function SeatFinder({
         options={tiers.map((x) => ({ v: x, label: t(`tier.${x}`) }))}
       />
       <div className="mt-2.5 grid grid-cols-3 gap-2">
-        <label className="text-[12px] font-semibold text-ink-700">
+        <label className="text-xs font-semibold text-ink-700">
           {t("section")}
           <select
             value={sec}
@@ -552,7 +552,7 @@ function SeatFinder({
             ))}
           </select>
         </label>
-        <label className="text-[12px] font-semibold text-ink-700">
+        <label className="text-xs font-semibold text-ink-700">
           {t("row")}
           <select
             value={row}
@@ -566,7 +566,7 @@ function SeatFinder({
             ))}
           </select>
         </label>
-        <label className="text-[12px] font-semibold text-ink-700">
+        <label className="text-xs font-semibold text-ink-700">
           {t("num")}
           <input
             type="number"
@@ -580,17 +580,17 @@ function SeatFinder({
         </label>
       </div>
       {max ? (
-        <p className="muted mt-1.5 text-[12px]">{t("numHint", { max })}</p>
+        <p className="muted mt-1.5 text-xs">{t("numHint", { max })}</p>
       ) : null}
       {err && (
         <p
           role="alert"
-          className="mt-1.5 text-[13px] font-semibold text-[var(--bad)]"
+          className="mt-1.5 text-xs font-semibold text-[var(--bad)]"
         >
           {t("notFound")}
         </p>
       )}
-      <button className="btn-primary mt-3 w-full rounded-xl py-2.5 text-[15px] font-bold">
+      <button className="btn-primary mt-3 w-full rounded-xl py-2.5 text-sm font-bold">
         {t("go")}
       </button>
     </form>
@@ -601,7 +601,7 @@ function Legend({ counts }: { counts: Record<string, number> }) {
   const t = useTranslations("seats");
   return (
     <ul
-      className="grid grid-cols-2 gap-x-3 gap-y-1.5 rounded-2xl bg-ink-50 px-4 py-3 text-[13px]"
+      className="grid grid-cols-2 gap-x-3 gap-y-1.5 rounded-2xl bg-ink-50 px-4 py-3 text-xs"
       aria-label={t("legend")}
     >
       {VIEW_CLASSES.map((c) => (
@@ -647,7 +647,7 @@ function Report({
   useEffect(() => () => window.speechSynthesis?.cancel(), []); // 다른 자리로 바뀌면(key) 읽던 것 멈춤
   if (!seat || !res)
     return (
-      <p className="muted flex-1 rounded-2xl bg-ink-50 p-4 text-[14px] leading-relaxed">
+      <p className="muted flex-1 rounded-2xl bg-ink-50 p-4 text-sm leading-relaxed">
         {t("pickPrompt")}
       </p>
     );
@@ -702,8 +702,8 @@ function Report({
       aria-live="polite"
       aria-labelledby="report-h"
     >
-      <p className="muted text-[13px]">{t(`venue.${venueId}`)}</p>
-      <h3 id="report-h" className="text-[18px] font-bold text-ink-900">
+      <p className="muted text-xs">{t(`venue.${venueId}`)}</p>
+      <h3 id="report-h" className="text-lg font-bold text-ink-900">
         {seatName}
       </h3>
       <div className="mt-1.5 flex flex-wrap items-center gap-2">
@@ -719,13 +719,13 @@ function Report({
           {t("toCenter", { m: res.distance })}
         </span>
       </div>
-      <p className="mt-2.5 text-[14px] leading-relaxed text-ink-800">{text}</p>
+      <p className="mt-2.5 text-sm leading-relaxed text-ink-800">{text}</p>
       <div className="mt-3 flex flex-wrap gap-2">
         <button
           type="button"
           onClick={speak}
           aria-pressed={speaking}
-          className="rounded-lg bg-[var(--card)] px-3 py-2 text-[13px] font-semibold text-ink-900 shadow-sm hover:bg-ink-100"
+          className="rounded-lg bg-[var(--card)] px-3 py-2 text-xs font-semibold text-ink-900 shadow-sm hover:bg-ink-100"
         >
           🔊 {speaking ? t("stopListen") : t("listen")}
         </button>
@@ -733,7 +733,7 @@ function Report({
           href={`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(photoQuery)}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-lg bg-[var(--card)] px-3 py-2 text-[13px] font-semibold text-ink-900 shadow-sm hover:bg-ink-100"
+          className="rounded-lg bg-[var(--card)] px-3 py-2 text-xs font-semibold text-ink-900 shadow-sm hover:bg-ink-100"
         >
           📷 {t("photos")} ↗
         </a>

@@ -54,7 +54,7 @@ export function OpsAlerts({ f, lang }: { f: OpsForecast; lang: Lang }) {
             ))}
           </ul>
           <p className="text-xs">{T.seats[lang]} {o.seatsSum.toLocaleString()} · {T.advice[lang](o.overflowOpenAt, o.extraStaff)}</p>
-          <p className="muted text-[11px]">{T.rule[lang](o.rule.overflowLeadMin, o.rule.extraStaffPerVenue, o.rule.custom)}</p>
+          <p className="muted text-2xs">{T.rule[lang](o.rule.overflowLeadMin, o.rule.extraStaffPerVenue, o.rule.custom)}</p>
         </div>
       )}
       {p && (
@@ -62,7 +62,7 @@ export function OpsAlerts({ f, lang }: { f: OpsForecast; lang: Lang }) {
           <p>
             <b>{T.full[lang]} {Math.round(p.baseRate * 100)}%</b>
           </p>
-          <p className="muted text-[11px]">
+          <p className="muted text-2xs">
             {T.fullDef[lang](p.threshold)}{" "}
             <a className="underline" href={`${DOC}/ops-validation.md`} target="_blank" rel="noreferrer">{T.more[lang]}</a>
           </p>
@@ -72,13 +72,13 @@ export function OpsAlerts({ f, lang }: { f: OpsForecast; lang: Lang }) {
         <div className="rounded-xl bg-brand-50 p-2">
           <p className="font-semibold">{T.now[lang]}</p>
           <p className="text-xs">{T.nowTxt[lang](n.input.at, n.input.parkingSum, n.input.typical, n.window, n.total3h, n.pi80[0], n.pi80[1])}</p>
-          <p className="muted text-[11px]">
+          <p className="muted text-2xs">
             {T.nowNote[lang]}{" "}
             <a className="underline" href={`${DOC}/review-checks.md`} target="_blank" rel="noreferrer">{T.more[lang]}</a>
           </p>
         </div>
       )}
-      <p className="muted text-[11px]">{T.pre[lang]}</p>
+      <p className="muted text-2xs">{T.pre[lang]}</p>
     </div>
   );
 }

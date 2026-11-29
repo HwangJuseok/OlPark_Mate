@@ -1,3 +1,4 @@
+import { Thumb } from "@/components/ui/Thumb";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -94,10 +95,10 @@ export default async function EventPage({
         <Card>
           <div className="flex gap-3">
             {ev.imageUrl && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
+              <Thumb
                 src={ev.imageUrl}
-                alt=""
+                width={112}
+                height={144}
                 className="h-36 w-28 shrink-0 rounded-lg bg-ink-100 object-cover"
               />
             )}
@@ -172,7 +173,7 @@ export default async function EventPage({
             </div>
           )}
           {(ev.schedule || ev.price || ev.booking) && (
-            <p className="muted mt-2 text-[11px]">{t("kopisNote")}</p>
+            <p className="muted mt-2 text-2xs">{t("kopisNote")}</p>
           )}
           <SourceBadge sources={sources} />
           <FixtureNotice sources={sources} />
@@ -184,7 +185,7 @@ export default async function EventPage({
               <SeatExplorer initialVenue={seatVenue} venues={[seatVenue]} />
               <Link
                 href={`/seats?venue=${seatVenue}`}
-                className="mt-3 inline-block text-[14px] font-semibold text-brand-600"
+                className="mt-3 inline-block text-sm font-semibold text-brand-600"
               >
                 {ts("more")} ›
               </Link>

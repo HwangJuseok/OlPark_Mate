@@ -1,3 +1,4 @@
+import { Thumb } from "@/components/ui/Thumb";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import {
@@ -95,7 +96,7 @@ export default async function Home() {
               <p className="text-xs font-semibold text-brand-700">
                 {t("home.briefing")} · {today}
               </p>
-              <p className="mt-1.5 text-[20px] leading-snug font-bold tracking-tight text-ink-900 lg:text-[24px]">
+              <p className="mt-1.5 text-xl leading-snug font-bold tracking-tight text-ink-900 lg:text-2xl">
                 {briefing.head}
               </p>
               {briefing.lines.length > 0 && (
@@ -103,7 +104,7 @@ export default async function Home() {
                   {briefing.lines.map((l) => (
                     <li
                       key={l.text}
-                      className="flex items-start gap-2 text-[15px] leading-snug text-ink-800 lg:text-base"
+                      className="flex items-start gap-2 text-sm leading-snug text-ink-800 lg:text-base"
                     >
                       <Icon
                         name={l.icon}
@@ -117,7 +118,7 @@ export default async function Home() {
             </div>
             <Link
               href="/chat"
-              className="btn-primary mt-4 flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-3 text-[15px] lg:w-auto lg:self-start lg:px-6"
+              className="btn-primary mt-4 flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-3 text-sm lg:w-auto lg:self-start lg:px-6"
             >
               <Icon name="chat" className="h-5 w-5" /> {t("home.askAi")}
             </Link>
@@ -155,11 +156,10 @@ export default async function Home() {
                   {parkEvents.map((e) => (
                     <li key={e.name} className="flex gap-3">
                       {e.thumb ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
+                        <Thumb
                           src={e.thumb}
-                          alt=""
-                          loading="lazy"
+                          width={48}
+                          height={48}
                           className="h-12 w-12 shrink-0 rounded-lg bg-ink-100 object-cover"
                         />
                       ) : null}
@@ -204,7 +204,7 @@ export default async function Home() {
                 <Link
                   key={q.href}
                   href={q.href}
-                  className="flex flex-col items-center gap-1.5 rounded-xl bg-ink-50 px-1 py-3 text-center text-[12px] font-semibold text-ink-800 hover:bg-ink-100"
+                  className="flex flex-col items-center gap-1.5 rounded-xl bg-ink-50 px-1 py-3 text-center text-xs font-semibold text-ink-800 hover:bg-ink-100"
                 >
                   <Icon name={q.icon} className="h-6 w-6 text-brand-500" />
                   {t(`nav.${q.key}`)}
@@ -259,7 +259,7 @@ export default async function Home() {
                     max: city.data.max.toLocaleString(),
                   })}
                 </p>
-                <p className="muted mt-0.5 text-[11px]">
+                <p className="muted mt-0.5 text-2xs">
                   {t("common.observedAt", { time: city.data.time.slice(11) })}
                 </p>
               </div>

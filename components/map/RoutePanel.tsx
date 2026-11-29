@@ -117,7 +117,7 @@ export function RoutePanel({ venue, title }: { venue?: string; title?: string })
           ) : (
             <p className="rounded-xl bg-ink-50 p-3 text-sm text-ink-700">{mw("mapFailed", lang)}</p>
           )}
-          <dl className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-ink-700" aria-label={mw("legend", lang)}>
+          <dl className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-2xs text-ink-700" aria-label={mw("legend", lang)}>
             <div className="flex items-center gap-1">
               <span aria-hidden className="inline-block h-0 w-7 border-t-4 border-brand-600" />
               <dt className="sr-only">{mw("normal", lang)}</dt>
@@ -141,7 +141,7 @@ export function RoutePanel({ venue, title }: { venue?: string; title?: string })
           <p className="font-semibold text-ink-900">
             {mw("steps", lang)} {distText && <span className="font-normal text-ink-700">· {distText}</span>}
           </p>
-          <p className="text-[11px] text-ink-600">
+          <p className="text-2xs text-ink-600">
             {srcLabel}
             {!useTmap && tmap && ` — ${mw("osmNote", lang)}`}
           </p>
@@ -150,7 +150,7 @@ export function RoutePanel({ venue, title }: { venue?: string; title?: string })
               <li key={i}>{s}</li>
             ))}
           </ol>
-          <p className="muted mt-2 text-[11px]">{mw("rememberNote", lang)}</p>
+          <p className="muted mt-2 text-2xs">{mw("rememberNote", lang)}</p>
         </div>
       </div>
     </section>

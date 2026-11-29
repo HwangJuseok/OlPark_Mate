@@ -3,9 +3,9 @@
 import { Bar, BarChart, CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 // 검증된 2색(light, 전 항목 PASS) — 1계열은 네이비, 비교 계열은 오렌지
-const C1 = "#1aab55";
-const C2 = "#f08c00";
-const AX = { fontSize: 11, fill: "#6b7684" };
+const C1 = "var(--brand-500)";
+const C2 = "var(--warn)";
+const AX = { fontSize: 11, fill: "var(--muted)" };
 
 function Legend({ items }: { items: { label: string; color: string; dashed?: boolean }[] }) {
   if (items.length < 2) return null;
@@ -27,11 +27,11 @@ export function OccupancyChart({ occ, cap, label }: { occ: number[]; cap: number
     <div className="h-48" role="img" aria-label={label}>
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={data} margin={{ top: 10, right: 8, left: -8, bottom: 0 }}>
-          <CartesianGrid stroke="#8b95a1" strokeOpacity={0.25} vertical={false} />
+          <CartesianGrid stroke="var(--line)" strokeOpacity={0.25} vertical={false} />
           <XAxis dataKey="h" tick={AX} tickLine={false} unit="h" interval={2} />
           <YAxis tick={AX} tickLine={false} axisLine={false} />
           <Tooltip formatter={(v) => [`${Number(v).toLocaleString()}`, label]} labelFormatter={(h) => `${h}:00`} contentStyle={{ fontSize: 12, borderRadius: 8, background: "var(--card)", border: "1px solid var(--line)", color: "var(--fg)" }} />
-          <ReferenceLine y={cap} stroke="#d92d20" strokeDasharray="4 3" label={{ value: `max≈${cap.toLocaleString()}`, fontSize: 10, fill: "#6b7684", position: "insideTopLeft" }} />
+          <ReferenceLine y={cap} stroke="var(--bad)" strokeDasharray="4 3" label={{ value: `max≈${cap.toLocaleString()}`, fontSize: 10, fill: "var(--muted)", position: "insideTopLeft" }} />
           <Line dataKey="v" stroke={C1} strokeWidth={2} dot={false} isAnimationActive={false} />
         </LineChart>
       </ResponsiveContainer>
@@ -44,7 +44,7 @@ export function MonthlyBars({ data, label }: { data: { x: string; v: number }[];
     <div className="h-44" role="img" aria-label={label}>
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 8, right: 8, left: -4, bottom: 0 }} barCategoryGap={2}>
-          <CartesianGrid stroke="#8b95a1" strokeOpacity={0.25} vertical={false} />
+          <CartesianGrid stroke="var(--line)" strokeOpacity={0.25} vertical={false} />
           <XAxis dataKey="x" tick={AX} tickLine={false} interval="preserveStartEnd" />
           <YAxis tick={AX} tickLine={false} axisLine={false} tickFormatter={(v) => (v >= 1000 ? `${Math.round(v / 1000)}k` : v)} />
           <Tooltip formatter={(v) => [Number(v).toLocaleString(), label]} contentStyle={{ fontSize: 12, borderRadius: 8, background: "var(--card)", border: "1px solid var(--line)", color: "var(--fg)" }} cursor={{ fill: "rgba(139,149,161,0.15)" }} />
@@ -63,7 +63,7 @@ export function PostEventChart({ actual, predicted, labels }: { actual: number[]
       <div className="h-40" role="img" aria-label={`${labels.actual} vs ${labels.predicted}`}>
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={data} margin={{ top: 6, right: 8, left: -12, bottom: 0 }}>
-            <CartesianGrid stroke="#8b95a1" strokeOpacity={0.25} vertical={false} />
+            <CartesianGrid stroke="var(--line)" strokeOpacity={0.25} vertical={false} />
             <XAxis dataKey="m" tick={AX} tickLine={false} unit="′" />
             <YAxis tick={AX} tickLine={false} axisLine={false} />
             <Tooltip formatter={(v, n) => [v, n === "a" ? labels.actual : labels.predicted]} labelFormatter={(m) => `+${m}′`} contentStyle={{ fontSize: 12, borderRadius: 8, background: "var(--card)", border: "1px solid var(--line)", color: "var(--fg)" }} />
