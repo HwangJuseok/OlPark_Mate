@@ -183,7 +183,8 @@ async function keyboard(browser: Awaited<ReturnType<typeof chromium.launch>>) {
   await settle(page, 600);
   const spot = await page.evaluate(() => localStorage.getItem("olpark_parking"));
   ok("주차 위치 저장 창(Enter → 라디오 ↓ → 메모 → Enter)", dlgOpen > 0 && !!spot && /south2/.test(spot ?? ""), `창 열림 ${dlgOpen > 0}, 저장 ${spot ?? "없음"}`);
-  // 타임라인 전체를 Tab 으로 지나가며 포커스가 보이는 요소에 머무는지
+  // 타임라인 전체를 Tab 으로 지나가며 포커스가 보이는 요소에 머무는지 — 카드 첫 버튼(지우기)에서 시작
+  await page.locator("section[aria-labelledby=myshow-title] button").first().focus();
   let focusable = 0;
   for (let i = 0; i < 40; i++) {
     await page.keyboard.press("Tab");
