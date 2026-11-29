@@ -187,6 +187,12 @@ html.hc {
   --brand-700: #ffd400;
   --code-bg: #000000;
   --code-fg: #ffffff;
+  --ok: #7cffb0;
+  --warn: #ffd400;
+  --bad: #ff8a80;
+  --ok-bg: #000000;
+  --warn-bg: #000000;
+  --bad-bg: #000000;
   --logo-a: #ffffff;
   --logo-b: #ffffff;
   --logo-t: #ffffff;

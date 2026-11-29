@@ -46,7 +46,7 @@ export function OpsAlerts({ f, lang }: { f: OpsForecast; lang: Lang }) {
   return (
     <div className="my-2 space-y-2 text-sm">
       {o && (
-        <div role="alert" className="rounded-xl border border-amber-300 bg-amber-50 p-2 text-ink-900">
+        <div role="alert" className="rounded-xl border border-[var(--warn)] bg-[var(--warn-bg)] p-2 text-[var(--fg)]">
           <p className="font-semibold">{T.overlap[lang]}</p>
           <ul className="text-xs">
             {o.shows.map((s) => (

@@ -12,10 +12,10 @@ export const generateMetadata = navMeta("developers");
 export const dynamic = "force-dynamic";
 
 const MODE_CLS: Record<string, string> = {
-  live: "bg-green-50 text-ok",
+  live: "bg-[var(--ok-bg)] text-ok",
   file: "bg-ink-50 text-ink-700",
   fixture: "bg-brand-50 text-brand-600",
-  none: "bg-red-50 text-bad",
+  none: "bg-[var(--bad-bg)] text-bad",
 };
 
 function Code({ children }: { children: string }) {

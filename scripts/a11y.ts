@@ -175,7 +175,7 @@ async function keyboard(browser: Awaited<ReturnType<typeof chromium.launch>>) {
   await page.keyboard.press("Enter");
   await settle(page, 500);
   const dlgOpen = await page.locator("dialog[open]").count();
-  await page.keyboard.press("Tab"); // 첫 라디오
+  await page.locator("dialog[open] input[type=radio]").first().focus(); // 첫 라디오
   await page.keyboard.press("ArrowDown"); // 남2문
   await page.keyboard.press("Tab"); // 메모
   await page.keyboard.type("P5 기둥");

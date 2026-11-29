@@ -67,5 +67,5 @@ export default function LeafletMap({
     // sig 가 선·표식의 변화를 모두 담는다
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sig, attribution]);
-  return <div ref={ref} className="olpark-map h-64 w-full overflow-hidden rounded-xl border border-[var(--line)] sm:h-80" role="img" aria-label={ariaLabel} />;
+  return <div ref={ref} className="olpark-map h-64 w-full overflow-hidden rounded-xl border border-[var(--line)] sm:h-80" role="region" aria-label={ariaLabel} />;
 }
