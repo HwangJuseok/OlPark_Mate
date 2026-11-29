@@ -10,6 +10,8 @@ import { NextResponse } from "next/server";
  */
 export const CACHE_TTL_MS = 10 * 60 * 1000;
 export const DAILY_CAP = 600;
+/** TMAP 호출 타임아웃(ms) — 화면 공통 2.5초(D-073)와 별개. 실측 0.1~0.7초, 넘으면 OSM 경로로 대체(D-075). 테스트에서만 환경 변수로 줄인다 */
+export const TMAP_TIMEOUT_MS = Math.min(6000, Number(process.env.TMAP_TIMEOUT_MS) || 6000);
 const PARK = { latMin: 37.5, latMax: 37.53, lonMin: 127.1, lonMax: 127.15 };
 
 type Pt = { lat: number; lon: number };
@@ -20,6 +22,11 @@ export type RouteMapResult =
 const cache = new Map<string, { at: number; data: RouteMapResult }>();
 let counter = { date: "", n: 0 };
 const todayKey = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+/** 테스트 전용: 오늘 호출 수를 지정한다(상한 도달 동작 확인) */
+export function __setDailyCountForTest(n: number) {
+  counter = { date: todayKey(), n };
+  cache.clear();
+}
 
 const inPark = (p: Pt) => p.lat >= PARK.latMin && p.lat <= PARK.latMax && p.lon >= PARK.lonMin && p.lon <= PARK.lonMax;
 const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : NaN);
@@ -39,7 +46,7 @@ export async function fetchTmapRoute(from: Pt, to: Pt, stepFree: boolean, key: s
       resCoordType: "WGS84GEO",
       searchOption: stepFree ? 30 : 0, // 30 = 최단거리 + 계단 제외
     }),
-    signal: AbortSignal.timeout(8000),
+    signal: AbortSignal.timeout(TMAP_TIMEOUT_MS),
     cache: "no-store",
   });
   if (!r.ok) return { source: "osm", reason: "error" };
@@ -62,7 +69,8 @@ export async function POST(req: Request) {
   const to = { lat: num(body?.to?.lat), lon: num(body?.to?.lon) };
   if (!inPark(from) || !inPark(to)) return NextResponse.json({ error: "bad coords" }, { status: 400 });
   const stepFree = !!body?.stepFree;
-  const key = process.env.TMAP_APP_KEY;
+  // TMAP_DISABLE=1: 로컬 점검(QA 스윕 등)에서 실제 TMAP 호출 없이 OSM 대체 경로를 확인할 때만 쓴다(D-075). 배포에는 두지 않는다
+  const key = process.env.TMAP_DISABLE === "1" ? undefined : process.env.TMAP_APP_KEY;
   const headers = { "Cache-Control": "private, max-age=600" };
   if (!key) return NextResponse.json({ source: "osm", reason: "no-key" } satisfies RouteMapResult, { headers });
   const ck = `${from.lat.toFixed(5)},${from.lon.toFixed(5)}>${to.lat.toFixed(5)},${to.lon.toFixed(5)}:${stepFree ? 30 : 0}`;

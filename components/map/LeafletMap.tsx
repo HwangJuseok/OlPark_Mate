@@ -38,15 +38,18 @@ export default function LeafletMap({
         map.attributionControl.setPrefix(false);
         L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution }).addTo(map);
         const latlngs = line.map(([lon, lat]) => [lat, lon] as [number, number]);
-        // 흰 테두리(배경과 대비) + 본 선
-        L.polyline(latlngs, { color: "#ffffff", weight: kind === "stepFree" ? 11 : 9, opacity: 0.9, lineCap: "round", lineJoin: "round" }).addTo(map);
-        const main = L.polyline(latlngs, {
-          color: "#0c8541",
-          weight: kind === "stepFree" ? 7 : 5,
-          dashArray: kind === "stepFree" ? "2 14" : undefined,
-          lineCap: "round",
-          lineJoin: "round",
-        }).addTo(map);
+        // 흰 테두리(배경과 대비) + 본 선. 경로 선이 없는 역(저장본 거리만, D-075)은 표식만 그린다
+        let main: import("leaflet").Polyline | null = null;
+        if (latlngs.length >= 2) {
+          L.polyline(latlngs, { color: "#ffffff", weight: kind === "stepFree" ? 11 : 9, opacity: 0.9, lineCap: "round", lineJoin: "round" }).addTo(map);
+          main = L.polyline(latlngs, {
+            color: "#0c8541",
+            weight: kind === "stepFree" ? 7 : 5,
+            dashArray: kind === "stepFree" ? "2 14" : undefined,
+            lineCap: "round",
+            lineJoin: "round",
+          }).addTo(map);
+        }
         const icon = (m: MapMarker) =>
           L.divIcon({
             className: "",
@@ -55,7 +58,8 @@ export default function LeafletMap({
             iconAnchor: m.kind === "elevator" || m.kind === "lift" ? [15, 9] : [11, 11],
           });
         for (const m of markers) L.marker([m.lat, m.lon], { icon: icon(m), title: m.label, alt: m.label, keyboard: false }).addTo(map).bindTooltip(m.label, { direction: "top", offset: [0, -10] });
-        map.fitBounds(main.getBounds(), { padding: [28, 28] });
+        const bounds = main ? main.getBounds() : L.latLngBounds(markers.filter((m) => m.kind === "start" || m.kind === "venue").map((m) => [m.lat, m.lon] as [number, number]));
+        if (bounds.isValid()) map.fitBounds(bounds, { padding: [28, 28], maxZoom: 17 });
       } catch (e) {
         onError?.(e);
       }
