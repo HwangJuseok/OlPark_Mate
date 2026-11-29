@@ -19,7 +19,7 @@ const nextConfig: NextConfig = {
     "/**": ["./screenshots/**", "./docs/**", "./data/raw/**", "./scripts/**", "./.github/**"],
   },
   outputFileTracingIncludes: {
-    "/**": ["./data/processed/**/*.json", "./data/fixtures/**/*.json"],
+    "/**": ["./data/processed/**/*.json", "./data/processed/**/*.geojson", "./data/fixtures/**/*.json"],
   },
   // 썸네일 최적화(components/ui/Thumb.tsx): 외부 포스터 원본(1MB 넘는 PNG)을 48~150px·WebP 로 줄여 받는다
   images: {
