@@ -76,7 +76,7 @@ export function GoToShow({ shows, today }: { shows: PickableShow[]; today: strin
       <h2 id="goto-title" className="text-2xl font-bold tracking-tight lg:text-3xl">
         {t("title")}
       </h2>
-      <p className="mt-1 text-sm text-white/85 lg:text-base">{t("sub")}</p>
+      <p className="mt-1 text-sm text-white lg:text-base">{t("sub")}</p>
       <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
         <button type="button" onClick={() => dlg.current?.showModal()} aria-haspopup="dialog" className="flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-base font-bold text-brand-700 shadow-card hover:bg-brand-50">
           <Icon name="music" className="h-5 w-5" /> {t("pick")}

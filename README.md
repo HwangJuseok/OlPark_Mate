@@ -18,14 +18,14 @@
 
 <table>
   <tr>
-    <td align="center"><img src="screenshots/mobile/1-home.png" width="200" alt="홈: 오늘 요약·공연·주차" /></td>
-    <td align="center"><img src="screenshots/mobile/2-exit.png" width="200" alt="공연 후 출차 예보" /></td>
+    <td align="center"><img src="screenshots/mobile/1-home.png" width="200" alt="홈: '공연 보러 가요' 한 가지 행동과 오늘 요약" /></td>
+    <td align="center"><img src="screenshots/mobile/5-journey.png" width="200" alt="내 공연 여정: 역에서 공연장까지 지도, 입장, 좌석, 공연 후" /></td>
     <td align="center"><img src="screenshots/mobile/3-seats.png" width="200" alt="좌석 시야 3D" /></td>
     <td align="center"><img src="screenshots/mobile/4-chat.png" width="200" alt="AI 도우미" /></td>
   </tr>
   <tr>
-    <td align="center"><sub>오늘 요약 · 공연 · 주차</sub></td>
-    <td align="center"><sub>공연 후 출차 예보</sub></td>
+    <td align="center"><sub>홈 — 공연 보러 가요 · 오늘 요약</sub></td>
+    <td align="center"><sub>내 공연 여정 · 역에서 가는 길 지도</sub></td>
     <td align="center"><sub>내 좌석에서 본 무대</sub></td>
     <td align="center"><sub>AI 도우미</sub></td>
   </tr>
@@ -58,8 +58,9 @@
 한국체육산업개발 데이터 41종을 하나의 엔진으로 묶어, 사람은 4개 언어 웹앱(PWA, 홈 화면에 설치 가능)으로, AI 에이전트는 MCP 서버로 같은 도구를 씁니다.
 
 1. **외국인 관객을 위한 4개 언어 AI 도우미 + MCP 개방** — 공연·주차·귀가·역에서 가는 길(♿ 계단 없는 길)·유실물·날씨를 묻으면 공공데이터 도구로 답하고 출처를 붙입니다. 같은 도구 16종을 MCP로 열어 Claude·ChatGPT 같은 외부 AI도 그대로 씁니다.
-2. **공연일 출차 예보** — 2025 입출차 2,259,594건으로 "지금 출발 vs 25분 뒤" 대기시간을 비교하고 차와 지하철 중 귀가 방법을 추천합니다. 대기는 공연장을 나선 뒤 차까지 걸어(10분 가정) **출구에 닿는 시각 기준**으로 계산합니다. 사전 예측은 행사일 평균 곡선과 통계적으로 같은 수준이라, 보통/혼잡 시 범위와 근거(비슷한 행사 수)를 함께 보여 줍니다. 공연 시작 +30분부터는 실시간 주차 대수로 보정한 출차량을 더합니다([출차 모델 정확도](#출차-모델-정확도)). 붐비면 근처 공영주차장(22곳, ♿ 거르기)을 권합니다.
-3. **운영자 대시보드** — 행사일 수요 예보(만차 예상, 안내 인력·임시주차장 제안), **공연 겹침 경고**, 공연 중 실시간 보정 출차량, 운영현황 추이, 사후 리포트, 데이터 품질 리포트.
+2. **내 공연 여정과 역→공연장 지도** — 홈에서 공연을 고르면 '도착(역에서 가는 길 지도 · 주차) → 입장 게이트(♿ 계단 없는 길) → 내 좌석 → 공연 후(출차·귀가)' 네 단계 타임라인이 떠요. 지도는 TMAP 보행자 경로를 그 자리에서 받아 OpenStreetMap 지도 위에 그리고(저장하지 않음), 못 받으면 OSM 보행로로 계산한 경로를 "OSM 기준"으로 보여요. 일반 길은 실선, 계단 없는 길은 굵은 점선과 ♿ 표시로 구분하고 엘리베이터·리프트 위치를 함께 표시해요. 주차 위치 메모는 이 브라우저에만 저장돼요.
+3. **공연일 출차 예보** — 2025 입출차 2,259,594건으로 "지금 출발 vs 25분 뒤" 대기시간을 비교하고 차와 지하철 중 귀가 방법을 추천합니다. 대기는 공연장을 나선 뒤 차까지 걸어(10분 가정) **출구에 닿는 시각 기준**으로 계산합니다. 사전 예측은 행사일 평균 곡선과 통계적으로 같은 수준이라, 보통/혼잡 시 범위와 근거(비슷한 행사 수)를 함께 보여 줍니다. 공연 시작 +30분부터는 실시간 주차 대수로 보정한 출차량을 더합니다([출차 모델 정확도](#출차-모델-정확도)). 붐비면 근처 공영주차장(22곳, ♿ 거르기)을 권합니다.
+4. **운영자 대시보드** — 행사일 수요 예보(만차 예상, 안내 인력·임시주차장 제안), **공연 겹침 경고**, 공연 중 실시간 보정 출차량, 운영현황 추이, 사후 리포트, 데이터 품질 리포트.
 
 <details>
 <summary><b>그 밖의 기능</b> (내 공연·좌석 시야·붐빔 캘린더·유실물·생활체육 등 전체 표)</summary>
@@ -91,7 +92,8 @@
     | 국민체육진흥공단 | 편의시설, 전국체육시설 |
     | 서울특별시 | 실시간 도시데이터, 지하철 도착, 공영주차장 안내·실시간 주차대수, 지하철역 엘리베이터·출입구 리프트 위치, 지하철역 좌표 |
     | 공공데이터포털 | 전국주차장정보표준데이터(송파구·강동구) |
-    | SK오픈API | TMAP 장소 검색·보행자 경로·대중교통 |
+    | SK오픈API | TMAP 장소 검색·보행자 경로·대중교통(저장본) · **지도 패널의 실시간 보행자 경로**(요청 때마다 서버에서 받아 그리고 저장하지 않음, 하루 상한 있음) |
+    | OpenStreetMap 기여자(ODbL) | 지도 타일, 보행로 네트워크로 계산한 폴백 경로([docs/osm-routes.md](docs/osm-routes.md)) |
 
   - **SK오픈API는 무료 한도가 작습니다.** 그래서 앱이 실행되는 동안에는 부르지 않고, `scripts/build-venue-access.ts`로 저장본만 만듭니다([D-049](docs/decisions.md)·[D-051](docs/decisions.md)).
 
@@ -111,7 +113,11 @@
 |---|---|---|
 | ![생활체육](screenshots/ko/07-local.png) | ![운영자 대시보드](screenshots/ko/08-admin.png) | ![개발자·MCP](screenshots/ko/09-developers.png) |
 
-유실물·운영자·개발자 화면은 위쪽만 담았습니다. 영문 화면은 [screenshots/en](screenshots/en)에 있습니다.
+| 내 공연 여정 · 지도(TMAP 실시간 경로) | 지도 OSM 폴백(TMAP 못 받을 때) |
+|---|---|
+| ![내 공연 여정과 지도](screenshots/ko/10-journey.png) | ![OSM 기준 경로](screenshots/ko/11-journey-osm.png) |
+
+유실물·운영자·개발자·여정 화면은 위쪽만 담았습니다. 영문 화면은 [screenshots/en](screenshots/en)에 있습니다.
 
 ## 검증
 
@@ -173,12 +179,15 @@
 
 - holdout-2: 출처 표시 19/21, 질문 언어로 답한 비율 19/21(자동 판정), 지어낸 수치 0건이에요. 판정기는 12시간제 시각·천 단위 구분·날짜 표기를 처음부터 허용했어요.
 - 판정 메모: 자동 판정 1건은 거짓 양성이었어요. 일본어 공연장 질문을 규칙 경로가 주제 밖으로 거절했는데, 정규식이 정답으로 잡았어요. 다른 1건은 거짓 음성이었어요(답 '4〜17°C'를 놓침). 바로잡아도 정답 수는 같아요. 결과를 본 뒤 고치지 않았어요 — [docs/chat-eval-holdout2.md](docs/chat-eval-holdout2.md).
+- 지도·디자인·화면 문구 변경은 화면 전용이며 챗봇·MCP 도구 응답은 측정 시점과 같아요(골든 파일 비교 `npm run golden:check`, 도구 16종 75건 + 배포 MCP 3건).
 - holdout-1과 개발용 세트의 자세한 결과: [docs/chat-eval-holdout.md](docs/chat-eval-holdout.md) · [docs/chat-eval.md](docs/chat-eval.md).
 
 ## 알려진 한계
 
 - 일본어 답에서 역 이름이 'オリンピックパーク駅'처럼 영문을 옮긴 표기로 나올 수 있어요(일본어 안내 표기는 'オリンピック公園駅').
 - 일본어 답 끝에 도구 요약의 영어 문장이 한 줄 덧붙어 나올 수 있어요.
+- 지도의 OSM 폴백 경로는 가장 가까운 출구에서 시작해, 역 대표 좌표 기준인 TMAP 저장본 거리와 10% 넘게 다른 쌍이 있어요([docs/osm-routes.md](docs/osm-routes.md)에 쌍별로 적음).
+- 지도의 단계 안내는 TMAP 경로일 때만 한국어 상세 안내가 나오고, 다른 언어·OSM 폴백에서는 출발점 → 경유 길 이름 → 입구 순서만 보여요.
 
 ## 실제 데이터로 도는지 확인하기
 
@@ -288,6 +297,9 @@ npm run dev                        # http://localhost:3000
 npm test                           # 단위 테스트 43개(vitest)
 npm run validate:all               # 모든 검증 표 다시 만들기(원본이 없으면 data/validation 집계본 사용)
 npx tsx scripts/check-numbers.ts   # README·문서 수치가 검증 출력과 같은지 확인(CI에서도 실행)
+npm run golden:check               # 도구 16종 응답이 측정 시점(golden)과 글자 하나 다르지 않은지
+BASE_URL=http://localhost:3101 npx tsx --env-file=.env scripts/a11y.ts         # 접근성 전수 점검 → docs/a11y-report.md
+BASE_URL=http://localhost:3101 npx tsx --env-file=.env scripts/screenshots.ts  # README 스크린샷 재촬영
 npm run lint && npm run typecheck
 ```
 
@@ -337,6 +349,7 @@ Next.js 16(App Router) + TypeScript + Tailwind CSS 4, next-intl, three.js(좌석
 
 ## 접근성·공익성
 
+- **디자인**: 접근성 규칙은 KRDS(Korea Design System, 공공누리 제1유형 — 출처 표기) 기반이고, 서체는 오픈 라이선스 Pretendard(SIL OFL 1.1, 셀프 호스팅)예요. 색·글자 토큰은 [docs/design-tokens.md](docs/design-tokens.md)에 있고, 정부 공식 사이트가 아닌 **비공식 시연 서비스**예요.
 - 4개 언어를 지원합니다.
 - 웹사이트형 레이아웃이고, 좁은 화면에서는 아래 탭으로 바뀝니다.
 - 글자 크게·다크 모드·고대비를 켜고 끌 수 있습니다.

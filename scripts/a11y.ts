@@ -71,6 +71,7 @@ async function run() {
       for (const pg of pages) {
         const ctx = await ctxFor(browser, lang, cookies, pg.admin);
         const page = await ctx.newPage();
+        try {
         if (pg.myshow) await page.addInitScript((v) => localStorage.setItem("olpark_myshow", v), MYSHOW);
         await goto(page, pg.path);
         if (pg.myshow) await waitMap(page);
@@ -79,14 +80,14 @@ async function run() {
         // 열린 상태들
         if (pg.name === "홈(행동 문구)") {
           const btn = page.locator("section[aria-labelledby=goto-title] button[aria-haspopup=dialog]");
-          if (await btn.count()) {
+          if (await btn.isVisible().catch(() => false)) {
             await btn.click();
             await settle(page, 600);
             await axe(page, lang, mode, pg.name, "공연 선택 바텀시트 열림");
             await page.keyboard.press("Escape");
           }
           const lots = page.locator("button[aria-haspopup=dialog]", { hasText: /전체|All|すべて|全部/ }).first();
-          if (await lots.count()) {
+          if (await lots.isVisible().catch(() => false)) {
             await lots.click();
             await settle(page, 600);
             await axe(page, lang, mode, pg.name, "공영주차장 창 열림");
@@ -95,7 +96,7 @@ async function run() {
         }
         if (pg.myshow) {
           const pk = page.locator("section[aria-labelledby=myshow-title] button[aria-haspopup=dialog]").first();
-          if (await pk.count()) {
+          if (await pk.isVisible().catch(() => false)) {
             await pk.click();
             await settle(page, 600);
             await axe(page, lang, mode, pg.name, "주차 위치 저장 창 열림");
@@ -106,18 +107,26 @@ async function run() {
           await waitMap(page);
           await axe(page, lang, mode, pg.name, "지도 패널 로드 뒤");
           const tr = page.locator("button[aria-haspopup=dialog]").first();
-          if (await tr.count()) {
+          if (await tr.isVisible().catch(() => false)) {
             await tr.click();
             await settle(page, 600);
             await axe(page, lang, mode, pg.name, "대중교통 창 열림");
             await page.keyboard.press("Escape");
           }
         }
+        } catch (e) {
+          rows.push({ lang, mode, page: pg.name, state: "점검 실패", n: -1, detail: e instanceof Error ? e.message.slice(0, 120) : String(e) });
+          console.error("fail", lang, mode, pg.name, e instanceof Error ? e.message.slice(0, 100) : e);
+        }
         await ctx.close();
       }
     }
   }
-  await keyboard(browser);
+  try {
+    await keyboard(browser);
+  } catch (e) {
+    kb.push(`| (실행 중단) | **실패** | ${e instanceof Error ? e.message.slice(0, 120) : String(e)} |`);
+  }
   await browser.close();
   report();
 }
@@ -186,7 +195,7 @@ async function keyboard(browser: Awaited<ReturnType<typeof chromium.launch>>) {
 }
 
 function report() {
-  const total = rows.length, bad = rows.filter((r) => r.n > 0);
+  const total = rows.length, bad = rows.filter((r) => r.n !== 0);
   const md = [
     "# 접근성 자동 점검 (axe-core, WCAG 2.1 A/AA) — 전수",
     "",
