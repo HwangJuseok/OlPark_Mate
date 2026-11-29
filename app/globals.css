@@ -53,6 +53,13 @@ html.hc .btn-primary { background: #ffd400 !important; color: #000 !important; }
     transition: filter var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
   }
   .btn-primary:hover { filter: brightness(1.06); }
+  /* 선택된 칩(정렬·탭): 주 행동 버튼과 구분 — 연한 초록 면 + 진한 글자 */
+  .chip-on { background: var(--brand-100); color: var(--brand-700); border-color: var(--brand-400); font-weight: 700; }
+  html.dark:not(.hc) .chip-on { color: var(--n-900); }
+  html.hc .chip-on { background: #ffd400 !important; color: #000 !important; }
+  /* 켜진 토글(글자 크게·다크·고대비) */
+  .toggle-on { background: var(--color-brand-solid); color: #fff; }
+  html.hc .toggle-on { background: #ffd400 !important; color: #000 !important; }
   .btn-primary:active { transform: scale(0.98); }
 
   /* 상태 알약 (원활·혼잡·만차 / 여유·보통·붐빔) */

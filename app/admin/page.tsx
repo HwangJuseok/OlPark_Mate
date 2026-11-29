@@ -454,7 +454,7 @@ export default async function AdminPage({
           <p className="text-sm text-ink-800">{t("devDesc")}</p>
           <Link
             href="/developers"
-            className="btn-primary mt-3 inline-block rounded-lg px-4 py-2 text-sm font-semibold"
+            className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand-700 underline-offset-2 hover:underline"
           >
             {t("devOpen")} ›
           </Link>

@@ -269,7 +269,7 @@ function PublicLots({
                   role="radio"
                   aria-checked={sort === k}
                   onClick={() => setSort(k)}
-                  className={`chip px-3 py-1.5 text-xs ${sort === k ? "btn-primary border-transparent" : ""}`}
+                  className={`chip px-3 py-1.5 text-xs ${sort === k ? "chip-on" : ""}`}
                 >
                   {tc(`pub.sort_${k}`)}
                 </button>

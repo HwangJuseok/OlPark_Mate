@@ -107,7 +107,7 @@ export function ChatClient({
               m.role === "user" ? (
                 <li
                   key={i}
-                  className="btn-primary ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md px-3.5 py-2 text-sm font-normal"
+                  className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-brand-solid px-3.5 py-2 text-sm text-white"
                 >
                   {m.content}
                 </li>

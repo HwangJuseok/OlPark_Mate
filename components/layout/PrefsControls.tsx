@@ -44,7 +44,7 @@ export function PrefsControls({
         onClick={toggleLg}
         aria-pressed={lg}
         title={t("textSize")}
-        className={`h-9 min-w-9 rounded-xl px-2 text-sm font-bold ${lg ? "btn-primary" : "bg-ink-50 text-ink-800"}`}
+        className={`h-9 min-w-9 rounded-xl px-2 text-sm font-bold ${lg ? "toggle-on" : "bg-ink-50 text-ink-800"}`}
       >
         가<span className="text-xs">+</span>
         <span className="sr-only">{t("textSize")}</span>
@@ -54,7 +54,7 @@ export function PrefsControls({
         onClick={toggleDark}
         aria-pressed={dark}
         title={t("darkMode")}
-        className={`grid h-9 w-9 place-items-center rounded-xl ${dark ? "btn-primary" : "bg-ink-50 text-ink-800"}`}
+        className={`grid h-9 w-9 place-items-center rounded-xl ${dark ? "toggle-on" : "bg-ink-50 text-ink-800"}`}
       >
         {/* 달(다크 켜기) / 해(다크 끄기) 아이콘 */}
         <svg
@@ -117,7 +117,7 @@ export function ContrastSwitch({ initial }: { initial: boolean }) {
         <span className="muted block text-xs">{t("contrastDesc")}</span>
       </span>
       <span
-        className={`relative h-7 w-12 shrink-0 rounded-full transition ${hc ? "btn-primary" : "bg-ink-100"}`}
+        className={`relative h-7 w-12 shrink-0 rounded-full transition ${hc ? "toggle-on" : "bg-ink-100"}`}
       >
         <span
           className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-all ${hc ? "left-6" : "left-1"}`}

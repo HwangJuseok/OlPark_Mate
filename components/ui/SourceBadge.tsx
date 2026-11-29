@@ -72,7 +72,7 @@ export function SourceBadge({
 const MODE_DOT: Record<string, string> = {
   live: "bg-[var(--dot-live)]",
   file: "bg-[var(--dot-saved)]",
-  fixture: "bg-warn",
+  fixture: "bg-[var(--dot-fixture)]",
 };
 
 /** 페이지 맨 아래 출처 목록 — 작게: 기관 이름 뒤에 데이터 이름을 한 줄로 이어 붙인다(상태는 색 점, 범례 1줄) */

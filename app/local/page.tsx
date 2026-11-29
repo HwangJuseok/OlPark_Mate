@@ -53,7 +53,7 @@ export default async function LocalPage({
             key={k}
             href={`/local?tab=${k}`}
             aria-current={k === tab ? "page" : undefined}
-            className={`chip shrink-0 px-3 py-1.5 text-sm ${k === tab ? "border-transparent btn-primary" : ""}`}
+            className={`chip shrink-0 px-3 py-1.5 text-sm ${k === tab ? "chip-on" : ""}`}
           >
             <Icon name={ICON[k]} className="h-4 w-4" /> {t(k)}
             {k === "skating" && winter ? " ❄" : ""}
