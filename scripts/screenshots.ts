@@ -1,28 +1,31 @@
 /**
- * README·기획서용 화면 캡처 + 접근성 자동 점검.
- * 선행: 앱 실행 (npm run build && node node_modules/next/dist/bin/next start -p 3000)
- * 사용: BASE_URL=http://localhost:3000 npx tsx --env-file=.env scripts/screenshots.ts
+ * README·기획서용 화면 캡처. (접근성 점검은 scripts/a11y.ts 가 docs/a11y-report.md 를 만든다)
+ * 지도 화면: 10-journey 는 TMAP 실시간 경로, 11-journey-osm 은 /api/route-map 응답을 가로채 OSM 폴백을 찍는다
+ * 선행: 앱 실행 (npm run build && npx next start -p 3101)
+ * 사용: BASE_URL=http://localhost:3101 npx tsx --env-file=.env scripts/screenshots.ts
  * 결과: screenshots/<lang>/<page>.png (웹사이트 폭 1280px, 전체 페이지), docs/a11y-report.md
  * 좌석 시야는 3D(WebGL)를 불러와 대표 자리를 고른 뒤 전체 보기로 돌아온 모습(시야 색 좌석 + 설명)을 찍는다.
  */
-import AxeBuilder from "@axe-core/playwright";
 import { createHash } from "node:crypto";
-import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, rmSync } from "node:fs";
 import { chromium, type Page } from "@playwright/test";
 
-const BASE = process.env.BASE_URL ?? "http://localhost:3000";
+const BASE = process.env.BASE_URL ?? "http://localhost:3101";
 const WIDTH = 1280;
 const ADMIN = createHash("sha256")
   .update(`olpark:${process.env.ADMIN_PASSWORD || "olpark2026"}`)
   .digest("hex")
   .slice(0, 32);
 /** maxH: 아주 긴 화면(유실물 52건 목록, 운영자 대시보드, 개발자 안내)은 위쪽만 잘라 README 표에서 읽히게 */
+const MYSHOW = JSON.stringify({ id: "PF297746", title: "[서울] 2026 이승철 40주년 콘서트 [THE VOICE: LEE SEUNG CHUL]", venue: "kspodome", venueName: "KSPO DOME(체조경기장)", startDate: "2026-12-04", endDate: "2026-12-06", schedule: "금요일(19:00), 토요일 ~ 일요일(16:00)", runtimeMin: 120, date: "2026-12-04" });
 const PAGES: {
   name: string;
   path: string;
   chat?: boolean;
   seats?: boolean;
   maxH?: number;
+  myshow?: boolean;
+  osm?: boolean;
 }[] = [
   { name: "01-home", path: "/" },
   { name: "02-chat", path: "/chat", chat: true },
@@ -33,6 +36,8 @@ const PAGES: {
   { name: "07-local", path: "/local?tab=pool&q=%EC%88%98%EC%98%81" },
   { name: "08-admin", path: "/admin?date=2025-11-24", maxH: 1500 },
   { name: "09-developers", path: "/developers", maxH: 1500 },
+  { name: "10-journey", path: "/", myshow: true, maxH: 1500 },
+  { name: "11-journey-osm", path: "/", myshow: true, osm: true, maxH: 1500 },
 ];
 const CHAT_Q: Record<string, string> = {
   ko: "공연 끝나고 차로 가면 얼마나 기다려?",
@@ -51,14 +56,6 @@ async function main() {
       "--enable-unsafe-swiftshader",
     ],
   });
-  const a11y: string[] = [
-    "# 접근성 자동 점검 (axe-core, WCAG 2.1 A/AA)",
-    "",
-    `- 대상: ${BASE} · 웹 ${WIDTH}×800 · ${new Date().toISOString()}`,
-    "",
-    "| 언어 | 화면 | 위반 규칙 수 | 상세 |",
-    "|---|---|---|---|",
-  ];
   for (const lang of ["ko", "en"]) {
     mkdirSync(`screenshots/${lang}`, { recursive: true });
     // 예전 이름의 캡처(화면 순서가 바뀜)는 지운다
@@ -83,7 +80,14 @@ async function main() {
       const page: Page = await ctx.newPage();
       // 채팅창은 화면 높이에 맞춰지므로 조금 높은 창으로
       if (pg.chat) await page.setViewportSize({ width: WIDTH, height: 1100 });
-      await page.goto(BASE + pg.path, { waitUntil: "networkidle" });
+      if (pg.myshow) await page.addInitScript((v) => localStorage.setItem("olpark_myshow", v), MYSHOW);
+      // OSM 폴백 화면: TMAP 서버 함수 응답을 가로채 '키 없음'으로 — 서버·저장본은 그대로
+      if (pg.osm) await page.route("**/api/route-map", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ source: "osm", reason: "no-key" }) }));
+      await page.goto(BASE + pg.path, { waitUntil: "load" });
+      if (pg.myshow) {
+        await page.waitForFunction(() => /© TMAP|OSM/.test(document.body.innerText), null, { timeout: 60000 }).catch(() => {});
+        await page.waitForTimeout(3000);
+      } else await page.waitForLoadState("networkidle").catch(() => {});
       if (pg.chat) {
         await page.fill("#chat-input", CHAT_Q[lang]);
         await page.keyboard.press("Enter");
@@ -142,25 +146,13 @@ async function main() {
           ? { clip: { x: 0, y: 0, width: WIDTH, height: pg.maxH } }
           : {}),
       });
-      const res = await new AxeBuilder({ page })
-        .withTags(["wcag2a", "wcag2aa"])
-        .analyze();
-      a11y.push(
-        `| ${lang} | ${pg.path} | ${res.violations.length} | ${res.violations.map((v) => `${v.id}(${v.nodes.length})`).join(", ") || "—"} |`,
-      );
-      console.log(
-        lang,
-        pg.name,
-        "violations:",
-        res.violations.map((v) => v.id).join(",") || "none",
-      );
+      console.log(lang, pg.name);
       await page.close();
     }
     await ctx.close();
   }
   await mobile(browser);
   await browser.close();
-  writeFileSync("docs/a11y-report.md", a11y.join("\n") + "\n");
 }
 
 /** README 첫머리용 휴대폰 화면 4장(390×844, 2배 해상도, 첫 화면만): 홈 · 출차 예보 · 좌석 1인칭 시야 · AI 도우미 → screenshots/mobile */
@@ -214,6 +206,17 @@ async function mobile(browser: Awaited<ReturnType<typeof chromium.launch>>) {
     await p.waitForSelector("li .card", { timeout: 20000 }).catch(() => {});
     await p.waitForTimeout(800);
   });
+  // 내 공연 여정(지도) — 휴대폰 첫 화면
+  {
+    const page = await ctx.newPage();
+    await page.addInitScript((v) => localStorage.setItem("olpark_myshow", v), MYSHOW);
+    await page.goto(BASE + "/", { waitUntil: "load" });
+    await page.waitForFunction(() => /© TMAP|OSM/.test(document.body.innerText), null, { timeout: 60000 }).catch(() => {});
+    await page.waitForTimeout(3000);
+    await page.screenshot({ path: "screenshots/mobile/5-journey.png" });
+    await page.close();
+    console.log("mobile", "5-journey");
+  }
   await ctx.close();
 }
 void main();
