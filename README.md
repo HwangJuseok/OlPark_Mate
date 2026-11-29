@@ -95,7 +95,7 @@
     | SK오픈API | TMAP 장소 검색·보행자 경로·대중교통(저장본) · **지도 패널의 실시간 보행자 경로**(요청 때마다 서버에서 받아 그리고 저장하지 않음, 하루 상한 있음) |
     | OpenStreetMap 기여자(ODbL) | 지도 타일, 보행로 네트워크로 계산한 폴백 경로([docs/osm-routes.md](docs/osm-routes.md)) |
 
-  - **SK오픈API는 무료 한도가 작습니다.** 그래서 앱이 실행되는 동안에는 부르지 않고, `scripts/build-venue-access.ts`로 저장본만 만듭니다([D-049](docs/decisions.md)·[D-051](docs/decisions.md)).
+  - **SK오픈API는 무료 한도가 작습니다.** 그래서 챗봇·도구는 `scripts/build-venue-access.ts`로 만든 저장본만 읽습니다([D-049](docs/decisions.md)·[D-051](docs/decisions.md)). 이 저장본은 약관을 고려해 공개 저장소에 두지 않고 배포 환경에만 둡니다([D-072](docs/decisions.md)).
 
 ## 화면
 
@@ -188,6 +188,7 @@
 - 일본어 답 끝에 도구 요약의 영어 문장이 한 줄 덧붙어 나올 수 있어요.
 - 지도의 OSM 폴백 경로는 가장 가까운 출구에서 시작해, 역 대표 좌표 기준인 TMAP 저장본 거리와 10% 넘게 다른 쌍이 있어요([docs/osm-routes.md](docs/osm-routes.md)에 쌍별로 적음).
 - 배포 환경에 `TMAP_APP_KEY`가 없으면 지도 패널은 실시간 TMAP 경로 대신 OSM 기준 경로만 보여요(그 경우에도 'OSM 기준 경로'라고 표시해요).
+- TMAP 경로 결과는 약관을 고려해 공개 저장소에서 제외하고 배포 환경에만 둔다. 이전 커밋 기록에는 남아 있으며, 사전 고정 기록 보존을 위해 기록은 다시 쓰지 않았다. 지도 경로는 실시간 호출로 그리고 저장하지 않는다. (저장본 `data/processed/venueAccess.json`은 배포·CI에서 환경 변수 `VENUE_ACCESS_B64`로 복원하고, 공개 저장소만 받은 경우에는 서울시 역 좌표·엘리베이터·리프트만 든 대체 파일로 동작하며 TMAP 값이 필요한 테스트 1건·골든 비교 10건을 "TMAP 저장본 없음(비공개)"으로 건너뛰어요 — [D-072](docs/decisions.md).)
 - 지도의 단계 안내는 TMAP 경로일 때만 한국어 상세 안내가 나오고, 다른 언어·OSM 폴백에서는 출발점 → 경유 길 이름 → 입구 순서만 보여요.
 
 ## 실제 데이터로 도는지 확인하기
@@ -311,6 +312,7 @@ npx tsx scripts/process-raw.ts                  # 정규화 → data/processed (
 npx tsx --env-file=.env scripts/process-parking-files.ts --api   # 송파·강동구 주차장(전국주차장 API, 실패하면 CSV)
 npx tsx --conditions=react-server --env-file=.env scripts/snapshot-live.ts   # 실시간 API 저장본(장애 시 폴백용)
 npx tsx --env-file=.env scripts/build-venue-access.ts   # 역→공연장 도보·엘리베이터(저장본에 없는 것만). 대중교통은 --transit=N (TMAP 하루 10회)
+node scripts/ensure-venue-access.mjs --encode data/private/venueAccess.b64   # 위 저장본을 배포 환경 변수 VENUE_ACCESS_B64 값으로(공개 저장소에는 넣지 않음)
 npx tsx scripts/fetch-kcisa.ts inout linked     # (키 필요) 입출차 2,411,225건 수집
 npx tsx scripts/build-exit-model.ts             # 출차 모델 학습·검증(2025 원본이 없으면 기존 모델을 덮어쓰지 않음)
 npx tsx --conditions=react-server --env-file=.env scripts/check-apis.ts && npx tsx scripts/gen-docs.ts   # DATA_STATUS.md, docs/datasets

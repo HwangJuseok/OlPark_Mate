@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { distanceKm, PARK_CENTER } from "@/lib/data/adapters/nearbyFacilities";
 import { parseLostEntries } from "@/lib/data/lostParse";
 import { maskPII } from "@/lib/data/mask";
+import { venueAccessIsStub } from "@/lib/data/venueAccess";
 
 describe("개인정보 가리기(유실물)", () => {
   it("휴대폰·전화·이메일·주민번호·카드번호·이름을 가린다", () => {
@@ -96,7 +97,9 @@ describe("옛 글 하나씩 빼기", () => {
   });
 });
 
-describe("역에서 공연장까지 저장본", () => {
+// TMAP 저장본은 공개 저장소에 없다(D-072). 공개 대체 파일(stub)만 있으면 이 묶음은 건너뛰고 그 사실을 출력한다
+if (venueAccessIsStub) console.log("TMAP 저장본 없음(비공개) → '역에서 공연장까지 저장본' 테스트 1건 건너뜀");
+describe.skipIf(venueAccessIsStub)("역에서 공연장까지 저장본", () => {
   it("공연장 7곳 모두 좌표·도보 경로가 있고 값이 그럴듯하다", async () => {
     const { venueAccess, TRANSIT_HOME } = await import("@/lib/data/venueAccess");
     for (const id of ["kspodome", "arena", "olympichall", "muselive", "woori", "lawn88", "waterstage"]) {

@@ -12,6 +12,10 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      # 역→공연장 저장본(TMAP·SK 응답)은 공개 저장소에 없다(D-072). 비밀 변수가 있으면 npm ci(postinstall)가 복원하고, 없으면(포크 PR 등)
+      # 공개 대체 파일로 돌아가며 TMAP 값이 필요한 테스트·골든 비교는 건너뛴다
+      VENUE_ACCESS_B64: ${{ secrets.VENUE_ACCESS_B64 }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -23,6 +27,7 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npx tsx scripts/check-numbers.ts
+      - run: npm run golden:check
       # 모든 검증 표를 집계본(data/validation)만으로 다시 만들고, 커밋된 결과와 같은지 확인(생성 시각 줄은 무시)
       - run: npm run validate:all
         env:

@@ -1,6 +1,8 @@
 /**
  * 역에서 공연장까지(저장본 data/processed/venueAccess.json — scripts/build-venue-access.ts 가 만듦).
  * 실행 중에는 SK(TMAP·지오비전 퍼즐) API 를 부르지 않는다(무료 한도가 작음). 브라우저에서도 쓰므로 서버 전용 모듈을 가져오지 않는다.
+ * 저장본은 약관을 고려해 공개 저장소에 없다(D-072): scripts/ensure-venue-access.mjs 가 배포 환경 변수에서 복원하고, 없으면
+ * 공개 대체 파일(서울시 역 좌표·엘리베이터·리프트만, stub:true)을 둔다 → venueAccessIsStub 가 true 이면 경로·대중교통·혼잡도는 비어 있다.
  */
 import data from "@/data/processed/venueAccess.json";
 
@@ -51,6 +53,9 @@ const D = data as unknown as {
   >;
   transit: Record<string, TransitHome>;
 };
+
+/** true 면 TMAP·SK 저장본이 없는 공개 대체 파일이다(경로·대중교통·혼잡도 없음). 테스트·골든 비교는 이 값으로 건너뛴다 */
+export const venueAccessIsStub = (data as unknown as { stub?: boolean }).stub === true;
 
 export const STATION_EN: Record<string, string> = {
   올림픽공원: "Olympic Park",

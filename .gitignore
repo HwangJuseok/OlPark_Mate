@@ -55,3 +55,8 @@ next-env.d.ts
 /data/raw/eco-gallery/
 /data/raw/realistic/
 /data/raw/*.zip
+
+# TMAP·SK 응답 저장본은 약관을 고려해 공개 저장소에 두지 않는다(docs/decisions.md D-072). 배포·CI 는 환경 변수 VENUE_ACCESS_B64 로 복원하고,
+# 없으면 scripts/ensure-venue-access.mjs 가 공개 대체 파일(venueAccess.public.json)을 복사한다
+/data/processed/venueAccess.json
+/data/private/

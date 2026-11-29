@@ -102,7 +102,7 @@ function dijkstra(g: Map<number, Edge[]>, from: number, to: number) {
   return { lengthM: distTo.get(to)!, path, waysOn };
 }
 
-// 역·출구·엘리베이터, 공연장 도착점
+// 역·출구·엘리베이터, 공연장 도착점 — 비공개 저장본이 필요하다(공개 대체 파일에는 venues 가 없다, D-072)
 const VA = JSON.parse(readFileSync("data/processed/venueAccess.json", "utf8")) as {
   stations: Record<string, { name: string; lines: string; lat: number; lon: number }>;
   access: Record<string, { station: string; elevators: Pt[]; lifts: Pt[] }>;
