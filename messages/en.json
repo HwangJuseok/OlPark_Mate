@@ -157,6 +157,7 @@
     "thinking": "Preparing an answer…"
   },
   "exit": {
+    "routeMap": "Station to venue map",
     "title": "Post-show Exit Forecast",
     "intro": "When should you leave after the show to wait less? We linked parking entry/exit data with events and weather.",
     "venue": "Venue",
@@ -501,6 +502,7 @@
     "overviewBtn": "Overview"
   },
   "myshow": {
+    "routeTitle": "From the station (map)",
     "title": "My show",
     "save": "★ Save as my show",
     "saved": "★ My show (saved · tap again to remove)",

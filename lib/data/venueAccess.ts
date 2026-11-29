@@ -68,6 +68,12 @@ export function stationPoint(name: string) {
   return D.stations.find((s) => s.name === name);
 }
 
+/** 그 역의 엘리베이터·휠체어 리프트 위치(서울시 공개 데이터) — 지도 패널의 출발점·아이콘용 */
+export function stationAccess(name: string): { station: string; elevators: { lat: number; lon: number }[]; lifts: { lat: number; lon: number }[] } | undefined {
+  const acc = (data as unknown as { access: Record<string, { station: string; elevators: { lat: number; lon: number }[]; lifts: { lat: number; lon: number }[] }> }).access;
+  return Object.values(acc).find((a) => a.station === name);
+}
+
 /** 그 역·요일·시각의 열차 혼잡도(통계, %). 저장본에 아직 없는 칸이면 빈 배열 */
 export function stationCongestion(
   station: string,

@@ -220,3 +220,11 @@ body {
 /* 하단 플로팅 탭바 높이만큼 여백 */
 .pb-safe { padding-bottom: calc(env(safe-area-inset-bottom) + 6rem); }
 @media (min-width: 1024px) { .pb-safe { padding-bottom: 2.5rem; } } /* 넓은 화면은 하단 탭이 없음 */
+
+/* 지도 패널 표식(components/map) — 색만으로 구분하지 않도록 글자(EV·LIFT)와 모양(●·★)을 함께 쓴다 */
+.olpark-map { z-index: 0; }
+.olpark-pin { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 4px; border-radius: 999px; border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.35); font: 700 11px/1 var(--font-sans); color: #fff; background: var(--brand-600, #0c8541); }
+.olpark-pin-start { background: #1d4ed8; }
+.olpark-pin-venue { background: #b91c1c; font-size: 13px; }
+.olpark-pin-elevator { background: #334155; height: 18px; min-width: 30px; font-size: 10px; border-radius: 6px; }
+.olpark-pin-lift { background: #6d28d9; height: 18px; min-width: 30px; font-size: 10px; border-radius: 6px; }

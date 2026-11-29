@@ -10,6 +10,7 @@ import { VENUES } from "@/lib/data/venues";
 import type { ExitPrediction, TripPlan } from "@/lib/tools/exit";
 import { CourseView, type CourseData } from "@/components/cards/MoreViews";
 import { CompareView, TripView } from "./ExitViews";
+import { RoutePanel } from "@/components/map/RoutePanel";
 import { WaitChart } from "./WaitChart";
 import { startTimesOn } from "@/lib/model/kopisSchedule";
 
@@ -301,6 +302,9 @@ export function ExitClient({
         <div className="min-w-0 space-y-3 lg:space-y-4">
           <Card title={`${t("car")} vs ${t("subway")}`} icon="train">
             <TripView plan={res.plan} />
+          </Card>
+          <Card title={t("routeMap")} icon="train">
+            <RoutePanel venue={venue} />
           </Card>
           <Card title={t("suggestCourse")} icon="tree">
             {course ? (

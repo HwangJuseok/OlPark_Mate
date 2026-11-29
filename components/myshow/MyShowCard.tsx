@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { useSyncExternalStore } from "react";
-import { StationRoutes } from "@/components/myshow/StationRoutes";
+import { RoutePanel } from "@/components/map/RoutePanel";
 import { Icon } from "@/components/ui/Icon";
 import { venueAccess } from "@/lib/data/venueAccess";
 import {
@@ -111,7 +111,7 @@ export function MyShowCard({ today }: { today: string }) {
       </div>
       {!past && (
         <div className="mt-3 rounded-xl bg-ink-50 px-3 py-2">
-          <StationRoutes venue={s.venue} />
+          <RoutePanel venue={s.venue} title={t("routeTitle")} />
         </div>
       )}
       {!past && (
