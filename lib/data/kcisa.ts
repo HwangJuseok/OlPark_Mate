@@ -1,6 +1,7 @@
 import "server-only";
 import { XMLParser } from "fast-xml-parser";
 import { ApiError, kcisaKey } from "./keys";
+import { FOREGROUND_TIMEOUT_MS, isBackground } from "./adapter";
 
 /**
  * 문화데이터광장(api.kcisa.kr) 공통 호출기 — 실제 호출로 확인한 사항
@@ -40,7 +41,8 @@ export async function fetchKcisaPage(datasetKey: string, endpoint: string, opts:
     let res: Response;
     try {
       res = await fetch(`${endpoint}?${qs}`, {
-        signal: AbortSignal.timeout(opts.timeoutMs ?? 2500), // 기본 2.5초(화면이 기다리는 호출). 배경 갱신 어댑터는 더 길게 넘긴다(D-073)
+        // 기본값: 저장본을 먼저 주는 배경 어댑터는 변경 전과 같은 12초(실시간 갱신이 늘 실패해 file 로 굳지 않게), 화면이 기다리는 어댑터는 2.5초(D-073)
+        signal: AbortSignal.timeout(opts.timeoutMs ?? (isBackground(datasetKey) ? 12000 : FOREGROUND_TIMEOUT_MS)),
         headers: opts.xml ? { Accept: "application/xml" } : undefined, // API_CCA_* 는 Accept 로 XML 을 명시해야 전 필드가 온다
         // 큰 페이지(1000건)는 2MB 를 넘어 Next 데이터 캐시에 못 들어가고, 그때 Next 가 키가 든 전체 URL 을 경고 로그로 남긴다(실측)
         // → 큰 페이지는 Next 캐시를 쓰지 않는다(어댑터 메모리 캐시·저장본으로 충분)

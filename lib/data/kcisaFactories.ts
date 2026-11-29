@@ -19,7 +19,7 @@ export function boardAdapter(key: string, category?: string) {
   return createAdapter<KcisaRecord[], BoardPost>({
     key,
     ttl: 3600,
-    fetchLive: () => fetchKcisa(key, datasetInfo(key).endpoint!, { numOfRows: 50, timeoutMs: 12000 }), // 배경 갱신(저장본 먼저): 올팍소식 실측 6.2초
+    fetchLive: () => fetchKcisa(key, datasetInfo(key).endpoint!, { numOfRows: 50 }), // 타임아웃은 fetchKcisaPage 기본값(배경 12초 / 화면 대기 2.5초)
     normalize: (raw) =>
       raw
         .filter((r) => clean(r.title))
