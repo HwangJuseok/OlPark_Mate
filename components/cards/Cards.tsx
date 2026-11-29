@@ -300,7 +300,7 @@ function PublicLots({
     </>
   );
   return busy ? (
-    <div className="mt-4 rounded-xl border border-[var(--line)] p-3">
+    <div className="mt-4 rounded-xl bg-ink-50 p-3">
       <p className="text-sm font-bold text-ink-900">{tc("pub.busyTitle")}</p>
       <p className="muted text-xs">{tc("pub.note")}</p>
       {list}

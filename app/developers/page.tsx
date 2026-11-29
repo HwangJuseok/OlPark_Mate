@@ -94,7 +94,7 @@ export default async function DevelopersPage() {
                   <p className="font-mono text-sm font-semibold text-ink-800">
                     {tool.name}({props.join(", ")})
                   </p>
-                  <p className="muted text-xs leading-relaxed">
+                  <p className="muted max-w-prose text-xs leading-relaxed">
                     {tool.description}
                   </p>
                 </li>

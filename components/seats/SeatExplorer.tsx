@@ -400,9 +400,9 @@ function PostureToggle({
   const t = useTranslations("seats");
   return (
     <section className="rounded-2xl bg-ink-50 p-4" aria-labelledby="posture-h">
-      <h3 id="posture-h" className="text-sm font-bold text-ink-900">
+      <h2 id="posture-h" className="text-sm font-bold text-ink-900">
         {t("posture")}
-      </h3>
+      </h2>
       <p className="muted mt-0.5 mb-2.5 text-xs">{t("postureDesc")}</p>
       <Segmented
         value={posture}
@@ -431,9 +431,9 @@ function LayoutCheck({
   const t = useTranslations("seats");
   return (
     <section className="rounded-2xl bg-ink-50 p-4" aria-labelledby="layout-h">
-      <h3 id="layout-h" className="text-sm font-bold text-ink-900">
+      <h2 id="layout-h" className="text-sm font-bold text-ink-900">
         {t("layoutTitle")}
-      </h3>
+      </h2>
       {layouts.length < 2 ? (
         <p className="muted mt-1 text-xs leading-relaxed">
           {t("layoutFixed", { p: summary.end.goodPct })}
@@ -522,9 +522,9 @@ function SeatFinder({
       className="rounded-2xl bg-ink-50 p-4"
       aria-labelledby="finder-h"
     >
-      <h3 id="finder-h" className="mb-2.5 text-sm font-bold text-ink-900">
+      <h2 id="finder-h" className="mb-2.5 text-sm font-bold text-ink-900">
         {t("finder")}
-      </h3>
+      </h2>
       <Segmented
         value={tier}
         onChange={(x) => {
@@ -703,9 +703,9 @@ function Report({
       aria-labelledby="report-h"
     >
       <p className="muted text-xs">{t(`venue.${venueId}`)}</p>
-      <h3 id="report-h" className="text-lg font-bold text-ink-900">
+      <h2 id="report-h" className="text-lg font-bold text-ink-900">
         {seatName}
-      </h3>
+      </h2>
       <div className="mt-1.5 flex flex-wrap items-center gap-2">
         <span className={`pill ${tone}`}>
           <span
