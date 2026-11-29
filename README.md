@@ -187,6 +187,7 @@
 - 일본어 답에서 역 이름이 'オリンピックパーク駅'처럼 영문을 옮긴 표기로 나올 수 있어요(일본어 안내 표기는 'オリンピック公園駅').
 - 일본어 답 끝에 도구 요약의 영어 문장이 한 줄 덧붙어 나올 수 있어요.
 - 지도의 OSM 폴백 경로는 가장 가까운 출구에서 시작해, 역 대표 좌표 기준인 TMAP 저장본 거리와 10% 넘게 다른 쌍이 있어요([docs/osm-routes.md](docs/osm-routes.md)에 쌍별로 적음).
+- 첫 요청은 서버리스 함수 콜드 스타트로 0.5~0.9초 걸릴 수 있어요. 그 뒤 화면 전환은 누르는 순간 진행 표시줄·스켈레톤이 뜨고, 외부 API 는 2.5초 안에 응답하지 않으면 저장본으로 바꿔 보여요([D-073](docs/decisions.md)).
 - 배포 환경에 `TMAP_APP_KEY`가 없으면 지도 패널은 실시간 TMAP 경로 대신 OSM 기준 경로만 보여요(그 경우에도 'OSM 기준 경로'라고 표시해요).
 - TMAP 경로 결과는 약관을 고려해 공개 저장소에서 제외하고 배포 환경에만 둔다. 이전 커밋 기록에는 남아 있으며, 사전 고정 기록 보존을 위해 기록은 다시 쓰지 않았다. 지도 경로는 실시간 호출로 그리고 저장하지 않는다. (저장본 `data/processed/venueAccess.json`은 배포·CI에서 환경 변수 `VENUE_ACCESS_B64`로 복원하고, 공개 저장소만 받은 경우에는 서울시 역 좌표·엘리베이터·리프트만 든 대체 파일로 동작하며 TMAP 값이 필요한 테스트 1건·골든 비교 10건을 "TMAP 저장본 없음(비공개)"으로 건너뛰어요 — [D-072](docs/decisions.md).)
 - 지도의 단계 안내는 TMAP 경로일 때만 한국어 상세 안내가 나오고, 다른 언어·OSM 폴백에서는 출발점 → 경유 길 이름 → 입구 순서만 보여요.
@@ -301,6 +302,7 @@ npm run validate:all               # 모든 검증 표 다시 만들기(원본�
 npx tsx scripts/check-numbers.ts   # README·문서 수치가 검증 출력과 같은지 확인(CI에서도 실행)
 npm run golden:check               # 도구 16종 응답이 측정 시점(golden)과 글자 하나 다르지 않은지
 BASE_URL=http://localhost:3101 npx tsx --env-file=.env scripts/a11y.ts         # 접근성 전수 점검 → docs/a11y-report.md
+BASE_URL=http://localhost:3101 npx tsx scripts/nav-feedback-check.ts        # 링크를 누른 뒤 200ms 안에 진행 표시줄·스켈레톤이 보이는지(느린 모바일 망 가정)
 BASE_URL=http://localhost:3101 npx tsx --env-file=.env scripts/screenshots.ts  # README 스크린샷 재촬영
 npm run lint && npm run typecheck
 ```
