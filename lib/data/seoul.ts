@@ -33,14 +33,22 @@ let memo: {
   v: { data: CityCrowd; source: SourceMeta } | null;
 } | null = null;
 
+let inflight: ReturnType<typeof loadCityCrowdFresh> | null = null;
+
 export async function loadCityCrowd() {
   const key = process.env.SEOUL_OPEN_API_KEY;
   if (!key || process.env.OLPARK_OFFLINE === "1") return null;
   if (memo && Date.now() - memo.at < 5 * 60e3) return memo.v;
+  // 같은 요청 안의 여러 카드가 동시에 불러도 외부 호출은 한 번(D-073)
+  if (!inflight) inflight = loadCityCrowdFresh(key).finally(() => (inflight = null));
+  return inflight;
+}
+
+async function loadCityCrowdFresh(key: string) {
   try {
     const url = `http://openapi.seoul.go.kr:8088/${encodeURIComponent(key)}/json/citydata/1/5/${encodeURIComponent("올림픽공원")}`;
     const j = await (
-      await fetchWithTimeout(url, { revalidate: 300, timeoutMs: 8000 })
+      await fetchWithTimeout(url, { revalidate: 300, timeoutMs: 2500 })
     ).json();
     const p = j?.CITYDATA?.LIVE_PPLTN_STTS?.[0];
     if (!p) throw new Error(j?.RESULT?.["RESULT.MESSAGE"] ?? "no data");
@@ -121,7 +129,7 @@ registerSubwayProvider(async (station: string) => {
     names.map(async (name) => {
       const url = `http://swopenapi.seoul.go.kr/api/subway/${encodeURIComponent(key)}/json/realtimeStationArrival/0/8/${encodeURIComponent(name)}`;
       const j = await (
-        await fetchWithTimeout(url, { revalidate: 30, timeoutMs: 5000 })
+        await fetchWithTimeout(url, { revalidate: 30, timeoutMs: 2500 })
       )
         .json()
         .catch(() => null);

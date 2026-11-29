@@ -34,10 +34,10 @@ export interface OdcloudSpec {
 const specCache = new Map<string, OdcloudSpec>();
 
 /** Swagger 에서 가장 최신(요약 끝 날짜가 큰) 버전의 uddi 선택 */
-export async function resolveOdcloud(pk: string): Promise<OdcloudSpec> {
+export async function resolveOdcloud(pk: string, timeoutMs = 2500): Promise<OdcloudSpec> {
   const hit = specCache.get(pk);
   if (hit) return hit;
-  const r = await fetch(`https://infuser.odcloud.kr/oas/docs?namespace=${pk}/v1`, { signal: AbortSignal.timeout(15000) });
+  const r = await fetch(`https://infuser.odcloud.kr/oas/docs?namespace=${pk}/v1`, { signal: AbortSignal.timeout(timeoutMs) });
   if (!r.ok) throw new Error(`swagger HTTP ${r.status}`);
   const j = (await r.json()) as { paths: Record<string, { get?: { summary?: string } }> };
   const list = Object.entries(j.paths).map(([p, v]) => ({ uddi: p.split("/").pop()!, summary: v.get?.summary ?? "" }));
@@ -50,8 +50,9 @@ export async function resolveOdcloud(pk: string): Promise<OdcloudSpec> {
 }
 
 /** 전 페이지 수집 (perPage 최대 1000 으로 사용) */
-export async function fetchOdcloudAll(pk: string, key: string, opts: { perPage?: number; maxRows?: number } = {}) {
-  const spec = await resolveOdcloud(pk);
+export async function fetchOdcloudAll(pk: string, key: string, opts: { perPage?: number; maxRows?: number; timeoutMs?: number } = {}) {
+  const timeoutMs = opts.timeoutMs ?? 2500; // 화면이 기다리는 호출 기준(D-073). 배경 어댑터는 길게 넘긴다
+  const spec = await resolveOdcloud(pk, timeoutMs);
   const perPage = opts.perPage ?? 1000;
   const rows: Record<string, unknown>[] = [];
   let total = Infinity;
@@ -59,7 +60,7 @@ export async function fetchOdcloudAll(pk: string, key: string, opts: { perPage?:
     const u = `https://api.odcloud.kr/api/${pk}/v1/${spec.uddi}?page=${page}&perPage=${perPage}&serviceKey=${encodeURIComponent(key)}`;
     let r: Response;
     try {
-      r = await fetch(u, { signal: AbortSignal.timeout(20000) });
+      r = await fetch(u, { signal: AbortSignal.timeout(timeoutMs) });
     } catch {
       throw new ApiError("no-response", "응답 없음(타임아웃)");
     }

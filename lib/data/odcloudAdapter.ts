@@ -1,5 +1,5 @@
 import "server-only";
-import { createAdapter } from "./adapter";
+import { createAdapter, isBackground } from "./adapter";
 import { FILE_NORMALIZERS } from "./fileNormalizers";
 import { ApiError, dataGoKrKey } from "./keys";
 import { fetchOdcloudAll } from "./odcloudSpec";
@@ -19,7 +19,8 @@ export function odcloudAdapter<T>(key: string, opts: { ttl?: number; maxRows?: n
     fetchLive: async () => {
       const k = dataGoKrKey();
       if (!k) throw new ApiError("no-key", "키 없음");
-      const { rows, total } = await fetchOdcloudAll(info.odcloud!, k, { maxRows: opts.maxRows });
+      // 화면이 기다리는 어댑터는 2.5초, 저장본을 먼저 주는 배경 어댑터는 15초(큰 강좌 목록)
+      const { rows, total } = await fetchOdcloudAll(info.odcloud!, k, { maxRows: opts.maxRows, timeoutMs: isBackground(key) ? 15000 : 2500 });
       if (opts.maxRows && total > opts.maxRows) throw new ApiError("bad-response", `행 수(${total})가 실시간 상한(${opts.maxRows}) 초과 → 파일 사용`);
       return rows;
     },

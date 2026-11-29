@@ -54,7 +54,7 @@ export const parkingLive = createAdapter<Raw, ParkingLiveEx>({
     if (!key) throw new ApiError("no-key", "키 없음");
     let res: Response;
     try {
-      res = await fetch(`${ENDPOINT}?apiKey=${encodeURIComponent(key)}`, { signal: AbortSignal.timeout(6000), next: { revalidate: TTL_SEC } } as RequestInit);
+      res = await fetch(`${ENDPOINT}?apiKey=${encodeURIComponent(key)}`, { signal: AbortSignal.timeout(2500), next: { revalidate: TTL_SEC } } as RequestInit);
     } catch {
       throw new ApiError("no-response", "응답 없음");
     }

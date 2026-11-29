@@ -11,7 +11,10 @@ import type { ExitPrediction, TripPlan } from "@/lib/tools/exit";
 import { CourseView, type CourseData } from "@/components/cards/MoreViews";
 import { CompareView, TripView } from "./ExitViews";
 import { RoutePanel } from "@/components/map/RoutePanel";
-import { WaitChart } from "./WaitChart";
+import dynamic from "next/dynamic";
+
+// recharts(차트 라이브러리)는 예보 결과가 나올 때만 필요 — 화면 진입 때 내려받지 않는다(D-073). 자리는 차트와 같은 높이
+const WaitChart = dynamic(() => import("./WaitChart").then((m) => m.WaitChart), { loading: () => <div className="skeleton h-64 w-full" aria-hidden /> });
 import { startTimesOn } from "@/lib/model/kopisSchedule";
 
 export interface EventOption {

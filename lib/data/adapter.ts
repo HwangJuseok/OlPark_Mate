@@ -253,12 +253,17 @@ export function getStatuses(): AdapterStatus[] {
   return [...statuses.values()];
 }
 
-/** 타임아웃이 있는 fetch */
+/** 화면 렌더가 기다리는(배경이 아닌) 외부 호출의 기본 타임아웃(ms). 넘으면 저장본·샘플로 넘어가고 출처에 그 모드를 표시한다(D-073) */
+export const FOREGROUND_TIMEOUT_MS = 2500;
+/** 저장본을 먼저 보여 주고 뒤에서 갱신하는 데이터인가(이런 호출은 더 긴 타임아웃을 써도 화면을 막지 않는다) */
+export const isBackground = (key: string) => BACKGROUND_KEYS.has(key);
+
+/** 타임아웃이 있는 fetch(기본 2.5초 — 화면이 기다리는 호출 기준. 배경 갱신은 timeoutMs 를 길게 넘긴다) */
 export async function fetchWithTimeout(
   url: string,
   init: RequestInit & { timeoutMs?: number; revalidate?: number } = {},
 ) {
-  const { timeoutMs = 7000, revalidate, ...rest } = init;
+  const { timeoutMs = FOREGROUND_TIMEOUT_MS, revalidate, ...rest } = init;
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {

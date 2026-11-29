@@ -37,6 +37,10 @@ function wmo(code?: number): WeatherDay["sky"] {
 }
 
 let memo: { at: number; data: WeatherData; source: SourceMeta } | null = null;
+/** 메모리 캐시 수명 */
+const MEMO_TTL_MS = 30 * 60 * 1000;
+/** 진행 중인 호출(같은 요청 안에서 여러 카드가 동시에 불러도 외부 호출은 한 번) */
+let inflight: Promise<{ data: WeatherData; source: SourceMeta } | null> | null = null;
 
 async function fromOpenMeteo(): Promise<WeatherData> {
   const url =
@@ -46,7 +50,7 @@ async function fromOpenMeteo(): Promise<WeatherData> {
     "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code" +
     "&timezone=Asia%2FSeoul&forecast_days=7";
   const j = await (
-    await fetchWithTimeout(url, { revalidate: 1800, timeoutMs: 6000 })
+    await fetchWithTimeout(url, { revalidate: 1800, timeoutMs: 2500 })
   ).json();
   return {
     now: {
@@ -85,7 +89,7 @@ export async function loadWeather(): Promise<{
   data: WeatherData;
   source: SourceMeta;
 } | null> {
-  if (memo && Date.now() - memo.at < 30 * 60 * 1000) return memo;
+  if (memo && Date.now() - memo.at < MEMO_TTL_MS) return memo;
   // 평가·재현용: 실시간 대신 고정해 둔 예보(eval/chat/weather.json)
   if (process.env.OLPARK_OFFLINE === "1") {
     try {
@@ -98,46 +102,35 @@ export async function loadWeather(): Promise<{
       return null;
     }
   }
+  if (!inflight) inflight = loadWeatherFresh().finally(() => (inflight = null));
+  return inflight;
+}
+
+/**
+ * 기상청(공식)과 Open-Meteo 를 동시에 부르고 기상청이 성공하면 그것을 쓴다(순서대로 부르던 때는 최대 7+6초 → 지금은 최대 2.5초, D-073).
+ * Open-Meteo 응답은 Next 데이터 캐시(revalidate)에 들어가 실제 호출은 드물다.
+ */
+async function loadWeatherFresh() {
   await import("./kma"); // 기상청 공급자 등록 (키 있을 때만 사용)
   const now = new Date().toISOString();
-  try {
-    const k = kmaProvider ? await kmaProvider() : null;
-    if (k) {
-      const info = datasetInfo(k.key);
-      memo = {
-        at: Date.now(),
-        data: k.data,
-        source: {
-          key: info.key,
-          dataset: info.nameKo,
-          provider: info.provider,
-          url: info.url,
-          fetchedAt: now,
-          mode: "live",
-        },
-      };
-      return memo;
-    }
-  } catch {
-    /* fall through */
+  const [k, om] = await Promise.allSettled([kmaProvider ? kmaProvider() : Promise.resolve(null), fromOpenMeteo()]);
+  if (k.status === "fulfilled" && k.value) {
+    const info = datasetInfo(k.value.key);
+    memo = {
+      at: Date.now(),
+      data: k.value.data,
+      source: { key: info.key, dataset: info.nameKo, provider: info.provider, url: info.url, fetchedAt: now, mode: "live" },
+    };
+    return memo;
   }
-  try {
-    const data = await fromOpenMeteo();
+  if (om.status === "fulfilled") {
     const info = datasetInfo("openMeteo");
     memo = {
       at: Date.now(),
-      data,
-      source: {
-        key: info.key,
-        dataset: info.nameKo,
-        provider: info.provider,
-        url: info.url,
-        fetchedAt: now,
-        mode: "live",
-      },
+      data: om.value,
+      source: { key: info.key, dataset: info.nameKo, provider: info.provider, url: info.url, fetchedAt: now, mode: "live" },
     };
     return memo;
-  } catch {
-    return null;
   }
+  return null;
 }

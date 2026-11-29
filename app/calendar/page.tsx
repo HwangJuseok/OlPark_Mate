@@ -37,12 +37,14 @@ export default async function CalendarPage({
     ? sp.month!
     : today.slice(0, 7);
   const days = monthDays(month);
+  const lang = (await getLocale()) as Lang;
+  // 날짜가 주소에 있으면 그날 공연 상세를 붐빔 계산과 동시에 시작한다(없으면 가장 붐비는 날을 알아야 하므로 뒤에)
+  const pickedP = /^\d{4}-\d{2}-\d{2}$/.test(sp.day ?? "") ? listEvents(sp.day!, sp.day!, lang) : null;
   const { days: crowd, sources } = await crowdForDates(days);
   const lead = weekday(days[0]);
   const sel =
     crowd.find((c) => c.date === sp.day) ??
     [...crowd].sort((a, b) => b.score - a.score)[0];
-  const lang = (await getLocale()) as Lang;
   // 요일 머리글: 언어에 맞게(2023-01-01 = 일요일부터)
   const wdFmt = new Intl.DateTimeFormat(lang, {
     weekday: "short",
@@ -53,7 +55,7 @@ export default async function CalendarPage({
   );
   // 고른 날의 공연 상세(포스터·시각·가격·예매처) — 누르면 요약 창. 상세가 없는 항목(제목만)은 그대로 보여 준다
   const dayEvents = sel
-    ? (await listEvents(sel.date, sel.date, lang)).data.events
+    ? (await (pickedP && sel.date === sp.day ? pickedP : listEvents(sel.date, sel.date, lang))).data.events
     : [];
   const norm = (x: string) => x.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
   const titlesOnly = (sel?.events ?? [])
@@ -113,6 +115,7 @@ export default async function CalendarPage({
             return (
               <Link
                 key={c.date}
+                prefetch={false}
                 href={`/calendar?month=${month}&day=${c.date}`}
                 title={`${c.date} · ${c.score} · ${c.events.length}`}
                 aria-label={`${c.date} ${t(`home.crowdLevel.${c.level}`)} ${c.score}`}
