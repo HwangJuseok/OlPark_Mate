@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Icon, type IconName } from "@/components/ui/Icon";
+import { LinkPending } from "./LinkPending";
 
 const TABS: { href: string; key: string; icon: IconName }[] = [
   { href: "/", key: "home", icon: "home" },
@@ -37,12 +38,14 @@ export function BottomTabs() {
               <Link
                 href={tab.href}
                 aria-current={active ? "page" : undefined}
-                className={`flex flex-col items-center gap-0.5 py-2 text-2xs font-semibold ${
+                className={`tap block py-2 text-2xs font-semibold ${
                   active ? "text-brand-600" : "text-ink-600"
                 }`}
               >
-                <Icon name={tab.icon} className="h-6 w-6" />
-                {t(tab.key)}
+                <LinkPending className="flex flex-col items-center gap-0.5">
+                  <Icon name={tab.icon} className="h-6 w-6" />
+                  {t(tab.key)}
+                </LinkPending>
               </Link>
             </li>
           );

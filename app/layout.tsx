@@ -2,10 +2,12 @@ import type { Metadata, Viewport } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { cookies } from "next/headers";
+import { Suspense } from "react";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
 import { AppHeader } from "@/components/layout/AppHeader";
 import { BottomTabs } from "@/components/layout/BottomTabs";
+import { NavProgress } from "@/components/layout/NavProgress";
 import { PageWidth } from "@/components/layout/PageWidth";
 import { SwRegister } from "@/components/layout/SwRegister";
 import { PageSources, SourcesProvider } from "@/components/ui/SourceBadge";
@@ -46,6 +48,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           {t("a11y.skip")}
         </a>
         <NextIntlClientProvider>
+          {/* 링크를 누른 순간부터 새 화면까지 상단 진행 표시줄(useSearchParams 때문에 Suspense) */}
+          <Suspense fallback={null}>
+            <NavProgress />
+          </Suspense>
           <AppHeader />
           <SourcesProvider>
             <main id="main" className="w-full px-4 pt-4 pb-safe lg:px-6 lg:pt-6">

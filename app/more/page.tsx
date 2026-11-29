@@ -27,7 +27,7 @@ export default async function MorePage() {
           <li key={i.href}>
             <Link
               href={i.href}
-              className="card flex h-full flex-col items-center gap-2 p-5 text-center font-semibold"
+              className="card tap flex h-full flex-col items-center gap-2 p-5 text-center font-semibold"
             >
               <Icon name={i.icon} className="h-8 w-8 text-brand-500" />
               {t(i.key)}

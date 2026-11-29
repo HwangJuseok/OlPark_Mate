@@ -209,7 +209,7 @@ export default async function Home() {
                 <Link
                   key={q.href}
                   href={q.href}
-                  className="flex flex-col items-center gap-1.5 rounded-xl bg-ink-50 px-1 py-3 text-center text-xs font-semibold text-ink-800 hover:bg-ink-100"
+                  className="tap flex flex-col items-center gap-1.5 rounded-xl bg-ink-50 px-1 py-3 text-center text-xs font-semibold text-ink-800 hover:bg-ink-100"
                 >
                   <Icon name={q.icon} className="h-6 w-6 text-brand-500" />
                   {t(`nav.${q.key}`)}

@@ -102,7 +102,7 @@ export function ChatClient({
             </p>
           </div>
         ) : (
-          <ol className="space-y-3" aria-live="polite">
+          <ol className="space-y-3" aria-live="polite" aria-busy={busy}>
             {msgs.map((m, i) =>
               m.role === "user" ? (
                 <li

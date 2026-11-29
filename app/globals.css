@@ -100,6 +100,50 @@ dialog.sheet::backdrop { background: rgba(21, 27, 34, 0.45); }
 dialog.sheet[open] { animation: sheet-up var(--dur) var(--ease); }
 @media (max-width: 639px) { dialog.sheet { margin: auto 0 0 0; width: 100%; max-width: 100%; border-radius: var(--radius-sheet) var(--radius-sheet) 0 0; } }
 html.hc dialog.sheet { border: 2px solid #fff; }
+/* 로딩 상태(D-073) — 스켈레톤·상단 진행 표시줄·눌림. 색·모서리·동작 길이는 토큰만 쓴다 */
+@layer components {
+  .skeleton {
+    border-radius: var(--radius-control);
+    background: linear-gradient(90deg, var(--color-ink-100) 0%, var(--color-ink-50) 50%, var(--color-ink-100) 100%);
+    background-size: 200% 100%;
+    animation: skeleton-shimmer 1.4s ease-in-out infinite;
+  }
+  /* 상단 진행 표시줄: pending 이면 15%에서 시작해 8초 동안 80%까지, done 이면 100%로 채우고 사라진다 */
+  .nav-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 60;
+    height: 3px;
+    width: 0;
+    background: var(--color-brand-500);
+    pointer-events: none;
+    opacity: 0;
+  }
+  .nav-progress[data-state="pending"] {
+    opacity: 1;
+    animation: nav-grow 8s cubic-bezier(0.1, 0.7, 0.3, 1) forwards;
+  }
+  .nav-progress[data-state="done"] {
+    width: 100%;
+    opacity: 0;
+    transition: width var(--dur-fast) linear, opacity var(--dur) var(--ease) var(--dur-fast);
+  }
+  /* 누른 링크·버튼의 즉시 반응 */
+  .nav-pending { opacity: 0.55; }
+  .tap:active { opacity: 0.7; }
+  .btn-primary:active { filter: brightness(0.94); }
+}
+@keyframes skeleton-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes nav-grow { from { width: 15%; } to { width: 80%; } }
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+  .nav-progress[data-state="pending"] { animation: none; width: 80%; }
+  .nav-progress[data-state="done"] { transition: none; }
+}
+html.hc .skeleton { background: #000 !important; border: 1px solid #fff; }
+html.hc .nav-progress { background: #ffd400; }
+
 @keyframes sheet-up { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
 
 /* 지도 패널 표식(components/map) — 색만으로 구분하지 않도록 글자(EV·LIFT)와 모양(●·★)을 함께 쓴다 */

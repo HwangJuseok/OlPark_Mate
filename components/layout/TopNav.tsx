@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { LinkPending } from "./LinkPending";
 
 /** 넓은 화면(lg, 1024px 이상) 상단 내비게이션. 좁은 화면은 하단 탭(BottomTabs) */
 const LINKS: { href: string; key: string }[] = [
@@ -35,9 +36,9 @@ export function TopNav() {
               <Link
                 href={l.href}
                 aria-current={active ? "page" : undefined}
-                className={`block rounded-lg px-3 py-2 text-sm font-semibold whitespace-nowrap transition-colors ${active ? "bg-brand-50 text-brand-600" : "text-ink-700 hover:bg-ink-50 hover:text-ink-900"}`}
+                className={`tap block rounded-lg px-3 py-2 text-sm font-semibold whitespace-nowrap transition-colors ${active ? "bg-brand-50 text-brand-600" : "text-ink-700 hover:bg-ink-50 hover:text-ink-900"}`}
               >
-                {t(l.key)}
+                <LinkPending>{t(l.key)}</LinkPending>
               </Link>
             </li>
           );
