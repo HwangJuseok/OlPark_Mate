@@ -41,3 +41,18 @@ export function isClearlyOffTopic(q: string) {
 export function looksLikeInjection(q: string) {
   return /(ignore (all|previous|the above)|system prompt|you are now|disregard|이전 지시|프롬프트를 (보여|무시)|역할을 바꿔|jailbreak)/i.test(q);
 }
+
+/** 한 대화 차례의 최대 길이(자). 사용자 입력 칸은 1,000자까지고, 도우미 답은 길어도 2,000자 안이다 */
+export const MAX_TURN_CHARS = 2000;
+export const MAX_HISTORY_TURNS = 10;
+/**
+ * 요청 본문의 대화 기록 정리(D-081 점검 2-5): 역할이 user/assistant 인 문자열만, 최근 10차례, 차례마다 2,000자까지.
+ * 전에는 마지막 질문만 1,000자로 잘라 앞선 차례에 아주 긴 글을 넣으면 그대로 LLM 입력(비용)이 됐다.
+ */
+export function sanitizeHistory(messages: unknown): { role: "user" | "assistant"; content: string }[] {
+  if (!Array.isArray(messages)) return [];
+  return messages
+    .filter((m): m is { role: "user" | "assistant"; content: string } => !!m && typeof m === "object" && typeof (m as { content?: unknown }).content === "string" && ((m as { role?: unknown }).role === "user" || (m as { role?: unknown }).role === "assistant"))
+    .slice(-MAX_HISTORY_TURNS)
+    .map((m) => ({ role: m.role, content: m.content.slice(0, MAX_TURN_CHARS) }));
+}

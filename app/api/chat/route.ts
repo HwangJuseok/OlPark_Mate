@@ -2,7 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { NextResponse } from "next/server";
 import { canSpend, cacheKey, getCached, putCached } from "@/lib/chat/budget";
 import { ruleBasedReply } from "@/lib/chat/fallback";
-import { isClearlyOffTopic, looksLikeInjection, rateLimit } from "@/lib/chat/guard";
+import { isClearlyOffTopic, looksLikeInjection, rateLimit, sanitizeHistory } from "@/lib/chat/guard";
 import { routeFor } from "@/lib/chat/routing";
 import { llmReply } from "@/lib/chat/llm";
 import type { ChatTurn } from "@/lib/chat/types";
@@ -14,7 +14,7 @@ export const maxDuration = 30;
 export async function POST(req: Request) {
   const ip = (req.headers.get("x-forwarded-for") ?? "local").split(",")[0].trim();
   const body = (await req.json().catch(() => null)) as { messages?: ChatTurn[]; lang?: Lang } | null;
-  const history = (body?.messages ?? []).filter((m) => m && typeof m.content === "string").slice(-10);
+  const history: ChatTurn[] = sanitizeHistory(body?.messages); // 역할·길이 검증(차례마다 2,000자, 최근 10차례)
   const last = history.at(-1);
   if (!last || last.role !== "user" || !last.content.trim()) return NextResponse.json({ error: "empty" }, { status: 400 });
   if (last.content.length > 1000) last.content = last.content.slice(0, 1000);
