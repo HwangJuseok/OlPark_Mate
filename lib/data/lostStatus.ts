@@ -8,6 +8,21 @@ export function lostStatus(e: { date: string; contacted?: boolean }, nowMs: numb
   if (e.contacted) return "contacted";
   return (nowMs - Date.parse(`${e.date}T00:00:00+09:00`)) / 864e5 > KEEP_DAYS ? "expired" : "waiting";
 }
+/** 화면 표시용 묶기(D-076 L2): 같은 접수일·품명·장소는 한 줄로, dup = 묶인 원본 행 수. 원본 데이터·도구 응답은 그대로 */
+export function groupLostEntries<T extends { date: string; item: string; place?: string }>(entries: T[]): (T & { dup: number })[] {
+  const out: (T & { dup: number })[] = [];
+  const idx = new Map<string, number>();
+  for (const e of entries) {
+    const k = `${e.date}|${e.item}|${e.place ?? ""}`;
+    const at = idx.get(k);
+    if (at === undefined) {
+      idx.set(k, out.length);
+      out.push({ ...e, dup: 1 });
+    } else out[at].dup++;
+  }
+  return out;
+}
+
 /** 머리글 요약용: 전체 중 아직 보관 중(문의하면 찾을 수 있는) 개수 */
 export function lostSummary(entries: { date: string; contacted?: boolean }[], nowMs: number) {
   const kept = entries.filter((e) => lostStatus(e, nowMs) === "waiting").length;

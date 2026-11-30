@@ -14,7 +14,7 @@ import type { PublicParkingLot } from "@/lib/data/types";
 import type { ParkingData } from "@/lib/tools/parking";
 import type { Lang } from "@/lib/tools/types";
 import { lostItemLabel } from "@/lib/i18n/labels";
-import { lostStatus } from "@/lib/data/lostStatus";
+import { groupLostEntries, lostStatus } from "@/lib/data/lostStatus";
 
 export const LEVEL_COLOR = {
   smooth: "bg-ok",
@@ -639,6 +639,8 @@ export function LostEntries({
   const [open, setOpen] = useState<LostEntry | null>(null);
   const [now] = useState(() => Date.now()); // 처음 그릴 때 한 번만 읽는다(렌더링 순수성)
   if (!entries.length) return null;
+  const rows = groupLostEntries(entries); // 같은 접수일·품명·장소는 한 줄(D-076 L2)
+  const dupTag = (n: number) => (n > 1 ? <span className="muted ml-1 text-2xs font-normal">({t("dupGrouped", { n })})</span> : null);
   // 공고 기준 6개월 보관 → 지났으면 '보관 기간 지남 — 문의 필요', 아니면 '보관 중'(lib/data/lostStatus, D-076 L1)
   const expired = (e: LostEntry) => lostStatus(e, now) === "expired";
   const status = (e: LostEntry) =>
@@ -685,7 +687,7 @@ export function LostEntries({
           </tr>
         </thead>
         <tbody className="divide-y divide-[var(--line)]">
-          {entries.map((e, i) => (
+          {rows.map((e, i) => (
             <tr
               key={i}
               tabIndex={0}
@@ -701,6 +703,7 @@ export function LostEntries({
                 {e.qty && e.qty > 1 ? (
                   <span className="muted font-normal"> ×{e.qty}</span>
                 ) : null}
+                {dupTag(e.dup)}
               </td>
               <td className="truncate py-2.5 pr-3 text-ink-800">
                 {e.place ?? "—"}
@@ -719,7 +722,7 @@ export function LostEntries({
       <ul
         className={`divide-y divide-[var(--line)] ${compact ? "" : "md:hidden"}`}
       >
-        {entries.map((e, i) => (
+        {rows.map((e, i) => (
           <li key={i}>
             <button
               type="button"
@@ -732,6 +735,7 @@ export function LostEntries({
                   {e.qty && e.qty > 1 ? (
                     <span className="muted font-normal"> ×{e.qty}</span>
                   ) : null}
+                  {dupTag(e.dup)}
                 </span>
                 <span className="muted block truncate text-xs">
                   {e.date} · {e.place ?? "—"}

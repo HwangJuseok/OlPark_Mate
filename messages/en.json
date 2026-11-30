@@ -282,7 +282,8 @@
     "openDetail": "View details",
     "expired": "Storage period over — ask the center",
     "entriesSummary": "{n} items, {kept} still in storage",
-    "keptNote": "Items not marked 'in storage' are older than 6 months (per the notices) or already returned. Ask the info center first about older items."
+    "keptNote": "Items not marked 'in storage' are older than 6 months (per the notices) or already returned. Ask the info center first about older items.",
+    "dupGrouped": "{n} identical rows grouped"
   },
   "local": {
     "title": "Sports & Leisure",
