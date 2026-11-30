@@ -148,7 +148,7 @@ export function SeatExplorer({
               type="button"
               aria-selected={id === venueId}
               onClick={() => switchVenue(id)}
-              className={`flex-1 rounded-lg px-2 py-2 text-sm font-semibold whitespace-nowrap transition-colors sm:px-3 sm:text-sm ${id === venueId ? "bg-[var(--card)] text-ink-900 shadow-sm" : "text-ink-600 hover:text-ink-900"}`}
+              className={`flex-1 rounded-lg px-1.5 py-2 text-sm leading-tight font-semibold break-keep transition-colors sm:px-3 ${id === venueId ? "bg-[var(--card)] text-ink-900 shadow-sm" : "text-ink-600 hover:text-ink-900"}`}
             >
               {t(`venue.${id}`)}
             </button>
