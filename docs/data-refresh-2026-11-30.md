@@ -158,3 +158,4 @@
 | get_local_sports(pool·center) | 4+1 | 수영장 공지 43 → 44건, 스포츠센터 공지 95 → 93건(글 교체), 항목별 선택 필드(imageUrl·summary) 유무가 글마다 다름 — 필드 합집합은 같음 | (a) |
 | search_lost_items | 5 | 유실물 50 → 294건: entries 31 → 55 / 52 → 100, notices 0 → 10, items 24 → 30 | (a) |
 | get_data_quality_report | 4 | `rows[].count`(lostItems 50 → 294) | (a) |
+- **배포 확인(push 뒤)**: 배포 MCP 골든 3건 일치 · /developers 데워진 인스턴스 live 40(변화 없음), 처음 뜬 인스턴스는 8초 설계 때문에 perf·sportsCenter 가 저장본으로 보임 · 유실물은 저장본 totalCount 씨앗으로 처음 뜬 인스턴스도 1회 호출(live 확인 3/3).
