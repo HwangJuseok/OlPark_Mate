@@ -16,6 +16,7 @@ import { EVENT_VENUE_TO_SEATVIEW } from "@/lib/seatview";
 import { listEvents } from "@/lib/tools/events";
 import type { Lang } from "@/lib/tools/types";
 import { addDays, todayKST } from "@/lib/time";
+import { kopisAge, kopisBooking, kopisPrice, kopisSchedule } from "@/lib/i18n/kopisText";
 
 export const dynamic = "force-dynamic";
 
@@ -44,6 +45,9 @@ export default async function EventPage({
   const { id } = await params;
   const lang = (await getLocale()) as Lang;
   const t = await getTranslations("event");
+  const tc = await getTranslations("common");
+  // KOPIS 고정 패턴 값(요일·연령·가격)은 규칙으로 번역하고, 못 바꾼 부분은 원문 표시(D-076 Ev3)
+  const shown = (r?: { text: string; done: boolean }) => (r ? (r.done ? r.text : `${r.text} (${tc("original")})`) : undefined);
   const { data, sources } = await listEvents(
     "2010-01-01",
     addDays(todayKST(), 365),
@@ -113,7 +117,7 @@ export default async function EventPage({
               {(ev.schedule || ev.startTime) && (
                 <>
                   <dt className="muted">{t("time")}</dt>
-                  <dd>{ev.schedule ?? ev.startTime}</dd>
+                  <dd>{shown(kopisSchedule(ev.schedule, lang)) ?? ev.startTime}</dd>
                 </>
               )}
               {ev.cast && (
@@ -125,13 +129,13 @@ export default async function EventPage({
               {ev.age && (
                 <>
                   <dt className="muted">{t("age")}</dt>
-                  <dd>{ev.age}</dd>
+                  <dd>{shown(kopisAge(ev.age, lang))}</dd>
                 </>
               )}
               {ev.price && (
                 <>
                   <dt className="muted">{t("price")}</dt>
-                  <dd>{ev.price}</dd>
+                  <dd>{shown(kopisPrice(ev.price, lang))}</dd>
                 </>
               )}
               {ev.runtimeMin && (
@@ -157,7 +161,7 @@ export default async function EventPage({
                   rel="noreferrer"
                   className="btn-primary rounded-xl px-3 py-2 text-sm"
                 >
-                  {t("bookAt", { name: b.name })}
+                  {t("bookAt", { name: kopisBooking(b.name, lang) })}
                 </a>
               ))}
               {ev.url && (
