@@ -79,10 +79,10 @@ export function composeBriefing(
     lines.push({ icon: "train", text: transit });
   } else {
     head = tx({
-      ko: "오늘은 공연이 없어 한산할 것 같아요",
-      en: "No shows today — should be quiet",
-      ja: "本日は公演がなく空いていそうです",
-      zh: "今天没有演出，预计较为宽松",
+      ko: "오늘은 공연이 없어 공원은 한산할 것 같아요",
+      en: "No shows today — the park should be quiet",
+      ja: "本日は公演がなく、公園は空いていそうです",
+      zh: "今天没有演出，公园预计较为宽松",
     });
   }
   // 공연이 없어도 지금 공원 주차장이 붐비면 알려 준다
@@ -91,10 +91,10 @@ export function composeBriefing(
       icon: "parking",
       text:
         tx({
-          ko: "지금 공원 주차장이 붐벼요",
-          en: "The park lots are busy right now",
-          ja: "今、公園の駐車場が混んでいます",
-          zh: "公园停车场目前拥挤",
+          ko: "주차장은 지금 붐벼요(실시간 주차 대수 기준)",
+          en: "Parking lots are busy right now (live count)",
+          ja: "駐車場は今混んでいます(リアルタイムの台数基準)",
+          zh: "停车场目前拥挤(实时车辆数)",
         }) + lotText,
     });
   if (day) {
