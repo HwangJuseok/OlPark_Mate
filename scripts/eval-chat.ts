@@ -26,7 +26,9 @@ const BUDGET = Number(arg("budget") ?? 0.5);
 const ONLY = arg("only");
 const SET = arg("set") === "holdout" ? "holdout" : arg("set") === "holdout2" ? "holdout2" : "dev";
 const QFILE = SET === "dev" ? "eval/chat/questions.jsonl" : `eval/chat/${SET}/questions.jsonl`;
-const RES = (p: string) => (SET === "dev" ? `eval/chat/results-${p}.json` : `eval/chat/${SET}/results-${p}.json`);
+// --suffix=<꼬리>: 결과·문서 파일 이름 뒤에 붙인다(예: -rerun-2026-11-30). 데이터 갱신 뒤 재실행 기록을 원래 결과 파일과 따로 남길 때 쓴다(D-078). 라우팅·문항·판정은 그대로
+const SUFFIX = arg("suffix") ?? "";
+const RES = (p: string) => (SET === "dev" ? `eval/chat/results-${p}${SUFFIX}.json` : `eval/chat/${SET}/results-${p}${SUFFIX}.json`);
 
 type Q = {
   id: string;
@@ -310,8 +312,8 @@ function writeReport() {
       "",
       ...sec("실제 배포 라우팅 (holdout-2, 대표 수치)", load("deployed")),
     ];
-    writeFileSync("docs/chat-eval-holdout2.md", hd.join("\n") + "\n");
-    console.log("→ docs/chat-eval-holdout2.md");
+    writeFileSync(`docs/chat-eval-holdout2${SUFFIX}.md`, hd.join("\n") + "\n");
+    console.log(`→ docs/chat-eval-holdout2${SUFFIX}.md`);
     return;
   }
   if (SET === "holdout") {
@@ -325,12 +327,12 @@ function writeReport() {
       "",
       ...sec("실제 배포 라우팅 (새 세트, 대표 수치)", load("deployed")),
     ];
-    writeFileSync("docs/chat-eval-holdout.md", hd.join("\n") + "\n");
-    console.log("→ docs/chat-eval-holdout.md");
+    writeFileSync(`docs/chat-eval-holdout${SUFFIX}.md`, hd.join("\n") + "\n");
+    console.log(`→ docs/chat-eval-holdout${SUFFIX}.md`);
     return;
   }
-  writeFileSync("docs/chat-eval.md", md.join("\n") + "\n");
-  console.log("→ docs/chat-eval.md");
+  writeFileSync(`docs/chat-eval${SUFFIX}.md`, md.join("\n") + "\n");
+  console.log(`→ docs/chat-eval${SUFFIX}.md`);
 }
 
 if (process.argv.includes("--report-only")) writeReport();
