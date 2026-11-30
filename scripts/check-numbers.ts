@@ -79,6 +79,13 @@ const claims: [string, keyof typeof DOC, string, string][] = [
   ["채점 규칙 문서의 홀드아웃 T 오차", "rules", `${NV.holdout.errT[ch]}`, "validate-nowcast"],
   ["채점 규칙 문서의 Holm p", "rules", `${nvMean.pHolm}`, "validate-nowcast"],
 ];
+// "기관에 주는 것": README 의 데이터 문제 건수·분류별 개수는 docs/data-feedback.md 0절 요약 표(G-01…)의 행에서 센다(D-080)
+{
+  const rows = [...readFileSync("docs/data-feedback.md", "utf8").matchAll(/^\| G-\d{2} \| ([^|]+) \|/gm)].map((m) => m[1].trim());
+  const by = new Map<string, number>();
+  for (const c of rows) by.set(c, (by.get(c) ?? 0) + 1);
+  claims.push(["기관에 주는 데이터 문제 건수", "README", `데이터 문제 ${rows.length}종(${[...by].map(([c, n]) => `${c} ${n}`).join(" · ")})`, "check-numbers(data-feedback 0절 표)"]);
+}
 let bad = 0;
 for (const [what, doc, s, src] of claims) {
   const ok = DOC[doc].includes(s);
