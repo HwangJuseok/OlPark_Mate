@@ -38,12 +38,12 @@ lint·typecheck 통과 · npm test 117/117 · golden 75 · check-numbers 42 · v
 | 2-5c | 입력 검증(zod·본문 크기·남용·SSRF)·보안 헤더 | 중간 1(챗봇 API 가 마지막 질문만 1,000자로 자르고 앞선 대화 차례는 길이·역할 검증 없이 LLM 에 넘김) · 낮음 2(CSP 헤더 없음, 도구 문자열 인자에 최대 길이 없음) | **고침**: `sanitizeHistory`(역할 user/assistant 만·최근 10차례·차례당 2,000자) + 테스트. **통과**: 도구·MCP 인자는 zod 검증(오류는 400), /api/chat 분당 8회·하루 예산 상한, 외부 주소를 받는 API 없음(route-map 은 공원 범위 좌표만, data API 는 키 화이트리스트) → SSRF 해당 없음. 보안 헤더 HSTS·nosniff·X-Frame-Options·Referrer-Policy·Permissions-Policy 유지. CSP·인자 최대 길이는 **기존 한계**(본문은 Vercel 4.5MB 상한, 스키마를 바꾸면 MCP tools/list 가 달라져 손대지 않음) |
 | 2-6a | messages 키 일치·번역 키 노출 | 0 | **통과** — 4개 언어 각 553키(이후 추가분 포함 같은 수), 누락·여분 0, 자리표시자({n} 등) 불일치 0. 화면의 번역 키 노출은 3부 qa-sweep 로 확인 |
 | 2-6b | en·ja·zh 고정 문구 한국어 잔존 | 낮음 2(출차 화면 열차 혼잡 줄의 '5호선' · 여정의 주차 문 이름 '동2문'이 코드에 한국어로 박혀 있었음) | **고침** — messages `exit.lineName`·`journey.parking.gates`(4개 언어). messages 안 한국어: `lost.policeLink` 의 사이트 이름 '경찰민원24'(고유 명칭)와 ja·zh `seats.photoVenue`·`sectionSuffix`·`photoWord`(한국어 웹에서 좌석 사진을 찾는 검색어라 의도적)뿐. TSX 의 한국어 문자열 34줄을 훑어 나머지는 주석·데이터 비교·`lang === "ko"` 분기임을 확인. 운영자 화면의 '시연용 합성 데이터 기반 · synthetic demo data'(합성 모델일 때만 뜨는 두 언어 병기)와 헤더 '가+' 글자는 **기존 한계** |
-| 2-6c | axe 전 화면 | | |
+| 2-6c | axe 전 화면 | 0 | **통과** — `scripts/a11y.ts` 162건 위반 0(유실물 새 상태 알약·링크 포함), 키보드 4흐름 통과. 보고서는 시각만 달라 되돌림 |
 | 2-6d | 키보드 주요 흐름 | 0 | **통과** — `scripts/audit-keyboard.ts`: 홈에서 Tab 13번·Enter 로 공연 선택 창 → 공연 저장 → 홈에 여정 타임라인 / 출차 예보 공연장 선택 상자·슬라이더를 화살표로 바꿔 결과 갱신 / 챗봇 입력 → Enter → 답·출처 / 캘린더 12월 12일 칸 → Enter → 선택 표시. 포커스 표시 보임 |
 | 2-6e | 메타·OG·파비콘·manifest·404·500·robots·sitemap | 낮음 2(`/favicon.ico` 404 — 아이콘은 `<link rel=icon>` SVG·apple-touch-icon 으로 제공 · og:locale 없음, og:image 가 512px 정사각 아이콘) | **통과** — 4개 언어 `<html lang>`·title·description·og:title·og:description·twitter:card, manifest(이름·아이콘 192/512/maskable·바로가기), robots(admin·api 제외)·sitemap 9개 주소, 404 화면('페이지를 찾을 수 없어요'), 오류 화면('데이터를 불러오지 못했어요' + 다시 시도). 파비콘·og 이미지는 **사용자 확인 필요**(카카오톡 미리보기 M 항목) |
 | 2-6f | 서비스워커 캐시 버전·오프라인 | 0 | **통과** — `public/sw.js`: 온라인은 네트워크 우선(새 배포 뒤 예전 화면이 남지 않음), 캐시 이름 `olpark-v3`(바뀌면 activate 에서 옛 캐시 삭제), /api/chat·/api/mcp 는 캐시하지 않음. 오프라인: 방금 본 캘린더는 캐시에서 열리고 안 본 화면은 offline.html 안내 |
-| 2-7a | 깨끗한 clone(태그) 재현 | | |
-| 2-7b | README·docs 링크·이미지·명령어 | | |
+| 2-7a | 깨끗한 clone(태그) 재현 | 0 | **통과** — 새 폴더에 HEAD 를 clone(키·비공개 파일 없음): `npm ci`(postinstall 이 공개 대체 파일 복사·안내) → `npm test` 140 통과 + 1 건너뜀 → `npm run validate:all` 통과(생성 시각 줄 외 차이 0줄) → `npm run golden:check` 65 일치 + 10 건너뜀("TMAP 저장본 없음(비공개)") → `check-numbers` 48개 → `npm run build` 통과 |
+| 2-7b | README·docs 링크·이미지·명령어 | 0 | **통과** — README·docs 의 상대 링크·이미지 모두 존재, 문서가 가리키는 스크립트 51개·npm 스크립트 6개 모두 있음(없는 파일 1개 `data/raw/inout.jsonl` 은 수집 스크립트가 만드는 비커밋 원본). GitHub raw 로 README 그림 200 확인(D-079) |
 | 2-7c | 라이선스·표기 | 중간 1(**프로젝트 LICENSE 파일이 없음**) | **사용자 확인 필요** — 어떤 라이선스로 공개할지는 작성자 결정이라 넣지 않았다(M 목록·보고). 표기는 **통과**: README 에 데이터 출처(한국체육산업개발·KOPIS·기상청·국민체육진흥공단·서울시), OpenStreetMap 기여자(ODbL), TMAP(실시간 호출·저장본 비공개 D-072), Pretendard(SIL OFL 1.1), KRDS(공공누리 1유형). Impeccable 사용은 D-074 에 기록(저장소에 넣지 않음, README 에는 없음). 토스 전용 자산(TDS·Toss Product Sans·Tossface) 문자열 검색 0건 |
 | 2-7d | decisions 번호·README 요약 | 0 | **통과** — D-001 ~ D-080 빠짐없이 연속(D-081 은 3부에서 추가). README 의 결정 링크(D-026·D-039·D-049·D-051·D-057·D-072·D-073)가 가리키는 내용과 일치 |
 | 2-8 | 실전 채점 확인 + docs/submission-facts.md | 0 | **통과·작성** — 사전 예측·규칙 29dcc1d(11-29 03:22 KST 커밋, GitHub CI 시작 03:23 = 서버 시각), 나우캐스트 규칙 d5b2821(05:46), **나우캐스트 값 866f8c7(17:36 커밋, CI 17:36:04·Vercel 17:36:05 서버 시각 — 공연 시작 17:00 뒤, 종료 예정 19:10 의 94분 전)**, 채점 c6d02bf(11-30 02:11, 수집 종료 01:55 뒤). 채점 수치(실측 1,713대 · 나우캐스트 오차 96 · 평균 681 · 기존 565 · 10분 MAE 68.2/77.6/80.1)는 result.md·check-numbers 와 일치. 참고 사실 2개(04:28 의 빈 틀 result 커밋, 17:36 커밋의 CI 가 재현 단계에서 실패)도 적음. `docs/submission-facts.md` 작성(10개 절, 사실마다 근거 파일) |
@@ -51,13 +51,13 @@ lint·typecheck 통과 · npm test 117/117 · golden 75 · check-numbers 42 · v
 ## 3부 재검증·배포
 | # | 항목 | 결과 |
 |---|---|---|
-| 3-1 | 기준값 전부 재실행·비교 | |
-| 3-2 | push·CI·production·배포 MCP | |
-| 3-3 | README 스크린샷·demo.gif 사실 일치 | |
-| 3-4 | 태그 이동·D-081 | |
+| 3-1 | 기준값 전부 재실행·비교 | **통과** — lint·typecheck · test 141/141(기준 117) · 골든 75(차이 3회 모두 (a) 분류 뒤 갱신) · check-numbers 48(기준 42) · validate:all 시각 외 동일 · axe 162/0 · nav-feedback 로컬·배포 12/12 · qa-sweep 로컬 높음·중간 0(153건, 번역 키 노출 0) · 챗봇 개발 34/35·4/5, holdout-1 11/13·4/4, holdout-2 11/13·8/8(LLM 답 변동, 문항별 이유 기록) |
+| 3-2 | push·CI·production·배포 MCP | **통과** — 8404910 push → CI success, production 200, 배포 MCP 골든 3/3, 배포 MCP 규격 21항목, 배포 7화면 ko·en 콘솔 오류 0·실패 요청 0(TMAP 응답 2회). /developers live 38~39(기준 40): 유실물 API 30초 타임아웃 → 저장본(외부 원인), 스포츠센터는 처음 뜬 인스턴스에서만 저장본. 동결 커밋 push 뒤 한 번 더 확인 |
+| 3-3 | README 스크린샷·demo.gif 사실 일치 | **고침** — 유실물 화면 문구가 달라져 `screenshots/ko|en/06-lost.png` 다시 찍음(35b08f7). demo.gif 는 유실물 화면이 없어 그대로 |
+| 3-4 | 태그 이동·D-081 | **기록·이동** — D-081 을 담은 커밋으로 `contest-final-2026` 이동(동결 후보, 해시는 최종 보고에) |
 
 ## 4부 직접 확인 체크리스트
-| 4-1 | docs/manual-checklist.md | |
+| 4-1 | docs/manual-checklist.md | **작성** — M-01 ~ M-35(필수 19 · 권장 16), 답장 양식 포함 |
 
 ## 발견 기록
 | 영역 | 발견 | 심각도 | 처리 |
@@ -91,3 +91,4 @@ lint·typecheck 통과 · npm test 117/117 · golden 75 · check-numbers 42 · v
 | 챗봇 | 중국어 답에서 가수 이름을 엉뚱한 한자로 옮긴 사례 1건(점검용 질문) | 낮음 | 기존 한계(LLM 표기) → M-11 |
 | 챗봇 | 연속 질문 둘째 답이 '지난 답변은 도구로 확인하지 않은 내용'이라고 말함 | 낮음 | 기존 한계 |
 | 챗봇 | 개발 세트 함정 en-15: LLM 이 'BTS 공연 없음'을 말하지 않음(앞의 두 실행에선 말함) | 중간 | 기존 한계(LLM 답 변동, 라우팅 버그 아님 — 고치지 않음) |
+| 배포 데이터 | 배포본 유실물 API 가 30초 타임아웃(같은 시각 로컬 1행 요청 24.5초, 1분 전 로컬은 3.7초 성공) → /developers 에 저장본 표시 | 중간 | 외부 원인(원천 간헐 지연, 저장본은 오늘 받은 299건) |

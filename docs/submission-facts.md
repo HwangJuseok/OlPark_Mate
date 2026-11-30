@@ -79,7 +79,7 @@
 
 ## 9. 품질·재현성
 - 테스트 141개, 도구 응답 골든 75건 + 배포 MCP 골든 3건, README 수치 대조 48개, 접근성 axe 162건 위반 0. — `tests/`, `eval/golden/`, `scripts/check-numbers.ts`, `docs/a11y-report.md`
-- 깨끗한 clone 에서 `npm ci && npm test && npm run validate:all && npm run golden:check && npm run build` (TMAP 저장본이 없어 테스트 1건·골든 10건은 "TMAP 저장본 없음(비공개)"으로 건너뜀, 빌드는 `VENUE_ACCESS_ALLOW_STUB=1`). — `README.md` 재현 절, D-072
+- 깨끗한 clone 에서 `npm ci && npm test && npm run validate:all && npm run golden:check && npm run build` (2026-11-30 깨끗한 clone 에서 확인: 테스트 140 통과 + 1 건너뜀, 골든 65 일치 + 10 건너뜀 — TMAP 저장본이 비공개라 `postinstall` 이 공개 대체 파일을 복사하고 그렇게 안내함. Vercel 빌드만 `VENUE_ACCESS_B64` 가 없으면 멈춘다). — `README.md` 재현 절, D-072
 - 최종 전수 점검 기록: `docs/final-audit-2026-11-30.md`, 사용자 직접 확인 목록: `docs/manual-checklist.md`
 
 ## 10. 알려진 한계
