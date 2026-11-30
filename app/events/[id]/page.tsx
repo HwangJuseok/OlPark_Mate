@@ -75,6 +75,10 @@ export default async function EventPage({
   return (
     <>
       <PageTitle title={ev.title} />
+      {/* 언제·어디를 제목 바로 아래 한 줄로(D-076 Ev5). 데이터에 없는 값은 비운다 */}
+      <p className="-mt-3 mb-4 px-1 text-sm text-ink-700">
+        {[`${ev.startDate}${ev.endDate && ev.endDate !== ev.startDate ? ` ~ ${ev.endDate}` : ""}`, v ? (lang === "ko" ? v.nameKo : v.nameEn) : undefined, ev.runtimeMin ? t("minutes", { n: ev.runtimeMin }) : undefined].filter(Boolean).join(" · ")}
+      </p>
       <div className="space-y-3">
         <Card title={tm("title")} icon="calendar">
           <MyShowActions
