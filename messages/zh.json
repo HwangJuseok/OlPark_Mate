@@ -86,7 +86,8 @@
       "home": "返回首页",
       "ask": "询问AI助手"
     },
-    "original": "原文(韩语)"
+    "original": "原文(韩语)",
+    "lastFullOn": "最近满位 {date}"
   },
   "nav": {
     "home": "首页",

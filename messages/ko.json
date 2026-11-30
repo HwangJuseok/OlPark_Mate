@@ -86,7 +86,8 @@
       "home": "홈으로",
       "ask": "AI 도우미에게 묻기"
     },
-    "original": "원문(한국어)"
+    "original": "원문(한국어)",
+    "lastFullOn": "마지막 만차 {date}"
   },
   "nav": {
     "home": "홈",

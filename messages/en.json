@@ -86,7 +86,8 @@
       "home": "Home",
       "ask": "Ask the AI guide"
     },
-    "original": "original (Korean)"
+    "original": "original (Korean)",
+    "lastFullOn": "last full {date}"
   },
   "nav": {
     "home": "Home",

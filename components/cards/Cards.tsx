@@ -326,6 +326,8 @@ function PublicLots({
 export function ParkingView({ data }: { data: ParkingData }) {
   const t = useTranslations("home");
   const tc = useTranslations("common");
+  const zoneLocale = useLocale();
+  const zoneDate = (d: string) => new Intl.DateTimeFormat(zoneLocale, { month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`));
   const lv = data.level;
   const cap = (data.capacityEst ?? 0).toLocaleString();
   const zonesTypical = data.zones.some((z) => z.typicalLevel);
@@ -425,7 +427,7 @@ export function ParkingView({ data }: { data: ParkingData }) {
                       {z.zone}
                       {!z.typicalLevel && (
                         <span className="muted ml-1 text-2xs font-normal">
-                          {z.lastDate.slice(5).replace("-", "/")}
+                          {tc("lastFullOn", { date: zoneDate(z.lastDate) })}
                         </span>
                       )}
                     </span>

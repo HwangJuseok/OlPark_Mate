@@ -86,7 +86,8 @@
       "home": "ホームへ",
       "ask": "AIアシスタントに聞く"
     },
-    "original": "原文(韓国語)"
+    "original": "原文(韓国語)",
+    "lastFullOn": "最終満車 {date}"
   },
   "nav": {
     "home": "ホーム",
