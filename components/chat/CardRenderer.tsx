@@ -16,7 +16,7 @@ export function CardRenderer({ card }: { card: ChatCard }) {
   const box = (child: React.ReactNode) => <div className="mt-2 rounded-xl border border-[var(--line)] bg-[var(--card)] p-3">{child}</div>;
   switch (card.card) {
     case "events":
-      return box(<EventList data={d as unknown as EventsData} limit={4} />);
+      return box(<EventList data={d as unknown as EventsData} limit={4} expandable />);
     case "parking":
       return box(<ParkingView data={d as unknown as ParkingData} />);
     case "weather":

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
+import { Switch } from "@/components/ui/Switch";
 import type { LostEntry } from "@/lib/data/lostParse";
 import type { FaqItem, LostItem } from "@/lib/data/types";
 import type { WeatherDay, WeatherHour } from "@/lib/data/weather";
@@ -14,7 +15,7 @@ import type { EventsData } from "@/lib/tools/events";
 import type { PublicParkingLot } from "@/lib/data/types";
 import type { ParkingData } from "@/lib/tools/parking";
 import type { Lang } from "@/lib/tools/types";
-import { lostItemLabel } from "@/lib/i18n/labels";
+import { lostCenterLabel, lostItemLabel } from "@/lib/i18n/labels";
 import { groupLostEntries, lostStatus, type LostStatusResult } from "@/lib/data/lostStatus";
 import type { LostTransfer } from "@/lib/data/lostTransfer";
 import { POLICE_LOST_URL } from "@/lib/data/lostLinks";
@@ -46,15 +47,25 @@ export function EventList({
   limit = 4,
   showRecent = true,
   hideEmptyNote = false,
+  expandable = false,
 }: {
   data: EventsData;
   limit?: number;
   showRecent?: boolean;
   hideEmptyNote?: boolean;
+  /** true 면 limit 을 넘는 공연을 '더 보기'로 펼칠 수 있다 — 챗봇 카드가 답 본문과 같은 목록 전체를 보여 주게(F-10) */
+  expandable?: boolean;
 }) {
   const t = useTranslations("home");
   const tc = useTranslations("common");
   const list = data.events.length ? data.events : showRecent ? data.recent : [];
+  const [all, setAll] = useState(false);
+  const firstNew = useRef<HTMLLIElement>(null);
+  useEffect(() => {
+    if (all) firstNew.current?.querySelector("a")?.focus();
+  }, [all]);
+  const shown = expandable && all ? list : list.slice(0, limit);
+  const rest = list.length - shown.length;
   return (
     <div>
       {!data.events.length && !hideEmptyNote && (
@@ -66,8 +77,8 @@ export function EventList({
         </p>
       )}
       <ul className="space-y-3">
-        {list.slice(0, limit).map((e) => (
-          <li key={e.id} className="flex gap-3">
+        {shown.map((e, i) => (
+          <li key={e.id} ref={i === limit ? firstNew : undefined} className="flex gap-3">
             {e.imageUrl ? (
               <Thumb
                 src={e.imageUrl}
@@ -110,6 +121,11 @@ export function EventList({
           </li>
         ))}
       </ul>
+      {expandable && rest > 0 && (
+        <button type="button" onClick={() => setAll(true)} className="tap mt-3 flex min-h-11 w-full items-center justify-center rounded-xl bg-ink-50 text-sm font-semibold text-ink-900 hover:bg-ink-100">
+          {tc("moreCount", { n: rest })}
+        </button>
+      )}
       {list.some((e) => e.venueInferred) && (
         <p className="muted mt-2 text-2xs">{t("venueInferred")}</p>
       )}
@@ -149,7 +165,8 @@ function LotRow({ l, today }: { l: PublicParkingLot; today: string }) {
             className="ml-1 rounded bg-brand-50 px-1 text-2xs font-bold text-brand-700"
             title={tc("pub.disabled")}
           >
-            ♿<span className="sr-only">{tc("pub.disabled")}</span>
+            <Icon name="access" className="inline h-3.5 w-3.5 align-[-2px]" />
+            <span className="sr-only">{tc("pub.disabled")}</span>
           </span>
         )}
         {l.free !== undefined && (
@@ -281,17 +298,15 @@ function PublicLots({
                 </button>
               ))}
             </div>
-            <label className="mt-2.5 inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-ink-800">
-              <input
-                type="checkbox"
-                checked={onlyDis}
-                onChange={(e) => setOnlyDis(e.target.checked)}
-                className="h-4 w-4 accent-brand-solid"
-              />
-              {tc("pub.onlyDisabled", {
+            <Switch
+              checked={onlyDis}
+              onChange={setOnlyDis}
+              icon="access"
+              className="mt-2.5"
+              label={tc("pub.onlyDisabled", {
                 n: lots.filter((l) => l.disabled).length,
               })}
-            </label>
+            />
             <p className="muted mt-1 text-2xs leading-relaxed">
               {tc(`pub.sortNote_${sort}`)}
             </p>
@@ -652,11 +667,14 @@ export function LostEntries({
   entries,
   transfers = [],
   compact = false,
+  pageSize,
 }: {
   entries: LostEntry[];
   /** 이관 기록(공고의 이관 안내 문장에서, lib/data/lostTransfer). 없으면 연락됨 외에는 '확인 필요' */
   transfers?: LostTransfer[];
   compact?: boolean;
+  /** 주면 처음에 이만큼만 보이고 '더 보기'로 이만큼씩 펼친다(유실물 화면 10개, F-01). 안 주면 전부 */
+  pageSize?: number;
 }) {
   const t = useTranslations("lost");
   const tcm = useTranslations("common");
@@ -668,8 +686,26 @@ export function LostEntries({
   };
   const [open, setOpen] = useState<LostEntry | null>(null);
   const [now] = useState(() => Date.now()); // 처음 그릴 때 한 번만 읽는다(렌더링 순수성)
+  const [shown, setShown] = useState(pageSize ?? Infinity);
+  const box = useRef<HTMLDivElement>(null);
+  const focusFrom = useRef<number | null>(null);
+  // 펼친 뒤: 새로 나온 첫 줄로 초점을 옮긴다(키보드·화면 읽기 프로그램이 이어서 읽게). 표(넓은 화면)와 목록(좁은 화면) 중 보이는 쪽
+  useEffect(() => {
+    if (focusFrom.current === null) return;
+    const els = box.current?.querySelectorAll<HTMLElement>(`[data-row="${focusFrom.current}"]`);
+    focusFrom.current = null;
+    for (const el of els ?? []) {
+      if (el.offsetParent !== null) {
+        el.focus();
+        break;
+      }
+    }
+  }, [shown]);
   if (!entries.length) return null;
-  const rows = groupLostEntries(entries); // 같은 접수일·품명·장소는 한 줄(D-076 L2)
+  const allRows = groupLostEntries(entries); // 같은 접수일·품명·장소는 한 줄(D-076 L2)
+  const rows = allRows.slice(0, shown);
+  const left = allRows.length - rows.length;
+  const centerText = (c?: string) => lostCenterLabel(c, lang);
   const dupTag = (n: number) => (n > 1 ? <span className="muted ml-1 text-2xs font-normal">({t("dupGrouped", { n })})</span> : null);
   // 보관 상태는 공고의 이관 안내로만 판정한다: 주인 연락됨 / 경찰서로 이관됨(날짜) / 안내센터 보관 중(이관 예정) / 확인 필요(lib/data/lostStatus, D-080)
   const stateOf = (e: LostEntry) => lostStatus(e, transfers, now);
@@ -681,7 +717,7 @@ export function LostEntries({
     }
   };
   return (
-    <div>
+    <div ref={box}>
       <table
         className={`w-full table-fixed text-left text-sm ${compact ? "hidden" : "hidden md:table"}`}
       >
@@ -707,6 +743,7 @@ export function LostEntries({
           {rows.map((e, i) => (
             <tr
               key={i}
+              data-row={i}
               tabIndex={0}
               role="button"
               aria-label={`${e.item} ${t("openDetail")}`}
@@ -729,7 +766,7 @@ export function LostEntries({
                 {e.how ?? "—"}
               </td>
               <td className="truncate py-2.5 pr-3 text-xs text-ink-700">
-                {e.center ?? "—"}
+                {centerText(e.center) ?? "—"}
               </td>
               <td className="py-2.5">{status(e)}</td>
             </tr>
@@ -743,6 +780,7 @@ export function LostEntries({
           <li key={i}>
             <button
               type="button"
+              data-row={i}
               onClick={() => setOpen(e)}
               className="flex w-full items-center gap-3 py-2.5 text-left"
             >
@@ -766,6 +804,27 @@ export function LostEntries({
           </li>
         ))}
       </ul>
+      {pageSize !== undefined && (
+        <>
+          {/* 지금 몇 개를 보고 있는지 — 펼칠 때 화면 읽기 프로그램이 읽는다 */}
+          <p className="sr-only" role="status" aria-live="polite">
+            {t("shownCount", { shown: rows.length, total: allRows.length })}
+          </p>
+          {left > 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                focusFrom.current = rows.length;
+                setShown((n) => n + pageSize);
+              }}
+              className="tap mt-3 flex min-h-11 w-full items-center justify-center gap-1 rounded-xl bg-ink-50 px-4 text-sm font-semibold text-ink-900 hover:bg-ink-100"
+            >
+              {t("showMore", { n: Math.min(pageSize, left) })}
+              <span className="muted text-xs font-normal">{t("showMoreLeft", { left })}</span>
+            </button>
+          )}
+        </>
+      )}
       {open && (
         <LostDetail
           entry={open}
@@ -849,7 +908,7 @@ function LostDetail({
           {row(t("qty"), e.qty ? t("qtyN", { n: e.qty }) : undefined)}
           {row(t("colPlace"), e.place)}
           {row(t("colHow"), e.how)}
-          {row(t("colCenter"), e.center)}
+          {row(t("colCenter"), lostCenterLabel(e.center, lang))}
           {row(t("park"), e.park)}
           {row(
             t("post"),
@@ -870,7 +929,7 @@ function LostDetail({
           ) : state.status === "check" ? (
             <p>{t("checkTip")}</p>
           ) : (
-            e.center && <p>{t("contactTip", { center: e.center })}</p>
+            e.center && <p>{t("contactTip", { center: lostCenterLabel(e.center, lang) ?? e.center })}</p>
           )}
           <p className="muted text-xs">{t("keepNote")}</p>
         </div>
@@ -885,13 +944,22 @@ function LostDetail({
 }
 
 export function FaqList({ items }: { items: FaqItem[] }) {
+  const tc = useTranslations("common");
+  const lang = useLocale();
   return (
     <div className="space-y-2">
+      {/* FAQ 원천은 한국어뿐이다 — 다른 언어 화면에서는 번역을 지어내지 않고 원문임을 표시한다(F-12, M-34) */}
+      {lang !== "ko" && items.length > 0 && (
+        <p className="muted text-2xs">
+          <span className="chip !py-0 text-2xs">{tc("original")}</span> {tc("originalFaqNote")}
+        </p>
+      )}
       {items.map((f) => (
         <details
           key={f.id}
           className="rounded-xl bg-ink-50 p-3 text-sm"
           open={items.length === 1}
+          lang="ko"
         >
           <summary className="cursor-pointer font-semibold text-ink-900">
             Q. {f.question}

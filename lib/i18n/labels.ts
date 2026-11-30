@@ -1,5 +1,5 @@
 /**
- * 데이터 값 가운데 범주가 정해진 것의 화면 표기(D-076 H8·L5). 화면 전용 — 챗봇·MCP 도구 응답에는 쓰지 않는다.
+ * 데이터 값 가운데 범주가 정해진 것의 표기(D-076 H8·L5). 화면과, 2026-12-01 부터는 도구 요약문(유실물 품명 범주·안내센터 이름, F-12)도 같이 쓴다.
  */
 import type { Lang } from "@/lib/tools/types";
 
@@ -57,6 +57,16 @@ const LOST_CATEGORY: [string, T][] = [
   ["장난감", { ko: "장난감", en: "Toy", ja: "おもちゃ", zh: "玩具" }],
   ["인형", { ko: "인형", en: "Plush toy", ja: "ぬいぐるみ", zh: "玩偶" }],
 ];
+/** 유실물을 접수하는 공원 안내센터 이름(공고에 나오는 두 곳) — 4개 언어 고정 표(F-12). 모르는 이름은 원문 그대로 */
+const LOST_CENTER: Record<string, T> = {
+  "평화의 광장 안내센터": { ko: "평화의 광장 안내센터", en: "Peace Plaza info center", ja: "平和の広場 案内センター", zh: "和平广场服务中心" },
+  "만남의 광장 안내센터": { ko: "만남의 광장 안내센터", en: "Mannam Plaza info center", ja: "出会いの広場 案内センター", zh: "相逢广场服务中心" },
+};
+export function lostCenterLabel(center: string | undefined, lang: Lang): string | undefined {
+  if (!center) return undefined;
+  return LOST_CENTER[center.replace(/s+/g, " ").trim()]?.[lang] ?? center;
+}
+
 export function lostItemLabel(item: string, lang: Lang): { text: string; categorized: boolean } {
   if (lang === "ko") return { text: item, categorized: true };
   const hit = LOST_CATEGORY.find(([k]) => item.includes(k));

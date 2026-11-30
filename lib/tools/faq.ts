@@ -43,8 +43,10 @@ export const searchFaq = defineTool({
     const ds = await adapters.faq.load();
     const ranked = scoreFaq(query, ds.items).slice(0, 3);
     const best = ranked[0]?.f;
+    // FAQ 원천은 한국어뿐이다. 다른 언어 요청에는 번역을 지어내지 않고 원문 앞에 '공식 FAQ · 한국어 원문' 표시를 붙인다(F-12, M-34)
+    const mark = { ko: "", en: "(Official FAQ — Korean original)\n", ja: "(公式FAQ・韓国語原文)\n", zh: "(官方常见问题·韩语原文)\n" }[lang];
     const summary = best
-      ? `Q. ${best.question}\nA. ${best.answer}`
+      ? `${mark}Q. ${best.question}\nA. ${best.answer}`
       : L(lang, { ko: "관련 FAQ를 찾지 못했어요. 다른 말로 물어봐 주세요.", en: "No matching FAQ found.", ja: "該当するFAQが見つかりませんでした。", zh: "未找到相关常见问题。" });
     return { data: { query, results: ranked.map((r) => ({ ...r.f, score: r.s })) }, sources: [ds.source], summary, card: "faq" };
   },

@@ -76,7 +76,7 @@
       "freeOfCharge": "免费",
       "asOf": "{t} 更新",
       "map": "地图",
-      "onlyDisabled": "♿ 仅显示有无障碍车位的停车场({n}处)",
+      "onlyDisabled": "仅显示有无障碍车位的停车场({n}处)",
       "disabled": "设有无障碍专用车位",
       "all": "查看全部{n}处 · 排序",
       "sort": "排序",
@@ -96,6 +96,8 @@
       "ask": "询问AI助手"
     },
     "original": "原文(韩语)",
+    "moreCount": "再显示{n}个",
+    "originalFaqNote": "常见问题仅提供韩语原文。",
     "lastFullOn": "最近满位 {date}"
   },
   "nav": {
@@ -108,7 +110,14 @@
     "local": "体育设施",
     "admin": "运营者看板",
     "developers": "开发者 · MCP",
-    "seats": "座位视野"
+    "seats": "座位视野",
+    "short": {
+      "home": "首页",
+      "chat": "AI 助手",
+      "exit": "离场预报",
+      "calendar": "拥挤日历",
+      "more": "更多"
+    }
   },
   "a11y": {
     "language": "语言",
@@ -254,7 +263,9 @@
     "axisX": "结束后经过(分钟)",
     "axisY": "等待(分钟)",
     "exitArrive": "到达出口",
-    "lineName": "{line}号线"
+    "lineName": "{line}号线",
+    "dataInout2025": "奥林匹克公园车辆出入记录(全区域) 2025年",
+    "dataVenueTable": "各场馆座位数表"
   },
   "calendar": {
     "title": "拥挤日历",
@@ -313,7 +324,11 @@
     "transferLog": "移交警察记录 {n} 条",
     "transferRow": "{from} ~ {to} 受理 → {date} {police}",
     "transferredTip": "该物品已于 {date} 移交{police}，可能已不在服务中心。",
-    "checkTip": "仅凭公告无法确定该物品的保管地点，请先咨询服务中心。"
+    "checkTip": "仅凭公告无法确定该物品的保管地点，请先咨询服务中心。",
+    "showMore": "再显示{n}个",
+    "showMoreLeft": "(剩余{left}个)",
+    "shownCount": "共{total}个，已显示{shown}个",
+    "empty": "没有符合条件的物品，请更换搜索词或日期。"
   },
   "local": {
     "title": "体育设施",
@@ -399,7 +414,30 @@
     "about": "面向公园运营者：演出前一天的预计满位时间、临时停车场开放时间、引导人员排班、大型演出重叠预警，集中在一个页面。",
     "demoNote": "演示密码见提交文件。10分钟内失败5次将锁定10分钟。",
     "emptyHint": "输入密码后即可进入。",
-    "readyHint": "点击进入以验证。"
+    "readyHint": "点击进入以验证。",
+    "checking": "确认中…",
+    "showForecast": "查看预报",
+    "leadLabel": "临时停车场开放(开演前，分钟)",
+    "staffLabel": "每个重叠场馆的引导人员(人)",
+    "examplesMore": "查看另外{n}个示例日期",
+    "showsOn": "{date} 共{n}场演出",
+    "eventScale": "活动规模",
+    "scale": {
+      "large": "大型",
+      "medium": "中型",
+      "small": "小型",
+      "none": "无活动"
+    },
+    "startUnknown": "无开始时间信息",
+    "venueUnknown": "场馆不明",
+    "occupancyNote": "[占用模型] 同规模·星期活动日的分时占用曲线(不考虑演出重叠)",
+    "notNeeded": "不需要",
+    "staffN": "{n}人",
+    "postSummary": "验证期 {holdout} · 10分钟离场误差 {mae}辆(平均曲线 {base}辆) · 疏散时间误差 {clear}分钟",
+    "endBySurge": "根据离场高峰推定",
+    "qualityChecking": "正在通过实际调用确认各数据集的连接状态(最长约8秒)。",
+    "synthetic": "基于演示用合成数据",
+    "enterWait": "正在加载看板"
   },
   "developers": {
     "title": "开发者 · MCP",
@@ -591,7 +629,7 @@
       "note": "所选演出只保存在此浏览器中"
     },
     "stepFree": {
-      "label": "♿ 按无台阶路线引导",
+      "label": "按无台阶路线引导",
       "note": "地图和车站指引优先显示电梯·升降机路线"
     },
     "steps": {
@@ -601,7 +639,7 @@
       "byCar": "开车前来",
       "parkingNow": "当前停车状况",
       "gate": "入场门",
-      "gateDesc": "{venue} 入口 — ♿ 无台阶路线从{from}出发约{min}分钟",
+      "gateDesc": "{venue} 入口 — 无台阶路线从{from}出发约{min}分钟",
       "gateDescPlain": "{venue} 入口",
       "gateNone": "没有场馆入口数据",
       "seat": "我的座位",

@@ -50,7 +50,6 @@ const T = {
   offTopic: { ko: "죄송해요, 저는 올림픽공원(공연·주차·날씨·유실물·산책·생활체육) 관련 질문에만 답할 수 있어요.", en: "Sorry, I can only help with Olympic Park topics (events, parking, weather, lost & found, walks, sports).", ja: "申し訳ありません。オリンピック公園(公演・駐車・天気・遺失物・散歩・スポーツ)に関するご質問のみお答えできます。", zh: "抱歉，我只能回答与奥林匹克公园(演出、停车、天气、失物、散步、体育)相关的问题。" },
   injection: { ko: "그 요청은 처리할 수 없어요. 올림픽공원에 관한 질문을 해 주세요.", en: "I can't do that. Please ask about Olympic Park.", ja: "そのご依頼には対応できません。オリンピック公園についてご質問ください。", zh: "无法处理该请求，请询问与奥林匹克公园相关的问题。" },
   noAnswer: { ko: "정확한 답을 찾지 못했어요. 아래 FAQ나 올림픽공원 고객안내(02-2180-3564~5)로 문의해 주세요.", en: "I couldn't find an exact answer. Please check the FAQ or call the Olympic Park visitor center (+82-2-2180-3564).", ja: "正確な回答が見つかりませんでした。FAQ またはオリンピック公園案内(02-2180-3564)へお問い合わせください。", zh: "未找到确切答案。请查看常见问题或致电奥林匹克公园咨询处(02-2180-3564)。" },
-  faqKo: { ko: "", en: "(Answer from the official Korean FAQ)", ja: "(公式FAQ・韓国語原文)", zh: "(官方常见问题·韩语原文)" },
   noData: {
     ko: "그 내용은 제가 가진 데이터에 없어요. 공식 안내를 확인해 주세요: https://www.ksponco.or.kr/olympicpark/ (고객안내 02-2180-3564~5)",
     en: "That is not in the data I have, so I can't answer it reliably. Please check the official site: https://www.ksponco.or.kr/olympicpark/ (visitor center +82-2-2180-3564).",
@@ -154,13 +153,13 @@ export async function ruleBasedReply(q: string, lang: Lang): Promise<ChatReply> 
     else return { ...base, text: T.noAnswer[lang], sources: faq.sources, tools: ["search_faq"] };
   }
   const text = results
-    .map(({ tool, r }) => (tool === "search_faq" && lang !== "ko" ? `${r.summary}\n${T.faqKo[lang]}` : r.summary))
+    .map(({ r }) => r.summary) // FAQ 의 '한국어 원문' 표시는 도구 요약문에 들어 있다(F-12)
     .join("\n\n");
   return {
     ...base,
     text,
     tools: results.map((x) => x.tool),
-    cards: results.map(({ tool, r }) => ({ tool, card: r.card, data: r.data })),
+    cards: results.filter(({ r }) => r.card).map(({ tool, r }) => ({ tool, card: r.card, data: r.data })),
     sources: results.flatMap((x) => x.r.sources),
     toolSummaries: results.map((x) => x.r.summary),
   };

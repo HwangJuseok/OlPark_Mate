@@ -76,7 +76,7 @@
       "freeOfCharge": "無料",
       "asOf": "{t}時点",
       "map": "地図",
-      "onlyDisabled": "♿ 障害者専用区画がある駐車場のみ({n}か所)",
+      "onlyDisabled": "障害者専用区画がある駐車場のみ({n}か所)",
       "disabled": "障害者専用駐車区画あり",
       "all": "全{n}か所を見る・並べ替え",
       "sort": "並べ替え",
@@ -96,6 +96,8 @@
       "ask": "AIアシスタントに聞く"
     },
     "original": "原文(韓国語)",
+    "moreCount": "あと{n}件を表示",
+    "originalFaqNote": "よくある質問は韓国語の原文のみ提供されています。",
     "lastFullOn": "最終満車 {date}"
   },
   "nav": {
@@ -108,7 +110,14 @@
     "local": "スポーツ・施設",
     "admin": "運営者ダッシュボード",
     "developers": "開発者 · MCP",
-    "seats": "座席ビュー"
+    "seats": "座席ビュー",
+    "short": {
+      "home": "ホーム",
+      "chat": "AIガイド",
+      "exit": "出庫予報",
+      "calendar": "カレンダー",
+      "more": "その他"
+    }
   },
   "a11y": {
     "language": "言語",
@@ -254,7 +263,9 @@
     "axisX": "終了後の経過(分)",
     "axisY": "待ち(分)",
     "exitArrive": "出口到着",
-    "lineName": "{line}号線"
+    "lineName": "{line}号線",
+    "dataInout2025": "オリンピック公園 入出庫記録(全区域) 2025年",
+    "dataVenueTable": "会場別の座席数の表"
   },
   "calendar": {
     "title": "混雑カレンダー",
@@ -313,7 +324,11 @@
     "transferLog": "警察への移管記録 {n}件",
     "transferRow": "{from} ~ {to} 受付分 → {date} {police}",
     "transferredTip": "この物は {date} に{police}へ移管されました。案内センターにはない可能性があります。",
-    "checkTip": "この物の保管場所は告知からは分かりません。まず案内センターへお問い合わせください。"
+    "checkTip": "この物の保管場所は告知からは分かりません。まず案内センターへお問い合わせください。",
+    "showMore": "あと{n}件を表示",
+    "showMoreLeft": "(残り{left}件)",
+    "shownCount": "{total}件中{shown}件を表示しています",
+    "empty": "条件に合う物がありません。検索語や日付を変えてみてください。"
   },
   "local": {
     "title": "スポーツ・施設",
@@ -399,7 +414,30 @@
     "about": "公園運営者向け画面です。前日の満車予想時刻、臨時駐車場の開放時刻、案内人員の配置、大型公演の重複警告を一画面で見ます。",
     "demoNote": "デモ用パスワードは提出書類にあります。10分以内に5回失敗すると10分間ロックされます。",
     "emptyHint": "パスワードを入力すると入れます。",
-    "readyHint": "入場を押すと確認します。"
+    "readyHint": "入場を押すと確認します。",
+    "checking": "確認中…",
+    "showForecast": "予報を見る",
+    "leadLabel": "臨時駐車場の開放(開演前・分)",
+    "staffLabel": "重複会場ごとの案内人員(名)",
+    "examplesMore": "ほかの例を{n}件見る",
+    "showsOn": "{date} の公演 {n}件",
+    "eventScale": "イベント規模",
+    "scale": {
+      "large": "大型",
+      "medium": "中型",
+      "small": "小型",
+      "none": "イベントなし"
+    },
+    "startUnknown": "開始時刻の情報なし",
+    "venueUnknown": "会場不明",
+    "occupancyNote": "[占有モデル基準] 同規模・曜日の時間帯別占有曲線(公演の重複は反映しない)",
+    "notNeeded": "不要",
+    "staffN": "{n}名",
+    "postSummary": "検証期間 {holdout} · 10分出庫の誤差 {mae}台(平均曲線 {base}台) · 解消時刻の誤差 {clear}分",
+    "endBySurge": "出庫の急増から推定",
+    "qualityChecking": "各データセットの接続を実際の呼び出しで確認しています(最大約8秒)。",
+    "synthetic": "デモ用の合成データに基づく値です",
+    "enterWait": "ダッシュボードを読み込んでいます"
   },
   "developers": {
     "title": "開発者 · MCP",
@@ -591,7 +629,7 @@
       "note": "選んだ公演はこのブラウザにのみ保存されます"
     },
     "stepFree": {
-      "label": "♿ 段差のない道で案内",
+      "label": "段差のない道で案内",
       "note": "地図と駅案内でエレベーター・リフトからの道を先に表示します"
     },
     "steps": {
@@ -601,7 +639,7 @@
       "byCar": "車で来る場合",
       "parkingNow": "現在の駐車状況",
       "gate": "入場ゲート",
-      "gateDesc": "{venue} 入口 — ♿ 段差のない道は{from}から約{min}分",
+      "gateDesc": "{venue} 入口 — 段差のない道は{from}から約{min}分",
       "gateDescPlain": "{venue} 入口",
       "gateNone": "会場入口のデータがありません",
       "seat": "私の座席",

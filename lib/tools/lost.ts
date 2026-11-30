@@ -8,7 +8,8 @@ import { toKoreanKeywords } from "@/lib/lexicon";
 import { nowKST } from "@/lib/time";
 import { DateArg } from "./args";
 import { LangSchema } from "./events";
-import { defineTool, L } from "./types";
+import { lostCenterLabel, lostItemLabel } from "@/lib/i18n/labels";
+import { defineTool, koOriginal, L } from "./types";
 
 const md = (d: string) => `${Number(d.slice(5, 7))}/${Number(d.slice(8, 10))}`;
 const POLICE: Record<string, { en: string; ja: string; zh: string }> = {
@@ -16,6 +17,11 @@ const POLICE: Record<string, { en: string; ja: string; zh: string }> = {
   경찰서: { en: "the police", ja: "警察署", zh: "警察署" },
 };
 const police = (name: string, lang: "ko" | "en" | "ja" | "zh") => (lang === "ko" ? name : (POLICE[name] ?? POLICE["경찰서"])[lang]);
+/** 품명(자유 텍스트): 범주가 잡히면 "Wallet (카드지갑)"처럼 범주 번역 + 원문, 못 잡으면 원문에 '원문(한국어)' 표시 — 번역을 지어내지 않는다(F-12) */
+const itemName = (item: string, lang: "ko" | "en" | "ja" | "zh") => {
+  const l = lostItemLabel(item, lang);
+  return l.categorized ? l.text : koOriginal(item, lang);
+};
 
 /** 한 물건의 보관 상태 문구(요약용, 4개 언어). 화면 문구(messages.lost.status*)와 같은 뜻 */
 function stateText(e: { date: string; contacted?: boolean; center?: string }, transfers: LostTransfer[], nowMs: number, lang: "ko" | "en" | "ja" | "zh") {
@@ -31,9 +37,9 @@ function stateText(e: { date: string; contacted?: boolean; center?: string }, tr
   if (r.status === "held")
     return L(lang, {
       ko: `${e.center ?? "안내센터"} 보관 중, 이관 예정`,
-      en: `kept at ${e.center ?? "the info center"}, to be transferred to the police`,
-      ja: `${e.center ?? "案内センター"}で保管中(移管予定)`,
-      zh: `${e.center ?? "服务中心"}保管中(待移交)`,
+      en: `kept at the ${lostCenterLabel(e.center, "en") ?? "info center"}, to be transferred to the police`,
+      ja: `${lostCenterLabel(e.center, "ja") ?? "案内センター"}で保管中(移管予定)`,
+      zh: `${lostCenterLabel(e.center, "zh") ?? "服务中心"}保管中(待移交)`,
     });
   return L(lang, { ko: "보관 위치 확인 필요", en: "storage location needs checking", ja: "保管場所は要確認", zh: "保管地点需确认" });
 }
@@ -100,19 +106,29 @@ export const searchLostItems = defineTool({
       : "";
     const guide = L(lang, {
       ko: " 이관된 물건은 경찰민원24 '습득물 검색'에서, 안내센터에 있는 물건은 접수한 안내센터(평화의 광장 02-2180-3564~5 · 만남의 광장 02-2180-3566)에서 확인해 주세요. 공연장 안에서 잃어버린 물건은 안내센터가 보관하지 않아 공연 기획사에 문의해야 해요.",
-      en: " Look up transferred items on the police site (경찰민원24, 'found items search'); for items still at the park, call the info center that received them (Peace Plaza 02-2180-3564~5 · Mannam Plaza 02-2180-3566). Items lost inside a concert venue are not kept by the info centers — ask the show's organizer.",
-      ja: " 移管済みの物は警察のサイト(경찰민원24「拾得物検索」)で、公園に残っている物は受け付けた案内センター(平和の広場 02-2180-3564~5 · 出会いの広場 02-2180-3566)へお問い合わせください。公演会場内での落とし物は案内センターでは保管しないため、公演の主催者にお問い合わせください。",
-      zh: " 已移交的物品请在警察网站(경찰민원24“拾得物查询”)查询，仍在公园的物品请联系受理的服务中心(和平广场 02-2180-3564~5 · 相逢广场 02-2180-3566)。演出场馆内遗失的物品不由服务中心保管，请联系演出主办方。",
+      en: " Look up transferred items on the Korean police lost-and-found site (minwon24.police.go.kr — site name in Korean: 경찰민원24, menu '습득물 검색' = found items search); for items still at the park, call the info center that received them (Peace Plaza info center 02-2180-3564~5 · Mannam Plaza info center 02-2180-3566). Items lost inside a concert venue are not kept by the info centers — ask the show's organizer.",
+      ja: " 移管済みの物は韓国警察の拾得物サイト(minwon24.police.go.kr — 韓国語のサイト名: 경찰민원24、メニュー「습득물 검색」= 拾得物検索)で、公園に残っている物は受け付けた案内センター(平和の広場 案内センター 02-2180-3564~5 · 出会いの広場 案内センター 02-2180-3566)へお問い合わせください。公演会場内での落とし物は案内センターでは保管しないため、公演の主催者にお問い合わせください。",
+      zh: " 已移交的物品请在韩国警察的拾得物网站查询(minwon24.police.go.kr — 韩语网站名: 경찰민원24，菜单“습득물 검색”= 拾得物查询)，仍在公园的物品请联系受理的服务中心(和平广场服务中心 02-2180-3564~5 · 相逢广场服务中心 02-2180-3566)。演出场馆内遗失的物品不由服务中心保管，请联系演出主办方。",
     });
     const summary =
       L(lang, {
         ko: `'${q}'(검색어: ${kw || "전체"})로 물건 ${entries.length}개를 찾았어요(${counts}).${top ? ` 가장 최근은 ${top.date} ${top.place ?? ""}에서 주운 ${top.item}이에요(${stateText(top, transfers, nowMs, "ko")}).` : ""}`,
-        en: `'${q}' → searched as [${kw || "all"}]: ${entries.length} items (${counts})${top ? `. Latest: ${top.date} ${top.item} found at ${top.place ?? ""} (${stateText(top, transfers, nowMs, "en")})` : ""}.`,
-        ja: `'${q}' → 検索語 [${kw || "全体"}]、物 ${entries.length}件(${counts})${top ? `。最新: ${top.date} ${top.item}、${top.place ?? ""}(${stateText(top, transfers, nowMs, "ja")})` : ""}。`,
-        zh: `'${q}' → 搜索词 [${kw || "全部"}]，物品 ${entries.length} 件(${counts})${top ? `。最新: ${top.date} ${top.item}，${top.place ?? ""}(${stateText(top, transfers, nowMs, "zh")})` : ""}。`,
+        en: `'${q}' → searched as [${kw || "all"}]: ${entries.length} items (${counts})${top ? `. Latest: ${top.date} ${itemName(top.item, "en")}${top.place ? `, found at ${koOriginal(top.place, "en")}` : ""} (${stateText(top, transfers, nowMs, "en")})` : ""}.`,
+        ja: `'${q}' → 検索語 [${kw || "全体"}]、物 ${entries.length}件(${counts})${top ? `。最新: ${top.date} ${itemName(top.item, "ja")}${top.place ? `、拾得場所 ${koOriginal(top.place, "ja")}` : ""}(${stateText(top, transfers, nowMs, "ja")})` : ""}。`,
+        zh: `'${q}' → 搜索词 [${kw || "全部"}]，物品 ${entries.length} 件(${counts})${top ? `。最新: ${top.date} ${itemName(top.item, "zh")}${top.place ? `，拾得地点 ${koOriginal(top.place, "zh")}` : ""}(${stateText(top, transfers, nowMs, "zh")})` : ""}。`,
       }) +
       lastLine +
       guide;
-    return { data: { query, keywords: kws, items: hits, entries, notices, total: ds.items.length }, sources: [ds.source], summary, card: "lost" };
+    // LLM 에 넘길 간추린 보기: 물건 15개(품명·장소는 원문 + 그 언어의 범주·상태·안내센터 이름)와 집계. 공고 원문 전체는 넘기지 않는다(잘려서 일부만 보이던 문제, F-08)
+    const llm = {
+      query,
+      keywords: kws,
+      totalItems: entries.length,
+      counts: c,
+      latestTransfer: last ? { from: last.from, to: last.to, on: last.on, police: police(last.police, lang) } : undefined,
+      note: "item and place are free text from the Korean notices: quote them as given (Korean) and do not translate or transliterate them; itemLabel/status/center are already in the reply language",
+      items: entries.slice(0, 15).map((e) => ({ date: e.date, item: e.item, itemLabel: lang === "ko" ? undefined : itemName(e.item, lang), place: e.place, status: stateText(e, transfers, nowMs, lang), center: lostCenterLabel(e.center, lang) })),
+    };
+    return { data: { query, keywords: kws, items: hits, entries, notices, total: ds.items.length }, sources: [ds.source], summary, card: "lost", llm };
   },
 });

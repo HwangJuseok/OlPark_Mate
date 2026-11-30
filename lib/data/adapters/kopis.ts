@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { XMLParser } from "fast-xml-parser";
 import { ApiError } from "../keys";
 import { createAdapter } from "../adapter";
@@ -76,6 +78,29 @@ export function normalizeKopis(d: Rec): EventItem | null {
   };
 }
 
+/**
+ * 상세 호출이 실패해 목록 정보만 남은 공연(공연장·요일별 시작 시각·가격이 비어 있음)을 저장본(data/processed/kopis.json, 읽기만)의 같은 공연으로 채운다.
+ * 2026-12-01 실측: 상세 26건 중 18건이 실패한 채 '실시간'으로 들어와 공연장이 빠졌고, 같은 공연이 공연정보 통합 쪽 항목과 합쳐지지 않아
+ * 주말 공연이 5건인데 7건으로 나왔다(F-10). 기간·제목은 실시간 목록 값을 쓰고, 상세 항목만 저장본에서 가져온다. 저장본에도 없는 새 공연은 목록 정보만 둔다.
+ */
+export function fillFromSnapshot(items: EventItem[], snapshot?: EventItem[]): EventItem[] {
+  if (!items.some((e) => !e.venue && !e.schedule)) return items;
+  let snap = snapshot;
+  if (!snap) {
+    try {
+      snap = (JSON.parse(readFileSync(path.join(/* turbopackIgnore: true */ process.cwd(), "data/processed/kopis.json"), "utf8")) as { items: EventItem[] }).items;
+    } catch {
+      return items;
+    }
+  }
+  const byId = new Map(snap.map((e) => [e.id, e]));
+  return items.map((e) => {
+    if (e.venue || e.schedule) return e;
+    const s = byId.get(e.id);
+    return s ? { ...s, title: e.title, startDate: e.startDate, endDate: e.endDate, imageUrl: e.imageUrl ?? s.imageUrl, genre: e.genre ?? s.genre } : e;
+  });
+}
+
 export const kopis = createAdapter<Rec[], EventItem>({
   key: "kopis",
   ttl: 3600,
@@ -89,18 +114,24 @@ export const kopis = createAdapter<Rec[], EventItem>({
       list.push(...rows);
       if (rows.length < 100) break;
     }
-    // 상세는 동시 4개까지(D-077, 외부 기관 부담 제한). 실측 2026-11-30: 차례로 부르면 26건 5.3초 → 동시 4개 약 1.5초. 상세 실패 시 목록 정보만
+    // 상세는 동시 4개까지(D-077, 외부 기관 부담 제한). 실측 2026-11-30: 차례로 부르면 26건 5.3초 → 동시 4개 약 1.5초.
+    // 상세가 실패하면 0.5초 뒤 한 번 더 받고, 그래도 안 되면 목록 정보만 남긴다(→ normalize 에서 저장본의 같은 공연 상세로 채운다)
     return mapLimit(
       list.filter((it) => str(it.mt20id)),
       KOPIS_CONCURRENCY,
       async (it) => {
-        try {
-          return (await call(`pblprfr/${str(it.mt20id)}`))[0] ?? it;
-        } catch {
-          return it;
+        for (let attempt = 0; attempt < 2; attempt++) {
+          try {
+            const d = (await call(`pblprfr/${str(it.mt20id)}`))[0];
+            if (d && str(d.mt13id)) return d;
+          } catch {
+            /* 아래에서 다시 */
+          }
+          if (attempt === 0) await new Promise((r) => setTimeout(r, 500));
         }
+        return it;
       },
     );
   },
-  normalize: (raw) => raw.map(normalizeKopis).filter((x): x is EventItem => !!x),
+  normalize: (raw) => fillFromSnapshot(raw.map(normalizeKopis).filter((x): x is EventItem => !!x)),
 });

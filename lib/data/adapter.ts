@@ -4,6 +4,7 @@ import { after } from "next/server";
 import path from "node:path";
 import { ApiError, type ApiErrorKind } from "./keys";
 import { datasetInfo, hasEnv } from "./registry";
+import { deepDecodeEntities } from "./text";
 import type { DataMode, Dataset, SourceMeta } from "./types";
 
 /**
@@ -63,6 +64,10 @@ const BACKGROUND_KEYS = new Set([
   "operations",
   "events",
   "notices",
+  // 2026-12-01: 게시판형 응답을 Next 데이터 캐시에 넣지 않게 되면서(키가 든 주소가 경고 로그에 남는 문제) 처음 뜬 인스턴스가
+  // 분당 1.5초·일산 1.2초를 기다리게 된다 → 다른 게시판형과 같이 저장본을 먼저 보여 주고 뒤에서 갱신한다
+  "bundang",
+  "ilsan",
 ]);
 
 /** 응답을 보낸 뒤에도 실시간 갱신이 끝날 때까지 서버리스 함수를 살려 둔다(Vercel waitUntil). 요청 밖(스크립트)에선 무시 */
@@ -89,7 +94,9 @@ async function readJson<T>(rel: string): Promise<Envelope<T> | null> {
       "utf8",
     );
     const j = JSON.parse(txt);
-    return Array.isArray(j) ? { items: j } : j;
+    const env: Envelope<T> = Array.isArray(j) ? { items: j } : j;
+    // 원천 문자열의 HTML 엔티티(&gt; &lt; &#x27; &quot; …)를 글자로 — 화면·도구·챗봇이 모두 이 값을 쓴다(F-12). 파일은 바꾸지 않는다
+    return { ...env, items: deepDecodeEntities(env.items ?? []) };
   } catch {
     return null;
   }
@@ -168,7 +175,7 @@ export function createAdapter<Raw, T>(spec: AdapterSpec<Raw, T>) {
       const t0 = Date.now();
       try {
         const raw = await spec.fetchLive();
-        const items = spec.normalize(raw);
+        const items = deepDecodeEntities(spec.normalize(raw));
         latencyMs = Date.now() - t0;
         if (items.length > 0) {
           const data: Dataset<T> = {

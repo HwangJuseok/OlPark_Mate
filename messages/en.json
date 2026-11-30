@@ -76,7 +76,7 @@
       "freeOfCharge": "Free",
       "asOf": "as of {t}",
       "map": "Map",
-      "onlyDisabled": "♿ Only lots with accessible spaces ({n})",
+      "onlyDisabled": "Only lots with accessible spaces ({n})",
       "disabled": "Has accessible parking spaces",
       "all": "See all {n} · sort",
       "sort": "Sort",
@@ -96,6 +96,8 @@
       "ask": "Ask the AI guide"
     },
     "original": "original (Korean)",
+    "moreCount": "Show {n} more",
+    "originalFaqNote": "The official FAQ is available in Korean only; the original text is shown.",
     "lastFullOn": "last full {date}"
   },
   "nav": {
@@ -108,7 +110,14 @@
     "local": "Sports & Leisure",
     "admin": "Operator Dashboard",
     "developers": "Developers · MCP",
-    "seats": "Seat view"
+    "seats": "Seat view",
+    "short": {
+      "home": "Home",
+      "chat": "Assistant",
+      "exit": "Exit",
+      "calendar": "Calendar",
+      "more": "More"
+    }
   },
   "a11y": {
     "language": "Language",
@@ -254,7 +263,9 @@
     "axisX": "Minutes after the show",
     "axisY": "Wait (min)",
     "exitArrive": "Reach the exit",
-    "lineName": "Line {line}"
+    "lineName": "Line {line}",
+    "dataInout2025": "Olympic Park entry/exit records (all zones), 2025",
+    "dataVenueTable": "per-venue seat-count table"
   },
   "calendar": {
     "title": "Crowd Calendar",
@@ -313,7 +324,11 @@
     "transferLog": "Police transfer log ({n})",
     "transferRow": "Received {from} – {to} → {date}, {police}",
     "transferredTip": "This item was transferred to {police} on {date}. It may no longer be at the info center.",
-    "checkTip": "The notices don't say where this item is kept now. Please ask the info center first."
+    "checkTip": "The notices don't say where this item is kept now. Please ask the info center first.",
+    "showMore": "Show {n} more",
+    "showMoreLeft": "({left} left)",
+    "shownCount": "Showing {shown} of {total}",
+    "empty": "No items match. Try a different word or date."
   },
   "local": {
     "title": "Sports & Leisure",
@@ -399,7 +414,30 @@
     "about": "For park operators: tomorrow's expected full-lot time, overflow-lot opening time, staffing by hour, and overlap warnings for large shows, on one screen.",
     "demoNote": "The demo password is in the submission documents. Five failed attempts within 10 minutes lock login for 10 minutes.",
     "emptyHint": "Enter the password to continue.",
-    "readyHint": "Press Enter to sign in."
+    "readyHint": "Press Enter to sign in.",
+    "checking": "Checking…",
+    "showForecast": "Show forecast",
+    "leadLabel": "Overflow lot opens (min before start)",
+    "staffLabel": "Guides per overlapping venue",
+    "examplesMore": "{n} more example dates",
+    "showsOn": "{n} shows on {date}",
+    "eventScale": "Event scale",
+    "scale": {
+      "large": "Large",
+      "medium": "Medium",
+      "small": "Small",
+      "none": "No event"
+    },
+    "startUnknown": "start time not listed",
+    "venueUnknown": "venue unknown",
+    "occupancyNote": "[Occupancy model] hourly occupancy curve of similar event days — does not account for overlapping shows",
+    "notNeeded": "Not needed",
+    "staffN": "{n} staff",
+    "postSummary": "Holdout {holdout} · 10-min exit error {mae} cars (mean curve {base}) · clear-time error {clear} min",
+    "endBySurge": "estimated from the exit surge",
+    "qualityChecking": "Checking each dataset with a real call (up to about 8 seconds).",
+    "synthetic": "Based on synthetic demo data",
+    "enterWait": "Loading the dashboard"
   },
   "developers": {
     "title": "Developers · MCP",
@@ -591,7 +629,7 @@
       "note": "Your choice is stored only in this browser"
     },
     "stepFree": {
-      "label": "♿ Step-free directions",
+      "label": "Step-free directions",
       "note": "Maps and station directions show elevator/lift routes first"
     },
     "steps": {
@@ -601,7 +639,7 @@
       "byCar": "By car",
       "parkingNow": "Parking now",
       "gate": "Entrance gate",
-      "gateDesc": "{venue} entrance — ♿ step-free from {from}, about {min} min",
+      "gateDesc": "{venue} entrance — step-free from {from}, about {min} min",
       "gateDescPlain": "{venue} entrance",
       "gateNone": "No entrance data for this venue",
       "seat": "My seat",
