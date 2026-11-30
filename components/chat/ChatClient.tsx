@@ -11,6 +11,16 @@ type Msg =
   | { role: "user"; content: string }
   | { role: "assistant"; content: string; reply?: ChatReply; error?: boolean };
 
+/**
+ * LLM 답에 가끔 섞여 오는 굵게 표시(별표 두 개로 감싼 구절)를 글자 그대로 보이지 않게 <strong> 으로 그린다.
+ * 짝이 맞을 때만 바꾸고, 그 밖의 마크다운은 건드리지 않는다(답 글 자체·API 응답은 그대로).
+ */
+function Emphasis({ text }: { text: string }) {
+  const parts = text.split("**");
+  if (parts.length < 3 || parts.length % 2 === 0) return <>{text}</>;
+  return <>{parts.map((p, i) => (i % 2 ? <strong key={i} className="font-semibold">{p}</strong> : p))}</>;
+}
+
 export function ChatClient({
   initialQuery,
   title,
@@ -123,7 +133,7 @@ export function ChatClient({
                         {m.reply.mode === "ai" ? t("ai") : t("fallback")}
                       </span>
                     )}
-                    <div>{m.content}</div>
+                    <div>{m.reply?.mode === "ai" ? <Emphasis text={m.content} /> : m.content}</div>
                     {m.reply?.cards.map((c, j) => (
                       <CardRenderer key={j} card={c} />
                     ))}
