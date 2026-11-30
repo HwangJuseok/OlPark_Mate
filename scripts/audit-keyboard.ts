@@ -1,6 +1,6 @@
 /**
  * 키보드만으로 주요 흐름 + 오프라인 동작(최종 점검 2-6). 마우스 없이 Tab·Enter·Space·화살표만 쓴다.
- *  ① 홈 → '어떤 공연이에요?' → 공연 고르기 → 여정 화면  ② 출차 예보: 공연장·출발 시각을 바꿔 결과 갱신  ③ 챗봇 질문  ④ 캘린더 날짜 선택
+ *  ① 홈 → '어떤 공연이에요?' → 공연 고르기 → 저장되고 홈에 여정 타임라인  ② 출차 예보: 공연장·출발 시각을 바꿔 결과 갱신  ③ 챗봇 질문  ④ 캘린더 날짜 선택
  *  ⑤ 서비스워커: 본 화면은 오프라인에서 다시 열리고, 안 본 화면은 오프라인 안내가 뜬다
  * 사용: BASE_URL=http://localhost:3101 npx tsx scripts/audit-keyboard.ts    (TMAP_DISABLE=1 로 띄운 로컬 서버)
  */
@@ -36,11 +36,11 @@ async function main() {
   ok(!!pick, `① 창 안에서 Tab 으로 공연 항목에 닿음: ${pick?.text ?? "-"}`);
   await page.keyboard.press("Enter");
   await page.waitForTimeout(1500);
-  const afterPick = page.url();
-  // 날짜가 여러 개면 날짜를 한 번 더 고른다
-  if (!/myshow|journey/.test(afterPick)) { const d = await tabTo(page, (i) => (i.tag === "BUTTON" || i.tag === "A") && /\d/.test(i.text) && !/닫기|취소/.test(i.text), 20); if (d) { await page.keyboard.press("Enter"); await page.waitForTimeout(1500); } }
-  await page.waitForURL(/myshow|journey/, { timeout: 10000 }).catch(() => null);
-  ok(/myshow|journey/.test(page.url()), `① 키보드만으로 여정 화면 도착: ${page.url().replace(BASE, "")}`);
+  // 날짜가 여러 개면 창이 남아 날짜를 한 번 더 고른다(Tab·Tab·Enter — scripts/a11y.ts 와 같은 순서). 고르면 '내 공연'이 이 기기에 저장되고 홈에 여정이 뜬다
+  if (await page.locator("dialog[open]").count()) { await page.keyboard.press("Tab"); await page.keyboard.press("Tab"); await page.keyboard.press("Enter"); await page.waitForTimeout(1500); }
+  const saved = await page.evaluate(() => !!localStorage.getItem("olpark_myshow"));
+  const timeline = /1\. 도착|도착\s|입장 게이트/.test(await page.locator("main").innerText());
+  ok(saved && timeline, `① 키보드만으로 공연 저장(${saved}) → 홈에 여정 타임라인 표시(${timeline})`);
   await page.keyboard.press("Escape").catch(() => null);
 
   // ② 출차 예보: 공연장 select 를 화살표로 바꾸고 결과가 갱신되는지
