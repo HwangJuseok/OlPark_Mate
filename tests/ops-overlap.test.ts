@@ -73,6 +73,10 @@ describe("get_ops_forecast 응답 정리", () => {
   });
   it("입출차 데이터 표기는 README 와 같다(수집 원본 2,411,225건 / 학습 2,259,594건)", async () => {
     const { DATASET_MAP } = await import("@/lib/data/registry");
-    expect(DATASET_MAP.inout2025.nameKo).toContain("수집 원본 2,411,225건 / 학습 2,259,594건");
+    // F-13: 이름은 포털 등록 제목 그대로, 건수는 출처 줄 뒤에 붙는 detail 로 옮겼다
+    expect(DATASET_MAP.inout2025.nameKo).toBe("올림픽공원 입출차정보(전체구역)");
+    expect(DATASET_MAP.inout2025.detail?.ko).toContain("수집 원본 2,411,225건 / 학습 2,259,594건");
+    const { sourceLine } = await import("@/lib/data/sourceLabel");
+    expect(sourceLine([{ key: "inout2025", provider: "한국체육산업개발(주)", dataset: DATASET_MAP.inout2025.nameKo, mode: "file" }], "ko")).toBe("출처: 한국체육산업개발(주), 올림픽공원 입출차정보(전체구역), 2025, 수집 원본 2,411,225건 / 학습 2,259,594건 [file]");
   });
 });

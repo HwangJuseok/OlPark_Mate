@@ -130,6 +130,7 @@ export default async function AdminPage({
       name: string;
       mode: string;
       count: number | null;
+      countNote?: string;
       modified?: string;
       lagDays: number | null;
       stale: boolean;
@@ -420,7 +421,7 @@ export default async function AdminPage({
                     <td className={`font-semibold ${MODE[r.mode] ?? ""}`}>
                       {r.mode}
                     </td>
-                    <td>{r.count ?? ""}</td>
+                    <td>{r.countNote ?? r.count ?? ""}</td>
                     <td className={r.stale ? "font-semibold text-bad" : ""}>
                       {r.lagDays ?? ""}
                       {r.stale ? ` (${t("stale")})` : ""}

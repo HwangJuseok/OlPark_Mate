@@ -1,4 +1,4 @@
-# 올림픽공원 장미정보(수목정보) (`roses`)
+# 올림픽공원 수목정보 (`roses`)
 - 등급 **A** · 제공 한국체육산업개발(주) · 유형 link · 갱신 실시간 · 최종수정일 2026-09-21
 - 출처: https://www.data.go.kr/data/15024888/openapi.do
 - 엔드포인트: `https://api.kcisa.kr/openapi/service/rest/meta13/getKSCD0801`

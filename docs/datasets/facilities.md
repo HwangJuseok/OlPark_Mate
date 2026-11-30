@@ -1,4 +1,4 @@
-# 올림픽공원 편의시설 정보(화장실·음수대 등 좌표) (`facilities`)
+# 올림픽공원 편의시설 정보 (`facilities`)
 - 등급 **X** · 제공 서울올림픽기념국민체육진흥공단 · 유형 file · 최종수정일 2021-09-24
 - 출처: https://www.data.go.kr/data/15089799/fileData.do
 - 실시간: odcloud `https://api.odcloud.kr/api/15089799/v1/{uddi}` (Swagger 로 최신 uddi 선택) — serviceKey(DATA_GO_KR_KEY), page, perPage (응답 {currentCount, data[], matchCount, page, perPage, totalCount})

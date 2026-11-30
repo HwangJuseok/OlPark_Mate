@@ -1,4 +1,4 @@
-# Open-Meteo 예보(기상청 키 미설정 시 폴백) (`openMeteo`)
+# Open-Meteo Weather Forecast API (`openMeteo`)
 - 등급 **X** · 제공 Open-Meteo (CC BY 4.0) · 유형 api
 - 출처: https://open-meteo.com/
 - 엔드포인트: `https://api.open-meteo.com/v1/forecast`

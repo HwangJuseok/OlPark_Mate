@@ -1,4 +1,4 @@
-# 서울 지하철 실시간 도착정보 (`seoulSubway`)
+# 서울시 지하철 실시간 도착정보 (`seoulSubway`)
 - 등급 **X** · 제공 서울특별시 · 유형 api
 - 출처: https://data.seoul.go.kr/dataList/OA-12764/F/1/datasetView.do
 - 엔드포인트: `http://swopenapi.seoul.go.kr/api/subway/{KEY}/json/realtimeStationArrival/0/10/{STATION}`

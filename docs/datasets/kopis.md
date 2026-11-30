@@ -1,4 +1,4 @@
-# 공연예술통합전산망(KOPIS) 공연정보 — 올림픽공원 (`kopis`)
+# 공연예술통합전산망(KOPIS) 공연정보 (`kopis`)
 - 등급 **X** · 제공 (재)예술경영지원센터 공연예술통합전산망(KOPIS) · 유형 api · 갱신 실시간
 - 출처: https://www.kopis.or.kr
 - 엔드포인트: `https://www.kopis.or.kr/openApi/restful/pblprfr`

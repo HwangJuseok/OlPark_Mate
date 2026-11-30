@@ -14,7 +14,7 @@ export function createMcpServer() {
     { name: "olpark-mate", version: "1.0.0", title: "올팍메이트 — 올림픽공원 공공데이터" },
     {
       instructions:
-        "Olympic Park (Seoul) public-data tools from Korea Sports Promotion Co. (한국체육산업개발). Every result includes `sources` with mode live/file/fixture — mention when data is a fixture (sample) or the exit model is synthetic. Pass `lang` (ko/en/ja/zh) to get the summary and the source line in that language. Cite the source line as the tool returns it, in the answer's language: ko '출처: 한국체육산업개발(주), <데이터 이름> [mode]', en 'Source: Korea Sports Promotion Co. (KSPO&CO), <English name> (<Korean name>) [mode]', ja '出典: …', zh '来源: …'. Keep the original Korean dataset name in parentheses (KOGL attribution).",
+        "Olympic Park (Seoul) public-data tools from Korea Sports Promotion Co. (한국체육산업개발). Every result includes `sources` with a mode: live = fetched from the source just now; file = a saved copy of real data taken at a fixed time (real data, not a sample); fixture = example data. Mention it only when data is a fixture (example) or the exit model is synthetic, and never call file data a sample. Pass `lang` (ko/en/ja/zh) to get the summary and the source line in that language. Cite the source line as the tool returns it, in the answer's language: ko '출처: 한국체육산업개발(주), <데이터 이름> [mode]', en 'Source: Korea Sports Promotion Co. (KSPO&CO), <English name> (<Korean name>) [mode]', ja '出典: …', zh '来源: …'. Keep the original Korean dataset name in parentheses (source attribution; the name is the title registered on the Korean public data portal).",
     }
   );
 

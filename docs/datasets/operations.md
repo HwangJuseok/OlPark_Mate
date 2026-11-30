@@ -1,4 +1,4 @@
-# 올림픽공원 운영현황(입장객·주차장) (`operations`)
+# 올림픽공원 운영현황 (`operations`)
 - 등급 **S** · 제공 한국체육산업개발(주) · 유형 link · 갱신 실시간 · 최종수정일 2026-09-21
 - 출처: https://www.data.go.kr/data/3074924/openapi.do
 - 엔드포인트: `https://api.kcisa.kr/openapi/service/rest/meta12/getKSCD0801`

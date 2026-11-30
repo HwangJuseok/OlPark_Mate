@@ -4,22 +4,22 @@ import { sourceLabel, sourceLine } from "@/lib/data/sourceLabel";
 process.env.OLPARK_OFFLINE = "1";
 process.env.OLPARK_NOW = "2026-11-29T15:00:00+09:00";
 
-const inout = { key: "inout2025", provider: "한국체육산업개발(주)", dataset: "올림픽공원 입출차정보(전체구역, 2025, 수집 원본 2,411,225건 / 학습 2,259,594건)", mode: "file" };
+const inout = { key: "inout2025", provider: "한국체육산업개발(주)", dataset: "올림픽공원 입출차정보(전체구역)", mode: "file" }; // F-13: 이름 = 포털 등록 제목, 건수는 detail
 
 describe("출처 줄 다국어", () => {
   it("영어: 번역 이름 뒤에 한국어 원래 이름을 괄호로, 건수는 뒤에, 상태 그대로", () => {
     expect(sourceLine([inout], "en")).toBe(
       "Source: Korea Sports Promotion Co. (KSPO&CO), Olympic Park parking entry/exit records 2025 (올림픽공원 입출차정보(전체구역)), raw 2,411,225 / training 2,259,594 [file]",
     );
-    expect(sourceLine([inout], "ko")).toBe(`출처: 한국체육산업개발(주), ${inout.dataset} [file]`);
+    expect(sourceLine([inout], "ko")).toBe("출처: 한국체육산업개발(주), 올림픽공원 입출차정보(전체구역), 2025, 수집 원본 2,411,225건 / 학습 2,259,594건 [file]");
   });
   it("일본어·중국어 머리말, 번역 이름이 없으면 한국어 이름만", () => {
     expect(sourceLine([inout], "ja")).toMatch(/^出典: 韓国体育産業開発\(KSPO&CO\), .*\(올림픽공원 입출차정보\(전체구역\)\), 収集原本/);
     expect(sourceLine([inout], "zh")).toMatch(/^来源: /);
-    const noTr = { key: "roses", provider: "한국체육산업개발(주)", dataset: "올림픽공원 장미정보(수목정보)" };
-    expect(sourceLabel(noTr, "ja").dataset).toBe("올림픽공원 장미정보(수목정보)");
+    const noTr = { key: "roses", provider: "한국체육산업개발(주)", dataset: "올림픽공원 수목정보" };
+    expect(sourceLabel(noTr, "ja").dataset).toBe("올림픽공원 수목정보");
     // 공식 제목은 자르지 않는다 — 숫자 괄호 규칙 없음, 건수는 괄호 밖
-    expect(sourceLabel({ key: "inout", provider: "한국체육산업개발(주)", dataset: "올림픽공원 입출차 정보(2024-07, 215,528건)" }, "en").dataset).toBe(
+    expect(sourceLabel({ key: "inout", provider: "한국체육산업개발(주)", dataset: "올림픽공원 입출차 정보" }, "en").dataset).toBe(
       "Olympic Park parking entry/exit records (Jul 2024) (올림픽공원 입출차 정보), 215,528 records",
     );
   });

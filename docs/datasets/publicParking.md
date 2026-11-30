@@ -1,4 +1,4 @@
-# 서울시 공영주차장 안내·실시간 주차대수 + 송파구 주차장정보(공원 근처) (`publicParking`)
+# 서울시 공영주차장 안내 정보 · 서울시 시영주차장 실시간 주차대수 정보 (`publicParking`)
 - 등급 **X** · 제공 서울특별시 · 유형 api · 갱신 실시간 · 최종수정일 2026-11-28
 - 출처: https://data.seoul.go.kr/dataList/OA-13122/S/1/datasetView.do
 - 엔드포인트: `http://openapi.seoul.go.kr:8088/{KEY}/json/GetParkInfo · GetParkingInfo (OA-21709)`

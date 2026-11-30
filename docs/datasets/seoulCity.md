@@ -1,4 +1,4 @@
-# 서울시 실시간 도시데이터(올림픽공원 POI127) (`seoulCity`)
+# 서울시 실시간 도시데이터 (`seoulCity`)
 - 등급 **X** · 제공 서울특별시 · 유형 api
 - 출처: https://data.seoul.go.kr/dataList/OA-21285/A/1/datasetView.do
 - 엔드포인트: `http://openapi.seoul.go.kr:8088/{KEY}/json/citydata/1/5/{AREA}`

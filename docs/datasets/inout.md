@@ -1,4 +1,4 @@
-# 올림픽공원 입출차 정보(2024-07, 215,528건) (`inout`)
+# 올림픽공원 입출차 정보 (`inout`)
 - 등급 **S** · 제공 한국체육산업개발(주) · 유형 file · 최종수정일 2024-07-31
 - 출처: https://www.data.go.kr/data/15138735/fileData.do
 - 실시간: odcloud `https://api.odcloud.kr/api/15138735/v1/{uddi}` (Swagger 로 최신 uddi 선택) — serviceKey(DATA_GO_KR_KEY), page, perPage (응답 {currentCount, data[], matchCount, page, perPage, totalCount})

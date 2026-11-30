@@ -222,6 +222,8 @@ export const getDataQualityReport = defineTool({
         name: lang === "ko" ? s.info.nameKo : s.info.nameEn,
         mode: s.mode,
         count: s.count,
+        // 실시간 호출이 연결 확인용 1행뿐인 데이터(입출차 2025)는 count 가 건수가 아니다 — 그 뜻을 함께 준다(F-13)
+        countNote: s.info.countNote?.[lang],
         modified: s.info.modified,
         cycle: s.info.cycle,
         lagDays,

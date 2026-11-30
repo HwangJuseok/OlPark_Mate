@@ -1,4 +1,4 @@
-# 공연정보 통합(올림픽공원 예정 공연) (`perf`)
+# 공연정보 통합 (`perf`)
 - 등급 **S** · 제공 한국체육산업개발(주) · 유형 link · 갱신 실시간
 - 출처: https://www.culture.go.kr/data
 - 엔드포인트: `https://api.kcisa.kr/openapi/API_CCA_144/request`

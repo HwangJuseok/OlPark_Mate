@@ -1,4 +1,4 @@
-# 올림픽공원 차량입출차·공연·날씨 연계 데이터 (`linked`)
+# 올림픽공원 차량입출차, 공연, 날씨정보 등 연계 데이터 (`linked`)
 - 등급 **S** · 제공 한국체육산업개발(주) · 유형 link · 갱신 실시간 · 최종수정일 2026-09-21
 - 출처: https://www.data.go.kr/data/15164822/openapi.do
 - 엔드포인트: `https://api.kcisa.kr/openapi/API_CPM_009/request`

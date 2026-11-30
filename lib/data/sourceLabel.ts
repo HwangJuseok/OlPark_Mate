@@ -2,8 +2,8 @@
  * 출처 표기를 응답 언어에 맞춘다 — MCP 응답의 출처 줄, 챗봇에 넘기는 출처, 화면 하단 '데이터 출처'가 모두 이것을 쓴다.
  *  - 머리말: ko "출처:", en "Source:", ja "出典:", zh "来源:"
  *  - 기관명: 아래 PROVIDER 사전(한 곳)
- *  - 데이터 이름: 번역 이름 뒤에 데이터셋 메타의 공식 제목(officialKo, 없으면 nameKo)을 괄호로 — 공공누리 출처표시를 위해 자르지 않는다.
- *    건수 같은 부가 정보(detail)는 괄호 밖에 붙인다.
+ *  - 데이터 이름: 번역 이름 뒤에 데이터셋 메타의 등록 제목(nameKo — 공공데이터포털·서울 열린데이터광장 제목 그대로, docs/dataset-titles.md)을 괄호로 — 출처표시를 위해 자르지 않는다.
+ *    건수 같은 부가 정보(detail)는 괄호 밖에 붙인다. 한국어 출처 줄도 "등록 제목, 건수" 꼴이다.
  *    번역 이름은 데이터셋 메타(lib/data/registry.ts 의 nameEn·nameJa·nameZh). 없으면 한국어 이름만 쓴다.
  *  - 상태 [live]/[file]/[fixture] 는 그대로.
  */
@@ -36,8 +36,9 @@ export function providerLabel(provider: string, lang: Lang) {
 }
 
 export function datasetLabel(s: { key?: string; dataset: string }, lang: Lang) {
-  if (lang === "ko") return s.dataset;
   const meta = s.key ? DATASET_MAP[s.key] : undefined;
+  // 한국어: 등록 제목 그대로, 건수 같은 부가 정보는 다른 언어와 같이 이름 뒤에 붙인다(F-13)
+  if (lang === "ko") return meta?.detail?.ko && s.dataset === meta.nameKo ? `${s.dataset}, ${meta.detail.ko}` : s.dataset;
   const field = lang === "en" ? "nameEn" : lang === "ja" ? "nameJa" : "nameZh";
   const tr = meta?.[field] ?? (s.key ? EXTRA[s.key]?.[lang] : undefined);
   // 원래 이름 = 데이터셋 메타의 공식 제목(없으면 메타의 한국어 이름, 메타가 없으면 출처에 적힌 이름). 자르지 않는다

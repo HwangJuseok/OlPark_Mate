@@ -6,6 +6,8 @@ import { PageTitle } from "@/components/ui/PageTitle";
 import { datasetStatuses } from "@/lib/data/status";
 import { toolJsonSchemas } from "@/lib/tools";
 import { navMeta } from "@/lib/meta";
+import { providerLabel } from "@/lib/data/sourceLabel";
+import type { Lang } from "@/lib/tools/types";
 
 export const generateMetadata = navMeta("developers");
 
@@ -178,19 +180,38 @@ async function DatasetStatusCard() {
                     rel="noreferrer"
                     className="-my-1.5 inline-block py-1.5 underline"
                   >
-                    {lang === "ko" ? s.info.nameKo : s.info.nameEn}
+                    {/* 한국어: 포털 등록 제목 그대로. 다른 언어: 번역 이름(등록 제목은 아래 작은 글씨로) */}
+                    {lang === "ko" ? s.info.nameKo : ((lang === "ja" ? s.info.nameJa : lang === "zh" ? s.info.nameZh : undefined) ?? s.info.nameEn)}
                   </a>
+                  {lang !== "ko" && (
+                    <span lang="ko" className="muted block text-2xs">
+                      {s.info.nameKo}
+                    </span>
+                  )}
+                  {(s.info.desc || s.info.detail) && (
+                    <span className="muted block text-2xs leading-snug">
+                      {lang === "ko"
+                        ? (s.info.desc?.ko ?? s.info.detail?.ko)
+                        : (s.info.desc?.en ?? s.info.detail?.[lang as "en" | "ja" | "zh"])}
+                    </span>
+                  )}
                   <span className="muted block font-mono text-2xs">
                     {s.info.key}
                   </span>
                 </td>
-                <td className="muted">{s.info.provider}</td>
+                <td className="muted">{providerLabel(s.info.provider, lang as Lang)}</td>
                 <td>
                   <span className={`chip ${MODE_CLS[s.mode]}`} title={s.note}>
                     {s.mode === "none" ? "—" : tc(`status.${s.mode}`)}
                   </span>
                 </td>
-                <td>{s.count ?? ""}</td>
+                <td>
+                  {s.info.countNote ? (
+                    <span className="text-2xs leading-snug">{s.info.countNote[lang as Lang]}</span>
+                  ) : (
+                    (s.count?.toLocaleString() ?? "")
+                  )}
+                </td>
               </tr>
             ))}
           </tbody>

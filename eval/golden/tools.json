@@ -273,7 +273,7 @@
   },
   "sources": [
    {
-    "dataset": "공연정보 통합(올림픽공원 예정 공연)",
+    "dataset": "공연정보 통합",
     "fetchedAt": "<timestamp>",
     "key": "perf",
     "mode": "file",
@@ -282,7 +282,7 @@
     "url": "https://www.culture.go.kr/data"
    },
    {
-    "dataset": "공연예술통합전산망(KOPIS) 공연정보 — 올림픽공원",
+    "dataset": "공연예술통합전산망(KOPIS) 공연정보",
     "fetchedAt": "<timestamp>",
     "key": "kopis",
     "mode": "file",
@@ -584,7 +584,7 @@
   },
   "sources": [
    {
-    "dataset": "공연정보 통합(올림픽공원 예정 공연)",
+    "dataset": "공연정보 통합",
     "fetchedAt": "<timestamp>",
     "key": "perf",
     "mode": "file",
@@ -593,7 +593,7 @@
     "url": "https://www.culture.go.kr/data"
    },
    {
-    "dataset": "공연예술통합전산망(KOPIS) 공연정보 — 올림픽공원",
+    "dataset": "공연예술통합전산망(KOPIS) 공연정보",
     "fetchedAt": "<timestamp>",
     "key": "kopis",
     "mode": "file",
@@ -895,7 +895,7 @@
   },
   "sources": [
    {
-    "dataset": "공연정보 통합(올림픽공원 예정 공연)",
+    "dataset": "공연정보 통합",
     "fetchedAt": "<timestamp>",
     "key": "perf",
     "mode": "file",
@@ -904,7 +904,7 @@
     "url": "https://www.culture.go.kr/data"
    },
    {
-    "dataset": "공연예술통합전산망(KOPIS) 공연정보 — 올림픽공원",
+    "dataset": "공연예술통합전산망(KOPIS) 공연정보",
     "fetchedAt": "<timestamp>",
     "key": "kopis",
     "mode": "file",
@@ -1206,7 +1206,7 @@
   },
   "sources": [
    {
-    "dataset": "공연정보 통합(올림픽공원 예정 공연)",
+    "dataset": "공연정보 통합",
     "fetchedAt": "<timestamp>",
     "key": "perf",
     "mode": "file",
@@ -1215,7 +1215,7 @@
     "url": "https://www.culture.go.kr/data"
    },
    {
-    "dataset": "공연예술통합전산망(KOPIS) 공연정보 — 올림픽공원",
+    "dataset": "공연예술통합전산망(KOPIS) 공연정보",
     "fetchedAt": "<timestamp>",
     "key": "kopis",
     "mode": "file",
@@ -1767,7 +1767,7 @@
   },
   "sources": [
    {
-    "dataset": "공연정보 통합(올림픽공원 예정 공연)",
+    "dataset": "공연정보 통합",
     "fetchedAt": "<timestamp>",
     "key": "perf",
     "mode": "file",
@@ -1776,7 +1776,7 @@
     "url": "https://www.culture.go.kr/data"
    },
    {
-    "dataset": "공연예술통합전산망(KOPIS) 공연정보 — 올림픽공원",
+    "dataset": "공연예술통합전산망(KOPIS) 공연정보",
     "fetchedAt": "<timestamp>",
     "key": "kopis",
     "mode": "file",
@@ -2353,7 +2353,7 @@
     "url": "https://www.data.go.kr/data/15164156/fileData.do"
    },
    {
-    "dataset": "서울시 공영주차장 안내·실시간 주차대수 + 송파구 주차장정보(공원 근처)",
+    "dataset": "서울시 공영주차장 안내 정보 · 서울시 시영주차장 실시간 주차대수 정보",
     "fetchedAt": "<timestamp>",
     "key": "publicParking",
     "mode": "file",
@@ -2913,7 +2913,7 @@
     "url": "https://www.data.go.kr/data/15164156/fileData.do"
    },
    {
-    "dataset": "서울시 공영주차장 안내·실시간 주차대수 + 송파구 주차장정보(공원 근처)",
+    "dataset": "서울시 공영주차장 안내 정보 · 서울시 시영주차장 실시간 주차대수 정보",
     "fetchedAt": "<timestamp>",
     "key": "publicParking",
     "mode": "file",
@@ -3473,7 +3473,7 @@
     "url": "https://www.data.go.kr/data/15164156/fileData.do"
    },
    {
-    "dataset": "서울시 공영주차장 안내·실시간 주차대수 + 송파구 주차장정보(공원 근처)",
+    "dataset": "서울시 공영주차장 안내 정보 · 서울시 시영주차장 실시간 주차대수 정보",
     "fetchedAt": "<timestamp>",
     "key": "publicParking",
     "mode": "file",
@@ -4033,7 +4033,7 @@
     "url": "https://www.data.go.kr/data/15164156/fileData.do"
    },
    {
-    "dataset": "서울시 공영주차장 안내·실시간 주차대수 + 송파구 주차장정보(공원 근처)",
+    "dataset": "서울시 공영주차장 안내 정보 · 서울시 시영주차장 실시간 주차대수 정보",
     "fetchedAt": "<timestamp>",
     "key": "publicParking",
     "mode": "file",
@@ -4140,7 +4140,7 @@
   },
   "sources": [
    {
-    "dataset": "올림픽공원 입출차정보(전체구역, 2025, 수집 원본 2,411,225건 / 학습 2,259,594건)",
+    "dataset": "올림픽공원 입출차정보(전체구역)",
     "fetchedAt": "<timestamp>",
     "key": "inout2025",
     "mode": "file",
@@ -4148,7 +4148,7 @@
     "url": "https://www.data.go.kr/data/15159093/openapi.do"
    },
    {
-    "dataset": "올림픽공원 차량입출차·공연·날씨 연계 데이터",
+    "dataset": "올림픽공원 차량입출차, 공연, 날씨정보 등 연계 데이터",
     "fetchedAt": "<timestamp>",
     "key": "linked",
     "mode": "file",
@@ -4262,7 +4262,7 @@
   },
   "sources": [
    {
-    "dataset": "올림픽공원 입출차정보(전체구역, 2025, 수집 원본 2,411,225건 / 학습 2,259,594건)",
+    "dataset": "올림픽공원 입출차정보(전체구역)",
     "fetchedAt": "<timestamp>",
     "key": "inout2025",
     "mode": "file",
@@ -4270,7 +4270,7 @@
     "url": "https://www.data.go.kr/data/15159093/openapi.do"
    },
    {
-    "dataset": "올림픽공원 차량입출차·공연·날씨 연계 데이터",
+    "dataset": "올림픽공원 차량입출차, 공연, 날씨정보 등 연계 데이터",
     "fetchedAt": "<timestamp>",
     "key": "linked",
     "mode": "file",
@@ -4384,7 +4384,7 @@
   },
   "sources": [
    {
-    "dataset": "올림픽공원 입출차정보(전체구역, 2025, 수집 원본 2,411,225건 / 학습 2,259,594건)",
+    "dataset": "올림픽공원 입출차정보(전체구역)",
     "fetchedAt": "<timestamp>",
     "key": "inout2025",
     "mode": "file",
@@ -4392,7 +4392,7 @@
     "url": "https://www.data.go.kr/data/15159093/openapi.do"
    },
    {
-    "dataset": "올림픽공원 차량입출차·공연·날씨 연계 데이터",
+    "dataset": "올림픽공원 차량입출차, 공연, 날씨정보 등 연계 데이터",
     "fetchedAt": "<timestamp>",
     "key": "linked",
     "mode": "file",
@@ -4506,7 +4506,7 @@
   },
   "sources": [
    {
-    "dataset": "올림픽공원 입출차정보(전체구역, 2025, 수집 원본 2,411,225건 / 학습 2,259,594건)",
+    "dataset": "올림픽공원 입출차정보(전체구역)",
     "fetchedAt": "<timestamp>",
     "key": "inout2025",
     "mode": "file",
@@ -4514,7 +4514,7 @@
     "url": "https://www.data.go.kr/data/15159093/openapi.do"
    },
    {
-    "dataset": "올림픽공원 차량입출차·공연·날씨 연계 데이터",
+    "dataset": "올림픽공원 차량입출차, 공연, 날씨정보 등 연계 데이터",
     "fetchedAt": "<timestamp>",
     "key": "linked",
     "mode": "file",
@@ -4628,7 +4628,7 @@
   },
   "sources": [
    {
-    "dataset": "올림픽공원 입출차정보(전체구역, 2025, 수집 원본 2,411,225건 / 학습 2,259,594건)",
+    "dataset": "올림픽공원 입출차정보(전체구역)",
     "fetchedAt": "<timestamp>",
     "key": "inout2025",
     "mode": "file",
@@ -4636,7 +4636,7 @@
     "url": "https://www.data.go.kr/data/15159093/openapi.do"
    },
    {
-    "dataset": "올림픽공원 차량입출차·공연·날씨 연계 데이터",
+    "dataset": "올림픽공원 차량입출차, 공연, 날씨정보 등 연계 데이터",
     "fetchedAt": "<timestamp>",
     "key": "linked",
     "mode": "file",
@@ -4772,7 +4772,7 @@
   },
   "sources": [
    {
-    "dataset": "올림픽공원 입출차정보(전체구역, 2025, 수집 원본 2,411,225건 / 학습 2,259,594건)",
+    "dataset": "올림픽공원 입출차정보(전체구역)",
     "fetchedAt": "<timestamp>",
     "key": "inout2025",
     "mode": "file",
@@ -4780,7 +4780,7 @@
     "url": "https://www.data.go.kr/data/15159093/openapi.do"
    },
    {
-    "dataset": "올림픽공원 차량입출차·공연·날씨 연계 데이터",
+    "dataset": "올림픽공원 차량입출차, 공연, 날씨정보 등 연계 데이터",
     "fetchedAt": "<timestamp>",
     "key": "linked",
     "mode": "file",
@@ -4916,7 +4916,7 @@
   },
   "sources": [
    {
-    "dataset": "올림픽공원 입출차정보(전체구역, 2025, 수집 원본 2,411,225건 / 학습 2,259,594건)",
+    "dataset": "올림픽공원 입출차정보(전체구역)",
     "fetchedAt": "<timestamp>",
     "key": "inout2025",
     "mode": "file",
@@ -4924,7 +4924,7 @@
     "url": "https://www.data.go.kr/data/15159093/openapi.do"
    },
    {
-    "dataset": "올림픽공원 차량입출차·공연·날씨 연계 데이터",
+    "dataset": "올림픽공원 차량입출차, 공연, 날씨정보 등 연계 데이터",
     "fetchedAt": "<timestamp>",
     "key": "linked",
     "mode": "file",
@@ -5060,7 +5060,7 @@
   },
   "sources": [
    {
-    "dataset": "올림픽공원 입출차정보(전체구역, 2025, 수집 원본 2,411,225건 / 학습 2,259,594건)",
+    "dataset": "올림픽공원 입출차정보(전체구역)",
     "fetchedAt": "<timestamp>",
     "key": "inout2025",
     "mode": "file",
@@ -5068,7 +5068,7 @@
     "url": "https://www.data.go.kr/data/15159093/openapi.do"
    },
    {
-    "dataset": "올림픽공원 차량입출차·공연·날씨 연계 데이터",
+    "dataset": "올림픽공원 차량입출차, 공연, 날씨정보 등 연계 데이터",
     "fetchedAt": "<timestamp>",
     "key": "linked",
     "mode": "file",
@@ -5204,7 +5204,7 @@
   },
   "sources": [
    {
-    "dataset": "올림픽공원 입출차정보(전체구역, 2025, 수집 원본 2,411,225건 / 학습 2,259,594건)",
+    "dataset": "올림픽공원 입출차정보(전체구역)",
     "fetchedAt": "<timestamp>",
     "key": "inout2025",
     "mode": "file",
@@ -5212,7 +5212,7 @@
     "url": "https://www.data.go.kr/data/15159093/openapi.do"
    },
    {
-    "dataset": "올림픽공원 차량입출차·공연·날씨 연계 데이터",
+    "dataset": "올림픽공원 차량입출차, 공연, 날씨정보 등 연계 데이터",
     "fetchedAt": "<timestamp>",
     "key": "linked",
     "mode": "file",
@@ -5791,7 +5791,7 @@
     "url": "https://www.data.go.kr/data/15084084/openapi.do"
    },
    {
-    "dataset": "공연정보 통합(올림픽공원 예정 공연)",
+    "dataset": "공연정보 통합",
     "fetchedAt": "<timestamp>",
     "key": "perf",
     "mode": "file",
@@ -5800,7 +5800,7 @@
     "url": "https://www.culture.go.kr/data"
    },
    {
-    "dataset": "공연예술통합전산망(KOPIS) 공연정보 — 올림픽공원",
+    "dataset": "공연예술통합전산망(KOPIS) 공연정보",
     "fetchedAt": "<timestamp>",
     "key": "kopis",
     "mode": "file",
@@ -6005,7 +6005,7 @@
     "url": "https://www.data.go.kr/data/15084084/openapi.do"
    },
    {
-    "dataset": "공연정보 통합(올림픽공원 예정 공연)",
+    "dataset": "공연정보 통합",
     "fetchedAt": "<timestamp>",
     "key": "perf",
     "mode": "file",
@@ -6014,7 +6014,7 @@
     "url": "https://www.culture.go.kr/data"
    },
    {
-    "dataset": "공연예술통합전산망(KOPIS) 공연정보 — 올림픽공원",
+    "dataset": "공연예술통합전산망(KOPIS) 공연정보",
     "fetchedAt": "<timestamp>",
     "key": "kopis",
     "mode": "file",
@@ -6219,7 +6219,7 @@
     "url": "https://www.data.go.kr/data/15084084/openapi.do"
    },
    {
-    "dataset": "공연정보 통합(올림픽공원 예정 공연)",
+    "dataset": "공연정보 통합",
     "fetchedAt": "<timestamp>",
     "key": "perf",
     "mode": "file",
@@ -6228,7 +6228,7 @@
     "url": "https://www.culture.go.kr/data"
    },
    {
-    "dataset": "공연예술통합전산망(KOPIS) 공연정보 — 올림픽공원",
+    "dataset": "공연예술통합전산망(KOPIS) 공연정보",
     "fetchedAt": "<timestamp>",
     "key": "kopis",
     "mode": "file",
@@ -6433,7 +6433,7 @@
     "url": "https://www.data.go.kr/data/15084084/openapi.do"
    },
    {
-    "dataset": "공연정보 통합(올림픽공원 예정 공연)",
+    "dataset": "공연정보 통합",
     "fetchedAt": "<timestamp>",
     "key": "perf",
     "mode": "file",
@@ -6442,7 +6442,7 @@
     "url": "https://www.culture.go.kr/data"
    },
    {
-    "dataset": "공연예술통합전산망(KOPIS) 공연정보 — 올림픽공원",
+    "dataset": "공연예술통합전산망(KOPIS) 공연정보",
     "fetchedAt": "<timestamp>",
     "key": "kopis",
     "mode": "file",
@@ -6664,7 +6664,7 @@
     "url": "https://www.data.go.kr/data/15084084/openapi.do"
    },
    {
-    "dataset": "공연정보 통합(올림픽공원 예정 공연)",
+    "dataset": "공연정보 통합",
     "fetchedAt": "<timestamp>",
     "key": "perf",
     "mode": "file",
@@ -6673,7 +6673,7 @@
     "url": "https://www.culture.go.kr/data"
    },
    {
-    "dataset": "공연예술통합전산망(KOPIS) 공연정보 — 올림픽공원",
+    "dataset": "공연예술통합전산망(KOPIS) 공연정보",
     "fetchedAt": "<timestamp>",
     "key": "kopis",
     "mode": "file",
@@ -13630,7 +13630,7 @@
   },
   "sources": [
    {
-    "dataset": "올림픽공원 편의시설 정보(화장실·음수대 등 좌표)",
+    "dataset": "올림픽공원 편의시설 정보",
     "fetchedAt": "<timestamp>",
     "key": "facilities",
     "mode": "file",
@@ -13670,7 +13670,7 @@
   },
   "sources": [
    {
-    "dataset": "올림픽공원 편의시설 정보(화장실·음수대 등 좌표)",
+    "dataset": "올림픽공원 편의시설 정보",
     "fetchedAt": "<timestamp>",
     "key": "facilities",
     "mode": "file",
@@ -13710,7 +13710,7 @@
   },
   "sources": [
    {
-    "dataset": "올림픽공원 편의시설 정보(화장실·음수대 등 좌표)",
+    "dataset": "올림픽공원 편의시설 정보",
     "fetchedAt": "<timestamp>",
     "key": "facilities",
     "mode": "file",
@@ -13750,7 +13750,7 @@
   },
   "sources": [
    {
-    "dataset": "올림픽공원 편의시설 정보(화장실·음수대 등 좌표)",
+    "dataset": "올림픽공원 편의시설 정보",
     "fetchedAt": "<timestamp>",
     "key": "facilities",
     "mode": "file",
@@ -13779,7 +13779,7 @@
   },
   "sources": [
    {
-    "dataset": "올림픽공원 편의시설 정보(화장실·음수대 등 좌표)",
+    "dataset": "올림픽공원 편의시설 정보",
     "fetchedAt": "<timestamp>",
     "key": "facilities",
     "mode": "file",
@@ -13797,7 +13797,7 @@
    "season": "autumn",
    "sources": [
     {
-     "dataset": "올림픽공원 생태공원 갤러리(비정형데이터)",
+     "dataset": "올림픽공원 생태공원 갤러리",
      "fetchedAt": "<timestamp>",
      "key": "ecoPhotos",
      "mode": "file",
@@ -13806,7 +13806,7 @@
      "url": "https://www.data.go.kr/data/15056581/openapi.do"
     },
     {
-     "dataset": "올림픽공원 장미정보(수목정보)",
+     "dataset": "올림픽공원 수목정보",
      "fetchedAt": "<timestamp>",
      "key": "roses",
      "mode": "file",
@@ -13942,7 +13942,7 @@
   },
   "sources": [
    {
-    "dataset": "올림픽공원 생태공원 갤러리(비정형데이터)",
+    "dataset": "올림픽공원 생태공원 갤러리",
     "fetchedAt": "<timestamp>",
     "key": "ecoPhotos",
     "mode": "file",
@@ -13951,7 +13951,7 @@
     "url": "https://www.data.go.kr/data/15056581/openapi.do"
    },
    {
-    "dataset": "올림픽공원 장미정보(수목정보)",
+    "dataset": "올림픽공원 수목정보",
     "fetchedAt": "<timestamp>",
     "key": "roses",
     "mode": "file",
@@ -13996,7 +13996,7 @@
    "season": "autumn",
    "sources": [
     {
-     "dataset": "올림픽공원 생태공원 갤러리(비정형데이터)",
+     "dataset": "올림픽공원 생태공원 갤러리",
      "fetchedAt": "<timestamp>",
      "key": "ecoPhotos",
      "mode": "file",
@@ -14005,7 +14005,7 @@
      "url": "https://www.data.go.kr/data/15056581/openapi.do"
     },
     {
-     "dataset": "올림픽공원 장미정보(수목정보)",
+     "dataset": "올림픽공원 수목정보",
      "fetchedAt": "<timestamp>",
      "key": "roses",
      "mode": "file",
@@ -14141,7 +14141,7 @@
   },
   "sources": [
    {
-    "dataset": "올림픽공원 생태공원 갤러리(비정형데이터)",
+    "dataset": "올림픽공원 생태공원 갤러리",
     "fetchedAt": "<timestamp>",
     "key": "ecoPhotos",
     "mode": "file",
@@ -14150,7 +14150,7 @@
     "url": "https://www.data.go.kr/data/15056581/openapi.do"
    },
    {
-    "dataset": "올림픽공원 장미정보(수목정보)",
+    "dataset": "올림픽공원 수목정보",
     "fetchedAt": "<timestamp>",
     "key": "roses",
     "mode": "file",
@@ -14195,7 +14195,7 @@
    "season": "autumn",
    "sources": [
     {
-     "dataset": "올림픽공원 생태공원 갤러리(비정형데이터)",
+     "dataset": "올림픽공원 생태공원 갤러리",
      "fetchedAt": "<timestamp>",
      "key": "ecoPhotos",
      "mode": "file",
@@ -14204,7 +14204,7 @@
      "url": "https://www.data.go.kr/data/15056581/openapi.do"
     },
     {
-     "dataset": "올림픽공원 장미정보(수목정보)",
+     "dataset": "올림픽공원 수목정보",
      "fetchedAt": "<timestamp>",
      "key": "roses",
      "mode": "file",
@@ -14340,7 +14340,7 @@
   },
   "sources": [
    {
-    "dataset": "올림픽공원 생태공원 갤러리(비정형데이터)",
+    "dataset": "올림픽공원 생태공원 갤러리",
     "fetchedAt": "<timestamp>",
     "key": "ecoPhotos",
     "mode": "file",
@@ -14349,7 +14349,7 @@
     "url": "https://www.data.go.kr/data/15056581/openapi.do"
    },
    {
-    "dataset": "올림픽공원 장미정보(수목정보)",
+    "dataset": "올림픽공원 수목정보",
     "fetchedAt": "<timestamp>",
     "key": "roses",
     "mode": "file",
@@ -14394,7 +14394,7 @@
    "season": "autumn",
    "sources": [
     {
-     "dataset": "올림픽공원 생태공원 갤러리(비정형데이터)",
+     "dataset": "올림픽공원 생태공원 갤러리",
      "fetchedAt": "<timestamp>",
      "key": "ecoPhotos",
      "mode": "file",
@@ -14403,7 +14403,7 @@
      "url": "https://www.data.go.kr/data/15056581/openapi.do"
     },
     {
-     "dataset": "올림픽공원 장미정보(수목정보)",
+     "dataset": "올림픽공원 수목정보",
      "fetchedAt": "<timestamp>",
      "key": "roses",
      "mode": "file",
@@ -14539,7 +14539,7 @@
   },
   "sources": [
    {
-    "dataset": "올림픽공원 생태공원 갤러리(비정형데이터)",
+    "dataset": "올림픽공원 생태공원 갤러리",
     "fetchedAt": "<timestamp>",
     "key": "ecoPhotos",
     "mode": "file",
@@ -14548,7 +14548,7 @@
     "url": "https://www.data.go.kr/data/15056581/openapi.do"
    },
    {
-    "dataset": "올림픽공원 장미정보(수목정보)",
+    "dataset": "올림픽공원 수목정보",
     "fetchedAt": "<timestamp>",
     "key": "roses",
     "mode": "file",
@@ -19261,13 +19261,13 @@
   },
   "sources": [
    {
-    "dataset": "전국체육시설 정보(송파구 — 공원 근처 체육시설)",
+    "dataset": "전국체육시설 정보",
     "fetchedAt": "<timestamp>",
     "key": "nearbyFacilities",
     "mode": "file",
     "note": "실시간 API 스냅샷(2026-11-30) — 장애 시 폴백용",
     "provider": "서울올림픽기념국민체육진흥공단",
-    "url": "https://www.data.go.kr/tcs/dss/selectDataSetList.do?keyword=%EC%A0%84%EA%B5%AD%EC%B2%B4%EC%9C%A1%EC%8B%9C%EC%84%A4"
+    "url": "https://www.data.go.kr/data/15113986/openapi.do"
    }
   ],
   "summary": "Sports facilities near the park: 31 public facilities (nearest: 올림픽공원 자전거경기장 0.22 km, 올림픽역도경기장 0.26 km, 올림픽공원 핸드볼경기장 0.27 km, 올림픽공원 케이스포돔 0.31 km), 877 private. (Korean source)"
@@ -20365,7 +20365,7 @@
   },
   "sources": [
    {
-    "dataset": "공연정보 통합(올림픽공원 예정 공연)",
+    "dataset": "공연정보 통합",
     "fetchedAt": "<timestamp>",
     "key": "perf",
     "mode": "file",
@@ -21088,7 +21088,7 @@
   },
   "sources": [
    {
-    "dataset": "공연정보 통합(올림픽공원 예정 공연)",
+    "dataset": "공연정보 통합",
     "fetchedAt": "<timestamp>",
     "key": "perf",
     "mode": "file",
@@ -21811,7 +21811,7 @@
   },
   "sources": [
    {
-    "dataset": "공연정보 통합(올림픽공원 예정 공연)",
+    "dataset": "공연정보 통합",
     "fetchedAt": "<timestamp>",
     "key": "perf",
     "mode": "file",
@@ -22534,7 +22534,7 @@
   },
   "sources": [
    {
-    "dataset": "공연정보 통합(올림픽공원 예정 공연)",
+    "dataset": "공연정보 통합",
     "fetchedAt": "<timestamp>",
     "key": "perf",
     "mode": "file",
@@ -23070,7 +23070,7 @@
   },
   "sources": [
    {
-    "dataset": "공연정보 통합(올림픽공원 예정 공연)",
+    "dataset": "공연정보 통합",
     "fetchedAt": "<timestamp>",
     "key": "perf",
     "mode": "file",
@@ -23079,7 +23079,7 @@
     "url": "https://www.culture.go.kr/data"
    },
    {
-    "dataset": "공연예술통합전산망(KOPIS) 공연정보 — 올림픽공원",
+    "dataset": "공연예술통합전산망(KOPIS) 공연정보",
     "fetchedAt": "<timestamp>",
     "key": "kopis",
     "mode": "file",
@@ -23113,7 +23113,7 @@
     "url": "https://www.data.go.kr/data/15164156/fileData.do"
    },
    {
-    "dataset": "올림픽공원 입출차정보(전체구역, 2025, 수집 원본 2,411,225건 / 학습 2,259,594건)",
+    "dataset": "올림픽공원 입출차정보(전체구역)",
     "fetchedAt": "<timestamp>",
     "key": "inout2025",
     "mode": "file",
@@ -23121,7 +23121,7 @@
     "url": "https://www.data.go.kr/data/15159093/openapi.do"
    },
    {
-    "dataset": "올림픽공원 차량입출차·공연·날씨 연계 데이터",
+    "dataset": "올림픽공원 차량입출차, 공연, 날씨정보 등 연계 데이터",
     "fetchedAt": "<timestamp>",
     "key": "linked",
     "mode": "file",
@@ -23314,7 +23314,7 @@
   },
   "sources": [
    {
-    "dataset": "공연정보 통합(올림픽공원 예정 공연)",
+    "dataset": "공연정보 통합",
     "fetchedAt": "<timestamp>",
     "key": "perf",
     "mode": "file",
@@ -23323,7 +23323,7 @@
     "url": "https://www.culture.go.kr/data"
    },
    {
-    "dataset": "공연예술통합전산망(KOPIS) 공연정보 — 올림픽공원",
+    "dataset": "공연예술통합전산망(KOPIS) 공연정보",
     "fetchedAt": "<timestamp>",
     "key": "kopis",
     "mode": "file",
@@ -23357,7 +23357,7 @@
     "url": "https://www.data.go.kr/data/15164156/fileData.do"
    },
    {
-    "dataset": "올림픽공원 입출차정보(전체구역, 2025, 수집 원본 2,411,225건 / 학습 2,259,594건)",
+    "dataset": "올림픽공원 입출차정보(전체구역)",
     "fetchedAt": "<timestamp>",
     "key": "inout2025",
     "mode": "file",
@@ -23365,7 +23365,7 @@
     "url": "https://www.data.go.kr/data/15159093/openapi.do"
    },
    {
-    "dataset": "올림픽공원 차량입출차·공연·날씨 연계 데이터",
+    "dataset": "올림픽공원 차량입출차, 공연, 날씨정보 등 연계 데이터",
     "fetchedAt": "<timestamp>",
     "key": "linked",
     "mode": "file",
@@ -23558,7 +23558,7 @@
   },
   "sources": [
    {
-    "dataset": "공연정보 통합(올림픽공원 예정 공연)",
+    "dataset": "공연정보 통합",
     "fetchedAt": "<timestamp>",
     "key": "perf",
     "mode": "file",
@@ -23567,7 +23567,7 @@
     "url": "https://www.culture.go.kr/data"
    },
    {
-    "dataset": "공연예술통합전산망(KOPIS) 공연정보 — 올림픽공원",
+    "dataset": "공연예술통합전산망(KOPIS) 공연정보",
     "fetchedAt": "<timestamp>",
     "key": "kopis",
     "mode": "file",
@@ -23601,7 +23601,7 @@
     "url": "https://www.data.go.kr/data/15164156/fileData.do"
    },
    {
-    "dataset": "올림픽공원 입출차정보(전체구역, 2025, 수집 원본 2,411,225건 / 학습 2,259,594건)",
+    "dataset": "올림픽공원 입출차정보(전체구역)",
     "fetchedAt": "<timestamp>",
     "key": "inout2025",
     "mode": "file",
@@ -23609,7 +23609,7 @@
     "url": "https://www.data.go.kr/data/15159093/openapi.do"
    },
    {
-    "dataset": "올림픽공원 차량입출차·공연·날씨 연계 데이터",
+    "dataset": "올림픽공원 차량입출차, 공연, 날씨정보 등 연계 데이터",
     "fetchedAt": "<timestamp>",
     "key": "linked",
     "mode": "file",
@@ -23802,7 +23802,7 @@
   },
   "sources": [
    {
-    "dataset": "공연정보 통합(올림픽공원 예정 공연)",
+    "dataset": "공연정보 통합",
     "fetchedAt": "<timestamp>",
     "key": "perf",
     "mode": "file",
@@ -23811,7 +23811,7 @@
     "url": "https://www.culture.go.kr/data"
    },
    {
-    "dataset": "공연예술통합전산망(KOPIS) 공연정보 — 올림픽공원",
+    "dataset": "공연예술통합전산망(KOPIS) 공연정보",
     "fetchedAt": "<timestamp>",
     "key": "kopis",
     "mode": "file",
@@ -23845,7 +23845,7 @@
     "url": "https://www.data.go.kr/data/15164156/fileData.do"
    },
    {
-    "dataset": "올림픽공원 입출차정보(전체구역, 2025, 수집 원본 2,411,225건 / 학습 2,259,594건)",
+    "dataset": "올림픽공원 입출차정보(전체구역)",
     "fetchedAt": "<timestamp>",
     "key": "inout2025",
     "mode": "file",
@@ -23853,7 +23853,7 @@
     "url": "https://www.data.go.kr/data/15159093/openapi.do"
    },
    {
-    "dataset": "올림픽공원 차량입출차·공연·날씨 연계 데이터",
+    "dataset": "올림픽공원 차량입출차, 공연, 날씨정보 등 연계 데이터",
     "fetchedAt": "<timestamp>",
     "key": "linked",
     "mode": "file",
@@ -24046,7 +24046,7 @@
   },
   "sources": [
    {
-    "dataset": "공연정보 통합(올림픽공원 예정 공연)",
+    "dataset": "공연정보 통합",
     "fetchedAt": "<timestamp>",
     "key": "perf",
     "mode": "file",
@@ -24055,7 +24055,7 @@
     "url": "https://www.culture.go.kr/data"
    },
    {
-    "dataset": "공연예술통합전산망(KOPIS) 공연정보 — 올림픽공원",
+    "dataset": "공연예술통합전산망(KOPIS) 공연정보",
     "fetchedAt": "<timestamp>",
     "key": "kopis",
     "mode": "file",
@@ -24089,7 +24089,7 @@
     "url": "https://www.data.go.kr/data/15164156/fileData.do"
    },
    {
-    "dataset": "올림픽공원 입출차정보(전체구역, 2025, 수집 원본 2,411,225건 / 학습 2,259,594건)",
+    "dataset": "올림픽공원 입출차정보(전체구역)",
     "fetchedAt": "<timestamp>",
     "key": "inout2025",
     "mode": "file",
@@ -24097,7 +24097,7 @@
     "url": "https://www.data.go.kr/data/15159093/openapi.do"
    },
    {
-    "dataset": "올림픽공원 차량입출차·공연·날씨 연계 데이터",
+    "dataset": "올림픽공원 차량입출차, 공연, 날씨정보 등 연계 데이터",
     "fetchedAt": "<timestamp>",
     "key": "linked",
     "mode": "file",
@@ -24135,7 +24135,7 @@
      "liveError": "offline",
      "mode": "file",
      "modified": "2026-09-21",
-     "name": "올림픽공원 차량입출차·공연·날씨 연계 데이터",
+     "name": "올림픽공원 차량입출차, 공연, 날씨정보 등 연계 데이터",
      "stale": false,
      "tier": "S"
     },
@@ -24147,12 +24147,13 @@
      "liveError": "offline",
      "mode": "file",
      "modified": "2024-07-31",
-     "name": "올림픽공원 입출차 정보(2024-07, 215,528건)",
+     "name": "올림픽공원 입출차 정보",
      "stale": false,
      "tier": "S"
     },
     {
      "count": 1,
+     "countNote": "실시간 연결 확인 · 학습 2,259,594건",
      "cycle": "실시간",
      "issues": [],
      "key": "inout2025",
@@ -24160,7 +24161,7 @@
      "liveError": "offline",
      "mode": "file",
      "modified": "2026-08-11",
-     "name": "올림픽공원 입출차정보(전체구역, 2025, 수집 원본 2,411,225건 / 학습 2,259,594건)",
+     "name": "올림픽공원 입출차정보(전체구역)",
      "stale": true,
      "tier": "S"
     },
@@ -24232,7 +24233,7 @@
      "lagDays": null,
      "liveError": "offline",
      "mode": "file",
-     "name": "공연정보 통합(올림픽공원 예정 공연)",
+     "name": "공연정보 통합",
      "stale": false,
      "tier": "S"
     },
@@ -24244,7 +24245,7 @@
      "lagDays": null,
      "liveError": "offline",
      "mode": "file",
-     "name": "공연예술통합전산망(KOPIS) 공연정보 — 올림픽공원",
+     "name": "공연예술통합전산망(KOPIS) 공연정보",
      "stale": false,
      "tier": "X"
     },
@@ -24270,7 +24271,7 @@
      "liveError": "offline",
      "mode": "fixture",
      "modified": "2026-09-21",
-     "name": "올림픽공원 운영현황(입장객·주차장)",
+     "name": "올림픽공원 운영현황",
      "stale": false,
      "tier": "S"
     },
@@ -24338,7 +24339,7 @@
      "liveError": "offline",
      "mode": "file",
      "modified": "2026-09-21",
-     "name": "올림픽공원 장미정보(수목정보)",
+     "name": "올림픽공원 수목정보",
      "stale": false,
      "tier": "A"
     },
@@ -24419,7 +24420,7 @@
      "liveError": "offline",
      "mode": "file",
      "modified": "2026-07-13",
-     "name": "올림픽공원 생태공원 갤러리(비정형데이터)",
+     "name": "올림픽공원 생태공원 갤러리",
      "stale": false,
      "tier": "A"
     },
@@ -24639,7 +24640,7 @@
      "liveError": "offline",
      "mode": "file",
      "modified": "2026-09-21",
-     "name": "올림픽공원 도서정보(지샘터)",
+     "name": "올림픽공원 도서정보",
      "stale": false,
      "tier": "B"
     },
@@ -24680,7 +24681,7 @@
      "key": "kmaForecast",
      "lagDays": null,
      "mode": "none",
-     "name": "기상청 단기예보 조회서비스(동네예보)",
+     "name": "단기예보 조회서비스",
      "stale": false,
      "tier": "X"
     },
@@ -24695,7 +24696,7 @@
      "liveError": "offline",
      "mode": "file",
      "modified": "2021-09-24",
-     "name": "올림픽공원 편의시설 정보(화장실·음수대 등 좌표)",
+     "name": "올림픽공원 편의시설 정보",
      "rows": 161,
      "stale": false,
      "tier": "X"
@@ -24709,7 +24710,7 @@
      "liveError": "offline",
      "mode": "file",
      "modified": "2026-11-28",
-     "name": "전국체육시설 정보(송파구 — 공원 근처 체육시설)",
+     "name": "전국체육시설 정보",
      "stale": false,
      "tier": "X"
     },
@@ -24719,7 +24720,7 @@
      "key": "openMeteo",
      "lagDays": null,
      "mode": "live",
-     "name": "Open-Meteo 예보(기상청 키 미설정 시 폴백)",
+     "name": "Open-Meteo Weather Forecast API",
      "stale": false,
      "tier": "X"
     },
@@ -24729,7 +24730,7 @@
      "key": "seoulCity",
      "lagDays": null,
      "mode": "none",
-     "name": "서울시 실시간 도시데이터(올림픽공원 POI127)",
+     "name": "서울시 실시간 도시데이터",
      "stale": false,
      "tier": "X"
     },
@@ -24742,7 +24743,7 @@
      "liveError": "offline",
      "mode": "file",
      "modified": "2026-11-28",
-     "name": "서울시 공영주차장 안내·실시간 주차대수 + 송파구 주차장정보(공원 근처)",
+     "name": "서울시 공영주차장 안내 정보 · 서울시 시영주차장 실시간 주차대수 정보",
      "stale": false,
      "tier": "X"
     },
@@ -24752,7 +24753,7 @@
      "key": "seoulSubway",
      "lagDays": null,
      "mode": "none",
-     "name": "서울 지하철 실시간 도착정보",
+     "name": "서울시 지하철 실시간 도착정보",
      "stale": false,
      "tier": "X"
     }
@@ -24799,6 +24800,7 @@
     },
     {
      "count": 1,
+     "countNote": "live connection check · 2,259,594 training rows",
      "cycle": "실시간",
      "issues": [],
      "key": "inout2025",
@@ -25445,6 +25447,7 @@
     },
     {
      "count": 1,
+     "countNote": "リアルタイム接続確認 · 学習 2,259,594件",
      "cycle": "실시간",
      "issues": [],
      "key": "inout2025",
@@ -26091,6 +26094,7 @@
     },
     {
      "count": 1,
+     "countNote": "实时连接确认 · 训练 2,259,594条",
      "cycle": "실시간",
      "issues": [],
      "key": "inout2025",

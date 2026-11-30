@@ -26,10 +26,14 @@ export interface DatasetInfo {
   /** 일본어·중국어 이름(있을 때만). 없으면 출처 줄은 한국어 이름만 쓴다 */
   nameJa?: string;
   nameZh?: string;
-  /** 공공데이터포털 상세 페이지의 공식 제목(기관명 접두어 제외). 출처 줄의 원래 이름 — 없으면 nameKo */
+  /** (옛 필드) nameKo 가 등록 제목이 아니던 때의 공식 제목. 지금은 nameKo 가 곧 등록 제목이라 쓰지 않는다 — 있으면 출처 줄의 원래 이름으로 우선한다 */
   officialKo?: string;
-  /** 이름 뒤 괄호 밖에 붙일 부가 정보(건수 등), 언어별 */
-  detail?: { en: string; ja: string; zh: string };
+  /** 출처 줄에서 이름 뒤에 붙일 부가 정보(건수 등), 언어별. 이름(등록 제목)에는 넣지 않는다 */
+  detail?: { ko?: string; en: string; ja: string; zh: string };
+  /** /developers 표에서 이름 아래 작은 글씨로 보일 설명(범위·쓰임). ja·zh 는 en 을 쓴다 */
+  desc?: { ko: string; en: string };
+  /** /developers 표의 건수 칸에 숫자 대신 보일 말 — 실시간 호출이 연결 확인용 1행뿐인 데이터(입출차 2025)의 "1"이 건수로 읽히지 않게 */
+  countNote?: { ko: string; en: string; ja: string; zh: string };
   provider: string;
   /** data.go.kr(또는 제공처) 상세페이지 */
   url: string;
