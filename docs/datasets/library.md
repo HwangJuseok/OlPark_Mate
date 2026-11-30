@@ -1,4 +1,4 @@
-# 올림픽공원(지샘터) 도서정보 (`library`)
+# 올림픽공원 도서정보(지샘터) (`library`)
 - 등급 **B** · 제공 한국체육산업개발(주) · 유형 link · 갱신 실시간 · 최종수정일 2026-09-21
 - 출처: https://www.data.go.kr/data/15008517/openapi.do
 - 엔드포인트: `https://api.kcisa.kr/openapi/service/rest/meta2018/getKSCD0820181`

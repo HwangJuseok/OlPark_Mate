@@ -1,4 +1,4 @@
-# 기상청 단기예보(동네예보) (`kmaForecast`)
+# 기상청 단기예보 조회서비스(동네예보) (`kmaForecast`)
 - 등급 **X** · 제공 기상청 · 유형 api
 - 출처: https://www.data.go.kr/data/15084084/openapi.do
 - 엔드포인트: `https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getVilageFcst`

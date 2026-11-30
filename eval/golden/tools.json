@@ -13669,7 +13669,7 @@
    "season": "autumn",
    "sources": [
     {
-     "dataset": "생태공원 갤러리(비정형데이터)",
+     "dataset": "올림픽공원 생태공원 갤러리(비정형데이터)",
      "fetchedAt": "<timestamp>",
      "key": "ecoPhotos",
      "mode": "file",
@@ -13696,7 +13696,7 @@
      "url": "https://www.data.go.kr/data/15056986/openapi.do"
     },
     {
-     "dataset": "생태공원 갤러리",
+     "dataset": "올림픽공원 생태공원 갤러리",
      "fetchedAt": "<timestamp>",
      "key": "ecoGallery",
      "mode": "file",
@@ -13814,7 +13814,7 @@
   },
   "sources": [
    {
-    "dataset": "생태공원 갤러리(비정형데이터)",
+    "dataset": "올림픽공원 생태공원 갤러리(비정형데이터)",
     "fetchedAt": "<timestamp>",
     "key": "ecoPhotos",
     "mode": "file",
@@ -13841,7 +13841,7 @@
     "url": "https://www.data.go.kr/data/15056986/openapi.do"
    },
    {
-    "dataset": "생태공원 갤러리",
+    "dataset": "올림픽공원 생태공원 갤러리",
     "fetchedAt": "<timestamp>",
     "key": "ecoGallery",
     "mode": "file",
@@ -13868,7 +13868,7 @@
    "season": "autumn",
    "sources": [
     {
-     "dataset": "생태공원 갤러리(비정형데이터)",
+     "dataset": "올림픽공원 생태공원 갤러리(비정형데이터)",
      "fetchedAt": "<timestamp>",
      "key": "ecoPhotos",
      "mode": "file",
@@ -13895,7 +13895,7 @@
      "url": "https://www.data.go.kr/data/15056986/openapi.do"
     },
     {
-     "dataset": "생태공원 갤러리",
+     "dataset": "올림픽공원 생태공원 갤러리",
      "fetchedAt": "<timestamp>",
      "key": "ecoGallery",
      "mode": "file",
@@ -14013,7 +14013,7 @@
   },
   "sources": [
    {
-    "dataset": "생태공원 갤러리(비정형데이터)",
+    "dataset": "올림픽공원 생태공원 갤러리(비정형데이터)",
     "fetchedAt": "<timestamp>",
     "key": "ecoPhotos",
     "mode": "file",
@@ -14040,7 +14040,7 @@
     "url": "https://www.data.go.kr/data/15056986/openapi.do"
    },
    {
-    "dataset": "생태공원 갤러리",
+    "dataset": "올림픽공원 생태공원 갤러리",
     "fetchedAt": "<timestamp>",
     "key": "ecoGallery",
     "mode": "file",
@@ -14067,7 +14067,7 @@
    "season": "autumn",
    "sources": [
     {
-     "dataset": "생태공원 갤러리(비정형데이터)",
+     "dataset": "올림픽공원 생태공원 갤러리(비정형데이터)",
      "fetchedAt": "<timestamp>",
      "key": "ecoPhotos",
      "mode": "file",
@@ -14094,7 +14094,7 @@
      "url": "https://www.data.go.kr/data/15056986/openapi.do"
     },
     {
-     "dataset": "생태공원 갤러리",
+     "dataset": "올림픽공원 생태공원 갤러리",
      "fetchedAt": "<timestamp>",
      "key": "ecoGallery",
      "mode": "file",
@@ -14212,7 +14212,7 @@
   },
   "sources": [
    {
-    "dataset": "생태공원 갤러리(비정형데이터)",
+    "dataset": "올림픽공원 생태공원 갤러리(비정형데이터)",
     "fetchedAt": "<timestamp>",
     "key": "ecoPhotos",
     "mode": "file",
@@ -14239,7 +14239,7 @@
     "url": "https://www.data.go.kr/data/15056986/openapi.do"
    },
    {
-    "dataset": "생태공원 갤러리",
+    "dataset": "올림픽공원 생태공원 갤러리",
     "fetchedAt": "<timestamp>",
     "key": "ecoGallery",
     "mode": "file",
@@ -14266,7 +14266,7 @@
    "season": "autumn",
    "sources": [
     {
-     "dataset": "생태공원 갤러리(비정형데이터)",
+     "dataset": "올림픽공원 생태공원 갤러리(비정형데이터)",
      "fetchedAt": "<timestamp>",
      "key": "ecoPhotos",
      "mode": "file",
@@ -14293,7 +14293,7 @@
      "url": "https://www.data.go.kr/data/15056986/openapi.do"
     },
     {
-     "dataset": "생태공원 갤러리",
+     "dataset": "올림픽공원 생태공원 갤러리",
      "fetchedAt": "<timestamp>",
      "key": "ecoGallery",
      "mode": "file",
@@ -14411,7 +14411,7 @@
   },
   "sources": [
    {
-    "dataset": "생태공원 갤러리(비정형데이터)",
+    "dataset": "올림픽공원 생태공원 갤러리(비정형데이터)",
     "fetchedAt": "<timestamp>",
     "key": "ecoPhotos",
     "mode": "file",
@@ -14438,7 +14438,7 @@
     "url": "https://www.data.go.kr/data/15056986/openapi.do"
    },
    {
-    "dataset": "생태공원 갤러리",
+    "dataset": "올림픽공원 생태공원 갤러리",
     "fetchedAt": "<timestamp>",
     "key": "ecoGallery",
     "mode": "file",
@@ -24247,7 +24247,7 @@
      "liveError": "offline",
      "mode": "file",
      "modified": "2026-09-21",
-     "name": "생태공원 갤러리",
+     "name": "올림픽공원 생태공원 갤러리",
      "stale": false,
      "tier": "A"
     },
@@ -24302,7 +24302,7 @@
      "liveError": "offline",
      "mode": "file",
      "modified": "2026-07-13",
-     "name": "생태공원 갤러리(비정형데이터)",
+     "name": "올림픽공원 생태공원 갤러리(비정형데이터)",
      "stale": false,
      "tier": "A"
     },
@@ -24534,7 +24534,7 @@
      "liveError": "offline",
      "mode": "file",
      "modified": "2026-09-21",
-     "name": "올림픽공원(지샘터) 도서정보",
+     "name": "올림픽공원 도서정보(지샘터)",
      "stale": false,
      "tier": "B"
     },
@@ -24588,7 +24588,7 @@
      "key": "kmaForecast",
      "lagDays": null,
      "mode": "none",
-     "name": "기상청 단기예보(동네예보)",
+     "name": "기상청 단기예보 조회서비스(동네예보)",
      "stale": false,
      "tier": "X"
     },

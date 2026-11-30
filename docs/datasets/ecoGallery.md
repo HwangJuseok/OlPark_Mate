@@ -1,4 +1,4 @@
-# 생태공원 갤러리 (`ecoGallery`)
+# 올림픽공원 생태공원 갤러리 (`ecoGallery`)
 - 등급 **A** · 제공 한국체육산업개발(주) · 유형 link · 갱신 실시간 · 최종수정일 2026-09-21
 - 출처: https://www.data.go.kr/data/15056581/openapi.do
 - 엔드포인트: `https://api.kcisa.kr/openapi/service/rest/meta/KSCseng`

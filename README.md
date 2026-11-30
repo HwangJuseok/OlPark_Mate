@@ -82,7 +82,7 @@
 
 - **배포 주소: https://opmate.vercel.app** (Vercel 서울 리전, 실제 키로 동작)
 - **활용 데이터**
-  - **한국체육산업개발 41종**: 실시간 29 · 저장 파일 3 · 행 수 초과→파일 3 · 응답 없음→저장본 2 · 응답 형식 이상→샘플 2 · 키 없음→샘플 1 · 미연결 1. 실제 호출 점검 결과는 [DATA_STATUS.md](DATA_STATUS.md)에 있습니다.
+  - **한국체육산업개발 41종**: 실시간 31 · 저장 파일 3 · 행 수 초과→파일 3 · 응답 형식 이상→샘플 2 · 키 없음→샘플 1 · 미연결 1(2026-11-30 점검). 실제 호출 점검 결과는 [DATA_STATUS.md](DATA_STATUS.md)에 있습니다.
   - **다른 기관**:
 
     | 기관 | 데이터 |
@@ -301,7 +301,7 @@ claude mcp add --transport http olpark https://opmate.vercel.app/api/mcp
 npm install
 cp .env.example .env.local        # 키는 없어도 됩니다(저장본·샘플로 동작)
 npm run dev                        # http://localhost:3000
-npm test                           # 단위 테스트 43개(vitest)
+npm test                           # 단위 테스트(vitest, 2026-11-30 기준 141개)
 npm run validate:all               # 모든 검증 표 다시 만들기(원본이 없으면 data/validation 집계본 사용)
 npx tsx scripts/check-numbers.ts   # README·문서 수치가 검증 출력과 같은지 확인(CI에서도 실행)
 npm run golden:check               # 도구 16종 응답이 측정 시점(golden)과 글자 하나 다르지 않은지
