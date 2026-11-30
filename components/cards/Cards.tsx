@@ -768,6 +768,11 @@ function LostDetail({
 }) {
   const t = useTranslations("lost");
   const tc = useTranslations("common");
+  const lang = useLocale() as Lang;
+  const itemText = (s: string) => {
+    const r = lostItemLabel(s, lang);
+    return r.categorized || lang === "ko" ? r.text : `${r.text} (${tc("original")})`;
+  };
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const d = ref.current;
