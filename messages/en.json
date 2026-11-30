@@ -573,6 +573,7 @@
     "stepFree": "Step-free from the elevator: {min} min",
     "stepFreeLift": "Step-free from the wheelchair lift: {min} min",
     "route": "Route",
+    "more": "{n} more stations",
     "note": "TMAP pedestrian routes · elevator/lift locations from Seoul open data"
   },
   "journey": {

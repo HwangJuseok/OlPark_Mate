@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { stationAccess, stationPoint, venueAccess } from "@/lib/data/venueAccess";
 import { VENUE_MAP } from "@/lib/data/venues";
 import { routeView, tmapStart, type OsmFeature, type TmapResult } from "@/lib/map/routeView";
-import { mw, stationName } from "@/lib/map/stationNames";
+import { lineLabel, mw, stationName } from "@/lib/map/stationNames";
 import { useStepFree } from "@/lib/map/useStepFree";
 import type { Lang } from "@/lib/tools/types";
 import type { MapMarker } from "./LeafletMap";
@@ -24,7 +24,8 @@ export function RoutePanel({ venue, title }: { venue?: string; title?: string })
   const kind = stepFree ? "stepFree" : "normal";
   const acc = venueAccess(venue);
   const v = venue ? VENUE_MAP[venue] : undefined;
-  const stations = useMemo(() => (acc ? acc.routes.map((r) => r.station).slice(0, 2) : []), [acc]);
+  // 저장본에 있는 역 모두(걷는 시간 순). 새 역 데이터가 아직 없는 배포에서는 있는 역만 나온다(F-14)
+  const stations = useMemo(() => (acc ? acc.routes.map((r) => r.station) : []), [acc]);
   const [station, setStation] = useState<string | null>(null);
   const st = station && stations.includes(station) ? station : stations[0];
   // 결과는 요청 키와 함께 둔다 — 키가 다르면 '불러오는 중'(effect 안에서 setState 를 바로 부르지 않기 위해)
@@ -103,16 +104,41 @@ export function RoutePanel({ venue, title }: { venue?: string; title?: string })
         <button type="button" aria-pressed={stepFree} onClick={() => setStepFree(true)} className={btn(stepFree)}>
           {mw("stepFree", lang)}
         </button>
-        {stations.length > 1 && (
-          <span className="ml-auto flex gap-1">
-            {stations.map((s) => (
-              <button key={s} type="button" aria-pressed={s === st} onClick={() => setStation(s)} className={`chip text-xs ${s === st ? "font-bold" : ""}`}>
-                {stationName(s, lang)}
-              </button>
-            ))}
-          </span>
-        )}
       </div>
+      {/* 출발 역: 걷는 시간 순 칩 — 노선 색 점 + 호선 + 걷는 시간, 가장 가까운 역에 표시. 좁은 화면에서는 줄바꿈 */}
+      {stations.length > 1 && (
+        <div role="group" aria-label={mw("stationPick", lang)}>
+          <p className="muted mb-1 text-2xs">{mw("stationPick", lang)}</p>
+          <div className="flex flex-wrap gap-1.5">
+            {stations.map((s, i) => {
+              const r = acc.routes.find((x) => x.station === s)!;
+              const min = stepFree ? (r.stepFree?.timeMin ?? r.timeMin) : r.timeMin;
+              return (
+                <button
+                  key={s}
+                  type="button"
+                  aria-pressed={s === st}
+                  onClick={() => setStation(s)}
+                  className={`tap flex min-h-11 flex-col items-start justify-center rounded-[var(--radius-control)] border px-3 py-1 text-left ${s === st ? "chip-on border-[var(--brand-400)]" : "border-[var(--line)] bg-[var(--card)] text-ink-800"}`}
+                >
+                  <span className="flex items-center gap-1.5 text-sm font-semibold leading-tight">
+                    <span aria-hidden className="flex gap-0.5">
+                      {r.lines.split("·").map((l) => (
+                        <span key={l} className="inline-block h-2.5 w-2.5 rounded-full outline outline-1 outline-[var(--line)]" style={{ background: `var(--subway-${l})` }} />
+                      ))}
+                    </span>
+                    {stationName(s, lang)}
+                    {i === 0 && <span className="pill pill-ok !px-1.5 !py-0 text-2xs">{mw("nearest", lang)}</span>}
+                  </span>
+                  <span className={`text-2xs leading-tight ${s === st ? "" : "muted"}`}>
+                    {lineLabel(r.lines, lang)} · {mw("minutes", lang, { n: min })}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
       {/* 넓은 컨테이너(≥48rem)에서만 지도 옆에 단계 안내, 좁으면 아래 */}
       <div className="grid gap-3 @3xl:grid-cols-[minmax(0,1fr)_260px]">
         <div>

@@ -11,6 +11,7 @@ import { loadExitModel, modelSources } from "@/lib/model/load";
 import type { DayKind, Scale, Weather } from "@/lib/model/types";
 import { dayType, todayKST } from "@/lib/time";
 import { LangSchema } from "./events";
+import { stationNameFull } from "@/lib/map/stationNames";
 import { defineTool, L, type Lang } from "./types";
 
 /**
@@ -294,6 +295,8 @@ export interface TripPlan {
     realtime?: { line: string; msg: string }[];
     /** 그 요일·공연 끝나는 시각 열차 혼잡도(SK 지오비전 퍼즐 통계, 저장본에 있을 때만) */
     congestion?: { line: string; pct: number }[];
+    /** 공원 둘레의 다른 역(걷는 시간 순) — 몽촌토성역(8호선)·한성백제역(9호선) 등. 저장본에 있는 역만(F-14) */
+    otherStations?: { station: string; stationEn: string; lines: string; walkMin: number; distanceM: number; stepFreeMin?: number }[];
   };
   recommend: "car" | "subway";
 }
@@ -327,7 +330,9 @@ export const planTripHome = defineTool({
       minutes_after_end: 0, // 종료 직후 공연장을 나선다(대기는 차까지 10분 걸은 뒤 출구 도착 기준)
     });
     // 걷기: TMAP 보행자 경로 저장본(가장 빠른 역)이 있으면 그것, 없으면 가정값
-    const access = venueAccess(pred.venue)?.routes[0];
+    const allRoutes = venueAccess(pred.venue)?.routes ?? [];
+    const access = allRoutes[0];
+    const otherStations = allRoutes.slice(1).map((r) => ({ station: `${r.station}역`, stationEn: `${STATION_EN[r.station] ?? r.station} Stn`, lines: r.lines, walkMin: r.timeMin, distanceM: r.distanceM, stepFreeMin: r.stepFree?.timeMin }));
     const st = access
       ? {
           station: `${access.station}역`,
@@ -363,10 +368,21 @@ export const planTripHome = defineTool({
         total: subwayTotal,
         realtime,
         congestion: congestion.length ? congestion : undefined,
+        otherStations: otherStations.length ? otherStations : undefined,
       },
       recommend: subwayTotal < carTotal ? "subway" : "car",
     };
-    const stn = (l: Lang) => (l === "ko" ? st.station : st.stationEn);
+    // 역 이름은 답 언어 표기로(F-11): 저장본에 있는 역은 4개 언어 표, 가정값(저장본 없음)은 한국어·영어 이름
+    const stn = (l: Lang) => (access ? stationNameFull(access.station, l) : l === "ko" ? st.station : st.stationEn);
+    const others = allRoutes.slice(1);
+    const otherTxt = others.length
+      ? L(lang, {
+          ko: ` 다른 역까지 걷기: ${others.map((r) => `${stationNameFull(r.station, "ko")}(${r.lines}호선) ${r.timeMin}분`).join(", ")}.`,
+          en: ` Walk to other stations: ${others.map((r) => `${stationNameFull(r.station, "en")} (Line ${r.lines}) ${r.timeMin} min`).join(", ")}.`,
+          ja: ` ほかの駅まで徒歩: ${others.map((r) => `${stationNameFull(r.station, "ja")}(${r.lines}号線) ${r.timeMin}分`).join("、")}。`,
+          zh: ` 步行到其他车站: ${others.map((r) => `${stationNameFull(r.station, "zh")}(${r.lines}号线) ${r.timeMin}分钟`).join("、")}。`,
+        })
+      : "";
     const summary = L(lang, {
       ko: `차로 가면 주차장을 빠져나가기까지 약 ${carTotal}분 걸려요(대기 ${pred.at.p50}분, 혼잡하면 ${pred.at.p90}분). 지하철은 ${stn(lang)}(${st.lines}호선)까지 걷기 ${st.walkMin}분, 역 혼잡 ${STATION_DELAY[pred.scale]}분, 배차 ${HEADWAY_WAIT}분으로 약 ${subwayTotal}분이에요. ${plan.recommend === "subway" ? "지하철" : "차"}이 더 빨라요.`,
       en: `Car: ~${carTotal} min until you exit the lot (wait ${pred.at.p50}, busy ${pred.at.p90}). Subway: ${stn(lang)} (Line ${st.lines}) walk ${st.walkMin} + station crowd ${STATION_DELAY[pred.scale]} + headway ${HEADWAY_WAIT} ≈ ${subwayTotal} min. Recommended: ${plan.recommend}.`,
@@ -377,16 +393,16 @@ export const planTripHome = defineTool({
     const sf = access?.stepFree;
     const stepTxt = sf
       ? L(lang, {
-          ko: ` 계단 없이 가려면 ${st.station} ${sf.via === "lift" ? "휠체어 리프트" : "엘리베이터"}에서 공연장까지 걸어서 약 ${sf.timeMin}분(${sf.distanceM}m)이에요.`,
-          en: ` Step-free: from the ${sf.via === "lift" ? "wheelchair lift" : "elevator"} at ${st.stationEn} it is about ${sf.timeMin} min (${sf.distanceM} m) on foot to the venue.`,
-          ja: ` 段差なしなら${st.stationEn}の${sf.via === "lift" ? "車いすリフト" : "エレベーター"}から会場まで徒歩約${sf.timeMin}分(${sf.distanceM}m)。`,
-          zh: ` 无台阶路线: 从${st.stationEn}的${sf.via === "lift" ? "轮椅升降机" : "电梯"}步行到场馆约${sf.timeMin}分钟(${sf.distanceM}米)。`,
+          ko: ` 계단 없이 가려면 ${stn("ko")} ${sf.via === "lift" ? "휠체어 리프트" : "엘리베이터"}에서 공연장까지 걸어서 약 ${sf.timeMin}분(${sf.distanceM}m)이에요.`,
+          en: ` Step-free: from the ${sf.via === "lift" ? "wheelchair lift" : "elevator"} at ${stn("en")} it is about ${sf.timeMin} min (${sf.distanceM} m) on foot to the venue.`,
+          ja: ` 段差なしなら${stn("ja")}の${sf.via === "lift" ? "車いすリフト" : "エレベーター"}から会場まで徒歩約${sf.timeMin}分(${sf.distanceM}m)。`,
+          zh: ` 无台阶路线: 从${stn("zh")}的${sf.via === "lift" ? "轮椅升降机" : "电梯"}步行到场馆约${sf.timeMin}分钟(${sf.distanceM}米)。`,
         })
       : "";
     return {
       data: { plan, prediction: pred },
       sources,
-      summary: venueFallbackNote(venue, lang) + summary + stepTxt,
+      summary: venueFallbackNote(venue, lang) + summary + stepTxt + otherTxt,
       card: "trip",
     };
   },

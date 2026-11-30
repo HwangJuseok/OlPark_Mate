@@ -1,16 +1,13 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import {
-  kakaoRoute,
-  STATION_EN,
-  stationPoint,
-  venueAccess,
-} from "@/lib/data/venueAccess";
+import { kakaoRoute, stationPoint, venueAccess } from "@/lib/data/venueAccess";
+import { stationName } from "@/lib/map/stationNames";
+import type { Lang } from "@/lib/tools/types";
 import { VENUE_MAP } from "@/lib/data/venues";
 
 /**
- * 역에서 공연장까지 걷는 길(TMAP 보행자 경로) — 가까운 역 2곳, 각 역의 ♿ 계단 없는 길(엘리베이터·리프트에서 출발).
+ * 역에서 공연장까지 걷는 길(TMAP 보행자 경로) — 가까운 역 2곳을 먼저, 나머지 역은 '더 보기'로. 각 역의 계단 없는 길(엘리베이터·리프트에서 출발).
  * '길 보기'는 카카오맵 길찾기로 넘긴다(출발: 역 또는 엘리베이터 좌표, 도착: 공연장 좌표).
  */
 export function StationRoutes({
@@ -27,18 +24,9 @@ export function StationRoutes({
   if (!a || !v) return null;
   const vName = locale === "ko" ? v.nameKo : v.nameEn;
   const dest = { name: v.nameKo, lat: a.lat, lon: a.lon };
-  return (
-    <div>
-      {!compact && (
-        <p className="text-xs font-semibold text-ink-800">{t("title")}</p>
-      )}
-      <ul className="mt-1 divide-y divide-[var(--line)]">
-        {a.routes.slice(0, 2).map((r) => {
+  const row = (r: (typeof a.routes)[number]) => {
           const st = stationPoint(r.station);
-          const stName =
-            locale === "ko"
-              ? `${r.station}역`
-              : `${STATION_EN[r.station] ?? r.station} Stn`;
+          const stName = stationName(r.station, locale as Lang);
           return (
             <li
               key={r.station}
@@ -93,8 +81,24 @@ export function StationRoutes({
               )}
             </li>
           );
-        })}
+        };
+  return (
+    <div>
+      {!compact && (
+        <p className="text-xs font-semibold text-ink-800">{t("title")}</p>
+      )}
+      <ul className="mt-1 divide-y divide-[var(--line)]">
+        {a.routes.slice(0, 2).map(row)}
       </ul>
+      {/* 나머지 역(몽촌토성·한성백제 등)은 접어 둔다 — 저장본에 있는 역만 나온다(F-14) */}
+      {a.routes.length > 2 && (
+        <details className="group">
+          <summary className="tap flex min-h-11 cursor-pointer items-center text-xs font-semibold text-brand-700">
+            {t("more", { n: a.routes.length - 2 })}
+          </summary>
+          <ul className="divide-y divide-[var(--line)] border-t border-[var(--line)]">{a.routes.slice(2).map(row)}</ul>
+        </details>
+      )}
       <p className="muted mt-0.5 text-2xs">{t("note")}</p>
     </div>
   );

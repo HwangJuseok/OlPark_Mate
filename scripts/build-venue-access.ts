@@ -11,6 +11,9 @@
  * 사용: npx tsx --env-file=.env scripts/build-venue-access.ts [--puzzle=0] [--transit=0] [--routes]
  *   ⚠ SK 한도: 지오비전 퍼즐(지하철 혼잡도) 한 달 10회. 기본은 아무 SK 호출도 하지 않는다
  *   저장본에 있는 것은 다시 부르지 않는다. 혼잡도는 실행마다 --puzzle 횟수만큼 빈 칸을 채운다(한도가 작은 상품)
+ *   2026-12-01(F-14, D-082): 공연장마다 가까운 3개 역만 두던 것을 공원 둘레 5개 역 모두로 넓혔다(몽촌토성역·한성백제역이 모든 공연장에 나오게).
+ *   이미 있는 역→공연장 쌍은 그대로 두고 빠진 쌍만 TMAP 보행자 경로를 부른다(쌍마다 일반 1회 + 계단 없는 길 1회). 실제 호출 수를 끝에 출력한다.
+ *   엘리베이터·리프트 위치도 저장본에 5개 역이 모두 있으면 다시 받지 않는다(--access 로 다시)
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
@@ -71,11 +74,13 @@ async function tmapGet(path: string) {
   if (!r.ok) throw new Error(`${path.split("?")[0]} HTTP ${r.status}`);
   return r.json();
 }
+let walkCalls = 0; // 이번 실행의 TMAP 보행자 경로 실제 호출 수
 async function walk(
   from: { lat: number; lon: number },
   to: { lat: number; lon: number },
   searchOption: 0 | 30,
 ) {
+  walkCalls++;
   const r = await fetch(
     "https://apis.openapi.sk.com/tmap/routes/pedestrian?version=1",
     {
@@ -159,77 +164,86 @@ async function main() {
   let transitBudget = arg("transit", 0); // 대중교통: 기본 0 — 일부러 --transit=3 처럼 줄 때만
 
   // 2) 엘리베이터·리프트(공원 둘레 역만) — 서울시 API(한도 넉넉)
-  const [elev, lift] = await Promise.all([
-    seoulPoints("tbTraficElvtr"),
-    seoulPoints("tbTraficEntrcLft"),
-  ]);
-  const access = stations.map((s) => ({
-    station: s.name,
-    elevators: elev
-      .filter((e) => e.station.startsWith(s.name))
-      .map(({ lat, lon }) => ({ lat, lon })),
-    lifts: lift
-      .filter((e) => e.station.startsWith(s.name))
-      .map(({ lat, lon }) => ({ lat, lon })),
-  }));
+  type Acc = { station: string; elevators: { lat: number; lon: number }[]; lifts: { lat: number; lon: number }[] };
+  const prevAccess = (Array.isArray(prev.access) ? prev.access : Object.values(prev.access ?? {})) as Acc[];
+  let access: Acc[];
+  if (!process.argv.includes("--access") && stations.every((s) => prevAccess.some((a) => a.station === s.name))) {
+    access = stations.map((s) => prevAccess.find((a) => a.station === s.name)!); // 저장본 그대로(서울시 API 를 다시 부르지 않음)
+  } else {
+    const [elev, lift] = await Promise.all([
+      seoulPoints("tbTraficElvtr"),
+      seoulPoints("tbTraficEntrcLft"),
+    ]);
+    access = stations.map((s) => ({
+      station: s.name,
+      elevators: elev
+        .filter((e) => e.station.startsWith(s.name))
+        .map(({ lat, lon }) => ({ lat, lon })),
+      lifts: lift
+        .filter((e) => e.station.startsWith(s.name))
+        .map(({ lat, lon }) => ({ lat, lon })),
+    }));
+  }
 
   // 3·4) 공연장 좌표(TMAP POI) + 도보 경로 — 저장본에 있으면 건너뜀(--routes 로 다시)
   const venues: Record<
     string,
     { poiName: string; lat: number; lon: number; routes: unknown[] }
   > = redoRoutes ? {} : (prev.venues ?? {});
+  type Route = { station: string; lines: string; distanceM: number; timeMin: number; stepFree?: { distanceM: number; timeMin: number; via: "elevator" | "lift"; from: { lat: number; lon: number } } };
   for (const [id, q] of Object.entries(VENUE_Q)) {
-    if (venues[id]) continue;
-    const j = await tmapGet(
-      `/tmap/pois?version=1&searchKeyword=${encodeURIComponent(q)}&count=5&resCoordType=WGS84GEO&centerLat=${PARK.lat}&centerLon=${PARK.lon}&radius=3`,
-    );
-    const want = q.replace(/\s/g, "");
-    const poi = (j?.searchPoiInfo?.pois?.poi ?? []).find(
-      (p: { name: string }) =>
-        p.name.replace(/\s/g, "").includes(want) && !/주차장/.test(p.name),
-    );
-    if (!poi) throw new Error(`TMAP 에서 ${q} 못 찾음`);
-    const at = { lat: +poi.noorLat, lon: +poi.noorLon };
-    if (km(at, PARK) > 1.5) throw new Error(`${q} 좌표가 공원 밖: ${poi.name}`);
-    await sleep(200);
-    // 공원 둘레 역(직선 2km 안)마다 — 역 중심에서 추천 경로, 가장 가까운 엘리베이터(없으면 리프트)에서 계단 없는 경로
-    const routes = [];
+    let v = venues[id] as { poiName: string; lat: number; lon: number; routes: Route[] } | undefined;
+    if (!v) {
+      const j = await tmapGet(
+        `/tmap/pois?version=1&searchKeyword=${encodeURIComponent(q)}&count=5&resCoordType=WGS84GEO&centerLat=${PARK.lat}&centerLon=${PARK.lon}&radius=3`,
+      );
+      const want = q.replace(/s/g, "");
+      const poi = (j?.searchPoiInfo?.pois?.poi ?? []).find(
+        (p: { name: string }) =>
+          p.name.replace(/s/g, "").includes(want) && !/주차장/.test(p.name),
+      );
+      if (!poi) throw new Error(`TMAP 에서 ${q} 못 찾음`);
+      v = { poiName: poi.name, lat: +poi.noorLat, lon: +poi.noorLon, routes: [] };
+      if (km(v, PARK) > 1.5) throw new Error(`${q} 좌표가 공원 밖: ${poi.name}`);
+      await sleep(300);
+    }
+    const at = { lat: v.lat, lon: v.lon };
+    // 공원 둘레 역(직선 2km 안)마다 — 역 중심에서 추천 경로, 공연장에 가장 가까운 엘리베이터(없으면 리프트)에서 계단 없는 경로.
+    // 이미 있는 역은 다시 부르지 않는다
+    const have = new Set(v.routes.map((r) => r.station));
+    let added = 0;
     for (const s of stations) {
-      if (km(s, at) > 2) continue;
+      if (have.has(s.name) || km(s, at) > 2) continue;
       const normal = await walk(s, at, 0);
-      await sleep(200);
-      const a = access.find((x) => x.station === s.name)!;
+      await sleep(350);
+      const acc = access.find((x) => x.station === s.name)!;
       const pts = [
-        ...a.elevators.map((p) => ({ ...p, via: "elevator" as const })),
-        ...a.lifts.map((p) => ({ ...p, via: "lift" as const })),
+        ...acc.elevators.map((p) => ({ ...p, via: "elevator" as const })),
+        ...acc.lifts.map((p) => ({ ...p, via: "lift" as const })),
       ];
       const near = pts.sort((p, q2) => km(p, at) - km(q2, at))[0];
       const step = near ? await walk(near, at, 30) : null;
-      if (near) await sleep(200);
-      if (normal)
-        routes.push({
-          station: s.name,
-          lines: s.lines,
-          ...normal,
-          stepFree:
-            step && near
-              ? {
-                  ...step,
-                  via: near.via,
-                  from: { lat: near.lat, lon: near.lon },
-                }
-              : undefined,
-        });
+      if (near) await sleep(350);
+      if (!normal) {
+        console.log("경로 응답 없음(다음 실행에서 다시)", id, s.name);
+        continue;
+      }
+      v.routes.push({
+        station: s.name,
+        lines: s.lines,
+        ...normal,
+        stepFree:
+          step && near
+            ? { ...step, via: near.via, from: { lat: near.lat, lon: near.lon } }
+            : undefined,
+      });
+      added++;
     }
-    routes.sort((a, b) => a.timeMin - b.timeMin);
-    venues[id] = {
-      poiName: poi.name,
-      lat: at.lat,
-      lon: at.lon,
-      routes: routes.slice(0, 3),
-    };
-    console.log(id, poi.name, routes.length, "routes");
+    v.routes.sort((x, y) => x.timeMin - y.timeMin); // 도보 시간 순(같으면 먼저 있던 역이 앞)
+    venues[id] = v;
+    console.log(id, v.poiName, `역 ${v.routes.length}곳(이번에 추가 ${added})`);
   }
+  console.log(`TMAP 보행자 경로 실제 호출 ${walkCalls}회`);
 
   // 5) 공연 끝나는 시간대(20~23시) 열차 혼잡도(통계): 역·요일·시각별, 방향마다 10분 값 평균 중 가장 붐비는 방향
   //    빠진 칸만, 이번 실행 한도(--puzzle=N)까지. 우선순위: 올림픽공원(5·9) → 몽촌토성(8) · 주말 → 금 → 평일 · 22시 → 21 → 23 → 20

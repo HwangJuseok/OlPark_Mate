@@ -4668,6 +4668,40 @@
     "subway": {
      "headwayWait": 4,
      "lines": "5·9",
+     "otherStations": [
+      {
+       "distanceM": 1277,
+       "lines": "9",
+       "station": "둔촌오륜역",
+       "stationEn": "Dunchon Oryun Stn",
+       "stepFreeMin": 16,
+       "walkMin": 18
+      },
+      {
+       "distanceM": 1558,
+       "lines": "9",
+       "station": "한성백제역",
+       "stationEn": "Hanseong Baekje Stn",
+       "stepFreeMin": 20,
+       "walkMin": 19
+      },
+      {
+       "distanceM": 1651,
+       "lines": "5",
+       "station": "방이역",
+       "stationEn": "Bangi Stn",
+       "stepFreeMin": 22,
+       "walkMin": 22
+      },
+      {
+       "distanceM": 2039,
+       "lines": "8",
+       "station": "몽촌토성역",
+       "stationEn": "Mongchontoseong Stn",
+       "stepFreeMin": 23,
+       "walkMin": 26
+      }
+     ],
      "station": "올림픽공원역",
      "stationDelay": 12,
      "stationEn": "Olympic Park Stn",
@@ -4796,7 +4830,7 @@
     "url": "https://www.data.go.kr/data/15149169/fileData.do"
    }
   ],
-  "summary": "차로 가면 주차장을 빠져나가기까지 약 28분 걸려요(대기 18분, 혼잡하면 24분). 지하철은 올림픽공원역(5·9호선)까지 걷기 9분, 역 혼잡 12분, 배차 4분으로 약 25분이에요. 지하철이 더 빨라요. 계단 없이 가려면 올림픽공원역 엘리베이터에서 공연장까지 걸어서 약 10분(753m)이에요."
+  "summary": "차로 가면 주차장을 빠져나가기까지 약 28분 걸려요(대기 18분, 혼잡하면 24분). 지하철은 올림픽공원역(5·9호선)까지 걷기 9분, 역 혼잡 12분, 배차 4분으로 약 25분이에요. 지하철이 더 빨라요. 계단 없이 가려면 올림픽공원역 엘리베이터에서 공연장까지 걸어서 약 10분(753m)이에요. 다른 역까지 걷기: 둔촌오륜역(9호선) 18분, 한성백제역(9호선) 19분, 방이역(5호선) 22분, 몽촌토성역(8호선) 26분."
  },
  "plan_trip_home {\"venue\":\"kspodome\",\"event_date\":\"2026-11-29\",\"lang\":\"en\"}": {
   "card": "trip",
@@ -4812,6 +4846,40 @@
     "subway": {
      "headwayWait": 4,
      "lines": "5·9",
+     "otherStations": [
+      {
+       "distanceM": 1277,
+       "lines": "9",
+       "station": "둔촌오륜역",
+       "stationEn": "Dunchon Oryun Stn",
+       "stepFreeMin": 16,
+       "walkMin": 18
+      },
+      {
+       "distanceM": 1558,
+       "lines": "9",
+       "station": "한성백제역",
+       "stationEn": "Hanseong Baekje Stn",
+       "stepFreeMin": 20,
+       "walkMin": 19
+      },
+      {
+       "distanceM": 1651,
+       "lines": "5",
+       "station": "방이역",
+       "stationEn": "Bangi Stn",
+       "stepFreeMin": 22,
+       "walkMin": 22
+      },
+      {
+       "distanceM": 2039,
+       "lines": "8",
+       "station": "몽촌토성역",
+       "stationEn": "Mongchontoseong Stn",
+       "stepFreeMin": 23,
+       "walkMin": 26
+      }
+     ],
      "station": "올림픽공원역",
      "stationDelay": 12,
      "stationEn": "Olympic Park Stn",
@@ -4940,7 +5008,7 @@
     "url": "https://www.data.go.kr/data/15149169/fileData.do"
    }
   ],
-  "summary": "Car: ~28 min until you exit the lot (wait 18, busy 24). Subway: Olympic Park Stn (Line 5·9) walk 9 + station crowd 12 + headway 4 ≈ 25 min. Recommended: subway. Step-free: from the elevator at Olympic Park Stn it is about 10 min (753 m) on foot to the venue."
+  "summary": "Car: ~28 min until you exit the lot (wait 18, busy 24). Subway: Olympic Park Stn (Line 5·9) walk 9 + station crowd 12 + headway 4 ≈ 25 min. Recommended: subway. Step-free: from the elevator at Olympic Park Stn it is about 10 min (753 m) on foot to the venue. Walk to other stations: Dunchon Oryun Stn (Line 9) 18 min, Hanseong Baekje Stn (Line 9) 19 min, Bangi Stn (Line 5) 22 min, Mongchontoseong Stn (Line 8) 26 min."
  },
  "plan_trip_home {\"venue\":\"kspodome\",\"event_date\":\"2026-11-29\",\"lang\":\"ja\"}": {
   "card": "trip",
@@ -4956,6 +5024,40 @@
     "subway": {
      "headwayWait": 4,
      "lines": "5·9",
+     "otherStations": [
+      {
+       "distanceM": 1277,
+       "lines": "9",
+       "station": "둔촌오륜역",
+       "stationEn": "Dunchon Oryun Stn",
+       "stepFreeMin": 16,
+       "walkMin": 18
+      },
+      {
+       "distanceM": 1558,
+       "lines": "9",
+       "station": "한성백제역",
+       "stationEn": "Hanseong Baekje Stn",
+       "stepFreeMin": 20,
+       "walkMin": 19
+      },
+      {
+       "distanceM": 1651,
+       "lines": "5",
+       "station": "방이역",
+       "stationEn": "Bangi Stn",
+       "stepFreeMin": 22,
+       "walkMin": 22
+      },
+      {
+       "distanceM": 2039,
+       "lines": "8",
+       "station": "몽촌토성역",
+       "stationEn": "Mongchontoseong Stn",
+       "stepFreeMin": 23,
+       "walkMin": 26
+      }
+     ],
      "station": "올림픽공원역",
      "stationDelay": 12,
      "stationEn": "Olympic Park Stn",
@@ -5084,7 +5186,7 @@
     "url": "https://www.data.go.kr/data/15149169/fileData.do"
    }
   ],
-  "summary": "車: 駐車場を出るまで約28分(待ち18分)。地下鉄: Olympic Park Stn(5·9号線) 徒歩9分+駅混雑12分+待ち4分 ≈ 25分。おすすめ: 地下鉄。 段差なしならOlympic Park Stnのエレベーターから会場まで徒歩約10分(753m)。"
+  "summary": "車: 駐車場を出るまで約28分(待ち18分)。地下鉄: オリンピック公園駅(オリンピックゴンウォン)(5·9号線) 徒歩9分+駅混雑12分+待ち4分 ≈ 25分。おすすめ: 地下鉄。 段差なしならオリンピック公園駅(オリンピックゴンウォン)のエレベーターから会場まで徒歩約10分(753m)。 ほかの駅まで徒歩: 遁村五輪駅(トゥンチョノリュン)(9号線) 18分、漢城百済駅(ハンソンベクチェ)(9号線) 19分、芳荑駅(パンイ)(5号線) 22分、夢村土城駅(モンチョントソン)(8号線) 26分。"
  },
  "plan_trip_home {\"venue\":\"kspodome\",\"event_date\":\"2026-11-29\",\"lang\":\"zh\"}": {
   "card": "trip",
@@ -5100,6 +5202,40 @@
     "subway": {
      "headwayWait": 4,
      "lines": "5·9",
+     "otherStations": [
+      {
+       "distanceM": 1277,
+       "lines": "9",
+       "station": "둔촌오륜역",
+       "stationEn": "Dunchon Oryun Stn",
+       "stepFreeMin": 16,
+       "walkMin": 18
+      },
+      {
+       "distanceM": 1558,
+       "lines": "9",
+       "station": "한성백제역",
+       "stationEn": "Hanseong Baekje Stn",
+       "stepFreeMin": 20,
+       "walkMin": 19
+      },
+      {
+       "distanceM": 1651,
+       "lines": "5",
+       "station": "방이역",
+       "stationEn": "Bangi Stn",
+       "stepFreeMin": 22,
+       "walkMin": 22
+      },
+      {
+       "distanceM": 2039,
+       "lines": "8",
+       "station": "몽촌토성역",
+       "stationEn": "Mongchontoseong Stn",
+       "stepFreeMin": 23,
+       "walkMin": 26
+      }
+     ],
      "station": "올림픽공원역",
      "stationDelay": 12,
      "stationEn": "Olympic Park Stn",
@@ -5228,7 +5364,7 @@
     "url": "https://www.data.go.kr/data/15149169/fileData.do"
    }
   ],
-  "summary": "开车: 驶出停车场约28分钟(等待18分钟)。地铁: Olympic Park Stn(5·9号线) 步行9分+车站拥挤12分+候车4分 ≈ 25分钟。推荐: 地铁。 无台阶路线: 从Olympic Park Stn的电梯步行到场馆约10分钟(753米)。"
+  "summary": "开车: 驶出停车场约28分钟(等待18分钟)。地铁: 奥林匹克公园站(5·9号线) 步行9分+车站拥挤12分+候车4分 ≈ 25分钟。推荐: 地铁。 无台阶路线: 从奥林匹克公园站的电梯步行到场馆约10分钟(753米)。 步行到其他车站: 遁村五轮站(9号线) 18分钟、汉城百济站(9号线) 19分钟、芳荑站(5号线) 22分钟、梦村土城站(8号线) 26分钟。"
  },
  "get_station_access {\"venue\":\"olympichall\",\"lang\":\"ko\"}": {
   "data": {
@@ -5236,8 +5372,10 @@
    "routes": [
     {
      "distanceM": 475,
+     "lineName": "5·9호선",
      "lines": "5·9",
      "station": "올림픽공원",
+     "stationName": "올림픽공원역",
      "stepFree": {
       "distanceM": 522,
       "from": {
@@ -5251,8 +5389,10 @@
     },
     {
      "distanceM": 859,
+     "lineName": "5호선",
      "lines": "5",
      "station": "방이",
+     "stationName": "방이역",
      "stepFree": {
       "distanceM": 818,
       "from": {
@@ -5266,8 +5406,10 @@
     },
     {
      "distanceM": 1298,
+     "lineName": "9호선",
      "lines": "9",
      "station": "한성백제",
+     "stationName": "한성백제역",
      "stepFree": {
       "distanceM": 1400,
       "from": {
@@ -5278,6 +5420,40 @@
       "via": "elevator"
      },
      "timeMin": 17
+    },
+    {
+     "distanceM": 1651,
+     "lineName": "9호선",
+     "lines": "9",
+     "station": "둔촌오륜",
+     "stationName": "둔촌오륜역",
+     "stepFree": {
+      "distanceM": 1496,
+      "from": {
+       "lat": 37.51936809774019,
+       "lon": 127.13784079519112
+      },
+      "timeMin": 19,
+      "via": "elevator"
+     },
+     "timeMin": 22
+    },
+    {
+     "distanceM": 1779,
+     "lineName": "8호선",
+     "lines": "8",
+     "station": "몽촌토성",
+     "stationName": "몽촌토성역",
+     "stepFree": {
+      "distanceM": 1642,
+      "from": {
+       "lat": 37.517709119670556,
+       "lon": 127.11326448370943
+      },
+      "timeMin": 21,
+      "via": "lift"
+     },
+     "timeMin": 23
     }
    ],
    "venue": "olympichall"
@@ -5292,7 +5468,7 @@
     "url": "https://data.seoul.go.kr/"
    }
   ],
-  "summary": "올림픽홀까지: 올림픽공원역(5·9호선) 걸어서 7분(475m), 계단 없이 엘리베이터에서 8분(522m) / 방이역(5호선) 걸어서 13분(859m), 계단 없이 엘리베이터에서 12분(818m). TMAP 보행자 경로(계단 없는 길은 '계단 제외' 옵션) 기준이에요."
+  "summary": "올림픽홀까지(가까운 역부터): 올림픽공원역(5·9호선) 걸어서 7분(475m), 계단 없이 엘리베이터에서 8분(522m) / 방이역(5호선) 걸어서 13분(859m), 계단 없이 엘리베이터에서 12분(818m) / 한성백제역(9호선) 걸어서 17분(1298m), 계단 없이 엘리베이터에서 18분(1400m) / 둔촌오륜역(9호선) 걸어서 22분(1651m), 계단 없이 엘리베이터에서 19분(1496m) / 몽촌토성역(8호선) 걸어서 23분(1779m), 계단 없이 휠체어 리프트에서 21분(1642m). TMAP 보행자 경로(계단 없는 길은 '계단 제외' 옵션) 기준이에요."
  },
  "get_station_access {\"venue\":\"olympichall\",\"lang\":\"en\"}": {
   "data": {
@@ -5300,8 +5476,10 @@
    "routes": [
     {
      "distanceM": 475,
+     "lineName": "Line 5·9",
      "lines": "5·9",
      "station": "올림픽공원",
+     "stationName": "Olympic Park Stn",
      "stepFree": {
       "distanceM": 522,
       "from": {
@@ -5315,8 +5493,10 @@
     },
     {
      "distanceM": 859,
+     "lineName": "Line 5",
      "lines": "5",
      "station": "방이",
+     "stationName": "Bangi Stn",
      "stepFree": {
       "distanceM": 818,
       "from": {
@@ -5330,8 +5510,10 @@
     },
     {
      "distanceM": 1298,
+     "lineName": "Line 9",
      "lines": "9",
      "station": "한성백제",
+     "stationName": "Hanseong Baekje Stn",
      "stepFree": {
       "distanceM": 1400,
       "from": {
@@ -5342,6 +5524,40 @@
       "via": "elevator"
      },
      "timeMin": 17
+    },
+    {
+     "distanceM": 1651,
+     "lineName": "Line 9",
+     "lines": "9",
+     "station": "둔촌오륜",
+     "stationName": "Dunchon Oryun Stn",
+     "stepFree": {
+      "distanceM": 1496,
+      "from": {
+       "lat": 37.51936809774019,
+       "lon": 127.13784079519112
+      },
+      "timeMin": 19,
+      "via": "elevator"
+     },
+     "timeMin": 22
+    },
+    {
+     "distanceM": 1779,
+     "lineName": "Line 8",
+     "lines": "8",
+     "station": "몽촌토성",
+     "stationName": "Mongchontoseong Stn",
+     "stepFree": {
+      "distanceM": 1642,
+      "from": {
+       "lat": 37.517709119670556,
+       "lon": 127.11326448370943
+      },
+      "timeMin": 21,
+      "via": "lift"
+     },
+     "timeMin": 23
     }
    ],
    "venue": "olympichall"
@@ -5356,7 +5572,7 @@
     "url": "https://data.seoul.go.kr/"
    }
   ],
-  "summary": "To Olympic Hall: Olympic Park Stn (Line 5·9): 7 min walk (475 m); step-free from the elevator: 8 min (522 m) / Bangi Stn (Line 5): 13 min walk (859 m); step-free from the elevator: 12 min (818 m). Based on TMAP pedestrian routing (step-free = 'avoid stairs' option) and Seoul's station elevator/lift locations."
+  "summary": "To Olympic Hall (nearest station first): Olympic Park Stn (Line 5·9): 7 min walk (475 m); step-free from the elevator: 8 min (522 m) / Bangi Stn (Line 5): 13 min walk (859 m); step-free from the elevator: 12 min (818 m) / Hanseong Baekje Stn (Line 9): 17 min walk (1298 m); step-free from the elevator: 18 min (1400 m) / Dunchon Oryun Stn (Line 9): 22 min walk (1651 m); step-free from the elevator: 19 min (1496 m) / Mongchontoseong Stn (Line 8): 23 min walk (1779 m); step-free from the wheelchair lift: 21 min (1642 m). Based on TMAP pedestrian routing (step-free = 'avoid stairs' option) and Seoul's station elevator/lift locations."
  },
  "get_station_access {\"venue\":\"olympichall\",\"lang\":\"ja\"}": {
   "data": {
@@ -5364,8 +5580,10 @@
    "routes": [
     {
      "distanceM": 475,
+     "lineName": "5·9号線",
      "lines": "5·9",
      "station": "올림픽공원",
+     "stationName": "オリンピック公園駅(オリンピックゴンウォン)",
      "stepFree": {
       "distanceM": 522,
       "from": {
@@ -5379,8 +5597,10 @@
     },
     {
      "distanceM": 859,
+     "lineName": "5号線",
      "lines": "5",
      "station": "방이",
+     "stationName": "芳荑駅(パンイ)",
      "stepFree": {
       "distanceM": 818,
       "from": {
@@ -5394,8 +5614,10 @@
     },
     {
      "distanceM": 1298,
+     "lineName": "9号線",
      "lines": "9",
      "station": "한성백제",
+     "stationName": "漢城百済駅(ハンソンベクチェ)",
      "stepFree": {
       "distanceM": 1400,
       "from": {
@@ -5406,6 +5628,40 @@
       "via": "elevator"
      },
      "timeMin": 17
+    },
+    {
+     "distanceM": 1651,
+     "lineName": "9号線",
+     "lines": "9",
+     "station": "둔촌오륜",
+     "stationName": "遁村五輪駅(トゥンチョノリュン)",
+     "stepFree": {
+      "distanceM": 1496,
+      "from": {
+       "lat": 37.51936809774019,
+       "lon": 127.13784079519112
+      },
+      "timeMin": 19,
+      "via": "elevator"
+     },
+     "timeMin": 22
+    },
+    {
+     "distanceM": 1779,
+     "lineName": "8号線",
+     "lines": "8",
+     "station": "몽촌토성",
+     "stationName": "夢村土城駅(モンチョントソン)",
+     "stepFree": {
+      "distanceM": 1642,
+      "from": {
+       "lat": 37.517709119670556,
+       "lon": 127.11326448370943
+      },
+      "timeMin": 21,
+      "via": "lift"
+     },
+     "timeMin": 23
     }
    ],
    "venue": "olympichall"
@@ -5420,7 +5676,7 @@
     "url": "https://data.seoul.go.kr/"
    }
   ],
-  "summary": "Olympic Hallまで: Olympic Park Stn(5·9号線) 徒歩7分(475m)、段差なし(エレベーターから)8分 / Bangi Stn(5号線) 徒歩13分(859m)、段差なし(エレベーターから)12分。TMAP歩行者経路(段差なし=階段回避)基準。"
+  "summary": "Olympic Hallまで(近い駅から): オリンピック公園駅(オリンピックゴンウォン)(5·9号線) 徒歩7分(475m)、段差なし(エレベーターから)8分(522m) / 芳荑駅(パンイ)(5号線) 徒歩13分(859m)、段差なし(エレベーターから)12分(818m) / 漢城百済駅(ハンソンベクチェ)(9号線) 徒歩17分(1298m)、段差なし(エレベーターから)18分(1400m) / 遁村五輪駅(トゥンチョノリュン)(9号線) 徒歩22分(1651m)、段差なし(エレベーターから)19分(1496m) / 夢村土城駅(モンチョントソン)(8号線) 徒歩23分(1779m)、段差なし(車いすリフトから)21分(1642m)。TMAP歩行者経路(段差なし=階段回避)とソウル市の駅エレベーター・リフト位置に基づきます。"
  },
  "get_station_access {\"venue\":\"olympichall\",\"lang\":\"zh\"}": {
   "data": {
@@ -5428,8 +5684,10 @@
    "routes": [
     {
      "distanceM": 475,
+     "lineName": "5·9号线",
      "lines": "5·9",
      "station": "올림픽공원",
+     "stationName": "奥林匹克公园站",
      "stepFree": {
       "distanceM": 522,
       "from": {
@@ -5443,8 +5701,10 @@
     },
     {
      "distanceM": 859,
+     "lineName": "5号线",
      "lines": "5",
      "station": "방이",
+     "stationName": "芳荑站",
      "stepFree": {
       "distanceM": 818,
       "from": {
@@ -5458,8 +5718,10 @@
     },
     {
      "distanceM": 1298,
+     "lineName": "9号线",
      "lines": "9",
      "station": "한성백제",
+     "stationName": "汉城百济站",
      "stepFree": {
       "distanceM": 1400,
       "from": {
@@ -5470,6 +5732,40 @@
       "via": "elevator"
      },
      "timeMin": 17
+    },
+    {
+     "distanceM": 1651,
+     "lineName": "9号线",
+     "lines": "9",
+     "station": "둔촌오륜",
+     "stationName": "遁村五轮站",
+     "stepFree": {
+      "distanceM": 1496,
+      "from": {
+       "lat": 37.51936809774019,
+       "lon": 127.13784079519112
+      },
+      "timeMin": 19,
+      "via": "elevator"
+     },
+     "timeMin": 22
+    },
+    {
+     "distanceM": 1779,
+     "lineName": "8号线",
+     "lines": "8",
+     "station": "몽촌토성",
+     "stationName": "梦村土城站",
+     "stepFree": {
+      "distanceM": 1642,
+      "from": {
+       "lat": 37.517709119670556,
+       "lon": 127.11326448370943
+      },
+      "timeMin": 21,
+      "via": "lift"
+     },
+     "timeMin": 23
     }
    ],
    "venue": "olympichall"
@@ -5484,7 +5780,7 @@
     "url": "https://data.seoul.go.kr/"
    }
   ],
-  "summary": "前往Olympic Hall: Olympic Park Stn(5·9号线) 步行7分钟(475米)，无台阶(从电梯)8分钟 / Bangi Stn(5号线) 步行13分钟(859米)，无台阶(从电梯)12分钟。基于TMAP步行路线(无台阶=避开楼梯)。"
+  "summary": "前往Olympic Hall(从最近的车站起): 奥林匹克公园站(5·9号线) 步行7分钟(475米)，无台阶(从电梯)8分钟(522米) / 芳荑站(5号线) 步行13分钟(859米)，无台阶(从电梯)12分钟(818米) / 汉城百济站(9号线) 步行17分钟(1298米)，无台阶(从电梯)18分钟(1400米) / 遁村五轮站(9号线) 步行22分钟(1651米)，无台阶(从电梯)19分钟(1496米) / 梦村土城站(8号线) 步行23分钟(1779米)，无台阶(从轮椅升降机)21分钟(1642米)。基于TMAP步行路线(无台阶=避开楼梯)和首尔市地铁站电梯·升降机位置。"
  },
  "get_station_access {\"venue\":\"kspodome\",\"lang\":\"en\"}": {
   "data": {
@@ -5492,8 +5788,10 @@
    "routes": [
     {
      "distanceM": 713,
+     "lineName": "Line 5·9",
      "lines": "5·9",
      "station": "올림픽공원",
+     "stationName": "Olympic Park Stn",
      "stepFree": {
       "distanceM": 753,
       "from": {
@@ -5507,8 +5805,10 @@
     },
     {
      "distanceM": 1277,
+     "lineName": "Line 9",
      "lines": "9",
      "station": "둔촌오륜",
+     "stationName": "Dunchon Oryun Stn",
      "stepFree": {
       "distanceM": 1122,
       "from": {
@@ -5522,8 +5822,10 @@
     },
     {
      "distanceM": 1558,
+     "lineName": "Line 9",
      "lines": "9",
      "station": "한성백제",
+     "stationName": "Hanseong Baekje Stn",
      "stepFree": {
       "distanceM": 1660,
       "from": {
@@ -5534,6 +5836,40 @@
       "via": "elevator"
      },
      "timeMin": 19
+    },
+    {
+     "distanceM": 1651,
+     "lineName": "Line 5",
+     "lines": "5",
+     "station": "방이",
+     "stationName": "Bangi Stn",
+     "stepFree": {
+      "distanceM": 1610,
+      "from": {
+       "lat": 37.508875502115316,
+       "lon": 127.12645170899927
+      },
+      "timeMin": 22,
+      "via": "elevator"
+     },
+     "timeMin": 22
+    },
+    {
+     "distanceM": 2039,
+     "lineName": "Line 8",
+     "lines": "8",
+     "station": "몽촌토성",
+     "stationName": "Mongchontoseong Stn",
+     "stepFree": {
+      "distanceM": 1902,
+      "from": {
+       "lat": 37.517709119670556,
+       "lon": 127.11326448370943
+      },
+      "timeMin": 23,
+      "via": "lift"
+     },
+     "timeMin": 26
     }
    ],
    "venue": "kspodome"
@@ -5548,7 +5884,7 @@
     "url": "https://data.seoul.go.kr/"
    }
   ],
-  "summary": "To KSPO DOME: Olympic Park Stn (Line 5·9): 9 min walk (713 m); step-free from the elevator: 10 min (753 m) / Dunchon-oryun Stn (Line 9): 18 min walk (1277 m); step-free from the elevator: 16 min (1122 m). Based on TMAP pedestrian routing (step-free = 'avoid stairs' option) and Seoul's station elevator/lift locations."
+  "summary": "To KSPO DOME (nearest station first): Olympic Park Stn (Line 5·9): 9 min walk (713 m); step-free from the elevator: 10 min (753 m) / Dunchon Oryun Stn (Line 9): 18 min walk (1277 m); step-free from the elevator: 16 min (1122 m) / Hanseong Baekje Stn (Line 9): 19 min walk (1558 m); step-free from the elevator: 20 min (1660 m) / Bangi Stn (Line 5): 22 min walk (1651 m); step-free from the elevator: 22 min (1610 m) / Mongchontoseong Stn (Line 8): 26 min walk (2039 m); step-free from the wheelchair lift: 23 min (1902 m). Based on TMAP pedestrian routing (step-free = 'avoid stairs' option) and Seoul's station elevator/lift locations."
  },
  "get_station_access {\"venue\":\"arena\",\"lang\":\"zh\"}": {
   "data": {
@@ -5556,8 +5892,10 @@
    "routes": [
     {
      "distanceM": 423,
+     "lineName": "5·9号线",
      "lines": "5·9",
      "station": "올림픽공원",
+     "stationName": "奥林匹克公园站",
      "stepFree": {
       "distanceM": 463,
       "from": {
@@ -5571,8 +5909,10 @@
     },
     {
      "distanceM": 1104,
+     "lineName": "9号线",
      "lines": "9",
      "station": "한성백제",
+     "stationName": "汉城百济站",
      "stepFree": {
       "distanceM": 1206,
       "from": {
@@ -5586,8 +5926,10 @@
     },
     {
      "distanceM": 1360,
+     "lineName": "5号线",
      "lines": "5",
      "station": "방이",
+     "stationName": "芳荑站",
      "stepFree": {
       "distanceM": 1319,
       "from": {
@@ -5598,6 +5940,40 @@
       "via": "elevator"
      },
      "timeMin": 19
+    },
+    {
+     "distanceM": 1585,
+     "lineName": "8号线",
+     "lines": "8",
+     "station": "몽촌토성",
+     "stationName": "梦村土城站",
+     "stepFree": {
+      "distanceM": 1448,
+      "from": {
+       "lat": 37.517709119670556,
+       "lon": 127.11326448370943
+      },
+      "timeMin": 18,
+      "via": "lift"
+     },
+     "timeMin": 20
+    },
+    {
+     "distanceM": 1598,
+     "lineName": "9号线",
+     "lines": "9",
+     "station": "둔촌오륜",
+     "stationName": "遁村五轮站",
+     "stepFree": {
+      "distanceM": 1444,
+      "from": {
+       "lat": 37.51936809774019,
+       "lon": 127.13784079519112
+      },
+      "timeMin": 18,
+      "via": "elevator"
+     },
+     "timeMin": 21
     }
    ],
    "venue": "arena"
@@ -5612,7 +5988,7 @@
     "url": "https://data.seoul.go.kr/"
    }
   ],
-  "summary": "前往Ticketlink Live Arena: Olympic Park Stn(5·9号线) 步行6分钟(423米)，无台阶(从电梯)6分钟 / Hanseong Baekje Stn(9号线) 步行13分钟(1104米)，无台阶(从电梯)15分钟。基于TMAP步行路线(无台阶=避开楼梯)。"
+  "summary": "前往Ticketlink Live Arena(从最近的车站起): 奥林匹克公园站(5·9号线) 步行6分钟(423米)，无台阶(从电梯)6分钟(463米) / 汉城百济站(9号线) 步行13分钟(1104米)，无台阶(从电梯)15分钟(1206米) / 芳荑站(5号线) 步行19分钟(1360米)，无台阶(从电梯)18分钟(1319米) / 梦村土城站(8号线) 步行20分钟(1585米)，无台阶(从轮椅升降机)18分钟(1448米) / 遁村五轮站(9号线) 步行21分钟(1598米)，无台阶(从电梯)18分钟(1444米)。基于TMAP步行路线(无台阶=避开楼梯)和首尔市地铁站电梯·升降机位置。"
  },
  "get_weather {\"date\":\"2026-11-29\",\"lang\":\"ko\"}": {
   "card": "weather",

@@ -6,6 +6,8 @@
  *         … --check --diff   (다른 호출마다 바뀐 값의 경로·키 집합 변화·빈 결과 여부를 함께 출력 — 데이터 갱신(a)/형식 변화(b)/퇴보(c) 분류용, D-078)
  *  - TMAP 저장본(data/processed/venueAccess.json)은 공개 저장소에 없다(D-072). 공개 대체 파일만 있으면 그 값을 쓰는
  *    plan_trip_home·get_station_access 호출은 "TMAP 저장본 없음(비공개)"으로 건너뛰고 나머지를 비교한다. 저장(--check 없이)은 거부한다.
+ *  - 2026-12-01(F-14): 저장본에 공연장마다 5개 역이 모두 들어갔다. 배포·CI 의 환경 변수(VENUE_ACCESS_B64)가 아직 예전 값(공연장마다 3개 역)이면
+ *    같은 두 도구를 "TMAP 저장본이 예전 판(새 역 없음)"으로 건너뛴다 — 값을 바꾸면 다시 전부 비교한다.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
@@ -88,8 +90,9 @@ const TMAP_TOOLS = new Set(["plan_trip_home", "get_station_access"]);
 
 async function main() {
   const { callTool, TOOLS } = await import("../lib/tools");
-  const { venueAccessIsStub } = await import("../lib/data/venueAccess");
+  const { venueAccessIsStub, venueAccessComplete } = await import("../lib/data/venueAccess");
   if (venueAccessIsStub && !process.argv.includes("--check")) throw new Error("TMAP 저장본 없음(비공개) — 대체 파일로는 골든을 저장하지 않는다");
+  if (!venueAccessComplete && !process.argv.includes("--check")) throw new Error("TMAP 저장본이 예전 판(새 역 없음) — 새 저장본을 두고 다시 저장한다");
   const names = new Set(TOOLS.map((t) => t.name));
   const covered = new Set(CALLS.map(([n]) => n));
   const missing = [...names].filter((n) => !covered.has(n));
@@ -110,8 +113,8 @@ async function main() {
     const saved = JSON.parse(readFileSync(OUT, "utf8")) as Record<string, unknown>;
     const now = JSON.parse(text) as Record<string, unknown>;
     const all = [...new Set([...Object.keys(saved), ...Object.keys(now)])];
-    const skipped = venueAccessIsStub ? all.filter((k) => TMAP_TOOLS.has(k.split(" ")[0])) : [];
-    if (skipped.length) console.log(`TMAP 저장본 없음(비공개) → ${[...TMAP_TOOLS].join("·")} ${skipped.length}건 건너뜀`);
+    const skipped = venueAccessIsStub || !venueAccessComplete ? all.filter((k) => TMAP_TOOLS.has(k.split(" ")[0])) : [];
+    if (skipped.length) console.log(`${venueAccessIsStub ? "TMAP 저장본 없음(비공개)" : "TMAP 저장본이 예전 판(새 역 없음 — 환경 변수 VENUE_ACCESS_B64 를 새 값으로 바꾸면 전부 비교)"} → ${[...TMAP_TOOLS].join("·")} ${skipped.length}건 건너뜀`);
     const keys = all.filter((k) => !skipped.includes(k));
     const diff = keys.filter((k) => JSON.stringify(saved[k]) !== JSON.stringify(now[k]));
     if (diff.length) {

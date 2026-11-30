@@ -57,11 +57,20 @@ const D = data as unknown as {
 /** true 면 TMAP·SK 저장본이 없는 공개 대체 파일이다(경로·대중교통·혼잡도 없음). 테스트·골든 비교는 이 값으로 건너뛴다 */
 export const venueAccessIsStub = (data as unknown as { stub?: boolean }).stub === true;
 
+/**
+ * 저장본이 2026-12-01 판(공연장마다 공원 둘레 5개 역이 모두 있음, F-14)인가.
+ * 배포·CI 의 환경 변수(VENUE_ACCESS_B64)가 아직 예전 값이면 공연장마다 3개 역뿐이다 — 그때도 화면·도구는 있는 역만 보여 주며 동작하고(없는 역은 숨김),
+ * 새 역 값이 들어간 골든·테스트 비교만 건너뛴다(scripts/tools-golden.ts).
+ */
+export const venueAccessComplete = !venueAccessIsStub && Object.values(D.venues).length > 0 && Object.values(D.venues).every((v) => v.routes.length >= D.stations.length);
+/** 저장본을 마지막으로 만든 날(YYYY-MM-DD, KST) */
+export const VENUE_ACCESS_DATE = D.generatedAt ? new Date(Date.parse(D.generatedAt) + 9 * 3600e3).toISOString().slice(0, 10) : "";
+
 export const STATION_EN: Record<string, string> = {
   올림픽공원: "Olympic Park",
   몽촌토성: "Mongchontoseong",
   한성백제: "Hanseong Baekje",
-  둔촌오륜: "Dunchon-oryun",
+  둔촌오륜: "Dunchon Oryun",
   방이: "Bangi",
 };
 

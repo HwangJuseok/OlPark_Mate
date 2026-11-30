@@ -573,6 +573,7 @@
     "stepFree": "从电梯无台阶{min}分钟",
     "stepFreeLift": "从轮椅升降机无台阶{min}分钟",
     "route": "路线",
+    "more": "查看其他{n}个车站",
     "note": "基于TMAP步行路线 · 电梯/升降机位置来自首尔市公开数据"
   },
   "journey": {

@@ -19,7 +19,8 @@ type Pt = { lat: number; lon: number };
 const RAW = "data/raw/osm-pedestrian-2026-11-29.json";
 const SPEED_M_PER_MIN = 80;
 const WALK_HW = new Set(["footway", "path", "pedestrian", "steps", "crossing", "corridor", "living_street", "residential", "service", "cycleway", "unclassified", "tertiary"]);
-const STATIONS = ["올림픽공원", "몽촌토성", "한성백제", "방이"];
+// 2026-12-01(F-14): 공연장마다 가까운 2개 역만 만들던 것을 공원 둘레 5개 역 모두로 넓혔다(출구·보행로가 OSM 에 있는 조합만 경로가 나온다)
+const STATIONS = ["올림픽공원", "몽촌토성", "한성백제", "방이", "둔촌오륜"];
 /** 공연장 → OSM 건물 way id(없으면 TMAP 저장 좌표를 도착점으로) */
 const BUILDING: Record<string, number | null> = { kspodome: 75956855, arena: 75956853, olympichall: 75956846, muselive: 75956846, woori: 75956852, lawn88: null, waterstage: 609827759 };
 
@@ -156,7 +157,7 @@ for (const [venue, v] of Object.entries(VA.venues)) {
     console.warn("도착점 없음", venue);
     continue;
   }
-  const stations = v.routes.map((r) => r.station).filter((s) => STATIONS.includes(s)).slice(0, 2);
+  const stations = v.routes.map((r) => r.station).filter((s) => STATIONS.includes(s));
   for (const st of stations) {
     const lines = stationPt[st].lines;
     const saved = v.routes.find((r) => r.station === st)!;
