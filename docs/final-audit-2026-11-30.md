@@ -52,7 +52,7 @@ lint·typecheck 통과 · npm test 117/117 · golden 75 · check-numbers 42 · v
 | # | 항목 | 결과 |
 |---|---|---|
 | 3-1 | 기준값 전부 재실행·비교 | **통과** — lint·typecheck · test 141/141(기준 117) · 골든 75(차이 3회 모두 (a) 분류 뒤 갱신) · check-numbers 48(기준 42) · validate:all 시각 외 동일 · axe 162/0 · nav-feedback 로컬·배포 12/12 · qa-sweep 로컬 높음·중간 0(153건, 번역 키 노출 0) · 챗봇 개발 34/35·4/5, holdout-1 11/13·4/4, holdout-2 11/13·8/8(LLM 답 변동, 문항별 이유 기록) |
-| 3-2 | push·CI·production·배포 MCP | **통과** — 8404910 push → CI success, production 200, 배포 MCP 골든 3/3, 배포 MCP 규격 21항목, 배포 7화면 ko·en 콘솔 오류 0·실패 요청 0(TMAP 응답 2회). /developers live 38~39(기준 40): 유실물 API 30초 타임아웃 → 저장본(외부 원인), 스포츠센터는 처음 뜬 인스턴스에서만 저장본. 동결 커밋 push 뒤 한 번 더 확인 |
+| 3-2 | push·CI·production·배포 MCP | **통과** — 8404910 push → CI success, production 200, 배포 MCP 골든 3/3, 배포 MCP 규격 21항목, 배포 7화면 ko·en 콘솔 오류 0·실패 요청 0(TMAP 응답 2회). /developers live 38~39(기준 40): 유실물 API 30초 타임아웃 → 저장본(외부 원인), 스포츠센터는 처음 뜬 인스턴스에서만 저장본. 동결 후보 push(38e2adc) 뒤: CI success · Vercel 배포 완료 · production 200 · 배포 유실물 화면 새 문구 확인 · 배포 MCP 골든은 갱신이 끝난 인스턴스에서 출처 줄 `[file]`→`[live]` 만 달랐고(본문 동일) 다른 인스턴스에서는 글자까지 3/3 |
 | 3-3 | README 스크린샷·demo.gif 사실 일치 | **고침** — 유실물 화면 문구가 달라져 `screenshots/ko|en/06-lost.png` 다시 찍음(35b08f7). demo.gif 는 유실물 화면이 없어 그대로 |
 | 3-4 | 태그 이동·D-081 | **기록·이동** — D-081 을 담은 커밋으로 `contest-final-2026` 이동(동결 후보, 해시는 최종 보고에) |
 
