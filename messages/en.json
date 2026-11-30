@@ -44,6 +44,15 @@
       "full": "Almost full, take transit"
     },
     "parkingScale": "About {pct}% of the busiest level for these three zones (East 2·South 2·North 2, {cap} cars)",
+    "parkingVs": {
+      "lower": "Fewer than a usual {day} at {hour}:00",
+      "similar": "About the same as a usual {day} at {hour}:00",
+      "higher": "More than a usual {day} at {hour}:00",
+      "muchHigher": "Much more than a usual {day} at {hour}:00"
+    },
+    "parkingUsual": "2025 records: median {median} cars · top-10% days {p90}",
+    "parkingPeakShare": "About {pct}% of a typical show-day peak (median {peak} cars)",
+    "parkingUsualOnly": "The live count is unavailable, so this is judged from 2025 records: on a {day} at {hour}:00 there were usually {median} cars (top-10% days {p90}).",
     "howCalc": "How this is calculated",
     "occupancyHow": "100% = the most cars parked at once in 2025 ({cap}). Compared with per-zone congestion records, zones were often busy above {busy}% and full above {full}%. This is an estimate, not official capacity.",
     "zonesTitle": "Congestion by zone",

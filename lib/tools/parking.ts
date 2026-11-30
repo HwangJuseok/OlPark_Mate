@@ -2,9 +2,11 @@ import { z } from "zod";
 import { adapters } from "@/lib/data";
 import { getStatuses } from "@/lib/data/adapter";
 import {
+  calibration,
   lastGoodParking,
   type ParkingLiveEx,
 } from "@/lib/data/adapters/parkingLive";
+import { judgeParking, type ParkingJudgement } from "@/lib/data/parkingBaseline";
 import type {
   CongestionLevel,
   CongestionRecord,
@@ -27,6 +29,8 @@ export interface ZoneProfile {
 export interface ParkingData {
   liveTotal: number | null;
   liveScope: string;
+  /** 혼잡 판단(F-07): 실시간 점유율(추정 수용량 대비, 혼잡·만차 기준) + 2025 같은 요일 유형·시간대 재차 분포와 공연일 하루 최대 대비. 혼잡도 기록이 없는 시간대·실시간 값을 못 받을 때도 채워진다 */
+  judgement?: ParkingJudgement;
   /** 추정 혼잡률(%) — 분모는 2025 동시주차 최대(추정), 임계값은 혼잡도 CSV 대조 */
   occupancyPct?: number;
   level?: CongestionLevel;
@@ -42,7 +46,7 @@ export interface ParkingData {
   recordRange: { from: string; to: string; days: number };
   /** 공원 근처 공영주차장(서울시). parkBusy 면 카드에서 펼쳐 보여 주고 요약 문장에도 넣는다 */
   publicLots?: PublicParkingLot[];
-  /** 지금 공원 주차장이 붐비는지: 실시간 '혼잡·만차' 이거나, 이 시간대 과거 기록의 30% 이상이 만차 */
+  /** 지금 공원 주차장이 붐비는지: 판단 등급(judgement.level)이 '혼잡·만차' 이거나, 이 시간대 과거 기록의 30% 이상이 만차 */
   parkBusy?: boolean;
 }
 
@@ -106,11 +110,61 @@ export function congestionProfile(
   };
 }
 
+type PLang = "ko" | "en" | "ja" | "zh";
+const LEVEL_WORD: Record<CongestionLevel, Record<PLang, string>> = {
+  smooth: { ko: "원활", en: "smooth (plenty of space)", ja: "空きあり", zh: "畅通" },
+  busy: { ko: "혼잡", en: "busy", ja: "混雑", zh: "拥挤" },
+  full: { ko: "만차에 가까움", en: "nearly full", ja: "ほぼ満車", zh: "接近满车" },
+};
+const DAY_WORD: Record<"weekday" | "weekend", Record<PLang, string>> = {
+  weekday: { ko: "평일", en: "weekday", ja: "平日", zh: "工作日" },
+  weekend: { ko: "주말·공휴일", en: "weekend/holiday", ja: "週末・祝日", zh: "周末·节假日" },
+};
+const VS_WORD: Record<NonNullable<ParkingJudgement["vsUsual"]>, Record<PLang, string>> = {
+  lower: { ko: "적은 편이에요", en: "fewer than usual", ja: "少なめです", zh: "偏少" },
+  similar: { ko: "비슷한 수준이에요", en: "about the usual level", ja: "ほぼ同じ水準です", zh: "差不多" },
+  higher: { ko: "많은 편이에요", en: "more than usual", ja: "多めです", zh: "偏多" },
+  muchHigher: { ko: "아주 많은 편이에요(상위 10%를 넘어요)", en: "much more than usual (above the top 10%)", ja: "かなり多めです(上位10%超)", zh: "明显偏多(超过前10%)" },
+};
+const num = (n: number) => n.toLocaleString("en-US");
+
+/**
+ * 판단 문장(4개 언어 같은 내용) — 혼잡도 기록이 없는 시간대에도, 실시간 값을 못 받아도 "판단 불가"로 끝내지 않는다(F-07).
+ * 숫자는 모두 judgement 필드에서 온다. 원인(예: 밤샘 주차)은 데이터에 없으므로 말하지 않는다.
+ */
+export function judgementText(j: ParkingJudgement, lang: PLang): string {
+  const lv = LEVEL_WORD[j.level][lang];
+  const day = DAY_WORD[j.usual.dayType][lang];
+  const u = j.usual;
+  const cap = num(j.capacityEst);
+  // 심야·이른 아침: 실시간 집계와 입출차 기록 기준 재차의 집계 기준이 달라 평소와 견주지 않는다. 원인(밤샘 주차 등)은 데이터에 없어 말하지 않는다
+  if (j.basis === "live" && !j.comparable)
+    return {
+      ko: ` 판단: ${lv} — 세 구역 추정 수용량 ${cap}대의 약 ${j.occupancyPct}%예요(혼잡 ${j.thresholds.busyPct}%·만차 ${j.thresholds.fullPct}%부터, 추정). 이 시간대는 평소와 견주지 않아요: 실시간 집계는 심야에도 약 ${num(j.liveFloor?.median ?? 0)}대 아래로 잘 내려가지 않았는데(${j.liveFloor?.date} ${j.liveFloor?.window} 실측), 2025 입출차 기록으로 센 ${day} ${u.hour}시 재차는 중앙값 ${num(u.median)}대라 두 값의 집계 기준이 달라요. 그 차이의 원인은 데이터로 확인되지 않았어요.`,
+      en: ` Verdict: ${lv} — about ${j.occupancyPct}% of the estimated ${cap}-car capacity of the three zones (busy from ${j.thresholds.busyPct}%, full from ${j.thresholds.fullPct}%; estimate). No comparison with the usual level at this hour: the live counter rarely drops below about ${num(j.liveFloor?.median ?? 0)} cars even late at night (measured ${j.liveFloor?.date} ${j.liveFloor?.window}), while the 2025 entry/exit records give a median of ${num(u.median)} cars for a ${day} at ${u.hour}:00, so the two are counted on different bases. The data does not show the reason for that gap.`,
+      ja: ` 判断: ${lv} — 3区域の推定収容台数 ${cap}台の約${j.occupancyPct}%です(混雑 ${j.thresholds.busyPct}%・満車 ${j.thresholds.fullPct}%から、推定)。この時間帯はふだんとの比較をしません: リアルタイムの集計は深夜でも約${num(j.liveFloor?.median ?? 0)}台を下回りにくい一方(${j.liveFloor?.date} ${j.liveFloor?.window} 実測)、2025年の入出庫記録による${day} ${u.hour}時の台数は中央値 ${num(u.median)}台で、集計の基準が異なります。その差の原因はデータでは確認できていません。`,
+      zh: ` 判断: ${lv} — 约为三个区域估算容量 ${cap}辆的${j.occupancyPct}%(${j.thresholds.busyPct}%起为拥挤，${j.thresholds.fullPct}%起为满车，估算值)。这个时段不与平时比较: 实时统计在深夜也很少低于约${num(j.liveFloor?.median ?? 0)}辆(${j.liveFloor?.date} ${j.liveFloor?.window} 实测)，而2025年出入记录统计的${day} ${u.hour}点停车数中位数为 ${num(u.median)}辆，两者统计口径不同。造成差异的原因在数据中无法确认。`,
+    }[lang];
+  if (j.basis === "live")
+    return {
+      ko: ` 판단: ${lv} — 세 구역 추정 수용량 ${cap}대의 약 ${j.occupancyPct}%예요(혼잡 ${j.thresholds.busyPct}%·만차 ${j.thresholds.fullPct}%부터, 추정). 평소 ${day} ${u.hour}시(2025년 중앙값 ${num(u.median)}대, 상위 10%인 날 ${num(u.p90)}대)와 견주면 ${VS_WORD[j.vsUsual!].ko}. 공연 있는 날 하루 최대(중앙값 ${num(j.eventDayPeak.median)}대)의 약 ${j.pctOfEventDayPeak}%예요.`,
+      en: ` Verdict: ${lv} — about ${j.occupancyPct}% of the estimated ${cap}-car capacity of the three zones (busy from ${j.thresholds.busyPct}%, full from ${j.thresholds.fullPct}%; estimate). Compared with a usual ${day} at ${u.hour}:00 (2025 median ${num(u.median)} cars, top-10% days ${num(u.p90)}), this is ${VS_WORD[j.vsUsual!].en}. It is about ${j.pctOfEventDayPeak}% of a typical show-day peak (median ${num(j.eventDayPeak.median)} cars).`,
+      ja: ` 判断: ${lv} — 3区域の推定収容台数 ${cap}台の約${j.occupancyPct}%です(混雑 ${j.thresholds.busyPct}%・満車 ${j.thresholds.fullPct}%から、推定)。ふだんの${day} ${u.hour}時(2025年の中央値 ${num(u.median)}台、上位10%の日 ${num(u.p90)}台)と比べると${VS_WORD[j.vsUsual!].ja}。公演のある日の1日最大(中央値 ${num(j.eventDayPeak.median)}台)の約${j.pctOfEventDayPeak}%です。`,
+      zh: ` 判断: ${lv} — 约为三个区域估算容量 ${cap}辆的${j.occupancyPct}%(${j.thresholds.busyPct}%起为拥挤，${j.thresholds.fullPct}%起为满车，估算值)。与平时${day} ${u.hour}点(2025年中位数 ${num(u.median)}辆，前10%的日子 ${num(u.p90)}辆)相比${VS_WORD[j.vsUsual!].zh}。约为有演出日单日最高值(中位数 ${num(j.eventDayPeak.median)}辆)的${j.pctOfEventDayPeak}%。`,
+    }[lang];
+  return {
+    ko: ` 대신 2025년 기록으로 판단하면: ${day} ${u.hour}시에는 보통 ${num(u.median)}대(상위 10%인 날 ${num(u.p90)}대)가 주차해 있었어요. 세 구역 추정 수용량 ${cap}대의 약 ${j.occupancyPct}%예요(혼잡 ${j.thresholds.busyPct}%·만차 ${j.thresholds.fullPct}%부터, 추정) → 평소 이 시간 판단: ${lv}. 공연 있는 날은 하루 최대가 중앙값 ${num(j.eventDayPeak.median)}대까지 올라가요.`,
+    en: ` Judging from 2025 records instead: on a ${day} at ${u.hour}:00 there were usually ${num(u.median)} cars (top-10% days ${num(u.p90)}). That is about ${j.occupancyPct}% of the estimated ${cap}-car capacity of the three zones (busy from ${j.thresholds.busyPct}%, full from ${j.thresholds.fullPct}%; estimate) → usual verdict for this hour: ${lv}. On show days the daily peak reaches a median of ${num(j.eventDayPeak.median)} cars.`,
+    ja: ` 代わりに2025年の記録で判断すると: ${day} ${u.hour}時はふだん ${num(u.median)}台(上位10%の日 ${num(u.p90)}台)が駐車していました。3区域の推定収容台数 ${cap}台の約${j.occupancyPct}%です(混雑 ${j.thresholds.busyPct}%・満車 ${j.thresholds.fullPct}%から、推定) → この時間帯のふだんの判断: ${lv}。公演のある日は1日最大が中央値 ${num(j.eventDayPeak.median)}台まで上がります。`,
+    zh: ` 改用2025年记录判断: ${day} ${u.hour}点通常停有 ${num(u.median)}辆(前10%的日子 ${num(u.p90)}辆)，约为三个区域估算容量 ${cap}辆的${j.occupancyPct}%(${j.thresholds.busyPct}%起为拥挤，${j.thresholds.fullPct}%起为满车，估算值) → 这个时段平时的判断: ${lv}。有演出的日子单日最高值的中位数为 ${num(j.eventDayPeak.median)}辆。`,
+  }[lang];
+}
+
 export const getParkingStatus = defineTool({
   name: "get_parking_status",
   title: "주차 현황",
   description:
-    "실시간 주차 대수(동2·남2·북2 합계)와 주차장 혼잡도 이력 기반의 현재 시간대 예상 혼잡을 반환합니다. Real-time parked-car count plus typical congestion per lot for the current hour. 공원 주차장이 붐비면 근처 공영주차장(서울시, 일부 실시간 빈자리)도 함께 반환합니다 / also returns nearby public parking lots (Seoul) to suggest when the park lots are busy.",
+    "실시간 주차 대수(동2·남2·북2 합계)와 혼잡 판단을 반환합니다: 세 구역 추정 수용량 대비 점유율(혼잡·만차 기준), 2025 입출차 기록의 같은 요일 유형·시간대 평소 대수(중앙값·상위 10%)와 견준 결과, 공연일 하루 최대 대비 비율(judgement), 주차장 혼잡도 이력의 시간대별 구역 패턴. Real-time parked-car count plus a congestion verdict (estimated occupancy, comparison with the usual count for this hour and day type in 2025 records, share of a typical show-day peak) and typical congestion per lot for the current hour. 공원 주차장이 붐비면 근처 공영주차장(서울시, 일부 실시간 빈자리)도 함께 반환합니다 / also returns nearby public parking lots (Seoul) to suggest when the park lots are busy.",
   input: z.object({ lang: LangSchema }),
   async run({ lang }) {
     const [live, cong, pub] = await Promise.all([
@@ -132,9 +186,11 @@ export const getParkingStatus = defineTool({
       );
     }
     const liveTotal = cur?.total ?? null;
+    const judgement = judgeParking(liveTotal, dt, hour, calibration()) ?? undefined;
     const data: ParkingData = {
       liveTotal,
       liveScope: cur?.scope ?? "동2·남2·북2",
+      judgement,
       occupancyPct: cur?.occupancyPct,
       level: cur?.level,
       capacityEst: cur?.capacityEst,
@@ -149,46 +205,46 @@ export const getParkingStatus = defineTool({
     data.parkBusy =
       data.level === "busy" ||
       data.level === "full" ||
+      (judgement ? judgement.level !== "smooth" : false) ||
       (prof.fullShareNow ?? 0) >= 0.3;
     const sources = pub.items.length
       ? [live.source, cong.source, pub.source]
       : [live.source, cong.source];
     const recs = data.parkBusy ? pickPublicLots(pub.items) : [];
-    const recText = (lang: "ko" | "en" | "ja" | "zh") => {
+    const recText = (lang: PLang) => {
       if (!recs.length) return "";
       const one = (l: PublicParkingLot) =>
         `${l.name}(${l.free !== undefined ? (lang === "ko" ? `빈자리 ${l.free}면` : lang === "en" ? `${l.free} free` : lang === "ja" ? `空き${l.free}台` : `空位${l.free}个`) : lang === "ko" ? `${l.total}면` : lang === "en" ? `${l.total} spaces` : lang === "ja" ? `${l.total}台` : `${l.total}个车位`}${l.distanceKm !== undefined ? `, ${l.distanceKm}km` : ""})`;
       const list = recs.map(one).join(", ");
+      // 실시간 값으로 붐빈다고 본 것인지, 평소 기록으로 본 것인지 구분해 말한다
+      const liveBusy = judgement?.basis === "live" ? judgement.level !== "smooth" : data.level === "busy" || data.level === "full";
       return {
-        ko: ` 공원 주차장이 붐비니 근처 공영주차장도 생각해 보세요: ${list}.`,
-        en: ` The park lots are busy — nearby public lots: ${list}.`,
-        ja: ` 公園の駐車場が混んでいるため、近くの公営駐車場もご検討ください: ${list}。`,
-        zh: ` 公园停车场拥挤，可考虑附近公营停车场: ${list}。`,
+        ko: liveBusy ? ` 공원 주차장이 붐비니 근처 공영주차장도 생각해 보세요: ${list}.` : ` 이 시간대는 붐비는 편이니 근처 공영주차장도 생각해 보세요: ${list}.`,
+        en: liveBusy ? ` The park lots are busy — nearby public lots: ${list}.` : ` This hour tends to be busy — nearby public lots: ${list}.`,
+        ja: liveBusy ? ` 公園の駐車場が混んでいるため、近くの公営駐車場もご検討ください: ${list}。` : ` この時間帯は混みやすいため、近くの公営駐車場もご検討ください: ${list}。`,
+        zh: liveBusy ? ` 公园停车场拥挤，可考虑附近公营停车场: ${list}。` : ` 这个时段通常较拥挤，可考虑附近公营停车场: ${list}。`,
       }[lang];
     };
-    const occ = data.occupancyPct !== undefined ? data.occupancyPct : null;
     const pct =
       prof.fullShareNow === null ? null : Math.round(prof.fullShareNow * 100);
-    if (pct === null) {
-      const summary = L(lang, {
-        ko: `${liveTotal == null ? "지금 실시간 주차 대수는 받을 수 없어요(동2·남2·북2 합계 기준)." : `지금 ${liveTotal}대가 주차 중이에요(동2·남2·북2 합계, 실시간).`} 이 시간대(${hour}시) 혼잡도 기록이 없어 최근 기록으로 보여 줘요.`,
-        en: `${liveTotal == null ? "Live parking count is not available right now (East2/South2/North2 total)." : `${liveTotal} cars parked now (East2/South2/North2, live).`} No congestion records exist for ${hour}:00, so the latest record per lot is shown.`,
-        ja: `${liveTotal == null ? "現在、リアルタイムの駐車台数は取得できません。" : `現在 ${liveTotal}台 駐車中(リアルタイム)。`}この時間帯(${hour}時)の混雑記録がないため、最新記録を表示します。`,
-        zh: `${liveTotal == null ? "目前无法获取实时停车数量。" : `当前停车 ${liveTotal} 辆(实时)。`}该时段(${hour}点)无拥挤度记录，显示各停车场最新记录。`,
-      });
-      return {
-        data,
-        sources,
-        summary: summary + recText(lang),
-        card: "parking" as const,
-      };
-    }
-    const summary = L(lang, {
-      ko: `${liveTotal == null ? "지금 실시간 주차 대수는 받을 수 없어요" : `지금 ${liveTotal}대가 주차 중이에요`}(동2·남2·북2 합계${data.state === "maintenance" ? ", 점검 중이라 마지막 값" : data.state === "stale" ? ", 마지막 값" : ", 실시간"})${occ !== null ? `. 세 구역 기준 가장 붐볐던 때의 약 ${occ}% 수준이에요(추정)` : ""}. ${dt === "weekend" ? "주말" : "평일"} ${hour}시 무렵에는 구역의 ${pct ?? "-"}%가 만차였어요.`,
-      en: `${liveTotal == null ? "Live parking count unavailable" : `${liveTotal} cars parked now`} (East2/South2/North2${data.state === "ok" ? ", live" : ", last known"})${occ !== null ? `, est. occupancy ~${occ}% of the busiest level for these three zones` : ""}. Historically ${pct ?? "-"}% of lot records are 'full' at ${hour}:00 on ${dt}s.`,
-      ja: `${liveTotal == null ? "現在、リアルタイムの駐車台数は取得できません" : `現在 ${liveTotal}台 駐車中`}(東2・南2・北2)。過去記録ではこの時間帯(${hour}時)の満車割合 ${pct ?? "-"}%。`,
-      zh: `${liveTotal == null ? "目前无法获取实时停车数量" : `当前停车 ${liveTotal} 辆`}(东2·南2·北2)。历史记录显示该时段(${hour}点)满车比例 ${pct ?? "-"}%。`,
+    const stateKo = data.state === "maintenance" ? ", 점검 중이라 마지막 값" : data.state === "stale" ? ", 마지막 값" : ", 실시간";
+    const head = L(lang, {
+      ko: liveTotal == null ? "지금 실시간 주차 대수는 받을 수 없어요(동2·남2·북2 합계 기준)." : `지금 ${num(liveTotal)}대가 주차 중이에요(동2·남2·북2 합계${stateKo}).`,
+      en: liveTotal == null ? "The live parking count is not available right now (East2/South2/North2 total)." : `${num(liveTotal)} cars are parked now (East2/South2/North2 total${data.state === "ok" ? ", live" : ", last known value"}).`,
+      ja: liveTotal == null ? "現在、リアルタイムの駐車台数は取得できません(東2・南2・北2の合計)。" : `現在 ${num(liveTotal)}台 駐車中です(東2・南2・北2の合計${data.state === "ok" ? "、リアルタイム" : "、最後に取得した値"})。`,
+      zh: liveTotal == null ? "目前无法获取实时停车数量(东2·南2·北2合计)。" : `当前停有 ${num(liveTotal)} 辆(东2·南2·北2合计${data.state === "ok" ? "，实时" : "，最后一次获取的数值"})。`,
     });
-    return { data, sources, summary: summary + recText(lang), card: "parking" };
+    // 구역별 혼잡도 기록(주차장 혼잡도 정보)이 이 시간대에 있으면 덧붙이고, 없으면 말하지 않는다 — 판단은 위 judgement 로 이미 내렸다
+    const zoneTxt =
+      pct === null
+        ? ""
+        : L(lang, {
+            ko: ` 구역별 혼잡도 기록으로는 ${dt === "weekend" ? "주말" : "평일"} ${hour}시 무렵 구역의 ${pct}%가 만차였어요.`,
+            en: ` In the per-lot congestion records, ${pct}% of lots were 'full' around ${hour}:00 on ${dt}s.`,
+            ja: ` 区域別の混雑記録では、${dt === "weekend" ? "週末" : "平日"} ${hour}時ごろ区域の${pct}%が満車でした。`,
+            zh: ` 分区拥挤记录显示，${dt === "weekend" ? "周末" : "工作日"} ${hour}点左右有${pct}%的区域满车。`,
+          });
+    const summary = head + (judgement ? judgementText(judgement, lang) : "") + zoneTxt + recText(lang);
+    return { data, sources, summary, card: "parking" as const };
   },
 });

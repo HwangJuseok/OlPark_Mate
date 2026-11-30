@@ -44,6 +44,15 @@
       "full": "快满了，建议乘公共交通"
     },
     "parkingScale": "约为三个区域(东2·南2·北2)最拥挤时({cap}辆)的{pct}%",
+    "parkingVs": {
+      "lower": "比平时{day} {hour}点少",
+      "similar": "与平时{day} {hour}点差不多",
+      "higher": "比平时{day} {hour}点多",
+      "muchHigher": "比平时{day} {hour}点多很多"
+    },
+    "parkingUsual": "2025年记录: 中位数 {median}辆 · 前10%的日子 {p90}辆",
+    "parkingPeakShare": "约为有演出日单日最高值(中位数 {peak}辆)的{pct}%",
+    "parkingUsualOnly": "无法获取实时数值，因此按2025年记录判断: {day} {hour}点通常停有 {median}辆(前10%的日子 {p90}辆)。",
     "howCalc": "计算方法",
     "occupancyHow": "以2025年同时停车最多的{cap}辆为100%。与各区拥挤记录对比，超过{busy}%时多为拥挤，超过{full}%时多为满位。这是估算值，不是官方车位数。",
     "zonesTitle": "各区拥挤度",

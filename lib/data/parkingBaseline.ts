@@ -1,0 +1,96 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import type { CongestionLevel } from "./types";
+
+/**
+ * 시간대별 주차 기준선(F-07, D-082) — data/processed/parking-hour-baseline.json(scripts/build-parking-baseline.ts 가
+ * 2025 입출차 집계본에서 만든 값)을 읽어 "지금 대수가 평소 이 시간보다 많은가 / 공연일 하루 최대의 몇 %인가"를 판단한다.
+ * 혼잡도 기록(주차장 혼잡도 정보)이 없는 시간대에도, 실시간 값을 못 받을 때도 판단을 내리기 위한 것이다.
+ */
+export interface HourBaseline {
+  hour: number;
+  n: number;
+  p25: number;
+  median: number;
+  p75: number;
+  p90: number;
+}
+export interface ParkingBaseline {
+  days: { complete: number; weekday: number; weekend: number; excluded: number };
+  hours: Record<"weekday" | "weekend", HourBaseline[]>;
+  eventDayPeak: { days: number; median: number; p90: number; max: number };
+  /** 실시간 집계의 심야 바닥값(2026-11-30 01시대 실측). 입출차 기록 기준 재차와 집계 기준이 달라, 평소 분포가 이 값에 못 미치는 시간대는 비교하지 않는다 */
+  liveNightFloor?: { date: string; window: string; n: number; min: number; median: number; max: number };
+}
+
+let cached: ParkingBaseline | null | undefined;
+export function parkingBaseline(): ParkingBaseline | null {
+  if (cached !== undefined) return cached;
+  try {
+    cached = JSON.parse(readFileSync(path.join(/* turbopackIgnore: true */ process.cwd(), "data/processed/parking-hour-baseline.json"), "utf8")) as ParkingBaseline;
+  } catch {
+    cached = null;
+  }
+  return cached;
+}
+
+export type VsUsual = "lower" | "similar" | "higher" | "muchHigher";
+
+/** 주차 혼잡 판단 — get_parking_status 응답의 judgement 필드 */
+export interface ParkingJudgement {
+  /** 종합 등급. 실시간 대수가 있으면 그 점유율로, 없으면 이 시간대 평소(중앙값) 점유율로 매긴다 */
+  level: CongestionLevel;
+  /** 등급을 무엇으로 매겼나: live = 지금 실시간 대수 / usual = 2025 같은 요일 유형·시간대 중앙값(실시간 값을 못 받았을 때) */
+  basis: "live" | "usual";
+  /** 등급에 쓴 점유율(%) = 대수 ÷ 세 구역 추정 수용량 */
+  occupancyPct: number;
+  capacityEst: number;
+  thresholds: { busyPct: number; fullPct: number };
+  /** 평소 이 시간(같은 요일 유형)과 견준 결과. 25% 미만 lower · 25~75% similar · 75~90% higher · 90% 초과 muchHigher. 실시간 값이 없거나 견줄 수 없는 시간대(comparable=false)면 null */
+  vsUsual: VsUsual | null;
+  /**
+   * 실시간 값을 2025 입출차 기록의 평소 분포와 견줄 수 있는 시간대인가.
+   * 실시간 집계는 심야에도 약 1,090대(liveFloor)에서 거의 내려가지 않는데, 입출차 기록으로 센 심야 재차는 200대 안팎이다(집계 기준이 다름 — 원인은 데이터로 확인되지 않음).
+   * 그래서 평소 상위 10% 값이 이 바닥값에 못 미치는 시간대(대체로 밤 9시 ~ 아침 8시)는 "평소보다 많다/적다"와 공연일 최대 대비 비율을 내지 않는다
+   */
+  comparable: boolean;
+  /** 실시간 집계의 심야 바닥값(실측 근거) */
+  liveFloor?: { median: number; date: string; window: string };
+  /** 2025 같은 요일 유형·시간대 세 구역 재차 분포(대) */
+  usual: { dayType: "weekday" | "weekend"; hour: number; median: number; p90: number; p25: number; p75: number; days: number };
+  /** 2025 공연 있는 날의 하루 최대 재차(대): 중앙값·최대, 날 수 */
+  eventDayPeak: { median: number; max: number; days: number };
+  /** 지금 대수가 공연일 하루 최대(중앙값)의 몇 %인가. 실시간 값이 없으면 평소 중앙값 기준. 견줄 수 없는 시간대의 실시간 값이면 null */
+  pctOfEventDayPeak: number | null;
+}
+
+export function judgeParking(
+  liveTotal: number | null,
+  dt: "weekday" | "weekend",
+  hour: number,
+  cal: { capacityEst: number; thresholds: { busyPct: number; fullPct: number } } | null,
+  base: ParkingBaseline | null = parkingBaseline(),
+): ParkingJudgement | null {
+  const u = base?.hours[dt]?.[hour];
+  if (!base || !u || !cal) return null;
+  const ref = liveTotal ?? u.median;
+  const occupancyPct = Math.round((ref / cal.capacityEst) * 100);
+  const level: CongestionLevel = occupancyPct >= cal.thresholds.fullPct ? "full" : occupancyPct >= cal.thresholds.busyPct ? "busy" : "smooth";
+  const floor = base.liveNightFloor;
+  // 평소 상위 10% 값이 실시간 집계의 심야 바닥값에 못 미치는 시간대는 두 값의 집계 기준이 달라 견주지 않는다
+  const comparable = !floor || u.p90 >= floor.median;
+  const vsUsual: VsUsual | null = liveTotal === null || !comparable ? null : liveTotal < u.p25 ? "lower" : liveTotal <= u.p75 ? "similar" : liveTotal <= u.p90 ? "higher" : "muchHigher";
+  return {
+    level,
+    basis: liveTotal === null ? "usual" : "live",
+    occupancyPct,
+    capacityEst: cal.capacityEst,
+    thresholds: { busyPct: cal.thresholds.busyPct, fullPct: cal.thresholds.fullPct },
+    vsUsual,
+    comparable,
+    liveFloor: floor ? { median: floor.median, date: floor.date, window: floor.window } : undefined,
+    usual: { dayType: dt, hour, median: u.median, p90: u.p90, p25: u.p25, p75: u.p75, days: u.n },
+    eventDayPeak: { median: base.eventDayPeak.median, max: base.eventDayPeak.max, days: base.eventDayPeak.days },
+    pctOfEventDayPeak: liveTotal !== null && !comparable ? null : Math.round((ref / base.eventDayPeak.median) * 100),
+  };
+}

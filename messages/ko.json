@@ -44,6 +44,15 @@
       "full": "거의 다 찼어요. 대중교통을 추천해요"
     },
     "parkingScale": "세 구역(동2·남2·북2) 기준 가장 붐볐던 때({cap}대)의 {pct}% 수준이에요",
+    "parkingVs": {
+      "lower": "평소 {day} {hour}시보다 적어요",
+      "similar": "평소 {day} {hour}시와 비슷해요",
+      "higher": "평소 {day} {hour}시보다 많아요",
+      "muchHigher": "평소 {day} {hour}시보다 훨씬 많아요"
+    },
+    "parkingUsual": "2025년 기록: 중앙값 {median}대 · 상위 10%인 날 {p90}대",
+    "parkingPeakShare": "공연 있는 날 하루 최대(중앙값 {peak}대)의 약 {pct}%예요",
+    "parkingUsualOnly": "실시간 값을 못 받아 2025년 기록으로 판단했어요. {day} {hour}시에는 보통 {median}대가 주차해 있었어요(상위 10%인 날 {p90}대).",
     "howCalc": "계산 방법 보기",
     "occupancyHow": "2025년에 동시에 가장 많이 주차한 {cap}대를 100%로 잡았어요. 구역별 혼잡도 기록과 비교해 보니 {busy}%를 넘으면 혼잡, {full}%를 넘으면 만차인 구역이 많았어요. 공식 주차면 수로 계산한 값이 아니라 추정치예요.",
     "zonesTitle": "구역별 혼잡도",

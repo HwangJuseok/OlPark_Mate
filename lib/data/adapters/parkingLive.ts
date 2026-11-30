@@ -27,7 +27,8 @@ export interface ParkingLiveEx extends ParkingLive {
 
 let lastGood: { value: number; at: string } | null = null;
 
-function calibration(): { capacityEst: number; thresholds: { busyPct: number; fullPct: number } } | null {
+/** 세 구역 추정 수용량과 혼잡·만차 기준(data/processed/parking-calibration.json, 읽기만) */
+export function calibration(): { capacityEst: number; thresholds: { busyPct: number; fullPct: number } } | null {
   try {
     return JSON.parse(readFileSync(path.join(/* turbopackIgnore: true */ process.cwd(), "data/processed/parking-calibration.json"), "utf8"));
   } catch {

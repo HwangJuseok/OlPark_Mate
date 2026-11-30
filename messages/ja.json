@@ -44,6 +44,15 @@
       "full": "ほぼ満車です。公共交通がおすすめ"
     },
     "parkingScale": "3区域(東2・南2・北2)の最も混んだ時({cap}台)の約{pct}%です",
+    "parkingVs": {
+      "lower": "ふだんの{day} {hour}時より少なめです",
+      "similar": "ふだんの{day} {hour}時とほぼ同じです",
+      "higher": "ふだんの{day} {hour}時より多めです",
+      "muchHigher": "ふだんの{day} {hour}時よりかなり多めです"
+    },
+    "parkingUsual": "2025年の記録: 中央値 {median}台 · 上位10%の日 {p90}台",
+    "parkingPeakShare": "公演のある日の1日最大(中央値 {peak}台)の約{pct}%です",
+    "parkingUsualOnly": "リアルタイムの値を取得できないため、2025年の記録で判断しました。{day} {hour}時はふだん {median}台が駐車していました(上位10%の日 {p90}台)。",
     "howCalc": "計算方法",
     "occupancyHow": "2025年に同時に最も多く駐車した{cap}台を100%としました。区域別の混雑記録と比べると、{busy}%を超えると混雑、{full}%を超えると満車の区域が多くありました。公式の駐車台数ではなく推定値です。",
     "zonesTitle": "区域別の混雑度",

@@ -332,6 +332,7 @@ export function ParkingView({ data }: { data: ParkingData }) {
   const zoneLocale = useLocale();
   const zoneDate = (d: string) => new Intl.DateTimeFormat(zoneLocale, { month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`));
   const lv = data.level;
+  const j = data.judgement;
   const cap = (data.capacityEst ?? 0).toLocaleString();
   const zonesTypical = data.zones.some((z) => z.typicalLevel);
   const groups = LEVEL_ORDER.map((level) => ({
@@ -384,6 +385,15 @@ export function ParkingView({ data }: { data: ParkingData }) {
             {tc("parkingScale", { cap, pct: data.occupancyPct })}{" "}
             <span className="chip !py-0 text-2xs">{tc("estimate")}</span>
           </p>
+          {j?.basis === "live" && j.vsUsual && (
+            <p className="mt-1.5 text-xs leading-relaxed text-ink-800">
+              <b>{tc(`parkingVs.${j.vsUsual}`, { day: tc(j.usual.dayType), hour: j.usual.hour })}</b>{" "}
+              <span className="muted">
+                {tc("parkingUsual", { median: j.usual.median.toLocaleString(), p90: j.usual.p90.toLocaleString() })}
+                {j.pctOfEventDayPeak !== null && <> · {tc("parkingPeakShare", { peak: j.eventDayPeak.median.toLocaleString(), pct: j.pctOfEventDayPeak })}</>}
+              </span>
+            </p>
+          )}
           <details className="mt-1.5 text-xs">
             <summary className="cursor-pointer font-medium text-brand-600">
               {tc("howCalc")}
@@ -396,6 +406,18 @@ export function ParkingView({ data }: { data: ParkingData }) {
               })}
             </p>
           </details>
+        </div>
+      )}
+      {/* 실시간 값을 못 받았을 때: 2025 같은 요일 유형·시간대 기록으로 내린 판단(F-07) */}
+      {data.liveTotal === null && j?.basis === "usual" && (
+        <div className="mt-3 rounded-xl bg-ink-50 p-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className={`pill ${LEVEL_PILL[j.level]}`}>{tc(`level.${j.level}`)}</span>
+            <span className="chip !py-0 text-2xs">{tc("estimate")}</span>
+          </div>
+          <p className="mt-1.5 text-xs leading-relaxed text-ink-800">
+            {tc("parkingUsualOnly", { day: tc(j.usual.dayType), hour: j.usual.hour, median: j.usual.median.toLocaleString(), p90: j.usual.p90.toLocaleString() })}
+          </p>
         </div>
       )}
       {data.state && data.state !== "ok" && (

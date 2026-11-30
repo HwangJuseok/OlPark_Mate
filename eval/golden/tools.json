@@ -1810,6 +1810,38 @@
    "dayType": "weekend",
    "fullShareNow": 0.6898395721925134,
    "hour": 15,
+   "judgement": {
+    "basis": "usual",
+    "capacityEst": 3073,
+    "comparable": true,
+    "eventDayPeak": {
+     "days": 95,
+     "max": 3602,
+     "median": 1838
+    },
+    "level": "full",
+    "liveFloor": {
+     "date": "2026-11-30",
+     "median": 1090,
+     "window": "01:00~01:55"
+    },
+    "occupancyPct": 56,
+    "pctOfEventDayPeak": 94,
+    "thresholds": {
+     "busyPct": 42,
+     "fullPct": 55
+    },
+    "usual": {
+     "dayType": "weekend",
+     "days": 86,
+     "hour": 15,
+     "median": 1733,
+     "p25": 1435,
+     "p75": 1977,
+     "p90": 2667
+    },
+    "vsUsual": null
+   },
    "liveScope": "동2·남2·북2",
    "liveTotal": null,
    "parkBusy": true,
@@ -2330,7 +2362,7 @@
     "url": "https://data.seoul.go.kr/dataList/OA-13122/S/1/datasetView.do"
    }
   ],
-  "summary": "지금 실시간 주차 대수는 받을 수 없어요(동2·남2·북2 합계, 실시간). 주말 15시 무렵에는 구역의 69%가 만차였어요. 공원 주차장이 붐비니 근처 공영주차장도 생각해 보세요: 위례성길(83면, 0.6km), 풍납유수지(309면, 1.4km), 안말 주차장(구)(169면, 1.5km)."
+  "summary": "지금 실시간 주차 대수는 받을 수 없어요(동2·남2·북2 합계 기준). 대신 2025년 기록으로 판단하면: 주말·공휴일 15시에는 보통 1,733대(상위 10%인 날 2,667대)가 주차해 있었어요. 세 구역 추정 수용량 3,073대의 약 56%예요(혼잡 42%·만차 55%부터, 추정) → 평소 이 시간 판단: 만차에 가까움. 공연 있는 날은 하루 최대가 중앙값 1,838대까지 올라가요. 구역별 혼잡도 기록으로는 주말 15시 무렵 구역의 69%가 만차였어요. 이 시간대는 붐비는 편이니 근처 공영주차장도 생각해 보세요: 위례성길(83면, 0.6km), 풍납유수지(309면, 1.4km), 안말 주차장(구)(169면, 1.5km)."
  },
  "get_parking_status {\"lang\":\"en\"}": {
   "card": "parking",
@@ -2338,6 +2370,38 @@
    "dayType": "weekend",
    "fullShareNow": 0.6898395721925134,
    "hour": 15,
+   "judgement": {
+    "basis": "usual",
+    "capacityEst": 3073,
+    "comparable": true,
+    "eventDayPeak": {
+     "days": 95,
+     "max": 3602,
+     "median": 1838
+    },
+    "level": "full",
+    "liveFloor": {
+     "date": "2026-11-30",
+     "median": 1090,
+     "window": "01:00~01:55"
+    },
+    "occupancyPct": 56,
+    "pctOfEventDayPeak": 94,
+    "thresholds": {
+     "busyPct": 42,
+     "fullPct": 55
+    },
+    "usual": {
+     "dayType": "weekend",
+     "days": 86,
+     "hour": 15,
+     "median": 1733,
+     "p25": 1435,
+     "p75": 1977,
+     "p90": 2667
+    },
+    "vsUsual": null
+   },
    "liveScope": "동2·남2·북2",
    "liveTotal": null,
    "parkBusy": true,
@@ -2858,7 +2922,7 @@
     "url": "https://data.seoul.go.kr/dataList/OA-13122/S/1/datasetView.do"
    }
   ],
-  "summary": "Live parking count unavailable (East2/South2/North2, last known). Historically 69% of lot records are 'full' at 15:00 on weekends. The park lots are busy — nearby public lots: 위례성길(83 spaces, 0.6km), 풍납유수지(309 spaces, 1.4km), 안말 주차장(구)(169 spaces, 1.5km)."
+  "summary": "The live parking count is not available right now (East2/South2/North2 total). Judging from 2025 records instead: on a weekend/holiday at 15:00 there were usually 1,733 cars (top-10% days 2,667). That is about 56% of the estimated 3,073-car capacity of the three zones (busy from 42%, full from 55%; estimate) → usual verdict for this hour: nearly full. On show days the daily peak reaches a median of 1,838 cars. In the per-lot congestion records, 69% of lots were 'full' around 15:00 on weekends. This hour tends to be busy — nearby public lots: 위례성길(83 spaces, 0.6km), 풍납유수지(309 spaces, 1.4km), 안말 주차장(구)(169 spaces, 1.5km)."
  },
  "get_parking_status {\"lang\":\"ja\"}": {
   "card": "parking",
@@ -2866,6 +2930,38 @@
    "dayType": "weekend",
    "fullShareNow": 0.6898395721925134,
    "hour": 15,
+   "judgement": {
+    "basis": "usual",
+    "capacityEst": 3073,
+    "comparable": true,
+    "eventDayPeak": {
+     "days": 95,
+     "max": 3602,
+     "median": 1838
+    },
+    "level": "full",
+    "liveFloor": {
+     "date": "2026-11-30",
+     "median": 1090,
+     "window": "01:00~01:55"
+    },
+    "occupancyPct": 56,
+    "pctOfEventDayPeak": 94,
+    "thresholds": {
+     "busyPct": 42,
+     "fullPct": 55
+    },
+    "usual": {
+     "dayType": "weekend",
+     "days": 86,
+     "hour": 15,
+     "median": 1733,
+     "p25": 1435,
+     "p75": 1977,
+     "p90": 2667
+    },
+    "vsUsual": null
+   },
    "liveScope": "동2·남2·북2",
    "liveTotal": null,
    "parkBusy": true,
@@ -3386,7 +3482,7 @@
     "url": "https://data.seoul.go.kr/dataList/OA-13122/S/1/datasetView.do"
    }
   ],
-  "summary": "現在、リアルタイムの駐車台数は取得できません(東2・南2・北2)。過去記録ではこの時間帯(15時)の満車割合 69%。 公園の駐車場が混んでいるため、近くの公営駐車場もご検討ください: 위례성길(83台, 0.6km), 풍납유수지(309台, 1.4km), 안말 주차장(구)(169台, 1.5km)。"
+  "summary": "現在、リアルタイムの駐車台数は取得できません(東2・南2・北2の合計)。 代わりに2025年の記録で判断すると: 週末・祝日 15時はふだん 1,733台(上位10%の日 2,667台)が駐車していました。3区域の推定収容台数 3,073台の約56%です(混雑 42%・満車 55%から、推定) → この時間帯のふだんの判断: ほぼ満車。公演のある日は1日最大が中央値 1,838台まで上がります。 区域別の混雑記録では、週末 15時ごろ区域の69%が満車でした。 この時間帯は混みやすいため、近くの公営駐車場もご検討ください: 위례성길(83台, 0.6km), 풍납유수지(309台, 1.4km), 안말 주차장(구)(169台, 1.5km)。"
  },
  "get_parking_status {\"lang\":\"zh\"}": {
   "card": "parking",
@@ -3394,6 +3490,38 @@
    "dayType": "weekend",
    "fullShareNow": 0.6898395721925134,
    "hour": 15,
+   "judgement": {
+    "basis": "usual",
+    "capacityEst": 3073,
+    "comparable": true,
+    "eventDayPeak": {
+     "days": 95,
+     "max": 3602,
+     "median": 1838
+    },
+    "level": "full",
+    "liveFloor": {
+     "date": "2026-11-30",
+     "median": 1090,
+     "window": "01:00~01:55"
+    },
+    "occupancyPct": 56,
+    "pctOfEventDayPeak": 94,
+    "thresholds": {
+     "busyPct": 42,
+     "fullPct": 55
+    },
+    "usual": {
+     "dayType": "weekend",
+     "days": 86,
+     "hour": 15,
+     "median": 1733,
+     "p25": 1435,
+     "p75": 1977,
+     "p90": 2667
+    },
+    "vsUsual": null
+   },
    "liveScope": "동2·남2·북2",
    "liveTotal": null,
    "parkBusy": true,
@@ -3914,7 +4042,7 @@
     "url": "https://data.seoul.go.kr/dataList/OA-13122/S/1/datasetView.do"
    }
   ],
-  "summary": "目前无法获取实时停车数量(东2·南2·北2)。历史记录显示该时段(15点)满车比例 69%。 公园停车场拥挤，可考虑附近公营停车场: 위례성길(83个车位, 0.6km), 풍납유수지(309个车位, 1.4km), 안말 주차장(구)(169个车位, 1.5km)。"
+  "summary": "目前无法获取实时停车数量(东2·南2·北2合计)。 改用2025年记录判断: 周末·节假日 15点通常停有 1,733辆(前10%的日子 2,667辆)，约为三个区域估算容量 3,073辆的56%(42%起为拥挤，55%起为满车，估算值) → 这个时段平时的判断: 接近满车。有演出的日子单日最高值的中位数为 1,838辆。 分区拥挤记录显示，周末 15点左右有69%的区域满车。 这个时段通常较拥挤，可考虑附近公营停车场: 위례성길(83个车位, 0.6km), 풍납유수지(309个车位, 1.4km), 안말 주차장(구)(169个车位, 1.5km)。"
  },
  "predict_exit_wait {\"venue\":\"kspodome\",\"event_date\":\"2026-11-29\",\"minutes_after_end\":0,\"lang\":\"ko\"}": {
   "card": "exit",
