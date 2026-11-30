@@ -182,8 +182,8 @@
     "later": "Leave in {n} min",
     "compare": "When to leave for a shorter wait",
     "saving": "Wait {n} min less",
-    "p50": "Typical (median)",
-    "p90": "Busy (90th pct.)",
+    "p50": "Typically about this (median)",
+    "p90": "Up to this when busy (90th pct.)",
     "evidence": "Evidence: curve from {n} similar events (pre-show model)",
     "nowcast": "Live nowcast (parking at {at}): ~{n} cars leave in the 3 h after the end · 80% interval {lo}–{hi} (lower error than the average in a pre-registered analysis; not yet confirmed)",
     "arrivalBasis": "Times are when you leave the venue; the wait is counted from reaching the exit after a ~{walk}-min walk to the car (assumed).",
@@ -241,7 +241,10 @@
     "transitSort_transfers": "Fewest transfers",
     "arriveAt": "measured at the exit, {n} min after the end",
     "totals": "Until you clear the exit: leave at {a} min → {b} min total · leave at {c} min → {d} min total (departure + wait)",
-    "recommendedChip": "Recommended"
+    "recommendedChip": "Recommended",
+    "axisX": "Minutes after the show",
+    "axisY": "Wait (min)",
+    "exitArrive": "Reach the exit"
   },
   "calendar": {
     "title": "Crowd Calendar",

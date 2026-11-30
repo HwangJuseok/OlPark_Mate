@@ -48,16 +48,16 @@ export function WaitChart({ minutes, p50, p90, highlight }: { minutes: number[];
       ) : (
         <div className="h-56 w-full" role="img" aria-label={t("chartTitle")}>
           <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={data} margin={{ top: 12, right: 12, bottom: 4, left: -16 }}>
+            <LineChart data={data} margin={{ top: 12, right: 12, bottom: 16, left: -8 }}>
               <CartesianGrid stroke="var(--line)" strokeOpacity={0.25} vertical={false} />
-              <XAxis dataKey="m" tick={{ fontSize: 11, fill: "var(--muted)" }} tickLine={false} axisLine={{ stroke: "var(--line)" }} unit="′" />
-              <YAxis tick={{ fontSize: 11, fill: "var(--muted)" }} tickLine={false} axisLine={false} allowDecimals={false} />
+              <XAxis dataKey="m" tick={{ fontSize: 11, fill: "var(--muted)" }} tickLine={false} axisLine={{ stroke: "var(--line)" }} unit="′" label={{ value: t("axisX"), position: "insideBottom", offset: -10, fontSize: 11, fill: "var(--muted)" }} />
+              <YAxis tick={{ fontSize: 11, fill: "var(--muted)" }} tickLine={false} axisLine={false} allowDecimals={false} label={{ value: t("axisY"), angle: -90, position: "insideLeft", offset: 14, fontSize: 11, fill: "var(--muted)" }} />
               <Tooltip
                 formatter={(v, name) => [tc("minutes", { n: String(v) }), name === "p50" ? t("p50") : t("p90")]}
                 labelFormatter={(m) => t("minutesAfter", { n: String(m) })}
                 contentStyle={{ fontSize: 12, borderRadius: 8, background: "var(--card)", border: "1px solid var(--line)", color: "var(--fg)" }}
               />
-              {highlight !== undefined && <ReferenceLine x={highlight} stroke="var(--line)" strokeDasharray="3 3" />}
+              {highlight !== undefined && <ReferenceLine x={highlight} stroke="var(--line)" strokeDasharray="3 3" label={{ value: t("exitArrive"), position: "insideTopRight", fontSize: 10, fill: "var(--muted)" }} />}
               <Line type="monotone" dataKey="p90" stroke={SERIES.p90} strokeWidth={2} strokeDasharray="5 4" dot={false} activeDot={{ r: 4 }} isAnimationActive={false} />
               <Line type="monotone" dataKey="p50" stroke={SERIES.p50} strokeWidth={2} dot={false} activeDot={{ r: 4 }} isAnimationActive={false} />
             </LineChart>
