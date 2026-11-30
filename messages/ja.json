@@ -373,7 +373,11 @@
     "visitorsEstimated": "'Visitors' in the linked data equal parked cars ×3 (weekdays) / ×5 (weekends) — an estimate, so it is not shown or used.",
     "devDesc": "外部AI(Claude・ChatGPTなど)がオルパクメイトのデータツールを使えるMCPサーバーの接続方法と公開APIの案内です。外部の開発者も見られるよう、この案内ページはパスワードなしで開けます。",
     "devOpen": "開発者・MCP案内を開く",
-    "disabled": "管理者パスワード(ADMIN_PASSWORD)が設定されていないため、ログインを停止しています。デプロイ環境変数に追加してください。"
+    "disabled": "管理者パスワード(ADMIN_PASSWORD)が設定されていないため、ログインを停止しています。デプロイ環境変数に追加してください。",
+    "about": "公園運営者向け画面です。前日の満車予想時刻、臨時駐車場の開放時刻、案内人員の配置、大型公演の重複警告を一画面で見ます。",
+    "demoNote": "デモ用パスワードは提出書類にあります。10分以内に5回失敗すると10分間ロックされます。",
+    "emptyHint": "パスワードを入力すると入れます。",
+    "readyHint": "入場を押すと確認します。"
   },
   "developers": {
     "title": "開発者 · MCP",

@@ -373,7 +373,11 @@
     "visitorsEstimated": "'Visitors' in the linked data equal parked cars ×3 (weekdays) / ×5 (weekends) — an estimate, so it is not shown or used.",
     "devDesc": "介绍外部AI(Claude、ChatGPT等)如何连接OlPark Mate的MCP服务器及公开API。为方便外部开发者查看，此说明页无需密码即可打开。",
     "devOpen": "打开开发者・MCP说明",
-    "disabled": "未设置管理员密码(ADMIN_PASSWORD)，已禁用登录。请在部署环境变量中添加。"
+    "disabled": "未设置管理员密码(ADMIN_PASSWORD)，已禁用登录。请在部署环境变量中添加。",
+    "about": "面向公园运营者：演出前一天的预计满位时间、临时停车场开放时间、引导人员排班、大型演出重叠预警，集中在一个页面。",
+    "demoNote": "演示密码见提交文件。10分钟内失败5次将锁定10分钟。",
+    "emptyHint": "输入密码后即可进入。",
+    "readyHint": "点击进入以验证。"
   },
   "developers": {
     "title": "开发者 · MCP",

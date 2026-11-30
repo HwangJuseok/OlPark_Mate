@@ -373,7 +373,11 @@
     "visitorsEstimated": "'Visitors' in the linked data equal parked cars ×3 (weekdays) / ×5 (weekends) — an estimate, so it is not shown or used.",
     "devDesc": "How to connect external AI (Claude, ChatGPT, etc.) to the OlPark Mate MCP server and public APIs. This guide stays open without a password so outside developers can read it.",
     "devOpen": "Open developer · MCP guide",
-    "disabled": "Admin login is disabled because ADMIN_PASSWORD is not set. Add it to the deployment environment variables."
+    "disabled": "Admin login is disabled because ADMIN_PASSWORD is not set. Add it to the deployment environment variables.",
+    "about": "For park operators: tomorrow's expected full-lot time, overflow-lot opening time, staffing by hour, and overlap warnings for large shows, on one screen.",
+    "demoNote": "The demo password is in the submission documents. Five failed attempts within 10 minutes lock login for 10 minutes.",
+    "emptyHint": "Enter the password to continue.",
+    "readyHint": "Press Enter to sign in."
   },
   "developers": {
     "title": "Developers · MCP",

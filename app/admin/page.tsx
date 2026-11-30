@@ -10,6 +10,7 @@ import {
   PostEventChart,
 } from "@/components/admin/AdminCharts";
 import { Card } from "@/components/ui/Card";
+import { LoginForm } from "@/components/admin/LoginForm";
 import { PageTitle } from "@/components/ui/PageTitle";
 import { FixtureNotice, SourceBadge } from "@/components/ui/SourceBadge";
 import { adapters } from "@/lib/data";
@@ -89,22 +90,11 @@ export default async function AdminPage({
           {!pw() ? (
             <p className="text-sm text-ink-800">{t("disabled")}</p>
           ) : (
-            <form action={login} className="flex gap-2">
-              <label htmlFor="pw" className="sr-only">
-                {t("password")}
-              </label>
-              <input
-                id="pw"
-                name="password"
-                type="password"
-                placeholder={t("password")}
-                className="min-w-0 flex-1 rounded-lg border border-[var(--line)] px-3 py-2"
-                autoComplete="current-password"
-              />
-              <button className="btn-primary rounded-lg px-4">
-                {t("login")}
-              </button>
-            </form>
+            <>
+              <p className="mb-1 text-sm text-ink-800">{t("about")}</p>
+              <p className="muted mb-3 text-xs">{t("demoNote")}</p>
+              <LoginForm action={login} />
+            </>
           )}
           {sp.e && <p className="mt-2 text-sm text-bad">{t(sp.e === "2" ? "locked" : "wrong")}</p>}
         </Card>
