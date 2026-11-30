@@ -210,7 +210,7 @@
     "byForecast": "(forecast)",
     "p90short": "busy: {n} min",
     "waitN": "Wait {n} min",
-    "carDetail": "10 min to car + wait {wait} min (busy: {p90})",
+    "carDetail": "If you leave right at the end: 10-min walk to the car + {wait}-min wait (busy: {p90})",
     "subwayDetail": "{st} (Line {lines}) · walk {walk} + station crowd {crowd} + headway {head} min",
     "inputsLine": "{n} entry/exit records used ({ex} without exit time excluded)",
     "showRealtime": "Show live subway arrivals",
@@ -236,7 +236,8 @@
     "transitSort": "Sort",
     "transitSort_time": "Fastest",
     "transitSort_fare": "Cheapest",
-    "transitSort_transfers": "Fewest transfers"
+    "transitSort_transfers": "Fewest transfers",
+    "arriveAt": "measured at the exit, {n} min after the end"
   },
   "calendar": {
     "title": "Crowd Calendar",

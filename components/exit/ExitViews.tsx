@@ -22,6 +22,7 @@ export function CompareView({ pred }: { pred: ExitPrediction }) {
           <p className="muted text-2xs">
             {t("p90short", { n: pred.at.p90 })}
           </p>
+          <p className="muted text-2xs">{t("arriveAt", { n: pred.at.arrive })}</p>
         </div>
         <div className="rounded-xl bg-brand-50 p-3">
           <p className="muted text-xs">
@@ -33,6 +34,7 @@ export function CompareView({ pred }: { pred: ExitPrediction }) {
           <p className="muted text-2xs">
             {t("p90short", { n: pred.later.p90 })}
           </p>
+          <p className="muted text-2xs">{t("arriveAt", { n: pred.later.arrive })}</p>
         </div>
       </div>
       {save > 0 && (

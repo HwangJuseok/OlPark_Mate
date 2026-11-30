@@ -210,7 +210,7 @@
     "byForecast": "(予報)",
     "p90short": "混雑時 {n}分",
     "waitN": "待ち {n}分",
-    "carDetail": "車まで10分 + 待ち{wait}分 (混雑時{p90}分)",
+    "carDetail": "終了直後に出る場合 · 車まで10分 + 待ち{wait}分(混雑時{p90}分)",
     "subwayDetail": "{st}({lines}号線) · 徒歩{walk}分 + 駅混雑{crowd}分 + 待ち{head}分",
     "inputsLine": "入出庫記録{n}件を使用(出庫時刻なし{ex}件を除外)",
     "showRealtime": "地下鉄のリアルタイム到着を見る",
@@ -236,7 +236,8 @@
     "transitSort": "並べ替え",
     "transitSort_time": "早い順",
     "transitSort_fare": "安い順",
-    "transitSort_transfers": "乗換が少ない順"
+    "transitSort_transfers": "乗換が少ない順",
+    "arriveAt": "終了{n}分後の出口到着時点基準"
   },
   "calendar": {
     "title": "混雑カレンダー",

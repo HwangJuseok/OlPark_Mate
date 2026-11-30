@@ -210,7 +210,7 @@
     "byForecast": "(预报)",
     "p90short": "拥挤时 {n}分钟",
     "waitN": "等待 {n}分钟",
-    "carDetail": "到车10分钟 + 等待{wait}分钟 (拥挤时{p90}分钟)",
+    "carDetail": "按演出结束立即离开计 · 步行到车10分钟 + 等待{wait}分钟(拥挤时{p90}分钟)",
     "subwayDetail": "{st}({lines}号线) · 步行{walk}分 + 车站拥挤{crowd}分 + 候车{head}分",
     "inputsLine": "使用出入车记录{n}条(排除无出场时间{ex}条)",
     "showRealtime": "查看地铁实时到站",
@@ -236,7 +236,8 @@
     "transitSort": "排序",
     "transitSort_time": "最快",
     "transitSort_fare": "最便宜",
-    "transitSort_transfers": "换乘最少"
+    "transitSort_transfers": "换乘最少",
+    "arriveAt": "按结束后{n}分钟到达出口计"
   },
   "calendar": {
     "title": "拥挤日历",

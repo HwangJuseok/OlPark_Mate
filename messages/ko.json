@@ -210,7 +210,7 @@
     "byForecast": "(예보 기준)",
     "p90short": "혼잡하면 {n}분",
     "waitN": "대기 {n}분",
-    "carDetail": "차까지 10분 + 대기 {wait}분 (혼잡하면 {p90}분)",
+    "carDetail": "공연이 끝나자마자 나설 때 기준 · 차까지 10분 + 대기 {wait}분 (혼잡하면 {p90}분)",
     "subwayDetail": "{st}({lines}호선) · 걷기 {walk}분 + 역 혼잡 {crowd}분 + 배차 {head}분",
     "inputsLine": "입출차 기록 {n}건 사용 (출차 시각 없는 {ex}건 제외)",
     "showRealtime": "지하철 실시간 도착 보기",
@@ -236,7 +236,8 @@
     "transitSort": "정렬",
     "transitSort_time": "빠른 순",
     "transitSort_fare": "요금 낮은 순",
-    "transitSort_transfers": "환승 적은 순"
+    "transitSort_transfers": "환승 적은 순",
+    "arriveAt": "종료 {n}분 뒤 출구 도착 기준"
   },
   "calendar": {
     "title": "붐빔 캘린더",
