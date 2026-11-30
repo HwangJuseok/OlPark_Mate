@@ -1,3 +1,4 @@
+import { isRealDate } from "@/lib/tools/args";
 import { getLocale, getTranslations } from "next-intl/server";
 import { LostEntries } from "@/components/cards/Cards";
 import { Card } from "@/components/ui/Card";
@@ -34,7 +35,7 @@ export default async function LostPage({
   const q = (sp.q ?? "").slice(0, 60);
   const r = await searchLostItems.run({
     query: q,
-    date_from: sp.from || undefined,
+    date_from: sp.from && isRealDate(sp.from) ? sp.from : undefined, // 없는 날짜는 거르지 않는다
     lang,
   });
   const d = r.data as {

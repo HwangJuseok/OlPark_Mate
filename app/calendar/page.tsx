@@ -1,3 +1,4 @@
+import { isRealDate, isRealMonth } from "@/lib/tools/args";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { EventSummaryList } from "@/components/events/EventSummaryList";
@@ -33,13 +34,13 @@ export default async function CalendarPage({
   const t = await getTranslations();
   const sp = await searchParams;
   const today = todayKST();
-  const month = /^\d{4}-\d{2}$/.test(sp.month ?? "")
+  const month = isRealMonth(sp.month ?? "") // 2026-13 같은 없는 달은 이번 달로(전에는 오류 화면, 최종 점검 2-2)
     ? sp.month!
     : today.slice(0, 7);
   const days = monthDays(month);
   const lang = (await getLocale()) as Lang;
   // 날짜가 주소에 있으면 그날 공연 상세를 붐빔 계산과 동시에 시작한다(없으면 가장 붐비는 날을 알아야 하므로 뒤에)
-  const pickedP = /^\d{4}-\d{2}-\d{2}$/.test(sp.day ?? "") ? listEvents(sp.day!, sp.day!, lang) : null;
+  const pickedP = isRealDate(sp.day ?? "") ? listEvents(sp.day!, sp.day!, lang) : null; // 없는 날짜(2099-12-40)는 조회하지 않는다
   const { days: crowd, sources } = await crowdForDates(days);
   const lead = weekday(days[0]);
   const sel =

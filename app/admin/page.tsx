@@ -1,3 +1,4 @@
+import { isRealDate } from "@/lib/tools/args";
 import { createHash, timingSafeEqual } from "node:crypto";
 import { getLocale, getTranslations } from "next-intl/server";
 import { cookies, headers } from "next/headers";
@@ -104,7 +105,7 @@ export default async function AdminPage({
 
   const model = await loadExitModel();
   const date =
-    sp.date && /^\d{4}-\d{2}-\d{2}$/.test(sp.date) ? sp.date : todayKST();
+    sp.date && isRealDate(sp.date) ? sp.date : todayKST(); // 없는 날짜(2026-00-00)는 오늘로
   // 겹침 권고 규칙: 운영자가 이 화면에서 정한다(비우면 기본값 예시 — docs/ops-rules.md)
   const num = (v: string | undefined, lo: number, hi: number) => {
     const n = v === undefined || v === "" ? NaN : Number(v);

@@ -1,3 +1,4 @@
+import { isRealDate } from "@/lib/tools/args";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ExitClient, type EventOption } from "@/components/exit/ExitClient";
 import { Card } from "@/components/ui/Card";
@@ -97,7 +98,7 @@ export default async function ExitPage({
           sp.venue && VENUE_MAP[sp.venue] ? sp.venue : picked?.venue
         }
         initialDate={
-          /^\d{4}-\d{2}-\d{2}$/.test(sp.date ?? "") ? sp.date : undefined
+          isRealDate(sp.date ?? "") ? sp.date : undefined // 없는 날짜(2026-13-45)는 오늘로
         }
       />
     </>
