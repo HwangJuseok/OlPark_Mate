@@ -14,11 +14,9 @@ import type {
   CourseItem,
   EventItem,
   LostItem,
-  MemberStat,
   NatureItem,
   OperationsMonth,
   RentalItem,
-  TennisDay,
 } from "../lib/data/types";
 
 const OUT = path.resolve("data/fixtures");
@@ -81,7 +79,6 @@ const posts = (titles: string[], prefix: string, url: string): BoardPost[] =>
 save("notices", posts(["상호존중의 날 운영", "자전거 대여소 안내", "대관 접수 안내", "버스킹 공연 안내", "서비스 중단 안내"], "fx-noti", "https://www.ksponco.or.kr/board.es?mid=a10301000000&bid=0046"), "제목은 data.go.kr '공지사항' 설명의 예시 문구. 날짜는 샘플.");
 save("news", posts(["상호존중의 날 운영", "자전거 대여소 안내", "대관 접수 안내", "버스킹 공연 안내"], "fx-news", "https://www.ksponco.or.kr/board.es?mid=a10301000000&bid=0046"), "제목은 data.go.kr '올팍소식' 설명의 예시 문구. 날짜는 샘플.");
 save("photoGallery", posts(["농촌일촌돕기 봉사활동", "업무협약 체결", "공원 캠페인 시행", "적극행정 우수사례 경진대회 부서 시상식"], "fx-photo", "https://www.ksponco.or.kr/gallery.es?mid=a10303000000&bid=0038"), "제목은 data.go.kr '포토 갤러리' 설명의 예시 문구.");
-save("posters", [] as BoardPost[], "공연 포스터 API(문화포털) 키 미설정 — 공연 카드는 영문 공연정보의 공연이미지(실데이터)를 사용.");
 
 /* ── A: 수목·장미·생태 (명칭은 설명 예시) ── */
 save("roseSquare", ["Hybrid Tea Roses", "Antique Touch Roses", "Floribunda Roses", "Landscape Roses", "Climbing Roses"].map((n, i): NatureItem => ({ id: `fx-rose-${i}`, name: n, kind: "rose", season: "5~6월(봄), 9~10월(가을)", place: "장미광장" })), "장미 계통명은 data.go.kr '장미광장' 설명 예시. 개화 시기는 FAQ(장미광장 만개 시기) 답변 기준.");
@@ -105,21 +102,3 @@ save(
   ["다시 쓰는 여성 세계사", "동물 권리 이야기", "한국의 전통미장기술", "고전 콘서트", "신기한 동물 그림책", "진화 그림책"].map((t, i): BookItem => ({ id: `fx-book-${i}`, title: t, url: "https://www.ksponco.or.kr/lib/book/one/list?mid=b30201000000" })),
   "도서명은 data.go.kr '도서정보' 설명 예시(16,101권 중 일부)."
 );
-{
-  const items: MemberStat[] = [];
-  for (const center of ["올림픽수영장", "올림픽스포츠센터", "분당올림픽스포츠센터", "일산올림픽스포츠센터"])
-    for (const year of [2013, 2014, 2015])
-      for (let m = 1; m <= 12; m++) items.push({ center, sport: "전체", year, month: m, members: Math.round(3000 + rnd() * 1500) });
-  save("monthlyMembers", items, "합성 샘플(실제 수치 아님). 실제 월회원 현황(2013~2015)은 키 입력 시 반영.");
-}
-{
-  const items: TennisDay[] = [];
-  for (let d = 0; d < 21; d++) {
-    const date = new Date(Date.UTC(2026, 10, 27) + d * 86400000).toISOString().slice(0, 10);
-    for (const court of ["하드코트", "클레이코트", "실내코트"]) {
-      const total = court === "실내코트" ? 8 : 12;
-      items.push({ date, court, total, reserved: Math.min(total, Math.round(total * (0.4 + rnd() * 0.6))) });
-    }
-  }
-  save("tennis", items, "합성 샘플. 테니스장 예약현황 API는 기관 발급 apiKey 필요(KSPO_TENNIS_API_KEY). 코트 구분명은 가정.");
-}

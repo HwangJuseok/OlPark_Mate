@@ -3,7 +3,7 @@ import { createAdapter } from "./adapter";
 import { bodyImage, fetchKcisa, htmlToText, parsePeriod, type KcisaRecord } from "./kcisa";
 import { maskPII } from "./mask";
 import { datasetInfo } from "./registry";
-import type { BoardPost, BookItem, CourseItem, MemberStat, NatureItem } from "./types";
+import type { BoardPost, BookItem, CourseItem, NatureItem } from "./types";
 
 /**
  * 문화데이터광장 Dublin Core 형 응답(title, regDate, description, spatial(Coverage), temporal(Coverage), url,
@@ -82,22 +82,3 @@ export function eduCoursesAdapter(key: string) {
   });
 }
 
-/** 스포츠센터 운영현황(월회원) — '회원' 뒤 숫자 패턴 파싱, 실패 시 fixture.
- * 실측(2026-11-28, 키 발급 후): 31,968건 모두 2015 백서 목차("올림픽수영장 월회원 1월" + 백서 쪽 링크)뿐이고 회원 수 숫자가 없다 → 항상 fixture */
-export function membersAdapter(key: string) {
-  return createAdapter<KcisaRecord[], MemberStat>({
-    key,
-    ttl: 86400,
-    fetchLive: () => fetchKcisa(key, datasetInfo(key).endpoint!, { numOfRows: 200 }),
-    normalize: (raw) =>
-      raw
-        .map((r): MemberStat | null => {
-          const txt = [r.title, r.description, r.temporal, r.extent].join(" ");
-          const ym = txt.match(/(20\d{2})\s*[년.\-/]\s*(\d{1,2})/);
-          const n = txt.match(/회원[^\d]{0,8}([\d,]+)/);
-          if (!ym || !n) return null;
-          return { center: clean(r.spatialCoverage) || clean(r.creator) || "스포츠센터", sport: clean(r.subjectCategory) || "전체", year: +ym[1], month: +ym[2], members: Number(n[1].replace(/,/g, "")) };
-        })
-        .filter((x): x is MemberStat => !!x),
-  });
-}

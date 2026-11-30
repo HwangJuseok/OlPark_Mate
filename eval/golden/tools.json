@@ -24202,17 +24202,6 @@
      "tier": "A"
     },
     {
-     "count": null,
-     "issues": [],
-     "key": "posters",
-     "lagDays": 969,
-     "mode": "fixture",
-     "modified": "2024-04-04",
-     "name": "공연 포스터 정보",
-     "stale": false,
-     "tier": "A"
-    },
-    {
      "count": 182,
      "cycle": "실시간",
      "issues": [],
@@ -24348,18 +24337,6 @@
      "modified": "2026-09-21",
      "name": "스케이트장 이벤트 정보",
      "rows": 23,
-     "stale": false,
-     "tier": "B"
-    },
-    {
-     "count": 63,
-     "issues": [],
-     "key": "tennis",
-     "lagDays": 403,
-     "liveError": "offline",
-     "mode": "fixture",
-     "modified": "2025-10-22",
-     "name": "테니스장 예약현황",
      "stale": false,
      "tier": "B"
     },
@@ -24570,19 +24547,6 @@
      "tier": "B"
     },
     {
-     "count": 144,
-     "cycle": "실시간",
-     "issues": [],
-     "key": "monthlyMembers",
-     "lagDays": 69,
-     "liveError": "offline",
-     "mode": "fixture",
-     "modified": "2026-09-21",
-     "name": "스포츠센터 월회원 이용현황",
-     "stale": false,
-     "tier": "B"
-    },
-    {
      "count": null,
      "issues": [],
      "key": "kmaForecast",
@@ -24667,7 +24631,7 @@
    ]
   },
   "sources": [],
-  "summary": "한국체육산업개발 데이터 41종: live 0 · file 36 · fixture 4. 갱신 지연 2종. 입출차 출차일시 누락 0%."
+  "summary": "한국체육산업개발 데이터 38종: live 0 · file 36 · fixture 1. 갱신 지연 2종. 입출차 출차일시 누락 0%."
  },
  "get_data_quality_report {\"lang\":\"en\"}": {
   "card": "quality",
@@ -24884,17 +24848,6 @@
      "tier": "A"
     },
     {
-     "count": null,
-     "issues": [],
-     "key": "posters",
-     "lagDays": 969,
-     "mode": "fixture",
-     "modified": "2024-04-04",
-     "name": "Performance posters",
-     "stale": false,
-     "tier": "A"
-    },
-    {
      "count": 182,
      "cycle": "실시간",
      "issues": [],
@@ -25030,18 +24983,6 @@
      "modified": "2026-09-21",
      "name": "Skating rink events",
      "rows": 23,
-     "stale": false,
-     "tier": "B"
-    },
-    {
-     "count": 63,
-     "issues": [],
-     "key": "tennis",
-     "lagDays": 403,
-     "liveError": "offline",
-     "mode": "fixture",
-     "modified": "2025-10-22",
-     "name": "Tennis court reservations",
      "stale": false,
      "tier": "B"
     },
@@ -25252,19 +25193,6 @@
      "tier": "B"
     },
     {
-     "count": 144,
-     "cycle": "실시간",
-     "issues": [],
-     "key": "monthlyMembers",
-     "lagDays": 69,
-     "liveError": "offline",
-     "mode": "fixture",
-     "modified": "2026-09-21",
-     "name": "Sports center monthly members",
-     "stale": false,
-     "tier": "B"
-    },
-    {
      "count": null,
      "issues": [],
      "key": "kmaForecast",
@@ -25349,7 +25277,7 @@
    ]
   },
   "sources": [],
-  "summary": "41 KSPO datasets: live 0, file 36, fixture 4. 2 stale. Missing exit time 0%."
+  "summary": "38 KSPO datasets: live 0, file 36, fixture 1. 2 stale. Missing exit time 0%."
  },
  "get_data_quality_report {\"lang\":\"ja\"}": {
   "card": "quality",
@@ -25566,17 +25494,6 @@
      "tier": "A"
     },
     {
-     "count": null,
-     "issues": [],
-     "key": "posters",
-     "lagDays": 969,
-     "mode": "fixture",
-     "modified": "2024-04-04",
-     "name": "Performance posters",
-     "stale": false,
-     "tier": "A"
-    },
-    {
      "count": 182,
      "cycle": "실시간",
      "issues": [],
@@ -25712,18 +25629,6 @@
      "modified": "2026-09-21",
      "name": "Skating rink events",
      "rows": 23,
-     "stale": false,
-     "tier": "B"
-    },
-    {
-     "count": 63,
-     "issues": [],
-     "key": "tennis",
-     "lagDays": 403,
-     "liveError": "offline",
-     "mode": "fixture",
-     "modified": "2025-10-22",
-     "name": "Tennis court reservations",
      "stale": false,
      "tier": "B"
     },
@@ -25934,19 +25839,6 @@
      "tier": "B"
     },
     {
-     "count": 144,
-     "cycle": "실시간",
-     "issues": [],
-     "key": "monthlyMembers",
-     "lagDays": 69,
-     "liveError": "offline",
-     "mode": "fixture",
-     "modified": "2026-09-21",
-     "name": "Sports center monthly members",
-     "stale": false,
-     "tier": "B"
-    },
-    {
      "count": null,
      "issues": [],
      "key": "kmaForecast",
@@ -26031,7 +25923,7 @@
    ]
   },
   "sources": [],
-  "summary": "データ41種: live 0・file 36・fixture 4。更新遅延 2種。"
+  "summary": "データ38種: live 0・file 36・fixture 1。更新遅延 2種。"
  },
  "get_data_quality_report {\"lang\":\"zh\"}": {
   "card": "quality",
@@ -26248,17 +26140,6 @@
      "tier": "A"
     },
     {
-     "count": null,
-     "issues": [],
-     "key": "posters",
-     "lagDays": 969,
-     "mode": "fixture",
-     "modified": "2024-04-04",
-     "name": "Performance posters",
-     "stale": false,
-     "tier": "A"
-    },
-    {
      "count": 182,
      "cycle": "실시간",
      "issues": [],
@@ -26394,18 +26275,6 @@
      "modified": "2026-09-21",
      "name": "Skating rink events",
      "rows": 23,
-     "stale": false,
-     "tier": "B"
-    },
-    {
-     "count": 63,
-     "issues": [],
-     "key": "tennis",
-     "lagDays": 403,
-     "liveError": "offline",
-     "mode": "fixture",
-     "modified": "2025-10-22",
-     "name": "Tennis court reservations",
      "stale": false,
      "tier": "B"
     },
@@ -26616,19 +26485,6 @@
      "tier": "B"
     },
     {
-     "count": 144,
-     "cycle": "실시간",
-     "issues": [],
-     "key": "monthlyMembers",
-     "lagDays": 69,
-     "liveError": "offline",
-     "mode": "fixture",
-     "modified": "2026-09-21",
-     "name": "Sports center monthly members",
-     "stale": false,
-     "tier": "B"
-    },
-    {
      "count": null,
      "issues": [],
      "key": "kmaForecast",
@@ -26713,6 +26569,6 @@
    ]
   },
   "sources": [],
-  "summary": "数据41种: live 0·file 36·fixture 4。更新延迟 2种。"
+  "summary": "数据38种: live 0·file 36·fixture 1。更新延迟 2种。"
  }
 }

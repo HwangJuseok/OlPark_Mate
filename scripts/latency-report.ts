@@ -25,7 +25,6 @@ const NOTE: Record<string, { cause: string; action: string; external: boolean }>
   poolCourses: { cause: "행 수 상한(5,000) 초과 판정 전까지 5페이지(5.7MB)를 받음", action: "첫 페이지 totalCount 로 즉시 중단(1회 호출)", external: false },
   bundangCourses: { cause: "행 수 상한 초과 판정 전까지 페이지를 받음", action: "첫 페이지에서 중단", external: false },
   ilsanCourses: { cause: "행 수 상한 초과 판정 전까지 페이지를 받음", action: "첫 페이지에서 중단", external: false },
-  monthlyMembers: { cause: "응답 형식 오류(31,968건 모두 2015 백서 목차, 회원 수 숫자 없음) + 2.5초 타임아웃에 가끔 걸림", action: "배경 갱신으로 옮김(긴 타임아웃). 값은 원천에 없어 샘플(예시) 그대로 — 기관 이슈", external: true },
   operations: { cause: "응답 형식 오류(123,808건이 항목명만, 수치 없음) → 늘 샘플", action: "없음(원천 문제, docs/data-feedback.md)", external: true },
   news: { cause: "원천 서버 첫 응답 지연(6.0초 → 이후 0.2초)", action: "없음 — 배경 갱신", external: true },
   library: { cause: "원천 서버 간헐 지연(4.7초 1회)", action: "없음 — 배경 갱신", external: true },
@@ -67,7 +66,7 @@ L.push("");
 L.push("## 데이터셋별 (후 측정 중앙값 내림차순)");
 L.push("| 키 | 배경 | 전 중앙값 | 전 최대 | 전 mode | 후 중앙값 | 후 최대 | 후 mode | 행 수 | 응답(최대) | 호출 횟수(후) | 적용 타임아웃 | 느린 원인 | 조치 | 외부 원인 |" + (deployed ? " 배포 /developers |" : ""));
 L.push("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|" + (deployed ? "---|" : ""));
-const TIMEOUT: Record<string, string> = { perf: "30초", sportsCenter: "30초(전 12초)", lostItems: "30초(전 15초)", kopis: "20초/호출", events: "20초", operations: "20초", monthlyMembers: "12초(전 2.5초)", kmaForecast: "2.5초", openMeteo: "2.5초", seoulCity: "2.5초", seoulSubway: "2.5초", odcloudSwagger: "2.5초" };
+const TIMEOUT: Record<string, string> = { perf: "30초", sportsCenter: "30초(전 12초)", lostItems: "30초(전 15초)", kopis: "20초/호출", events: "20초", operations: "20초", kmaForecast: "2.5초", openMeteo: "2.5초", seoulCity: "2.5초", seoulSubway: "2.5초", odcloudSwagger: "2.5초" };
 for (const k of keys) {
   const b = B.get(k), a = A.get(k);
   const r = a ?? b!;

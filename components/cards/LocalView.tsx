@@ -41,12 +41,6 @@ export function LocalView({
         </p>
       ))}
 
-      {data.tennis && data.tennis.length > 0 && (
-        <Section title={t("tennisFree")}>
-          <TennisTable rows={data.tennis} />
-          <p className="muted mt-1 text-2xs">{t("freeTotal")}</p>
-        </Section>
-      )}
       {data.nearbyTennis && data.nearbyTennis.length > 0 && (
         <Section title={t("nearbyTennis")} count={data.nearbyTennis.length}>
           <FacilityList items={data.nearbyTennis} limit={limit} />
@@ -372,53 +366,6 @@ function CourseList({ items, limit }: { items: CourseItem[]; limit: number }) {
         </ul>
       )}
     />
-  );
-}
-
-function TennisTable({ rows }: { rows: NonNullable<LocalData["tennis"]> }) {
-  const t = useTranslations("local");
-  const courts = [...new Set(rows.map((d) => d.court))];
-  return (
-    <div
-      className="overflow-x-auto"
-      tabIndex={0}
-      role="region"
-      aria-label={t("tennisFree")}
-    >
-      <table className="w-full text-center text-xs">
-        <thead className="muted">
-          <tr>
-            <th className="py-1 text-left">{t("dateCol")}</th>
-            {courts.map((c) => (
-              <th key={c}>{c}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {[...new Set(rows.map((d) => d.date))].slice(0, 7).map((date) => (
-            <tr key={date} className="border-t border-[var(--line)]">
-              <td className="py-1 text-left">{date.slice(5)}</td>
-              {rows
-                .filter((d) => d.date === date)
-                .map((d) => (
-                  <td
-                    key={d.court}
-                    className={
-                      d.free === 0
-                        ? "text-bad"
-                        : d.free >= 3
-                          ? "font-bold text-ok"
-                          : ""
-                    }
-                  >
-                    {d.free}/{d.total}
-                  </td>
-                ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
   );
 }
 

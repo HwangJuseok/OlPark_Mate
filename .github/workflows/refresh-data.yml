@@ -40,7 +40,6 @@ jobs:
       KCISA_KEY_BUNDANG: ${{ secrets.KCISA_KEY_BUNDANG }}
       KCISA_KEY_ILSAN: ${{ secrets.KCISA_KEY_ILSAN }}
       KCISA_KEY_COURSES: ${{ secrets.KCISA_KEY_COURSES }}
-      KCISA_KEY_MONTHLYMEMBERS: ${{ secrets.KCISA_KEY_MONTHLYMEMBERS }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5

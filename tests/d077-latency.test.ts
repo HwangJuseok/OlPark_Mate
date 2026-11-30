@@ -69,15 +69,15 @@ describe("odcloud — 행 수 상한을 넘는 데이터셋은 첫 페이지에�
 });
 
 describe("배경으로 옮긴 데이터는 저장본을 먼저 준다", () => {
-  it("monthlyMembers 는 배경 갱신 대상이고, load() 는 실시간을 기다리지 않고 저장본·샘플을 바로 돌려준다", async () => {
+  it("operations(운영현황)는 배경 갱신 대상이고, load() 는 실시간을 기다리지 않고 저장본·샘플을 바로 돌려준다", async () => {
     const { createAdapter, isBackground } = await import("@/lib/data/adapter");
-    expect(isBackground("monthlyMembers")).toBe(true);
+    expect(isBackground("operations")).toBe(true); // 월회원(monthlyMembers)은 원천이 빈 응답뿐이라 데이터 목록에서 뺐다(D-082) — 같은 성질(배경·샘플)의 운영현황으로 확인
     expect(isBackground("sportsCenter")).toBe(true);
     expect(isBackground("parkingLive")).toBe(false); // 지금 값이 중요한 데이터는 옮기지 않는다
     // 실시간이 끝나지 않는 상황에서 load() 가 바로 돌아오는지(저장본 없음 → 샘플 fixture)
     let resolveLive: (() => void) | undefined;
     const a = createAdapter<unknown[], unknown>({
-      key: "monthlyMembers",
+      key: "operations",
       ttl: 1,
       fetchLive: () => new Promise((r) => (resolveLive = () => r([]))),
       normalize: (raw) => raw,

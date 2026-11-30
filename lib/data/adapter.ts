@@ -63,8 +63,6 @@ const BACKGROUND_KEYS = new Set([
   "operations",
   "events",
   "notices",
-  // D-077: 월회원 통계는 화면이 기다릴 필요 없는 데이터인데 2.5초 안에 응답이 오지 않아(실측 2,505ms) 늘 샘플로 떨어졌다 → 배경 갱신(긴 타임아웃)
-  "monthlyMembers",
 ]);
 
 /** 응답을 보낸 뒤에도 실시간 갱신이 끝날 때까지 서버리스 함수를 살려 둔다(Vercel waitUntil). 요청 밖(스크립트)에선 무시 */

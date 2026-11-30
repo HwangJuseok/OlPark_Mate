@@ -3,7 +3,7 @@
 > 자동 생성: `npx tsx --conditions=react-server --env-file=.env scripts/check-apis.ts && npx tsx scripts/gen-docs.ts`
 > 점검 시각: 2026-11-30T04:16:09.884Z · 실제 호출 결과(키 값은 기록하지 않음). 실행 중 상태는 앱 **/developers**, **/admin → 데이터 품질 리포트**.
 
-**한국체육산업개발 데이터 41종** — live 31 · file 3 · 키 없음 1 · 키오류 0 · 응답없음 0 · 기타 6
+**한국체육산업개발 데이터 38종** — live 31 · file 3 · 키 없음 0 · 키오류 0 · 응답없음 0 · 기타 4
 
 상태 정의
 - **live**: 실시간 API 정상 응답
@@ -31,7 +31,6 @@
 | A | `faq` | 자주 묻는 질문정보 | `DATA_GO_KR_KEY` | **live** | — | 49 | 2026-08-19 | 2026-09-22 | [스펙](docs/datasets/faq.md) |
 | A | `notices` | 공지사항 | `KCISA_KEY_NOTICES` | **live** | — | 50 | 2021-02-24 | 2026-09-21 | [스펙](docs/datasets/notices.md) |
 | A | `news` | 올팍소식 | `KCISA_KEY_NEWS` | **live** | — | 50 | 2024-12-17 | 2026-09-21 | [스펙](docs/datasets/news.md) |
-| A | `posters` | 공연 포스터 정보 | `KCISA_KEY_POSTERS` | **어댑터 없음** |  | 0 |  | 2024-04-04 | [스펙](docs/datasets/posters.md) |
 | A | `roses` | 올림픽공원 장미정보(수목정보) | `KCISA_KEY_ROSES` | **live** | — | 182 |  | 2026-09-21 | [스펙](docs/datasets/roses.md) |
 | A | `roseSquare` | 올림픽공원 장미광장 | `KCISA_KEY_ROSESQUARE` | **live** | — | 182 |  | 2026-09-21 | [스펙](docs/datasets/roseSquare.md) |
 | A | `ecoGallery` | 올림픽공원 생태공원 갤러리 | `KCISA_KEY_ECOGALLERY` | **live** | — | 268 |  | 2026-09-21 | [스펙](docs/datasets/ecoGallery.md) |
@@ -42,7 +41,6 @@
 | A | `realistic` | 올림픽공원 공연장 실감형 콘텐츠 | `DATA_GO_KR_KEY` | **live** | — | 14 |  | 2026-09-22 | [스펙](docs/datasets/realistic.md) |
 | B | `skating` | 올림픽공원 스케이트장 정보 | `KCISA_KEY_SKATING` | **live** | — | 11 | 2026-11-30 | 2026-09-21 | [스펙](docs/datasets/skating.md) |
 | B | `skatingEvents` | 스케이트장 이벤트 정보 | `DATA_GO_KR_KEY` | **live** | — | 23 | 2015-01-10 | 2026-09-21 | [스펙](docs/datasets/skatingEvents.md) |
-| B | `tennis` | 테니스장 예약현황 | `KSPO_TENNIS_API_KEY` | **키 없음** | fixture | 63 | 2026-12-17 | 2025-10-22 | [스펙](docs/datasets/tennis.md) |
 | B | `pool` | 올림픽수영장 정보 | `KCISA_KEY_POOL` | **live** | — | 50 | 2026-11-30 | 2026-09-21 | [스펙](docs/datasets/pool.md) |
 | B | `poolCourses` | 올림픽수영장 강좌정보 | `DATA_GO_KR_KEY` | **응답 형식 이상** | file | 281 | 2026-12-01 | 2026-11-24 | [스펙](docs/datasets/poolCourses.md) |
 | B | `sportsCenter` | 올림픽공원 스포츠센터 정보 | `KCISA_KEY_SPORTSCENTER` | **live** | — | 50 | 2026-11-30 | 2026-09-21 | [스펙](docs/datasets/sportsCenter.md) |
@@ -57,7 +55,6 @@
 | B | `library` | 올림픽공원 도서정보(지샘터) | `KCISA_KEY_LIBRARY` | **live** | — | 100 |  | 2026-09-21 | [스펙](docs/datasets/library.md) |
 | B | `monthlyParking` | 월별주차현황 | `DATA_GO_KR_KEY` | **live** | — | 72 | 2025-12-01 | 2025-12-31 | [스펙](docs/datasets/monthlyParking.md) |
 | B | `sportsItems` | 스포츠센터 종목정보 | `DATA_GO_KR_KEY` | **live** | — | 375 | 2025-06-16 | 2025-08-22 | [스펙](docs/datasets/sportsItems.md) |
-| B | `monthlyMembers` | 스포츠센터 월회원 이용현황 | `KCISA_KEY_MONTHLYMEMBERS` | **응답 형식 이상** | fixture | 144 | 2015-12-01 | 2026-09-21 | [스펙](docs/datasets/monthlyMembers.md) |
 | X | `kmaForecast` | 기상청 단기예보 조회서비스(동네예보) | `KMA_KEY / DATA_GO_KR_KEY` | **live** | — | 5 | 2026-12-04 |  | [스펙](docs/datasets/kmaForecast.md) |
 | X | `facilities` | 올림픽공원 편의시설 정보(화장실·음수대 등 좌표) | `DATA_GO_KR_KEY` | **live** | — | 161 |  | 2021-09-24 | [스펙](docs/datasets/facilities.md) |
 | X | `nearbyFacilities` | 전국체육시설 정보(송파구 — 공원 근처 체육시설) | `DATA_GO_KR_KEY` | **live** | — | 908 |  | 2026-11-28 | [스펙](docs/datasets/nearbyFacilities.md) |

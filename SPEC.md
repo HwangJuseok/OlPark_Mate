@@ -37,6 +37,8 @@ MCP: @modelcontextprotocol/sdk, Streamable HTTP 엔드포인트 /api/mcp
 
 S급 — 핵심
 
+> 2026-12-01(D-082): 아래 처음 계획의 목록 가운데 posters(공연 포스터 정보) · tennis(테니스장 예약현황) · monthlyMembers(스포츠센터 월회원 이용현황)는 값을 받을 수 없어 활용 데이터에서 뺐다. 지금 쓰는 한국체육산업개발 데이터는 38종이다(lib/data/registry.ts, DATA_STATUS.md).
+
 key	데이터	링크	용도
 linked	올림픽공원 차량입출차·공연·날씨 연계 데이터	https://www.data.go.kr/data/15164822/openapi.do	출차/수요 예측 학습
 inout	주차장 입출차 정보(2025, 약 240만 건)	https://www.data.go.kr/data/15159093 (상세페이지 확인)	공연 후 출차 패턴

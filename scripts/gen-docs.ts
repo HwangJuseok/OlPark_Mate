@@ -37,7 +37,6 @@ const S: Record<string, Spec> = {
   faq: { verified: "odcloud 실제 응답", fields: "내용, 등록일, 순번, 일련번호, 제목, 카테고리" },
   notices: { verified: "실제 호출(XML)", fields: `${DC}, spatialCoverage, temporal, person, language, sourceTitle, rights, copyrightOthers, uci, contributor`, notes: ["description 에 HTML, 큰따옴표가 `<DQ>` 로 치환된 사례"] },
   news: { verified: "실제 호출(XML)", fields: `${DC}, spatialCoverage, temporal, person, language, sourceTitle, rights, copyrightOthers, uci, contributor` },
-  posters: { verified: "data.go.kr 목록 링크", fields: "링크(culture.go.kr/info/apiGuideB.do)가 404 오류 페이지", notes: ["공연 카드 이미지는 영문 공연정보의 공연이미지로 대체"] },
   roses: { verified: "실제 호출(XML, KCISA_KEY_ROSES)", fields: `${DC}, subDescription, spatial, temporalCoverage, person, language, reference, referenceIdentifier, rights, copyrightOthers, url, contributor`, notes: ["data.go.kr 명칭은 '수목정보'지만 응답은 장미 품종(collectionDb '올림픽공원 장미정보', 182건)", "같은 키로 장미광장(KSCrose) 호출 시 401"] },
   roseSquare: { verified: "실제 호출(XML, 2026-11-28)", fields: `${DC}, spatial, temporalCoverage, person, language, reference, rights, copyrightOthers, uci, contributor`, notes: ["182건 모두 title(품종명)·creator·regDate·collectionDb 만 값이 있고 나머지 칸(설명·이미지·장소)은 비어 있음", "품종 182개가 장미정보(roses, meta13/getKSCD0801)와 이름까지 같음"] },
   ecoGallery: { verified: "실제 호출(XML)", fields: `${DC}, spatial, temporalCoverage, person, language, reference, rights, copyrightOthers, uci, contributor`, notes: ["totalCount 268, 사진 제목만 있고 이미지 URL 없음 → 사진은 비정형데이터(ecoPhotos) 사용"] },
@@ -48,7 +47,6 @@ const S: Record<string, Spec> = {
   realistic: { verified: "odcloud 실제 호출(2026-11-28, DATA_GO_KR_KEY) + KSPO DOME 원본 zip 직접 확인", fields: "API: 구분, 순번, 장소, 파일명, 홈페이지주소, 확장자 (14행) / 원본: sketchfab(설계용)/source/temp_export.zip → temp_export.dae(COLLADA, SketchUp 22, 475MB, 지오메트리 104,540개, 면 263만 개) + 텍스처", notes: ["API 는 3D 파일 목록: KSPO DOME(SKP·DAE), SK핸드볼경기장·우리금융아트홀·88잔디마당·수변무대(SKP·GLB·E57). 파일은 포털 다운로드·한국체육산업개발 홈페이지", "trimesh 로 재질 색상별 병합·간소화(35만 면) → gltf-transform KHR_mesh_quantization → 7.9MB GLB", "텍스처는 간소화 후 UV 보존이 어려워 평균색으로 대체"] },
   skating: { verified: "실제 호출(XML)", fields: `${DC}, spatialCoverage, temporal, person, language, sourceTitle, rights, copyrightOthers, uci, contributor` },
   skatingEvents: { verified: "odcloud 실제 응답", fields: "등록일자, 마감구분, 순번, 스케이트장이벤트일련번호, 이벤트시작일자, 이벤트종료일자, 제목, 파일경로" },
-  tennis: { verified: "실제 호출", fields: "키 없이 `{\"error\":\"잘못된 API 키\"}`", notes: ["요청 변수·응답 명세 미공개, 키 `KSPO_TENNIS_API_KEY` 미보유"] },
   pool: { verified: "실제 호출(XML)", fields: `${DC}, spatialCoverage, temporal, person, language, sourceTitle, rights, copyrightOthers, uci, contributor` },
   poolCourses: { verified: "CSV 실제 헤더(odcloud 401)", fields: "일련번호, 강좌번호, 강좌서브번호, 시작월, 강좌코드명, 강좌명, 시작종료시간, 정원, 요일, 강습반, 강좌금액, 시작종료일자, 링크주소" },
   sportsCenter: { verified: "실제 호출(XML)", fields: `${DC}, spatialCoverage, temporal, person, language, sourceTitle, rights, copyrightOthers, uci, contributor`, notes: ["게이트웨이 504 간헐 발생"] },
@@ -62,7 +60,6 @@ const S: Record<string, Spec> = {
   courses: { verified: "실제 호출(XML, 2026-11-28)", fields: "title, creator, regDate, collectionDb, description, url", notes: ["46건 모두 2014~2015년 올림픽스케이트장 강습·이벤트 글(중복 포함). 명세의 charge·temporalCoverage 등은 비어 있음", "진행 중 강좌로 보이지 않게 주민 모드에서 뺌(lib/data/freshness.ts)"] },
   library: { verified: "실제 호출(XML)", fields: "title, alternativeTitle, creator, regDate, issuedDate, collectionDb, subject, subjectCategory, subjectKeyword, format, medium, language, sourceTitle, referenceIdentifier, localId, rights, uci, description, subDescription, url, contributor" },
   monthlyParking: { verified: "odcloud 실제 응답", fields: "연도, 월, 주차대수, 주차장소", notes: ["예: `{\"연도\":2023,\"월\":\"01월\",\"주차대수\":55937,\"주차장소\":\"올림픽공원\"}` (72행, 2023~2025)"] },
-  monthlyMembers: { verified: "실제 호출(XML, 2026-11-28)", fields: "title, creator, regDate, collectionDb, description, url", notes: ["31,968건 모두 2015 백서 목차(예: 올림픽수영장 월회원 1월 + 백서 쪽 링크)이고 회원 수 숫자가 없음 → 샘플(fixture) 유지"] },
 };
 
 const api = existsSync("data/processed/_api-status.json") ? JSON.parse(readFileSync("data/processed/_api-status.json", "utf8")) : { datasets: {} };

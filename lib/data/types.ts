@@ -209,13 +209,6 @@ export interface CenterEvent {
   date?: string;
 }
 
-export interface TennisDay {
-  date: string;
-  court: string;
-  reserved: number;
-  total: number;
-}
-
 export interface BookItem {
   id: string;
   title: string;
@@ -224,14 +217,6 @@ export interface BookItem {
   category?: string;
   url?: string;
   imageUrl?: string;
-}
-
-export interface MemberStat {
-  center: string;
-  sport: string;
-  year: number;
-  month: number;
-  members?: number;
 }
 
 /** 생태공원 갤러리 비정형데이터(사진) 메타 */

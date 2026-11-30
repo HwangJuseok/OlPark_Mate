@@ -7,7 +7,6 @@ import { sportsItems } from "./adapters/sportsItems";
 import { inout2025 } from "./adapters/inout2025";
 import { perf } from "./adapters/perf";
 import { kopis } from "./adapters/kopis";
-import { tennis } from "./adapters/tennis";
 import { notices } from "./adapters/notices";
 import { news } from "./adapters/news";
 import { photoGallery } from "./adapters/photoGallery";
@@ -25,7 +24,6 @@ import { ecoPhotos } from "./adapters/ecoPhotos";
 import { ecoGallery } from "./adapters/ecoGallery";
 import { library } from "./adapters/library";
 import { courses } from "./adapters/courses";
-import { monthlyMembers } from "./adapters/monthlyMembers";
 import { bundangCourses } from "./adapters/bundangCourses";
 import { events } from "./adapters/events";
 import { eventsEn } from "./adapters/eventsEn";
@@ -79,8 +77,6 @@ export const adapters = {
   ecoGallery,
   library,
   courses,
-  monthlyMembers,
-  tennis,
   facilities,
   nearbyFacilities,
   publicParking,

@@ -80,7 +80,7 @@ const claims: [string, keyof typeof DOC, string, string][] = [
   ["채점 규칙 문서의 홀드아웃 T 오차", "rules", `${NV.holdout.errT[ch]}`, "validate-nowcast"],
   ["채점 규칙 문서의 Holm p", "rules", `${nvMean.pHolm}`, "validate-nowcast"],
 ];
-// 데이터 연결 수: README 의 "한국체육산업개발 41종: 실시간 N · …" 은 레지스트리(tier ≠ X)와 실제 호출 점검(_api-status.json)에서 센다(최종 점검 2-1)
+// 데이터 연결 수: README 의 "한국체육산업개발 38종: 실시간 N · …" 은 레지스트리(tier ≠ X)와 실제 호출 점검(_api-status.json)에서 센다(최종 점검 2-1)
 {
   const API = J("data/processed/_api-status.json").datasets as Record<string, { status: string; fallback?: string }>;
   const kspo = DATASETS.filter((d) => d.tier !== "X");
@@ -88,7 +88,10 @@ const claims: [string, keyof typeof DOC, string, string][] = [
   const live = n((s) => s.status === "live"), file = n((s) => s.status === "file"), over = n((s) => s.status === "응답 형식 이상" && s.fallback === "file");
   const sample = n((s) => s.status === "응답 형식 이상" && s.fallback === "fixture"), noKey = n((s) => s.status === "키 없음"), none = n((s) => s.status === "어댑터 없음");
   claims.push(["한국체육산업개발 데이터 수", "README", `한국체육산업개발 데이터 ${kspo.length}종`, "check-numbers(registry)"]);
-  claims.push(["데이터 연결 상태", "README", `**한국체육산업개발 ${kspo.length}종**: 실시간 ${live} · 저장 파일 ${file} · 행 수 초과→파일 ${over} · 응답 형식 이상→샘플 ${sample} · 키 없음→샘플 ${noKey} · 미연결 ${none}`, "check-apis"]);
+  // 0건인 분류(키 없음·미연결 — 2026-12-01 에 해당 3종을 목록에서 뺐다, D-082)는 README 문장에 적지 않는다. 다시 생기면 문장에도 나타나야 통과한다
+  const tail = [noKey ? ` · 키 없음→샘플 ${noKey}` : "", none ? ` · 미연결 ${none}` : ""].join("");
+  claims.push(["데이터 연결 상태", "README", `**한국체육산업개발 ${kspo.length}종**: 실시간 ${live} · 저장 파일 ${file} · 행 수 초과→파일 ${over} · 응답 형식 이상→샘플 ${sample}${tail}(`, "check-apis"]);
+  if (live + file + over + sample + noKey + none !== kspo.length) claims.push(["데이터 연결 상태 합계(분류 밖 데이터 없음)", "README", " 합계 불일치", "check-apis"]);
   claims.push(["실시간이 아닌 데이터 수", "README", `실시간이 아닌 ${kspo.length - live}종`, "check-apis"]);
   const golden = Object.keys(J("eval/golden/tools.json"));
   claims.push(["도구 수·골든 건수", "README", `도구 ${new Set(golden.map((k) => k.split(" ")[0])).size}종 ${golden.length}건`, "tools-golden"]);
