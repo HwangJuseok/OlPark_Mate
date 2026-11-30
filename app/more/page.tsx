@@ -12,7 +12,9 @@ export default async function MorePage() {
   const t = await getTranslations("nav");
   const tm = await getTranslations("more");
   const c = await cookies();
+  // 모바일에서 유실물은 하단 탭에 없으므로 더보기 첫 자리에 둔다(D-076 M1). 하단 탭 구성은 그대로
   const items: { href: string; key: string; icon: IconName }[] = [
+    { href: "/lost", key: "lost", icon: "bag" },
     { href: "/developers", key: "developers", icon: "code" },
     { href: "/local", key: "local", icon: "people" },
     { href: "/calendar", key: "calendar", icon: "calendar" },
