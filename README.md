@@ -373,9 +373,29 @@ Next.js 16(App Router) + TypeScript + Tailwind CSS 4, next-intl, three.js(좌석
   - ♿ 장애인 전용 주차구역이 있는 공영주차장만 골라 보기
 - axe-core(WCAG 2.1 A/AA) 전수 점검 **162건**(모든 화면 × ko·en, 주요 화면 × ja·zh, 라이트·다크·고대비, 공연 선택 시트·지도 패널·주차 저장 창·대중교통 창·공영주차장 창이 열린 상태 포함 — 열리는 창은 그날 주차 상태에 따라 달라 건수가 조금 변합니다)에서 **위반 0건**입니다([docs/a11y-report.md](docs/a11y-report.md), `scripts/a11y.ts`). 키보드만으로 공연 선택 시트, 여정 타임라인의 경로 전환, 주차 위치 저장을 끝까지 조작하는 흐름도 같은 점검에서 확인합니다. 첫 전수 점검에서 나온 위반 51건(지도 컨테이너 역할, 다크·고대비 모드 대비)은 모두 고쳤습니다.
 
+## 라이선스
+
+- **코드**: MIT ([LICENSE](LICENSE)).
+- **데이터**: 코드 라이선스가 데이터에는 적용되지 않습니다. 데이터는 각 출처의 이용허락을 따릅니다(2026-12-01 공공데이터포털·서울 열린데이터광장 상세의 표기를 하나씩 읽어 대조, [docs/dataset-titles.md](docs/dataset-titles.md)).
+
+  | 출처 | 이용허락(출처 표기 그대로) |
+  |---|---|
+  | 한국체육산업개발 38종 | 36종 "이용허락범위 제한 없음" · 올림픽공원 공연정보는 "공공저작물 : 출처표시 (제 1유형), 제3자 권리 포함" · 공연정보 통합(문화데이터광장)은 등록 표기를 확인하지 못함 |
+  | 기상청 단기예보 조회서비스 | 공공저작물 : 출처표시 (제 1유형), 제3자 권리 포함 |
+  | 국민체육진흥공단 편의시설·전국체육시설, 서울시 공영주차장·지하철 도착정보 | 이용허락범위 제한 없음 |
+  | 서울시 실시간 도시데이터 | 별도 이용조건(데이터 설명 내 유의사항) |
+  | KOPIS 공연예술통합전산망 | 오픈API 이용 조건(출처 표기) |
+  | OpenStreetMap 기여자 | ODbL 1.0 — 지도 타일, 보행로로 계산한 경로 파일(`data/processed/venue-routes.geojson`) |
+  | Open-Meteo | CC BY 4.0 |
+  | SK오픈API(TMAP) | 서비스 약관 — 응답 저장본은 공개 저장소에 두지 않음([D-072](docs/decisions.md)) |
+
+- 서체 Pretendard(SIL OFL 1.1), 접근성 규칙 KRDS(공공누리 제1유형).
+
 ## 문서
 
 - [DATA_STATUS.md](DATA_STATUS.md): 활용 데이터 개수와 상태(실제 호출 점검)
+- [docs/dataset-titles.md](docs/dataset-titles.md): 데이터 이름(포털 등록 제목)·이용허락 대조 표
+- [docs/final-fix-2026-12-01.md](docs/final-fix-2026-12-01.md): 최종 수정 라운드 기록(F-01 ~ F-24)
 - [docs/datasets/](docs/datasets): 데이터셋별로 확인한 필드·매핑·품질 이슈
 - [docs/model.md](docs/model.md) · [docs/model-results.md](docs/model-results.md): 출차 예측 방법·가정·검증
 - [docs/data-feedback.md](docs/data-feedback.md): 발견한 데이터 문제와 추가 개방 요청
