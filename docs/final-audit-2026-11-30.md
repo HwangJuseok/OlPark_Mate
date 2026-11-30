@@ -36,17 +36,17 @@ lint·typecheck 통과 · npm test 117/117 · golden 75 · check-numbers 42 · v
 | 2-5a | 운영자 인증·실패 제한·쿠키·로그아웃·만료 | 낮음 1(세션 토큰이 비밀번호의 고정 해시라 서버 쪽 만료가 없음 — 쿠키 8시간, 비밀번호를 바꾸면 전부 무효) | **통과**(로컬 Playwright, 로컬 기본 비밀번호만 사용): 미인증 화면에 대시보드 없음 · 로그인 뒤 쿠키 HttpOnly·SameSite=Lax·path=/admin·8시간(Secure 는 `VERCEL` 환경에서만 켜짐 — 코드 확인) · 다른 브라우저·위조 쿠키 차단 · 로그아웃 뒤 쿠키 삭제 · 5번째 실패에서 잠금(e=2), 잠긴 동안 맞는 비밀번호도 거부. 운영자 전용 API 는 없음(예보·품질 리포트는 공개 도구). 토큰 고정은 **기존 한계**. 배포 비밀번호 로그인은 M 목록 |
 | 2-5b | 비밀 정보(클라이언트 JS·배포 응답·현재 트리·git 기록) | 0 | **통과** — 환경변수 32개 값 + 대화에서 공개됐던 예전 운영자 비밀번호 문자열을 원문·URL 인코딩 형태로 검색: 추적 파일 839개 0건(.env 계열은 .env.example 만 추적), **git 기록 전체 0건**, 클라이언트 번들·public 41개 파일 0건, 배포 응답 11개(홈·개발자·운영자·유실물·챗봇·출차·data API·도구·manifest·sw) 0건. 키 패턴(sk-ant-, AKIA, PRIVATE KEY, serviceKey=…, appKey) 0건 |
 | 2-5c | 입력 검증(zod·본문 크기·남용·SSRF)·보안 헤더 | 중간 1(챗봇 API 가 마지막 질문만 1,000자로 자르고 앞선 대화 차례는 길이·역할 검증 없이 LLM 에 넘김) · 낮음 2(CSP 헤더 없음, 도구 문자열 인자에 최대 길이 없음) | **고침**: `sanitizeHistory`(역할 user/assistant 만·최근 10차례·차례당 2,000자) + 테스트. **통과**: 도구·MCP 인자는 zod 검증(오류는 400), /api/chat 분당 8회·하루 예산 상한, 외부 주소를 받는 API 없음(route-map 은 공원 범위 좌표만, data API 는 키 화이트리스트) → SSRF 해당 없음. 보안 헤더 HSTS·nosniff·X-Frame-Options·Referrer-Policy·Permissions-Policy 유지. CSP·인자 최대 길이는 **기존 한계**(본문은 Vercel 4.5MB 상한, 스키마를 바꾸면 MCP tools/list 가 달라져 손대지 않음) |
-| 2-6a | messages 키 일치·번역 키 노출 | | |
-| 2-6b | en·ja·zh 고정 문구 한국어 잔존 | | |
+| 2-6a | messages 키 일치·번역 키 노출 | 0 | **통과** — 4개 언어 각 553키(이후 추가분 포함 같은 수), 누락·여분 0, 자리표시자({n} 등) 불일치 0. 화면의 번역 키 노출은 3부 qa-sweep 로 확인 |
+| 2-6b | en·ja·zh 고정 문구 한국어 잔존 | 낮음 2(출차 화면 열차 혼잡 줄의 '5호선' · 여정의 주차 문 이름 '동2문'이 코드에 한국어로 박혀 있었음) | **고침** — messages `exit.lineName`·`journey.parking.gates`(4개 언어). messages 안 한국어: `lost.policeLink` 의 사이트 이름 '경찰민원24'(고유 명칭)와 ja·zh `seats.photoVenue`·`sectionSuffix`·`photoWord`(한국어 웹에서 좌석 사진을 찾는 검색어라 의도적)뿐. TSX 의 한국어 문자열 34줄을 훑어 나머지는 주석·데이터 비교·`lang === "ko"` 분기임을 확인. 운영자 화면의 '시연용 합성 데이터 기반 · synthetic demo data'(합성 모델일 때만 뜨는 두 언어 병기)와 헤더 '가+' 글자는 **기존 한계** |
 | 2-6c | axe 전 화면 | | |
 | 2-6d | 키보드 주요 흐름 | | |
-| 2-6e | 메타·OG·파비콘·manifest·404·500·robots·sitemap | | |
+| 2-6e | 메타·OG·파비콘·manifest·404·500·robots·sitemap | 낮음 2(`/favicon.ico` 404 — 아이콘은 `<link rel=icon>` SVG·apple-touch-icon 으로 제공 · og:locale 없음, og:image 가 512px 정사각 아이콘) | **통과** — 4개 언어 `<html lang>`·title·description·og:title·og:description·twitter:card, manifest(이름·아이콘 192/512/maskable·바로가기), robots(admin·api 제외)·sitemap 9개 주소, 404 화면('페이지를 찾을 수 없어요'), 오류 화면('데이터를 불러오지 못했어요' + 다시 시도). 파비콘·og 이미지는 **사용자 확인 필요**(카카오톡 미리보기 M 항목) |
 | 2-6f | 서비스워커 캐시 버전·오프라인 | | |
 | 2-7a | 깨끗한 clone(태그) 재현 | | |
 | 2-7b | README·docs 링크·이미지·명령어 | | |
-| 2-7c | 라이선스·표기 | | |
-| 2-7d | decisions 번호·README 요약 | | |
-| 2-8 | 실전 채점 확인 + docs/submission-facts.md | | |
+| 2-7c | 라이선스·표기 | 중간 1(**프로젝트 LICENSE 파일이 없음**) | **사용자 확인 필요** — 어떤 라이선스로 공개할지는 작성자 결정이라 넣지 않았다(M 목록·보고). 표기는 **통과**: README 에 데이터 출처(한국체육산업개발·KOPIS·기상청·국민체육진흥공단·서울시), OpenStreetMap 기여자(ODbL), TMAP(실시간 호출·저장본 비공개 D-072), Pretendard(SIL OFL 1.1), KRDS(공공누리 1유형). Impeccable 사용은 D-074 에 기록(저장소에 넣지 않음, README 에는 없음). 토스 전용 자산(TDS·Toss Product Sans·Tossface) 문자열 검색 0건 |
+| 2-7d | decisions 번호·README 요약 | 0 | **통과** — D-001 ~ D-080 빠짐없이 연속(D-081 은 3부에서 추가). README 의 결정 링크(D-026·D-039·D-049·D-051·D-057·D-072·D-073)가 가리키는 내용과 일치 |
+| 2-8 | 실전 채점 확인 + docs/submission-facts.md | 0 | **통과·작성** — 사전 예측·규칙 29dcc1d(11-29 03:22 KST 커밋, GitHub CI 시작 03:23 = 서버 시각), 나우캐스트 규칙 d5b2821(05:46), **나우캐스트 값 866f8c7(17:36 커밋, CI 17:36:04·Vercel 17:36:05 서버 시각 — 공연 시작 17:00 뒤, 종료 예정 19:10 의 94분 전)**, 채점 c6d02bf(11-30 02:11, 수집 종료 01:55 뒤). 채점 수치(실측 1,713대 · 나우캐스트 오차 96 · 평균 681 · 기존 565 · 10분 MAE 68.2/77.6/80.1)는 result.md·check-numbers 와 일치. 참고 사실 2개(04:28 의 빈 틀 result 커밋, 17:36 커밋의 CI 가 재현 단계에서 실패)도 적음. `docs/submission-facts.md` 작성(10개 절, 사실마다 근거 파일) |
 
 ## 3부 재검증·배포
 | # | 항목 | 결과 |
@@ -85,3 +85,6 @@ lint·typecheck 통과 · npm test 117/117 · golden 75 · check-numbers 42 · v
 | 데이터 이름 | 포털 공식 제목이 그대로 들어 있지 않은 이름 4개 | 중간 | 고침(registry) |
 | 화면 | /calendar?month=2026-13 → 오류 화면, /exit?date=2026-13-45 → 화면 안 400 요청 | 중간 | 고침(페이지 인자 검증) |
 | 접근성 | 캘린더가 선택한 날에 aria-current="date"(오늘은 라벨 '오늘') | 낮음 | 기존 한계 |
+| 다국어 | 출차 열차 혼잡 줄 '5호선'·여정 주차 문 '동2문'이 비한국어 화면에도 한국어 | 낮음 | 고침(messages) |
+| 문서 | 프로젝트 LICENSE 파일 없음 | 중간 | 사용자 확인 필요 |
+| 메타 | /favicon.ico 404(링크된 SVG 아이콘은 있음) · og:locale 없음 | 낮음 | 사용자 확인 필요(카카오톡 미리보기) |
