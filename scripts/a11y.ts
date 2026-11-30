@@ -87,6 +87,11 @@ async function run() {
             await page.keyboard.press("Escape");
           }
           const lots = page.locator("button[aria-haspopup=dialog]", { hasText: /전체|All|すべて|全部/ }).first();
+          // 공원 주차장이 붐비지 않으면 공영주차장 목록이 접혀 있다(시각에 따라 다름) → 펼친 뒤 창을 연다. 늘 같은 상태 수를 점검하기 위해서다
+          if (!(await lots.isVisible().catch(() => false))) {
+            await page.evaluate(() => document.querySelectorAll<HTMLDetailsElement>("#parking details").forEach((d) => (d.open = true)));
+            await settle(page, 200);
+          }
           if (await lots.isVisible().catch(() => false)) {
             await lots.click();
             await settle(page, 600);

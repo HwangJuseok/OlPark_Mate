@@ -32,7 +32,7 @@ export function Switch({
     tone === "brand"
       ? checked
         ? "border-white bg-white text-brand-solid"
-        : "border-white/70 bg-white/10 text-white hover:bg-white/20"
+        : "border-white bg-transparent text-white hover:bg-black/10" // 꺼짐: 초록 면 그대로(흰 글자 대비 4.7:1). 반투명 흰 면을 깔면 대비가 4.5:1 아래로 떨어진다(axe)
       : checked
         ? "chip-on border-[var(--brand-400)]"
         : "border-[var(--line)] bg-[var(--card)] text-ink-800 hover:bg-ink-50";
