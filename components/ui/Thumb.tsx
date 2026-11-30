@@ -3,8 +3,12 @@
 import Image from "next/image";
 import { useState } from "react";
 
-/** 이미지 최적화를 허용한 호스트(next.config.ts images.remotePatterns 와 같게). 그 밖의 호스트는 원본 <img>(lazy) */
-const OPTIMIZED_HOSTS = ["kopis.or.kr", "www.kopis.or.kr", "culture.seoul.go.kr"];
+/**
+ * 이미지 최적화를 허용한 호스트(next.config.ts images.remotePatterns 의 부분집합). 그 밖의 호스트는 원본 <img>(lazy).
+ * culture.seoul.go.kr(서울시 도시데이터 행사 썸네일)은 뺐다: 원본은 200 이지만 Content-Type 이 비표준 `image/jpg` 라 Next 이미지 최적화가 502 를 돌려주고
+ * (배포본 홈 콘솔 오류 4~8건, 2026-11-30 실측), 그때마다 원본 <img> 로 되돌리느라 한 번씩 실패 요청이 남았다 → 처음부터 원본으로 받는다(48px 썸네일, 117KB).
+ */
+const OPTIMIZED_HOSTS = ["kopis.or.kr", "www.kopis.or.kr"];
 const canOptimize = (src: string) => {
   try {
     const h = new URL(src).hostname;

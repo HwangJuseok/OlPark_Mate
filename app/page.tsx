@@ -232,7 +232,8 @@ async function EventsCard({ today, ev, nextUp, up, sources, cityP }: { today: st
               <li key={e.name} className="flex gap-3">
                 {e.thumb ? (
                   <Thumb
-                    src={e.thumb}
+                    // 서울시 썸네일이 http:// 로 오면 HTTPS 화면에서 혼합 콘텐츠로 막힌다 → 같은 호스트가 https 로 열리는 것을 확인(2026-11-30)해 표시만 https 로(도구 응답은 그대로)
+                    src={e.thumb.replace(/^http:\/\//, "https://")}
                     width={48}
                     height={48}
                     className="h-12 w-12 shrink-0 rounded-lg bg-ink-100 object-cover"
