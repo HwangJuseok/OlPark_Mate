@@ -237,7 +237,9 @@
     "transitSort_time": "最快",
     "transitSort_fare": "最便宜",
     "transitSort_transfers": "换乘最少",
-    "arriveAt": "按结束后{n}分钟到达出口计"
+    "arriveAt": "按结束后{n}分钟到达出口计",
+    "totals": "驶出出口合计: {a}分钟后出发 共{b}分钟 · {c}分钟后出发 共{d}分钟(出发时间+等待)",
+    "recommendedChip": "推荐"
   },
   "calendar": {
     "title": "拥挤日历",

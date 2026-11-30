@@ -8,15 +8,22 @@ import type { ExitPrediction, TripPlan } from "@/lib/tools/exit";
 
 export function CompareView({ pred }: { pred: ExitPrediction }) {
   const t = useTranslations("exit");
-  const save = pred.at.p50 - pred.later.p50;
+  // 강조는 도구의 추천 기준(출발 분 + 대기가 작은 쪽)과 같은 타일에 — 초록 = 추천(D-076 E2). 값은 도구 출력 그대로
+  const totalAt = pred.at.minute + pred.at.p50;
+  const totalLater = pred.later.minute + pred.later.p50;
+  const laterWins = totalLater < totalAt;
+  const tile = (on: boolean) => `relative rounded-xl p-3 ${on ? "bg-brand-50" : "bg-ink-50"}`;
+  const num = (on: boolean) => `text-2xl font-bold ${on ? "text-brand-600" : "text-ink-900"}`;
+  const chip = <span className="chip absolute -top-2 right-2 !py-0 !text-2xs border-brand-500 text-brand-600">{t("recommendedChip")}</span>;
   return (
     <div>
       <div className="grid grid-cols-2 gap-2 text-center">
-        <div className="rounded-xl bg-ink-50 p-3">
+        <div className={tile(!laterWins)}>
+          {!laterWins && chip}
           <p className="muted text-xs">
             {t("minutesAfter", { n: pred.at.minute })}
           </p>
-          <p className="text-2xl font-bold text-ink-900">
+          <p className={num(!laterWins)}>
             {t("waitN", { n: pred.at.p50 })}
           </p>
           <p className="muted text-2xs">
@@ -24,11 +31,12 @@ export function CompareView({ pred }: { pred: ExitPrediction }) {
           </p>
           <p className="muted text-2xs">{t("arriveAt", { n: pred.at.arrive })}</p>
         </div>
-        <div className="rounded-xl bg-brand-50 p-3">
+        <div className={tile(laterWins)}>
+          {laterWins && chip}
           <p className="muted text-xs">
             {t("minutesAfter", { n: pred.later.minute })}
           </p>
-          <p className="text-2xl font-bold text-brand-600">
+          <p className={num(laterWins)}>
             {t("waitN", { n: pred.later.p50 })}
           </p>
           <p className="muted text-2xs">
@@ -37,11 +45,9 @@ export function CompareView({ pred }: { pred: ExitPrediction }) {
           <p className="muted text-2xs">{t("arriveAt", { n: pred.later.arrive })}</p>
         </div>
       </div>
-      {save > 0 && (
-        <p className="mt-2 text-center text-sm font-semibold text-ok">
-          {t("saving", { n: save })}
-        </p>
-      )}
+      <p className="mt-2 text-center text-xs text-ink-700">
+        {t("totals", { a: pred.at.minute, b: totalAt, c: pred.later.minute, d: totalLater })}
+      </p>
       <p className="mt-1 text-center text-sm">
         {t("best", { n: pred.best.minute })}
       </p>

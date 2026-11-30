@@ -237,7 +237,9 @@
     "transitSort_time": "빠른 순",
     "transitSort_fare": "요금 낮은 순",
     "transitSort_transfers": "환승 적은 순",
-    "arriveAt": "종료 {n}분 뒤 출구 도착 기준"
+    "arriveAt": "종료 {n}분 뒤 출구 도착 기준",
+    "totals": "출구를 빠져나가기까지: {a}분 뒤 출발 총 {b}분 · {c}분 뒤 출발 총 {d}분 (출발 시각 + 대기)",
+    "recommendedChip": "추천"
   },
   "calendar": {
     "title": "붐빔 캘린더",

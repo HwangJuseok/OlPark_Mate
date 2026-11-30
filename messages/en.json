@@ -237,7 +237,9 @@
     "transitSort_time": "Fastest",
     "transitSort_fare": "Cheapest",
     "transitSort_transfers": "Fewest transfers",
-    "arriveAt": "measured at the exit, {n} min after the end"
+    "arriveAt": "measured at the exit, {n} min after the end",
+    "totals": "Until you clear the exit: leave at {a} min → {b} min total · leave at {c} min → {d} min total (departure + wait)",
+    "recommendedChip": "Recommended"
   },
   "calendar": {
     "title": "Crowd Calendar",
