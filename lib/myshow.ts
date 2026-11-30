@@ -119,10 +119,29 @@ export function icsFor(
   return lines.join("\r\n") + "\r\n";
 }
 
+/**
+ * 저장된 값(문자열) → 내 공연. 깨졌거나 필드가 빠진 값(날짜 없음 등)은 저장된 공연이 없는 것으로 본다 —
+ * 그대로 쓰면 날짜 계산에서 오류가 나 홈 화면 전체가 오류 화면이 된다. 화면 세 곳(홈 행동 문구·여정 카드·공연 상세)이 같이 쓴다.
+ */
+export function parseMyShow(raw: string | null | undefined): MyShow | null {
+  if (!raw) return null;
+  try {
+    const s = JSON.parse(raw) as Partial<MyShow> | null;
+    const day = /^\d{4}-\d{2}-\d{2}$/;
+    if (!s || typeof s !== "object") return null;
+    if (typeof s.id !== "string" || typeof s.title !== "string") return null;
+    if (typeof s.date !== "string" || !day.test(s.date)) return null;
+    if (typeof s.startDate !== "string" || !day.test(s.startDate)) return null;
+    if (Number.isNaN(Date.parse(`${s.date}T00:00:00Z`)) || Number.isNaN(Date.parse(`${s.startDate}T00:00:00Z`))) return null;
+    return s as MyShow;
+  } catch {
+    return null;
+  }
+}
+
 export function readMyShow(): MyShow | null {
   try {
-    const v = localStorage.getItem(MY_SHOW_KEY);
-    return v ? (JSON.parse(v) as MyShow) : null;
+    return parseMyShow(localStorage.getItem(MY_SHOW_KEY));
   } catch {
     return null;
   }

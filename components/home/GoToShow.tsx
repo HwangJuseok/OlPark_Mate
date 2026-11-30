@@ -5,7 +5,7 @@ import { useRef, useState, useSyncExternalStore } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { STEP_FREE_ICON, Switch } from "@/components/ui/Switch";
 import { useStepFree } from "@/lib/map/useStepFree";
-import { MY_SHOW_KEY, showDates, writeMyShow, type MyShow } from "@/lib/myshow";
+import { MY_SHOW_KEY, parseMyShow, showDates, writeMyShow, type MyShow } from "@/lib/myshow";
 import { performsOn } from "@/lib/model/kopisSchedule";
 
 export type PickableShow = Omit<MyShow, "date">;
@@ -38,7 +38,7 @@ export function GoToShow({ shows, today }: { shows: PickableShow[]; today: strin
   const dlg = useRef<HTMLDialogElement>(null);
   const [picked, setPicked] = useState<PickableShow | null>(null);
   const [stepFree, setStepFree] = useStepFree();
-  if (raw) return null;
+  if (parseMyShow(raw)) return null;
 
   const todays = shows.filter((s) => s.startDate <= today && (s.endDate ?? s.startDate) >= today && (!s.schedule || performsOn(s.schedule, today)));
   const upcoming = shows.filter((s) => !todays.includes(s) && showDates(s, today, 1).length).slice(0, 12);

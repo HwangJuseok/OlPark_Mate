@@ -5,6 +5,7 @@ import { useState, useSyncExternalStore } from "react";
 import {
   downloadIcs,
   MY_SHOW_KEY,
+  parseMyShow,
   showDates,
   writeMyShow,
   type MyShow,
@@ -37,7 +38,7 @@ export function MyShowActions({
   const t = useTranslations("myshow");
   const locale = useLocale();
   const raw = useSyncExternalStore(subscribe, snapshot, () => null);
-  const saved = raw ? (JSON.parse(raw) as MyShow) : null;
+  const saved = parseMyShow(raw);
   const dates = showDates(show, today);
   const [date, setDate] = useState(
     saved?.id === show.id && dates.includes(saved.date) ? saved.date : dates[0],

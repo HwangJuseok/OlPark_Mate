@@ -10,7 +10,7 @@ import { STEP_FREE_ICON, Switch } from "@/components/ui/Switch";
 import { venueAccess } from "@/lib/data/venueAccess";
 import { mw, stationName } from "@/lib/map/stationNames";
 import { useStepFree } from "@/lib/map/useStepFree";
-import { downloadIcs, MY_SHOW_KEY, SEATVIEW_OF, showTimes, writeMyShow, type MyShow } from "@/lib/myshow";
+import { downloadIcs, MY_SHOW_KEY, parseMyShow, SEATVIEW_OF, showTimes, writeMyShow } from "@/lib/myshow";
 import type { Lang } from "@/lib/tools/types";
 
 const subscribe = (cb: () => void) => {
@@ -45,13 +45,8 @@ export function MyShowCard({ today }: { today: string }) {
   const raw = useSyncExternalStore(subscribe, snapshot, () => null);
   const [stepFree, setStepFree] = useStepFree();
   const spot = useParkingSpot();
-  if (!raw) return null;
-  let s: MyShow;
-  try {
-    s = JSON.parse(raw) as MyShow;
-  } catch {
-    return null;
-  }
+  const s = parseMyShow(raw);
+  if (!s) return null;
   const days = Math.round((Date.parse(`${s.date}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86400000);
   const past = days < 0;
   const times = showTimes(s, s.date);
