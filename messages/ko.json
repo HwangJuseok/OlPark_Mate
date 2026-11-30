@@ -251,7 +251,8 @@
     "range": "한산 → 붐빔",
     "parts": "행사 +{e} · 주말·공휴일 +{w} · 계절 {s} (기본 20)",
     "monthTitle": "{y}년 {m}월",
-    "dayTitle": "{m}월 {d}일"
+    "dayTitle": "{m}월 {d}일",
+    "today": "오늘"
   },
   "lost": {
     "title": "유실물 찾기",

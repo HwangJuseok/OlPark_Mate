@@ -251,7 +251,8 @@
     "range": "空闲 → 拥挤",
     "parts": "活动 +{e} · 周末·假日 +{w} · 季节 {s} (基础 20)",
     "monthTitle": "{y}年{m}月",
-    "dayTitle": "{m}月{d}日"
+    "dayTitle": "{m}月{d}日",
+    "today": "今天"
   },
   "lost": {
     "title": "失物招领",

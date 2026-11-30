@@ -118,7 +118,7 @@ export default async function CalendarPage({
                 prefetch={false}
                 href={`/calendar?month=${month}&day=${c.date}`}
                 title={`${c.date} · ${c.score} · ${c.events.length}`}
-                aria-label={`${c.date} ${t(`home.crowdLevel.${c.level}`)} ${c.score}`}
+                aria-label={`${c.date} ${t(`home.crowdLevel.${c.level}`)} ${c.score}${isToday ? ` · ${t("calendar.today")}` : ""}`}
                 aria-current={isSel ? "date" : undefined}
                 className={`flex aspect-square flex-col items-center justify-center gap-0.5 rounded-2xl transition-transform hover:scale-[1.03] sm:rounded-[20px] ${isSel ? "ring-[3px] ring-ink-900 ring-offset-2 ring-offset-[var(--card)]" : isToday ? "ring-[3px] ring-brand-500 ring-offset-2 ring-offset-[var(--card)]" : ""}`}
                 style={{
@@ -129,6 +129,7 @@ export default async function CalendarPage({
                 <span className="text-sm leading-none font-bold sm:text-lg">
                   {Number(c.date.slice(8))}
                 </span>
+                {isToday && <span className="text-2xs leading-none font-semibold">{t("calendar.today")}</span>}
                 {c.events.length > 0 && (
                   <span className="mt-0.5 text-2xs leading-4 font-semibold sm:text-xs">
                     <span className="sm:hidden">●{c.events.length}</span>

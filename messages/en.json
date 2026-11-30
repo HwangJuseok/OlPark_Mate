@@ -251,7 +251,8 @@
     "range": "quiet → busy",
     "parts": "events +{e} · weekend/holiday +{w} · season {s} (base 20)",
     "monthTitle": "{y}. {m}",
-    "dayTitle": "{m}/{d}"
+    "dayTitle": "{m}/{d}",
+    "today": "Today"
   },
   "lost": {
     "title": "Lost & Found",
