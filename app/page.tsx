@@ -23,7 +23,7 @@ import { getParkingStatus, type ParkingData } from "@/lib/tools/parking";
 import type { Lang } from "@/lib/tools/types";
 import { MyShowCard } from "@/components/myshow/MyShowCard";
 import { GoToShow } from "@/components/home/GoToShow";
-import { withoutOldPosts } from "@/lib/data/freshness";
+import { withoutStalePosts } from "@/lib/data/freshness";
 import { addDays, todayKST } from "@/lib/time";
 import { cityLevelLabel } from "@/lib/i18n/labels";
 
@@ -272,7 +272,7 @@ async function NoticesCard({ today, noticesP, hotP }: { today: string; noticesP:
       className="order-7 sm:col-span-2 lg:order-none"
     >
       <PostList
-        items={withoutOldPosts(
+        items={withoutStalePosts(
           [...hot.items.slice(0, 2), ...notices.items],
           today,
         ).slice(0, 5)}

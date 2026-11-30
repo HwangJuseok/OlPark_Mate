@@ -31,6 +31,18 @@ export function archiveYear(
  * 글 하나씩: 제목에 적힌 가장 최근 연도가 작년보다 이전이면 뺀다("2013년 청소년 겨울방학특강", "2020년도 고객만족도 조사" 등).
  * 공지 날짜(regDate)가 작성일이 아니라 일괄 적재일이라 옛 글이 맨 위에 오던 문제(수영장·홈 공지·올팍소식). 연도가 없는 글은 둔다.
  */
+/**
+ * 홈 공지 전용(D-076 H5, 화면만): 위 규칙에 더해 날짜가 서로 다른 목록이면 접수일이 maxAgeDays(기본 365일)를 넘은 글을 뺀다.
+ * 날짜가 전부 같은 목록은 일괄 적재일이라 날짜로 거르지 않는다. 도구(get_notices·get_park_news·get_local_sports)는 withoutOldPosts 를 그대로 쓴다(응답 불변).
+ */
+export function withoutStalePosts<T extends { title: string; date?: string }>(items: T[], today: string, maxAgeDays = 365): T[] {
+  const base = withoutOldPosts(items, today);
+  const dates = new Set(items.map((p) => p.date).filter(Boolean));
+  if (dates.size <= 1) return base;
+  const cutoff = Date.parse(`${today}T00:00:00Z`) - maxAgeDays * 864e5;
+  return base.filter((p) => !(p.date && /^\d{4}-\d{2}-\d{2}/.test(p.date) && Date.parse(`${p.date.slice(0, 10)}T00:00:00Z`) < cutoff));
+}
+
 export function withoutOldPosts<T extends { title: string }>(
   items: T[],
   today: string,
