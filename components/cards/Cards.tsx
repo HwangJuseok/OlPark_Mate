@@ -647,15 +647,15 @@ export function LostEntries({
   const expired = (e: LostEntry) => lostStatus(e, now) === "expired";
   const status = (e: LostEntry) =>
     e.contacted ? (
-      <span className="pill pill-ok !py-0 !text-2xs whitespace-nowrap">
+      <span className="pill pill-ok !py-0 !text-2xs">
         {t("contacted")}
       </span>
     ) : expired(e) ? (
-      <span className="pill !py-0 !text-2xs whitespace-nowrap bg-ink-50 text-ink-600">
+      <span className="pill !py-0 !text-2xs bg-ink-50 text-ink-600">
         {t("expired")}
       </span>
     ) : (
-      <span className="pill pill-warn !py-0 !text-2xs whitespace-nowrap">
+      <span className="pill pill-warn !py-0 !text-2xs">
         {t("waiting")}
       </span>
     );
@@ -675,8 +675,8 @@ export function LostEntries({
           <col className="w-[22%]" />
           <col className="w-[20%]" />
           <col />
-          <col className="w-[10rem]" />
-          <col className="w-[6.5rem]" />
+          <col className="w-[9rem]" />
+          <col className="w-[9rem]" />
         </colgroup>
         <thead>
           <tr className="muted border-b border-[var(--line)] text-xs">
