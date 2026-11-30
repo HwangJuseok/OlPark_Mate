@@ -12,6 +12,8 @@ import type { CrowdDay } from "@/lib/tools/crowd";
 import type { EventsData } from "@/lib/tools/events";
 import type { PublicParkingLot } from "@/lib/data/types";
 import type { ParkingData } from "@/lib/tools/parking";
+import type { Lang } from "@/lib/tools/types";
+import { lostItemLabel } from "@/lib/i18n/labels";
 
 export const LEVEL_COLOR = {
   smooth: "bg-ok",
@@ -626,6 +628,13 @@ export function LostEntries({
   compact?: boolean;
 }) {
   const t = useTranslations("lost");
+  const tcm = useTranslations("common");
+  const lang = useLocale() as Lang;
+  // 품명은 자유 텍스트라 번역하지 않는다. 범주가 잡히면 "Wallet (지갑)", 아니면 원문 + 원문 표시(D-076 L5)
+  const itemText = (s: string) => {
+    const r = lostItemLabel(s, lang);
+    return r.categorized || lang === "ko" ? r.text : `${r.text} (${tcm("original")})`;
+  };
   const [open, setOpen] = useState<LostEntry | null>(null);
   const [now] = useState(() => Date.now()); // 처음 그릴 때 한 번만 읽는다(렌더링 순수성)
   if (!entries.length) return null;
@@ -688,7 +697,7 @@ export function LostEntries({
             >
               <td className="truncate py-2.5 pr-3 text-ink-700">{e.date}</td>
               <td className="truncate py-2.5 pr-3 font-semibold text-ink-900">
-                {e.item}
+                {itemText(e.item)}
                 {e.qty && e.qty > 1 ? (
                   <span className="muted font-normal"> ×{e.qty}</span>
                 ) : null}
@@ -719,7 +728,7 @@ export function LostEntries({
             >
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-semibold text-ink-900">
-                  {e.item}
+                  {itemText(e.item)}
                   {e.qty && e.qty > 1 ? (
                     <span className="muted font-normal"> ×{e.qty}</span>
                   ) : null}
@@ -789,7 +798,7 @@ function LostDetail({
               id="lost-detail-title"
               className="mt-0.5 text-xl font-bold tracking-tight text-ink-900"
             >
-              {e.item}
+              {itemText(e.item)}
             </h2>
           </div>
           {e.contacted ? (
