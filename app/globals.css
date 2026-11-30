@@ -17,6 +17,12 @@ body {
   -webkit-tap-highlight-color: transparent;
   word-break: keep-all;
 }
+/* keep-all 은 한국어(어절 단위 줄바꿈)용이다. 일본어·중국어는 띄어쓰기가 없어 keep-all 이면 긴 문구가 좁은 칸에서 줄바꿈되지 않고 잘린다 → 글자 단위 줄바꿈(금칙 처리 포함) */
+html:lang(ja) body,
+html:lang(zh) body {
+  word-break: normal;
+  line-break: strict;
+}
 
 /* 고대비: 모든 면에 흰 테두리, 링크 밑줄, 주 버튼 노랑 */
 html.hc .card,
