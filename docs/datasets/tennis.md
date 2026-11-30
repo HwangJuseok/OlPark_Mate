@@ -3,7 +3,7 @@
 - 출처: https://www.ksponco.or.kr/online/main/monthlyApi.do
 - 엔드포인트: `https://www.ksponco.or.kr/online/main/monthlyApi.do`
 - 키 환경변수: `KSPO_TENNIS_API_KEY`
-- 점검(2026-11-28): **키 없음** → fixture 폴백 · 63건 · 최신 데이터 2026-12-17 · 키 없음
+- 점검(2026-11-30): **키 없음** → fixture 폴백 · 63건 · 최신 데이터 2026-12-17 · 키 없음
 - 활용: 주민 모드(빈 코트)
 ## 확인한 필드
 근거: 실제 호출

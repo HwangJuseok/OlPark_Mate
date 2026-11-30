@@ -4,7 +4,7 @@
 - 엔드포인트: `https://api.kcisa.kr/openapi/service/rest/meta15/getKSCD0920`
 - 요청: serviceKey, numOfRows, pageNo (XML 권장 — JSON 은 CDATA 필드를 null 로 반환)
 - 키 환경변수: `KCISA_KEY_COURSES` (없으면 KCISA_API_KEY)
-- 점검(2026-11-28): **live** · 46건
+- 점검(2026-11-30): **live** · 46건
 - 활용: 주민 모드(교육)
 ## 확인한 필드
 근거: 실제 호출(XML, 2026-11-28)

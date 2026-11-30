@@ -3,7 +3,7 @@
 - 출처: https://www.data.go.kr/data/15127487/fileData.do
 - 실시간: odcloud `https://api.odcloud.kr/api/15127487/v1/{uddi}` (Swagger 로 최신 uddi 선택) — serviceKey(DATA_GO_KR_KEY), page, perPage (응답 {currentCount, data[], matchCount, page, perPage, totalCount})
 - 키 환경변수: `DATA_GO_KR_KEY`
-- 점검(2026-11-28): **live** · 14건
+- 점검(2026-11-30): **live** · 14건
 - 활용: 공연장 3D 파일 목록(실시간) + 공연 상세 좌석 시야(KSPO DOME 3D)
 ## 확인한 필드
 근거: odcloud 실제 호출(2026-11-28, DATA_GO_KR_KEY) + KSPO DOME 원본 zip 직접 확인

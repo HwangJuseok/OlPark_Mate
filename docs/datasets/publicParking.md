@@ -3,7 +3,7 @@
 - 출처: https://data.seoul.go.kr/dataList/OA-13122/S/1/datasetView.do
 - 엔드포인트: `http://openapi.seoul.go.kr:8088/{KEY}/json/GetParkInfo · GetParkingInfo (OA-21709)`
 - 키 환경변수: `SEOUL_OPEN_API_KEY`
-- 점검(2026-11-28): **live** · 16건
+- 점검(2026-11-30): **live** · 22건
 - 활용: 주차 혼잡 시 근처 공영주차장 추천
 ## 확인한 필드
 (보조 데이터)

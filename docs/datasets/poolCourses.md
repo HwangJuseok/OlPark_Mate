@@ -3,7 +3,7 @@
 - 출처: https://www.data.go.kr/data/15101610/fileData.do
 - 실시간: odcloud `https://api.odcloud.kr/api/15101610/v1/{uddi}` (Swagger 로 최신 uddi 선택) — serviceKey(DATA_GO_KR_KEY), page, perPage (응답 {currentCount, data[], matchCount, page, perPage, totalCount})
 - 키 환경변수: `DATA_GO_KR_KEY`
-- 점검(2026-11-28): **응답 형식 이상** → file 폴백 · 281건 · 최신 데이터 2026-12-01 · 행 수(8238)가 실시간 상한(5000) 초과 → 파일 사용
+- 점검(2026-11-30): **응답 형식 이상** → file 폴백 · 281건 · 최신 데이터 2026-12-01 · 행 수(8238)가 실시간 상한(5000) 초과 → 파일 사용
 - 활용: 주민 모드(강좌)
 ## 확인한 필드
 근거: CSV 실제 헤더(odcloud 401)

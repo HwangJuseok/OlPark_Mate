@@ -3,7 +3,7 @@
 - 출처: https://www.data.go.kr/data/15143220/fileData.do
 - 실시간: odcloud `https://api.odcloud.kr/api/15143220/v1/{uddi}` (Swagger 로 최신 uddi 선택) — serviceKey(DATA_GO_KR_KEY), page, perPage (응답 {currentCount, data[], matchCount, page, perPage, totalCount})
 - 키 환경변수: `DATA_GO_KR_KEY`
-- 점검(2026-11-28): **live** · 7건
+- 점검(2026-11-30): **live** · 7건
 - 활용: 피크닉·산책 코스(개방 기간)
 ## 확인한 필드
 근거: CSV 실제 헤더(odcloud 401)

@@ -4,7 +4,7 @@
 - 엔드포인트: `https://api.kcisa.kr/openapi/service/rest/meta/KSCopno`
 - 요청: serviceKey, numOfRows, pageNo (XML 권장 — JSON 은 CDATA 필드를 null 로 반환)
 - 키 환경변수: `KCISA_KEY_NEWS` (없으면 KCISA_API_KEY)
-- 점검(2026-11-28): **live** · 50건 · 최신 데이터 2024-12-17
+- 점검(2026-11-30): **live** · 50건 · 최신 데이터 2024-12-17
 - 활용: 공원 소식
 ## 확인한 필드
 근거: 실제 호출(XML)
