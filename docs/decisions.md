@@ -649,3 +649,4 @@ SPEC 작업 중 사용자에게 묻지 않고 내린 판단을 기록한다. 형
 - **바꾸지 않은 것**: 모델·예측 로직·사전 등록 파일·`data/validation`·보호 목록 30개(perf.json 포함)·평가 문항·판정기·라우팅. `validate:all` 은 생성 시각 줄만 다름(13개 파일, 되돌림).
 - **KCISA 호출**: 이 작업 합계 약 10회(keyword 확인 5 · 지연 측정 3 · 어댑터 확인 2), 모두 5초 넘는 간격·한 줄로. 키 스캔: 커밋 전 `.env` 값 31개를 스테이징 diff 에서 찾아 0건, `serviceKey=` 값 0건.
 - **재동결**: 결과는 `docs/final-fix-2026-12-01.md` "마무리(D-083)". 태그 `contest-final-2026` 을 이 기록을 담은 커밋으로 옮긴다(이전 25622cc).
+- **스크린샷 재촬영**(D-083 뒤 마지막 커밋): README `screenshots/ko|en/09-developers.png` 를 배포 주소(https://opmate.vercel.app) 기준으로 다시 찍음(자르는 위치 1500px 그대로, 바뀐 곳은 연결 예시 주소뿐). `scripts/screenshots.ts` 에 한 화면만 찍는 `ONLY` 옵션 추가 — 앱 코드 동작 변경 없음.

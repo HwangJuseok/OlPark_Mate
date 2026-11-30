@@ -4,6 +4,7 @@
  *   11-journey-osm 은 /api/route-map 응답을 가로챈 OSM 폴백 + 계단 없는 길 스위치를 켠 모습(2026-12-01, F-14·F-16)
  * 선행: 앱 실행 (npm run build && npx next start -p 3101)
  * 사용: BASE_URL=http://localhost:3101 npx tsx --env-file=.env scripts/screenshots.ts
+ *   일부만: ONLY=09-developers(쉼표로 여러 개) — 그 화면만 ko·en 으로 찍고 휴대폰 화면은 건너뛴다(예: 배포 주소 BASE_URL=https://opmate.vercel.app)
  * 결과: screenshots/<lang>/<page>.png (웹사이트 폭 1280px, 전체 페이지), docs/a11y-report.md
  * 좌석 시야는 3D(WebGL)를 불러와 대표 자리를 고른 뒤 전체 보기로 돌아온 모습(시야 색 좌석 + 설명)을 찍는다.
  */
@@ -13,6 +14,7 @@ import { chromium, type Page } from "@playwright/test";
 
 const BASE = process.env.BASE_URL ?? "http://localhost:3101";
 const WIDTH = 1280;
+const ONLY = process.env.ONLY ? process.env.ONLY.split(",").map((s) => s.trim()) : null;
 const ADMIN = createHash("sha256")
   .update(`olpark:${process.env.ADMIN_PASSWORD || "olpark2026"}`)
   .digest("hex")
@@ -80,7 +82,7 @@ async function main() {
         path: "/admin",
       },
     ]);
-    for (const pg of PAGES) {
+    for (const pg of PAGES.filter((p) => !ONLY || ONLY.includes(p.name))) {
       const page: Page = await ctx.newPage();
       // 채팅창은 화면 높이에 맞춰지므로 조금 높은 창으로
       if (pg.chat) await page.setViewportSize({ width: WIDTH, height: 1100 });
@@ -169,7 +171,7 @@ async function main() {
     }
     await ctx.close();
   }
-  await mobile(browser);
+  if (!ONLY) await mobile(browser);
   await browser.close();
 }
 
