@@ -81,8 +81,8 @@ export function GoToShow({ shows, today }: { shows: PickableShow[]; today: strin
         <button type="button" onClick={() => dlg.current?.showModal()} aria-haspopup="dialog" className="flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-base font-bold text-brand-solid shadow-card hover:bg-brand-50">
           <Icon name="music" className="h-5 w-5" /> {t("pick")}
         </button>
-        <label className="flex cursor-pointer items-center gap-2 text-sm">
-          <input type="checkbox" checked={stepFree} onChange={(e) => setStepFree(e.target.checked)} className="h-5 w-5 accent-white" />
+        <label className="flex min-h-11 cursor-pointer items-center gap-2 py-1 text-sm">
+          <input type="checkbox" checked={stepFree} onChange={(e) => setStepFree(e.target.checked)} className="h-6 w-6 accent-white" />
           <span className="font-semibold">{ts("label")}</span>
         </label>
       </div>

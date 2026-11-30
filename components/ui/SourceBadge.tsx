@@ -126,7 +126,7 @@ export function PageSources() {
                     href={s.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-ink-800 underline-offset-2 hover:underline"
+                    className="-my-1 inline-block py-1 text-ink-800 underline-offset-2 hover:underline"
                     title={s.note ?? s.dataset}
                   >
                     {datasetLabel(s, lang)}

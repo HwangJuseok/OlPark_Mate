@@ -98,7 +98,7 @@ export function EventList({
                   href={e.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-xs font-medium text-brand-600"
+                  className="-my-1 inline-flex min-h-6 items-center py-1 text-xs font-medium text-brand-600"
                 >
                   {tc("detail")} ›
                 </a>

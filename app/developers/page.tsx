@@ -176,7 +176,7 @@ async function DatasetStatusCard() {
                     href={s.info.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="underline"
+                    className="-my-1.5 inline-block py-1.5 underline"
                   >
                     {lang === "ko" ? s.info.nameKo : s.info.nameEn}
                   </a>
