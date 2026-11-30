@@ -153,14 +153,15 @@ async function DatasetStatusCard() {
         role="region"
         aria-label="table"
       >
+        <p className="muted mb-2 text-xs">{t("tierLegend")}</p>
         <table className="w-full min-w-[520px] text-left text-xs">
           <thead className="muted">
             <tr>
-              <th className="py-1">tier</th>
-              <th>dataset</th>
-              <th>{tc("source")}</th>
-              <th>status</th>
-              <th>n</th>
+              <th scope="col" className="py-1 pr-2">{t("colTier")}</th>
+              <th scope="col" className="pr-2">{t("colDataset")}</th>
+              <th scope="col" className="pr-2">{tc("source")}</th>
+              <th scope="col" className="pr-2">{t("colStatus")}</th>
+              <th scope="col">{t("colCount")}</th>
             </tr>
           </thead>
           <tbody>

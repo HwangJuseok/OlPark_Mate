@@ -389,7 +389,12 @@
     "count": "已连接韩国体育产业开发数据 {n} 种",
     "otherClients": "ChatGPT·其他MCP客户端",
     "checking": "正在实时检查数据状态。",
-    "checkingNote": "正在逐个实际调用各数据API，可能需要几秒(最多约8秒)。"
+    "checkingNote": "正在逐个实际调用各数据API，可能需要几秒(最多约8秒)。",
+    "colTier": "等级",
+    "colDataset": "数据集",
+    "colStatus": "状态",
+    "colCount": "条数",
+    "tierLegend": "等级：S、A、B 表示韩国体育产业开发数据的使用比重（S 为核心），X 为其他机构数据。"
   },
   "more": {
     "title": "更多",

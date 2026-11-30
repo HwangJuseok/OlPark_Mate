@@ -389,7 +389,12 @@
     "count": "{n} KSPO&CO datasets connected",
     "otherClients": "ChatGPT · other MCP clients",
     "checking": "Checking data status live.",
-    "checkingNote": "Each dataset is being called for real, so this can take a few seconds (up to about 8 s)."
+    "checkingNote": "Each dataset is being called for real, so this can take a few seconds (up to about 8 s).",
+    "colTier": "Tier",
+    "colDataset": "Dataset",
+    "colStatus": "Status",
+    "colCount": "Rows",
+    "tierLegend": "Tier: S, A, B rank KSPO&CO datasets by how central they are (S = core); X marks data from other agencies."
   },
   "more": {
     "title": "More",

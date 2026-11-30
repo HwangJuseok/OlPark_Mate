@@ -389,7 +389,12 @@
     "count": "韓国体育産業開発データ {n}種を連携",
     "otherClients": "ChatGPT・その他のMCPクライアント",
     "checking": "データの状態を実際に確認しています。",
-    "checkingNote": "データごとに実際のAPIを呼び出しているため、数秒(最大8秒ほど)かかることがあります。"
+    "checkingNote": "データごとに実際のAPIを呼び出しているため、数秒(最大8秒ほど)かかることがあります。",
+    "colTier": "等級",
+    "colDataset": "データセット",
+    "colStatus": "状態",
+    "colCount": "件数",
+    "tierLegend": "等級: S・A・Bは韓国体育産業開発データの活用比重(Sが中核)、Xは他機関のデータです。"
   },
   "more": {
     "title": "その他",
