@@ -49,7 +49,9 @@ describe("화면 마크업 규칙", () => {
   });
   it("운영자 로그인: 비밀번호가 비면 입장 버튼이 비활성이고 이유를 보여 준다", () => {
     const src = readFileSync("components/admin/LoginForm.tsx", "utf8");
-    expect(src).toMatch(/disabled=\{empty\}/);
+    expect(src).toMatch(/disabled=\{empty \|\| pending\}/); // F-04: 비어 있거나 서버 확인 중(pending)이면 비활성
+    expect(src).toMatch(/useFormStatus/);
+    expect(src).toMatch(/pending \? t\("checking"\) : t\("login"\)/);
     expect(src).toMatch(/required/);
     expect(src).toMatch(/emptyHint/);
     expect(src).not.toMatch(/console\.log|localStorage/);

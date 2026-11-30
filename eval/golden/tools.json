@@ -25,6 +25,10 @@
      "id": "PF286543",
      "imageUrl": "https://kopis.or.kr/upload/pfmPoster/PF_PF286543_260820_111402.png",
      "lang": "ko",
+     "next": {
+      "date": "2026-11-29",
+      "time": "15:00"
+     },
      "outdoor": false,
      "price": "전석 50,000원",
      "runtimeMin": 80,
@@ -48,6 +52,10 @@
      "id": "PF302131",
      "imageUrl": "https://kopis.or.kr/upload/pfmPoster/PF_PF302131_260930_140740.gif",
      "lang": "ko",
+     "next": {
+      "date": "2026-11-29",
+      "time": "17:00"
+     },
      "outdoor": false,
      "price": "전석 143,000원",
      "schedule": "금요일(20:00), 토요일(18:00), 일요일(17:00)",
@@ -76,6 +84,10 @@
      "id": "PF301499",
      "imageUrl": "https://kopis.or.kr/upload/pfmPoster/PF_PF301499_260921_170434.jpg",
      "lang": "ko",
+     "next": {
+      "date": "2026-11-29",
+      "time": "17:00"
+     },
      "outdoor": false,
      "price": "VIP석 176,000원, R석 165,000원, S석 143,000원, A석 110,000원",
      "runtimeMin": 130,
@@ -213,18 +225,6 @@
      "venueName": "올림픽홀"
     },
     {
-     "endDate": "2026-11-22",
-     "id": "B0445158",
-     "lang": "ko",
-     "outdoor": false,
-     "startDate": "2026-11-21",
-     "title": "2026-27 로이킴 LIVE TOUR ［R:O:Y］ in SEOUL",
-     "url": "https://www.ksponco.or.kr/olympicpark/eventInfo/eventInfoView.es?mid=a20301010100&evtSeq=5158",
-     "venue": "kspodome",
-     "venueInferred": false,
-     "venueName": "KSPO DOME(체조경기장)"
-    },
-    {
      "age": "만 7세 이상",
      "booking": [
       {
@@ -242,8 +242,10 @@
      "price": "VIP석 165,000원, R석 154,000원",
      "schedule": "금요일(20:00), 토요일(18:00), 일요일(17:00)",
      "startDate": "2026-11-20",
-     "title": "로이킴 LIVE TOUR, R: O: Y in SEOUL",
+     "title": "2026-27 로이킴 LIVE TOUR ［R:O:Y］ in SEOUL",
+     "url": "https://www.ksponco.or.kr/olympicpark/eventInfo/eventInfoView.es?mid=a20301010100&evtSeq=5158",
      "venue": "kspodome",
+     "venueInferred": false,
      "venueName": "KSPO DOME(체조경기장)"
     },
     {
@@ -268,6 +270,29 @@
      "venue": "olympichall",
      "venueInferred": false,
      "venueName": "올림픽홀"
+    },
+    {
+     "age": "만 9세 이상",
+     "booking": [
+      {
+       "name": "놀유니버스",
+       "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26013161"
+      }
+     ],
+     "endDate": "2026-11-15",
+     "genre": "대중음악",
+     "id": "PF302337",
+     "imageUrl": "https://kopis.or.kr/upload/pfmPoster/PF_PF302337_261002_130537.gif",
+     "lang": "ko",
+     "outdoor": false,
+     "price": "SOUND CHECK(STANDING)  220,000원, M & G(SEATED)  253,000원, GENERAL(SEATED) 165,000원",
+     "schedule": "금요일(19:00), 토요일(18:00), 일요일(17:00)",
+     "startDate": "2026-11-13",
+     "title": "TOMORROW X TOGETHER WORLD TOUR 〈STEAL THE WIND〉 IN SEOUL",
+     "url": "https://www.ksponco.or.kr/olympicpark/eventInfo/eventInfoView.es?mid=a20301010100&evtSeq=5165",
+     "venue": "kspodome",
+     "venueInferred": false,
+     "venueName": "KSPO DOME(체조경기장)"
     }
    ]
   },
@@ -336,6 +361,10 @@
      "id": "PF286543",
      "imageUrl": "https://kopis.or.kr/upload/pfmPoster/PF_PF286543_260820_111402.png",
      "lang": "ko",
+     "next": {
+      "date": "2026-11-29",
+      "time": "15:00"
+     },
      "outdoor": false,
      "price": "전석 50,000원",
      "runtimeMin": 80,
@@ -359,6 +388,10 @@
      "id": "PF302131",
      "imageUrl": "https://kopis.or.kr/upload/pfmPoster/PF_PF302131_260930_140740.gif",
      "lang": "ko",
+     "next": {
+      "date": "2026-11-29",
+      "time": "17:00"
+     },
      "outdoor": false,
      "price": "전석 143,000원",
      "schedule": "금요일(20:00), 토요일(18:00), 일요일(17:00)",
@@ -387,6 +420,10 @@
      "id": "PF301499",
      "imageUrl": "https://kopis.or.kr/upload/pfmPoster/PF_PF301499_260921_170434.jpg",
      "lang": "ko",
+     "next": {
+      "date": "2026-11-29",
+      "time": "17:00"
+     },
      "outdoor": false,
      "price": "VIP석 176,000원, R석 165,000원, S석 143,000원, A석 110,000원",
      "runtimeMin": 130,
@@ -524,18 +561,6 @@
      "venueName": "Olympic Hall"
     },
     {
-     "endDate": "2026-11-22",
-     "id": "B0445158",
-     "lang": "ko",
-     "outdoor": false,
-     "startDate": "2026-11-21",
-     "title": "2026-27 로이킴 LIVE TOUR ［R:O:Y］ in SEOUL",
-     "url": "https://www.ksponco.or.kr/olympicpark/eventInfo/eventInfoView.es?mid=a20301010100&evtSeq=5158",
-     "venue": "kspodome",
-     "venueInferred": false,
-     "venueName": "KSPO DOME"
-    },
-    {
      "age": "만 7세 이상",
      "booking": [
       {
@@ -553,8 +578,10 @@
      "price": "VIP석 165,000원, R석 154,000원",
      "schedule": "금요일(20:00), 토요일(18:00), 일요일(17:00)",
      "startDate": "2026-11-20",
-     "title": "로이킴 LIVE TOUR, R: O: Y in SEOUL",
+     "title": "2026-27 로이킴 LIVE TOUR ［R:O:Y］ in SEOUL",
+     "url": "https://www.ksponco.or.kr/olympicpark/eventInfo/eventInfoView.es?mid=a20301010100&evtSeq=5158",
      "venue": "kspodome",
+     "venueInferred": false,
      "venueName": "KSPO DOME"
     },
     {
@@ -579,6 +606,29 @@
      "venue": "olympichall",
      "venueInferred": false,
      "venueName": "Olympic Hall"
+    },
+    {
+     "age": "만 9세 이상",
+     "booking": [
+      {
+       "name": "놀유니버스",
+       "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26013161"
+      }
+     ],
+     "endDate": "2026-11-15",
+     "genre": "대중음악",
+     "id": "PF302337",
+     "imageUrl": "https://kopis.or.kr/upload/pfmPoster/PF_PF302337_261002_130537.gif",
+     "lang": "ko",
+     "outdoor": false,
+     "price": "SOUND CHECK(STANDING)  220,000원, M & G(SEATED)  253,000원, GENERAL(SEATED) 165,000원",
+     "schedule": "금요일(19:00), 토요일(18:00), 일요일(17:00)",
+     "startDate": "2026-11-13",
+     "title": "TOMORROW X TOGETHER WORLD TOUR 〈STEAL THE WIND〉 IN SEOUL",
+     "url": "https://www.ksponco.or.kr/olympicpark/eventInfo/eventInfoView.es?mid=a20301010100&evtSeq=5165",
+     "venue": "kspodome",
+     "venueInferred": false,
+     "venueName": "KSPO DOME"
     }
    ]
   },
@@ -647,6 +697,10 @@
      "id": "PF286543",
      "imageUrl": "https://kopis.or.kr/upload/pfmPoster/PF_PF286543_260820_111402.png",
      "lang": "ko",
+     "next": {
+      "date": "2026-11-29",
+      "time": "15:00"
+     },
      "outdoor": false,
      "price": "전석 50,000원",
      "runtimeMin": 80,
@@ -670,6 +724,10 @@
      "id": "PF302131",
      "imageUrl": "https://kopis.or.kr/upload/pfmPoster/PF_PF302131_260930_140740.gif",
      "lang": "ko",
+     "next": {
+      "date": "2026-11-29",
+      "time": "17:00"
+     },
      "outdoor": false,
      "price": "전석 143,000원",
      "schedule": "금요일(20:00), 토요일(18:00), 일요일(17:00)",
@@ -698,6 +756,10 @@
      "id": "PF301499",
      "imageUrl": "https://kopis.or.kr/upload/pfmPoster/PF_PF301499_260921_170434.jpg",
      "lang": "ko",
+     "next": {
+      "date": "2026-11-29",
+      "time": "17:00"
+     },
      "outdoor": false,
      "price": "VIP석 176,000원, R석 165,000원, S석 143,000원, A석 110,000원",
      "runtimeMin": 130,
@@ -835,18 +897,6 @@
      "venueName": "Olympic Hall"
     },
     {
-     "endDate": "2026-11-22",
-     "id": "B0445158",
-     "lang": "ko",
-     "outdoor": false,
-     "startDate": "2026-11-21",
-     "title": "2026-27 로이킴 LIVE TOUR ［R:O:Y］ in SEOUL",
-     "url": "https://www.ksponco.or.kr/olympicpark/eventInfo/eventInfoView.es?mid=a20301010100&evtSeq=5158",
-     "venue": "kspodome",
-     "venueInferred": false,
-     "venueName": "KSPO DOME"
-    },
-    {
      "age": "만 7세 이상",
      "booking": [
       {
@@ -864,8 +914,10 @@
      "price": "VIP석 165,000원, R석 154,000원",
      "schedule": "금요일(20:00), 토요일(18:00), 일요일(17:00)",
      "startDate": "2026-11-20",
-     "title": "로이킴 LIVE TOUR, R: O: Y in SEOUL",
+     "title": "2026-27 로이킴 LIVE TOUR ［R:O:Y］ in SEOUL",
+     "url": "https://www.ksponco.or.kr/olympicpark/eventInfo/eventInfoView.es?mid=a20301010100&evtSeq=5158",
      "venue": "kspodome",
+     "venueInferred": false,
      "venueName": "KSPO DOME"
     },
     {
@@ -890,6 +942,29 @@
      "venue": "olympichall",
      "venueInferred": false,
      "venueName": "Olympic Hall"
+    },
+    {
+     "age": "만 9세 이상",
+     "booking": [
+      {
+       "name": "놀유니버스",
+       "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26013161"
+      }
+     ],
+     "endDate": "2026-11-15",
+     "genre": "대중음악",
+     "id": "PF302337",
+     "imageUrl": "https://kopis.or.kr/upload/pfmPoster/PF_PF302337_261002_130537.gif",
+     "lang": "ko",
+     "outdoor": false,
+     "price": "SOUND CHECK(STANDING)  220,000원, M & G(SEATED)  253,000원, GENERAL(SEATED) 165,000원",
+     "schedule": "금요일(19:00), 토요일(18:00), 일요일(17:00)",
+     "startDate": "2026-11-13",
+     "title": "TOMORROW X TOGETHER WORLD TOUR 〈STEAL THE WIND〉 IN SEOUL",
+     "url": "https://www.ksponco.or.kr/olympicpark/eventInfo/eventInfoView.es?mid=a20301010100&evtSeq=5165",
+     "venue": "kspodome",
+     "venueInferred": false,
+     "venueName": "KSPO DOME"
     }
    ]
   },
@@ -958,6 +1033,10 @@
      "id": "PF286543",
      "imageUrl": "https://kopis.or.kr/upload/pfmPoster/PF_PF286543_260820_111402.png",
      "lang": "ko",
+     "next": {
+      "date": "2026-11-29",
+      "time": "15:00"
+     },
      "outdoor": false,
      "price": "전석 50,000원",
      "runtimeMin": 80,
@@ -981,6 +1060,10 @@
      "id": "PF302131",
      "imageUrl": "https://kopis.or.kr/upload/pfmPoster/PF_PF302131_260930_140740.gif",
      "lang": "ko",
+     "next": {
+      "date": "2026-11-29",
+      "time": "17:00"
+     },
      "outdoor": false,
      "price": "전석 143,000원",
      "schedule": "금요일(20:00), 토요일(18:00), 일요일(17:00)",
@@ -1009,6 +1092,10 @@
      "id": "PF301499",
      "imageUrl": "https://kopis.or.kr/upload/pfmPoster/PF_PF301499_260921_170434.jpg",
      "lang": "ko",
+     "next": {
+      "date": "2026-11-29",
+      "time": "17:00"
+     },
      "outdoor": false,
      "price": "VIP석 176,000원, R석 165,000원, S석 143,000원, A석 110,000원",
      "runtimeMin": 130,
@@ -1146,18 +1233,6 @@
      "venueName": "Olympic Hall"
     },
     {
-     "endDate": "2026-11-22",
-     "id": "B0445158",
-     "lang": "ko",
-     "outdoor": false,
-     "startDate": "2026-11-21",
-     "title": "2026-27 로이킴 LIVE TOUR ［R:O:Y］ in SEOUL",
-     "url": "https://www.ksponco.or.kr/olympicpark/eventInfo/eventInfoView.es?mid=a20301010100&evtSeq=5158",
-     "venue": "kspodome",
-     "venueInferred": false,
-     "venueName": "KSPO DOME"
-    },
-    {
      "age": "만 7세 이상",
      "booking": [
       {
@@ -1175,8 +1250,10 @@
      "price": "VIP석 165,000원, R석 154,000원",
      "schedule": "금요일(20:00), 토요일(18:00), 일요일(17:00)",
      "startDate": "2026-11-20",
-     "title": "로이킴 LIVE TOUR, R: O: Y in SEOUL",
+     "title": "2026-27 로이킴 LIVE TOUR ［R:O:Y］ in SEOUL",
+     "url": "https://www.ksponco.or.kr/olympicpark/eventInfo/eventInfoView.es?mid=a20301010100&evtSeq=5158",
      "venue": "kspodome",
+     "venueInferred": false,
      "venueName": "KSPO DOME"
     },
     {
@@ -1201,6 +1278,29 @@
      "venue": "olympichall",
      "venueInferred": false,
      "venueName": "Olympic Hall"
+    },
+    {
+     "age": "만 9세 이상",
+     "booking": [
+      {
+       "name": "놀유니버스",
+       "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26013161"
+      }
+     ],
+     "endDate": "2026-11-15",
+     "genre": "대중음악",
+     "id": "PF302337",
+     "imageUrl": "https://kopis.or.kr/upload/pfmPoster/PF_PF302337_261002_130537.gif",
+     "lang": "ko",
+     "outdoor": false,
+     "price": "SOUND CHECK(STANDING)  220,000원, M & G(SEATED)  253,000원, GENERAL(SEATED) 165,000원",
+     "schedule": "금요일(19:00), 토요일(18:00), 일요일(17:00)",
+     "startDate": "2026-11-13",
+     "title": "TOMORROW X TOGETHER WORLD TOUR 〈STEAL THE WIND〉 IN SEOUL",
+     "url": "https://www.ksponco.or.kr/olympicpark/eventInfo/eventInfoView.es?mid=a20301010100&evtSeq=5165",
+     "venue": "kspodome",
+     "venueInferred": false,
+     "venueName": "KSPO DOME"
     }
    ]
   },
@@ -1251,37 +1351,6 @@
      "age": "만 7세 이상",
      "booking": [
       {
-       "name": "네이버N예약",
-       "url": "https://booking.naver.com/booking/5/bizes/1636838"
-      },
-      {
-       "name": "놀유니버스",
-       "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26002711"
-      },
-      {
-       "name": "카카오톡예약하기",
-       "url": "https://booking.kakao.com/detail/ticket/606694"
-      }
-     ],
-     "cast": "김유성, 조활, 천이도, 전세기, 유나연, 문선혜, 김본비 등",
-     "endDate": "2026-12-27",
-     "genre": "연극",
-     "id": "PF286543",
-     "imageUrl": "https://kopis.or.kr/upload/pfmPoster/PF_PF286543_260820_111402.png",
-     "lang": "ko",
-     "outdoor": false,
-     "price": "전석 50,000원",
-     "runtimeMin": 80,
-     "schedule": "토요일 ~ 일요일(15:00)",
-     "startDate": "2026-04-04",
-     "title": "백 번째 리뷰",
-     "venue": "muselive",
-     "venueName": "Muse Live (in Olympic Hall)"
-    },
-    {
-     "age": "만 7세 이상",
-     "booking": [
-      {
        "name": "NHN티켓링크",
        "url": "http://www.ticketlink.co.kr/product/63516"
       },
@@ -1300,6 +1369,10 @@
      "id": "PF293285",
      "imageUrl": "https://kopis.or.kr/upload/pfmPoster/PF_PF293285_261113_162123.gif",
      "lang": "ko",
+     "next": {
+      "date": "2026-12-02",
+      "time": "19:30"
+     },
      "outdoor": false,
      "price": "VIP석 110,000원, R석 99,000원, S석 77,000원",
      "runtimeMin": 120,
@@ -1329,6 +1402,10 @@
      "id": "PF297746",
      "imageUrl": "https://kopis.or.kr/upload/pfmPoster/PF_PF297746_260805_132158.jpg",
      "lang": "ko",
+     "next": {
+      "date": "2026-12-04",
+      "time": "19:00"
+     },
      "outdoor": false,
      "price": "FS석 198,000원, VIP석 187,000원, R석 165,000원",
      "runtimeMin": 120,
@@ -1344,6 +1421,9 @@
      "endDate": "2026-12-06",
      "id": "B0445160",
      "lang": "ko",
+     "next": {
+      "date": "2026-12-04"
+     },
      "outdoor": false,
      "startDate": "2026-12-04",
      "title": "2026 정승환 10주년 콘서트 “발라드 좋아하세요?”",
@@ -1351,6 +1431,41 @@
      "venue": "arena",
      "venueInferred": false,
      "venueName": "Ticketlink Live Arena"
+    },
+    {
+     "age": "만 7세 이상",
+     "booking": [
+      {
+       "name": "네이버N예약",
+       "url": "https://booking.naver.com/booking/5/bizes/1636838"
+      },
+      {
+       "name": "놀유니버스",
+       "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26002711"
+      },
+      {
+       "name": "카카오톡예약하기",
+       "url": "https://booking.kakao.com/detail/ticket/606694"
+      }
+     ],
+     "cast": "김유성, 조활, 천이도, 전세기, 유나연, 문선혜, 김본비 등",
+     "endDate": "2026-12-27",
+     "genre": "연극",
+     "id": "PF286543",
+     "imageUrl": "https://kopis.or.kr/upload/pfmPoster/PF_PF286543_260820_111402.png",
+     "lang": "ko",
+     "next": {
+      "date": "2026-12-05",
+      "time": "15:00"
+     },
+     "outdoor": false,
+     "price": "전석 50,000원",
+     "runtimeMin": 80,
+     "schedule": "토요일 ~ 일요일(15:00)",
+     "startDate": "2026-04-04",
+     "title": "백 번째 리뷰",
+     "venue": "muselive",
+     "venueName": "Muse Live (in Olympic Hall)"
     },
     {
      "age": "만 8세 이상",
@@ -1366,6 +1481,10 @@
      "id": "PF302170",
      "imageUrl": "https://kopis.or.kr/upload/pfmPoster/PF_PF302170_260930_155921.jpg",
      "lang": "ko",
+     "next": {
+      "date": "2026-12-05",
+      "time": "18:00"
+     },
      "outdoor": false,
      "price": "VVIP석 198,000원, VIP석 165,000원, R석 143,000원, S석 110,000원",
      "runtimeMin": 120,
@@ -1395,6 +1514,10 @@
      "id": "PF304126",
      "imageUrl": "https://kopis.or.kr/upload/pfmPoster/PF_PF304126_261022_111634.jpg",
      "lang": "ko",
+     "next": {
+      "date": "2026-12-11",
+      "time": "19:00"
+     },
      "outdoor": false,
      "price": "VIP석 165,000원, R석 143,000원, S석 121,000원",
      "runtimeMin": 120,
@@ -1420,6 +1543,10 @@
      "id": "PF302745",
      "imageUrl": "https://kopis.or.kr/upload/pfmPoster/PF_PF302745_261007_145954.gif",
      "lang": "ko",
+     "next": {
+      "date": "2026-12-12",
+      "time": "18:00"
+     },
      "outdoor": false,
      "price": "VIP석 176,000원, R석 165,000원, S석 154,000원",
      "runtimeMin": 120,
@@ -1427,6 +1554,33 @@
      "startDate": "2026-12-12",
      "title": "2026 DAVICHI CONCERT 〈IN OUR SCENES〉",
      "url": "https://www.ksponco.or.kr/olympicpark/eventInfo/eventInfoView.es?mid=a20301010100&evtSeq=5170",
+     "venue": "kspodome",
+     "venueInferred": false,
+     "venueName": "KSPO DOME"
+    },
+    {
+     "age": "만 7세 이상",
+     "booking": [
+      {
+       "name": "놀유니버스",
+       "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016335"
+      }
+     ],
+     "endDate": "2026-12-20",
+     "genre": "대중음악",
+     "id": "PF307107",
+     "imageUrl": "https://kopis.or.kr/upload/pfmPoster/PF_PF307107_261120_144210.gif",
+     "lang": "ko",
+     "next": {
+      "date": "2026-12-18",
+      "time": "19:00"
+     },
+     "outdoor": false,
+     "price": "전석 154,000원",
+     "schedule": "금요일(19:00), 토요일(18:00), 일요일(17:00)",
+     "startDate": "2026-12-18",
+     "title": "2026 DAY6 Special Concert ‘The Present’",
+     "url": "https://www.ksponco.or.kr/olympicpark/eventInfo/eventInfoView.es?mid=a20301010100&evtSeq=5178",
      "venue": "kspodome",
      "venueInferred": false,
      "venueName": "KSPO DOME"
@@ -1449,6 +1603,10 @@
      "id": "PF307353",
      "imageUrl": "https://kopis.or.kr/upload/pfmPoster/PF_PF307353_261124_135924.gif",
      "lang": "ko",
+     "next": {
+      "date": "2026-12-18",
+      "time": "19:30"
+     },
      "outdoor": false,
      "price": "VIP석 165,000원, R석 154,000원",
      "runtimeMin": 120,
@@ -1459,29 +1617,6 @@
      "venue": "arena",
      "venueInferred": false,
      "venueName": "Ticketlink Live Arena"
-    },
-    {
-     "age": "만 7세 이상",
-     "booking": [
-      {
-       "name": "놀유니버스",
-       "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016335"
-      }
-     ],
-     "endDate": "2026-12-20",
-     "genre": "대중음악",
-     "id": "PF307107",
-     "imageUrl": "https://kopis.or.kr/upload/pfmPoster/PF_PF307107_261120_144210.gif",
-     "lang": "ko",
-     "outdoor": false,
-     "price": "전석 154,000원",
-     "schedule": "금요일(19:00), 토요일(18:00), 일요일(17:00)",
-     "startDate": "2026-12-18",
-     "title": "2026 DAY6 Special Concert ‘The Present’",
-     "url": "https://www.ksponco.or.kr/olympicpark/eventInfo/eventInfoView.es?mid=a20301010100&evtSeq=5178",
-     "venue": "kspodome",
-     "venueInferred": false,
-     "venueName": "KSPO DOME"
     },
     {
      "age": "만 8세 이상",
@@ -1497,6 +1632,10 @@
      "id": "PF304645",
      "imageUrl": "https://kopis.or.kr/upload/pfmPoster/PF_PF304645_261028_104244.gif",
      "lang": "ko",
+     "next": {
+      "date": "2026-12-18",
+      "time": "20:00"
+     },
      "outdoor": false,
      "price": "SR석  154,000원, R석 143,000원, 스탠딩  143,000원",
      "runtimeMin": 120,
@@ -1521,6 +1660,10 @@
      "id": "PF307297",
      "imageUrl": "https://kopis.or.kr/upload/pfmPoster/PF_PF307297_261124_101623.jpg",
      "lang": "ko",
+     "next": {
+      "date": "2026-12-24",
+      "time": "19:30"
+     },
      "outdoor": false,
      "price": "전석 198,000원",
      "runtimeMin": 120,
@@ -1554,6 +1697,10 @@
      "id": "PF302732",
      "imageUrl": "https://kopis.or.kr/upload/pfmPoster/PF_PF302732_261007_142711.gif",
      "lang": "ko",
+     "next": {
+      "date": "2026-12-24",
+      "time": "20:00"
+     },
      "outdoor": false,
      "price": "SR석 165,000원, R석 143,000원, S석 121,000원",
      "schedule": "목요일(20:00), 금요일(17:00), 토요일(17:00)",
@@ -1578,6 +1725,10 @@
      "id": "PF307364",
      "imageUrl": "https://kopis.or.kr/upload/pfmPoster/PF_PF307364_261124_144943.jpg",
      "lang": "ko",
+     "next": {
+      "date": "2026-12-25",
+      "time": "18:30"
+     },
      "outdoor": false,
      "price": "VIP석 165,000원, R석 154,000원",
      "runtimeMin": 120,
@@ -1603,6 +1754,10 @@
      "id": "PF305815",
      "imageUrl": "https://kopis.or.kr/upload/pfmPoster/PF_PF305815_261109_145843.gif",
      "lang": "ko",
+     "next": {
+      "date": "2026-12-31",
+      "time": "21:00"
+     },
      "outdoor": false,
      "price": "VIP석(현장수령) 165,000원, R석(현장수령) 154,000원, S석 143,000원, A석 132,000원, 시야제한석 121,000원",
      "runtimeMin": 120,
@@ -1707,18 +1862,6 @@
      "venueName": "Olympic Hall"
     },
     {
-     "endDate": "2026-11-22",
-     "id": "B0445158",
-     "lang": "ko",
-     "outdoor": false,
-     "startDate": "2026-11-21",
-     "title": "2026-27 로이킴 LIVE TOUR ［R:O:Y］ in SEOUL",
-     "url": "https://www.ksponco.or.kr/olympicpark/eventInfo/eventInfoView.es?mid=a20301010100&evtSeq=5158",
-     "venue": "kspodome",
-     "venueInferred": false,
-     "venueName": "KSPO DOME"
-    },
-    {
      "age": "만 7세 이상",
      "booking": [
       {
@@ -1736,8 +1879,10 @@
      "price": "VIP석 165,000원, R석 154,000원",
      "schedule": "금요일(20:00), 토요일(18:00), 일요일(17:00)",
      "startDate": "2026-11-20",
-     "title": "로이킴 LIVE TOUR, R: O: Y in SEOUL",
+     "title": "2026-27 로이킴 LIVE TOUR ［R:O:Y］ in SEOUL",
+     "url": "https://www.ksponco.or.kr/olympicpark/eventInfo/eventInfoView.es?mid=a20301010100&evtSeq=5158",
      "venue": "kspodome",
+     "venueInferred": false,
      "venueName": "KSPO DOME"
     },
     {
@@ -1762,6 +1907,29 @@
      "venue": "olympichall",
      "venueInferred": false,
      "venueName": "Olympic Hall"
+    },
+    {
+     "age": "만 9세 이상",
+     "booking": [
+      {
+       "name": "놀유니버스",
+       "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26013161"
+      }
+     ],
+     "endDate": "2026-11-15",
+     "genre": "대중음악",
+     "id": "PF302337",
+     "imageUrl": "https://kopis.or.kr/upload/pfmPoster/PF_PF302337_261002_130537.gif",
+     "lang": "ko",
+     "outdoor": false,
+     "price": "SOUND CHECK(STANDING)  220,000원, M & G(SEATED)  253,000원, GENERAL(SEATED) 165,000원",
+     "schedule": "금요일(19:00), 토요일(18:00), 일요일(17:00)",
+     "startDate": "2026-11-13",
+     "title": "TOMORROW X TOGETHER WORLD TOUR 〈STEAL THE WIND〉 IN SEOUL",
+     "url": "https://www.ksponco.or.kr/olympicpark/eventInfo/eventInfoView.es?mid=a20301010100&evtSeq=5165",
+     "venue": "kspodome",
+     "venueInferred": false,
+     "venueName": "KSPO DOME"
     }
    ]
   },
@@ -9623,7 +9791,7 @@
     "url": "https://www.data.go.kr/data/15038496/openapi.do"
    }
   ],
-  "summary": "'휴대폰' → searched as [휴대폰]: 56 items (at the park info centers 0 · transferred to the police 16 · needs checking 29 · owner contacted 11). Latest: 2026-09-27 휴대폰 found at 피크닉장 (transferred to Songpa Police Station on 2026-10-14). Latest transfer: items received 10/29~11/16 went to Songpa Police Station on 2026-11-18. Look up transferred items on the police site (경찰민원24, 'found items search'); for items still at the park, call the info center that received them (Peace Plaza 02-2180-3564~5 · Mannam Plaza 02-2180-3566). Items lost inside a concert venue are not kept by the info centers — ask the show's organizer."
+  "summary": "'휴대폰' → searched as [휴대폰]: 56 items (at the park info centers 0 · transferred to the police 16 · needs checking 29 · owner contacted 11). Latest: 2026-09-27 Phone (휴대폰), found at 피크닉장 (Korean original) (transferred to Songpa Police Station on 2026-10-14). Latest transfer: items received 10/29~11/16 went to Songpa Police Station on 2026-11-18. Look up transferred items on the Korean police lost-and-found site (minwon24.police.go.kr — site name in Korean: 경찰민원24, menu '습득물 검색' = found items search); for items still at the park, call the info center that received them (Peace Plaza info center 02-2180-3564~5 · Mannam Plaza info center 02-2180-3566). Items lost inside a concert venue are not kept by the info centers — ask the show's organizer."
  },
  "search_lost_items {\"query\":\"휴대폰\",\"lang\":\"ja\"}": {
   "card": "lost",
@@ -10897,7 +11065,7 @@
     "url": "https://www.data.go.kr/data/15038496/openapi.do"
    }
   ],
-  "summary": "'휴대폰' → 検索語 [휴대폰]、物 56件(案内センター保管 0 · 警察へ移管 16 · 要確認 29 · 持ち主に連絡済み 11)。最新: 2026-09-27 휴대폰、피크닉장(2026-10-14 松坡警察署へ移管済み)。 直近の移管: 10/29~11/16 受付分は 2026-11-18 に松坡警察署へ移管されました。 移管済みの物は警察のサイト(경찰민원24「拾得物検索」)で、公園に残っている物は受け付けた案内センター(平和の広場 02-2180-3564~5 · 出会いの広場 02-2180-3566)へお問い合わせください。公演会場内での落とし物は案内センターでは保管しないため、公演の主催者にお問い合わせください。"
+  "summary": "'휴대폰' → 検索語 [휴대폰]、物 56件(案内センター保管 0 · 警察へ移管 16 · 要確認 29 · 持ち主に連絡済み 11)。最新: 2026-09-27 携帯電話 (휴대폰)、拾得場所 피크닉장(韓国語原文)(2026-10-14 松坡警察署へ移管済み)。 直近の移管: 10/29~11/16 受付分は 2026-11-18 に松坡警察署へ移管されました。 移管済みの物は韓国警察の拾得物サイト(minwon24.police.go.kr — 韓国語のサイト名: 경찰민원24、メニュー「습득물 검색」= 拾得物検索)で、公園に残っている物は受け付けた案内センター(平和の広場 案内センター 02-2180-3564~5 · 出会いの広場 案内センター 02-2180-3566)へお問い合わせください。公演会場内での落とし物は案内センターでは保管しないため、公演の主催者にお問い合わせください。"
  },
  "search_lost_items {\"query\":\"휴대폰\",\"lang\":\"zh\"}": {
   "card": "lost",
@@ -12171,7 +12339,7 @@
     "url": "https://www.data.go.kr/data/15038496/openapi.do"
    }
   ],
-  "summary": "'휴대폰' → 搜索词 [휴대폰]，物品 56 件(服务中心保管 0 · 已移交警察 16 · 需确认 29 · 已联系失主 11)。最新: 2026-09-27 휴대폰，피크닉장(已于 2026-10-14 移交松坡警察署)。 最近一次移交: 10/29~11/16 受理的物品已于 2026-11-18 移交松坡警察署。 已移交的物品请在警察网站(경찰민원24“拾得物查询”)查询，仍在公园的物品请联系受理的服务中心(和平广场 02-2180-3564~5 · 相逢广场 02-2180-3566)。演出场馆内遗失的物品不由服务中心保管，请联系演出主办方。"
+  "summary": "'휴대폰' → 搜索词 [휴대폰]，物品 56 件(服务中心保管 0 · 已移交警察 16 · 需确认 29 · 已联系失主 11)。最新: 2026-09-27 手机 (휴대폰)，拾得地点 피크닉장(韩语原文)(已于 2026-10-14 移交松坡警察署)。 最近一次移交: 10/29~11/16 受理的物品已于 2026-11-18 移交松坡警察署。 已移交的物品请在韩国警察的拾得物网站查询(minwon24.police.go.kr — 韩语网站名: 경찰민원24，菜单“습득물 검색”= 拾得物查询)，仍在公园的物品请联系受理的服务中心(和平广场服务中心 02-2180-3564~5 · 相逢广场服务中心 02-2180-3566)。演出场馆内遗失的物品不由服务中心保管，请联系演出主办方。"
  },
  "search_lost_items {\"query\":\"wallet\",\"lang\":\"en\"}": {
   "card": "lost",
@@ -13974,7 +14142,7 @@
     "url": "https://www.data.go.kr/data/15038496/openapi.do"
    }
   ],
-  "summary": "'wallet' → searched as [지갑]: 100 items (at the park info centers 1 · transferred to the police 18 · needs checking 37 · owner contacted 44). Latest: 2026-11-18 카드지갑 found at 곰말다리 부근 (kept at 평화의 광장 안내센터, to be transferred to the police). Latest transfer: items received 10/29~11/16 went to Songpa Police Station on 2026-11-18. Look up transferred items on the police site (경찰민원24, 'found items search'); for items still at the park, call the info center that received them (Peace Plaza 02-2180-3564~5 · Mannam Plaza 02-2180-3566). Items lost inside a concert venue are not kept by the info centers — ask the show's organizer."
+  "summary": "'wallet' → searched as [지갑]: 100 items (at the park info centers 1 · transferred to the police 18 · needs checking 37 · owner contacted 44). Latest: 2026-11-18 Card wallet (카드지갑), found at 곰말다리 부근 (Korean original) (kept at the Peace Plaza info center, to be transferred to the police). Latest transfer: items received 10/29~11/16 went to Songpa Police Station on 2026-11-18. Look up transferred items on the Korean police lost-and-found site (minwon24.police.go.kr — site name in Korean: 경찰민원24, menu '습득물 검색' = found items search); for items still at the park, call the info center that received them (Peace Plaza info center 02-2180-3564~5 · Mannam Plaza info center 02-2180-3566). Items lost inside a concert venue are not kept by the info centers — ask the show's organizer."
  },
  "find_facilities {\"type\":\"화장실\",\"near\":\"KSPO DOME\",\"lang\":\"ko\"}": {
   "card": "facilities",
@@ -19948,7 +20116,7 @@
     "url": "https://www.data.go.kr/data/15089962/fileData.do"
    }
   ],
-  "summary": "Q. 공연 관람 시와 비관람 시의 주차요금이 차이가 있나요\nA. 올림픽공원 주차시설은 이용객의 공연관람 여부와 관계없이 상시 후불제 요금 체계로 운영되고 있습니다"
+  "summary": "(Official FAQ — Korean original)\nQ. 공연 관람 시와 비관람 시의 주차요금이 차이가 있나요\nA. 올림픽공원 주차시설은 이용객의 공연관람 여부와 관계없이 상시 후불제 요금 체계로 운영되고 있습니다"
  },
  "search_faq {\"query\":\"주차 요금\",\"lang\":\"ja\"}": {
   "card": "faq",
@@ -19991,7 +20159,7 @@
     "url": "https://www.data.go.kr/data/15089962/fileData.do"
    }
   ],
-  "summary": "Q. 공연 관람 시와 비관람 시의 주차요금이 차이가 있나요\nA. 올림픽공원 주차시설은 이용객의 공연관람 여부와 관계없이 상시 후불제 요금 체계로 운영되고 있습니다"
+  "summary": "(公式FAQ・韓国語原文)\nQ. 공연 관람 시와 비관람 시의 주차요금이 차이가 있나요\nA. 올림픽공원 주차시설은 이용객의 공연관람 여부와 관계없이 상시 후불제 요금 체계로 운영되고 있습니다"
  },
  "search_faq {\"query\":\"주차 요금\",\"lang\":\"zh\"}": {
   "card": "faq",
@@ -20034,7 +20202,7 @@
     "url": "https://www.data.go.kr/data/15089962/fileData.do"
    }
   ],
-  "summary": "Q. 공연 관람 시와 비관람 시의 주차요금이 차이가 있나요\nA. 올림픽공원 주차시설은 이용객의 공연관람 여부와 관계없이 상시 후불제 요금 체계로 운영되고 있습니다"
+  "summary": "(官方常见问题·韩语原文)\nQ. 공연 관람 시와 비관람 시의 주차요금이 차이가 있나요\nA. 올림픽공원 주차시설은 이용객의 공연관람 여부와 관계없이 상시 후불제 요금 체계로 운영되고 있습니다"
  },
  "search_faq {\"query\":\"drone\",\"lang\":\"en\"}": {
   "card": "faq",
@@ -20061,7 +20229,7 @@
     "url": "https://www.data.go.kr/data/15089962/fileData.do"
    }
   ],
-  "summary": "Q. 드론 비행 가능한가요\nA. 1 개인 드론 비행: 운행 불가 올림픽공원은 다중이용시설로 안전사고 우려로 개인 드론 비행은 불가합니다(항공안전법 시행규칙 제310조 의거) 2 대관행사: 정부 인허가 승인 후 운행가능 콘서트 등 대관행사로 인한 운행을 협의하여 진행 합니다 (관련부서: 문화사업팀) * 보험가입 및 정부 인허가 승인은 대관사용자가 합니다 (드론 원스탑 민원서비스"
+  "summary": "(Official FAQ — Korean original)\nQ. 드론 비행 가능한가요\nA. 1 개인 드론 비행: 운행 불가 올림픽공원은 다중이용시설로 안전사고 우려로 개인 드론 비행은 불가합니다(항공안전법 시행규칙 제310조 의거) 2 대관행사: 정부 인허가 승인 후 운행가능 콘서트 등 대관행사로 인한 운행을 협의하여 진행 합니다 (관련부서: 문화사업팀) * 보험가입 및 정부 인허가 승인은 대관사용자가 합니다 (드론 원스탑 민원서비스"
  },
  "get_crowd_calendar {\"month\":\"2026-12\",\"lang\":\"ko\"}": {
   "card": "crowd",
@@ -23281,23 +23449,31 @@
    "events": [
     {
      "scale": "small",
+     "start": "15:00",
      "title": "백 번째 리뷰",
-     "venue": "muselive"
+     "venue": "muselive",
+     "venueName": "뮤즈라이브(올림픽홀 내)"
     },
     {
      "scale": "medium",
+     "start": "17:00",
      "title": "2026 다이나믹 듀오 단독 콘서트 ＂가끔씩 오래 보자＂ - 서울",
-     "venue": "olympichall"
+     "venue": "olympichall",
+     "venueName": "올림픽홀"
     },
     {
      "scale": "large",
+     "start": "17:00",
      "title": "[서울] 2026 조용필 ＆ 위대한탄생 콘서트",
-     "venue": "kspodome"
+     "venue": "kspodome",
+     "venueName": "KSPO DOME(체조경기장)"
     },
     {
      "scale": "small",
+     "start": "14:00",
      "title": "최현우 30주년 기념 공연 - LEGACY",
-     "venue": "woori"
+     "venue": "woori",
+     "venueName": "우리금융아트홀"
     }
    ],
    "fullAt": null,
@@ -23513,7 +23689,7 @@
     "url": "https://www.data.go.kr/data/15149169/fileData.do"
    }
   ],
-  "summary": "2026-11-29 행사 4건(규모 large). [점유 모델 기준] 만차 예상 없음, 임시주차장 불필요(이 모델은 공연 겹침을 따로 반영하지 않음). 인력 제안: 15:00~17:00 2명, 19:10~21:10 3명. ⚠ 공연 겹침: 2026 다이나믹 듀오 단독 콘서트 ＂가끔씩 오래 보자＂ - 서울 @ 올림픽홀 17:00 / [서울] 2026 조용필 ＆ 위대한탄생 콘서트 @ KSPO DOME(체조경기장) 17:00 (좌석 합 17,452석). [운영자 겹침 규칙] 임시주차장 15:00 개방 권고, 안내 인력 +2명 — 첫 공연 시작 120분 전 개방·겹친 공연장 1곳당 +2명(운영자가 정하는 기본값 예시, 데이터 근거 없음). 고점유일(공원 전체 재차가 하루 중 한 번이라도 1,766대 이상, 주차장이 꽉 찼다는 뜻은 아님) 비율: 공연 있는 날 82%(2025 학습 기간, 위 '만차 예상'과 기준이 다름)."
+  "summary": "2026-11-29 행사 4건(규모 대형). [점유 모델 기준] 만차 예상 없음, 임시주차장 불필요(이 모델은 공연 겹침을 따로 반영하지 않음). 인력 제안: 15:00~17:00 2명, 19:10~21:10 3명. ⚠ 공연 겹침: 2026 다이나믹 듀오 단독 콘서트 ＂가끔씩 오래 보자＂ - 서울 @ 올림픽홀 17:00 / [서울] 2026 조용필 ＆ 위대한탄생 콘서트 @ KSPO DOME(체조경기장) 17:00 (좌석 합 17,452석). [운영자 겹침 규칙] 임시주차장 15:00 개방 권고, 안내 인력 +2명 — 첫 공연 시작 120분 전 개방·겹친 공연장 1곳당 +2명(운영자가 정하는 기본값 예시, 데이터 근거 없음). 고점유일(공원 전체 재차가 하루 중 한 번이라도 1,766대 이상, 주차장이 꽉 찼다는 뜻은 아님) 비율: 공연 있는 날 82%(2025 학습 기간, 위 '만차 예상'과 기준이 다름)."
  },
  "get_ops_forecast {\"date\":\"2026-11-29\",\"lang\":\"en\"}": {
   "card": "ops",
@@ -23525,23 +23701,31 @@
    "events": [
     {
      "scale": "small",
+     "start": "15:00",
      "title": "백 번째 리뷰 (Korean title)",
-     "venue": "muselive"
+     "venue": "muselive",
+     "venueName": "Muse Live (in Olympic Hall)"
     },
     {
      "scale": "medium",
+     "start": "17:00",
      "title": "2026 다이나믹 듀오 단독 콘서트 ＂가끔씩 오래 보자＂ - 서울 (Korean title)",
-     "venue": "olympichall"
+     "venue": "olympichall",
+     "venueName": "Olympic Hall"
     },
     {
      "scale": "large",
+     "start": "17:00",
      "title": "[서울] 2026 조용필 ＆ 위대한탄생 콘서트 (Korean title)",
-     "venue": "kspodome"
+     "venue": "kspodome",
+     "venueName": "KSPO DOME"
     },
     {
      "scale": "small",
+     "start": "14:00",
      "title": "최현우 30주년 기념 공연 - LEGACY (Korean title)",
-     "venue": "woori"
+     "venue": "woori",
+     "venueName": "Woori Financial Art Hall"
     }
    ],
    "fullAt": null,
@@ -23769,23 +23953,31 @@
    "events": [
     {
      "scale": "small",
+     "start": "15:00",
      "title": "백 번째 리뷰 (韓国語タイトル)",
-     "venue": "muselive"
+     "venue": "muselive",
+     "venueName": "Muse Live (in Olympic Hall)"
     },
     {
      "scale": "medium",
+     "start": "17:00",
      "title": "2026 다이나믹 듀오 단독 콘서트 ＂가끔씩 오래 보자＂ - 서울 (韓国語タイトル)",
-     "venue": "olympichall"
+     "venue": "olympichall",
+     "venueName": "Olympic Hall"
     },
     {
      "scale": "large",
+     "start": "17:00",
      "title": "[서울] 2026 조용필 ＆ 위대한탄생 콘서트 (韓国語タイトル)",
-     "venue": "kspodome"
+     "venue": "kspodome",
+     "venueName": "KSPO DOME"
     },
     {
      "scale": "small",
+     "start": "14:00",
      "title": "최현우 30주년 기념 공연 - LEGACY (韓国語タイトル)",
-     "venue": "woori"
+     "venue": "woori",
+     "venueName": "Woori Financial Art Hall"
     }
    ],
    "fullAt": null,
@@ -23852,13 +24044,13 @@
    "staffing": [
     {
      "from": "15:00",
-     "reason": "Entry guidance (2h before start) · KOPIS schedule",
+     "reason": "入庫案内(開演前2時間) · KOPISの日程",
      "staff": 2,
      "to": "17:00"
     },
     {
      "from": "19:10",
-     "reason": "Exit guidance (up to 211 cars/10 min) · KOPIS schedule",
+     "reason": "出庫誘導(終了後10分で最大211台の見込み) · KOPISの日程",
      "staff": 3,
      "to": "21:10"
     }
@@ -24001,7 +24193,7 @@
     "url": "https://www.data.go.kr/data/15149169/fileData.do"
    }
   ],
-  "summary": "2026-11-29 公演4件。[占有モデル基準] 満車予想 なし、臨時駐車場 不要(公演の重複は反映しない)。 ⚠ 公演重複: 2026 다이나믹 듀오 단독 콘서트 ＂가끔씩 오래 보자＂ - 서울 (韓国語タイトル) @ Olympic Hall 17:00 / [서울] 2026 조용필 ＆ 위대한탄생 콘서트 (韓国語タイトル) @ KSPO DOME 17:00 (座席計17,452)。[運営者の重複規則] 臨時駐車場15:00開放推奨、案内+2名 — 開演120分前開放・会場1か所ごとに+2名(既定例、データ由来ではない)。 高占有日(全体1,766台以上、満車の意味ではない)の公演日の割合 82%(2025学習期間)。"
+  "summary": "2026-11-29 公演4件(規模 大型)。[占有モデル基準] 満車予想 なし、臨時駐車場 不要(公演の重複は反映しない)。 ⚠ 公演重複: 2026 다이나믹 듀오 단독 콘서트 ＂가끔씩 오래 보자＂ - 서울 (韓国語タイトル) @ Olympic Hall 17:00 / [서울] 2026 조용필 ＆ 위대한탄생 콘서트 (韓国語タイトル) @ KSPO DOME 17:00 (座席計17,452)。[運営者の重複規則] 臨時駐車場15:00開放推奨、案内+2名 — 開演120分前開放・会場1か所ごとに+2名(既定例、データ由来ではない)。 高占有日(全体1,766台以上、満車の意味ではない)の公演日の割合 82%(2025学習期間)。"
  },
  "get_ops_forecast {\"date\":\"2026-11-29\",\"lang\":\"zh\"}": {
   "card": "ops",
@@ -24013,23 +24205,31 @@
    "events": [
     {
      "scale": "small",
+     "start": "15:00",
      "title": "백 번째 리뷰 (韩语标题)",
-     "venue": "muselive"
+     "venue": "muselive",
+     "venueName": "Muse Live (in Olympic Hall)"
     },
     {
      "scale": "medium",
+     "start": "17:00",
      "title": "2026 다이나믹 듀오 단독 콘서트 ＂가끔씩 오래 보자＂ - 서울 (韩语标题)",
-     "venue": "olympichall"
+     "venue": "olympichall",
+     "venueName": "Olympic Hall"
     },
     {
      "scale": "large",
+     "start": "17:00",
      "title": "[서울] 2026 조용필 ＆ 위대한탄생 콘서트 (韩语标题)",
-     "venue": "kspodome"
+     "venue": "kspodome",
+     "venueName": "KSPO DOME"
     },
     {
      "scale": "small",
+     "start": "14:00",
      "title": "최현우 30주년 기념 공연 - LEGACY (韩语标题)",
-     "venue": "woori"
+     "venue": "woori",
+     "venueName": "Woori Financial Art Hall"
     }
    ],
    "fullAt": null,
@@ -24096,13 +24296,13 @@
    "staffing": [
     {
      "from": "15:00",
-     "reason": "Entry guidance (2h before start) · KOPIS schedule",
+     "reason": "入场引导(开演前2小时) · KOPIS日程",
      "staff": 2,
      "to": "17:00"
     },
     {
      "from": "19:10",
-     "reason": "Exit guidance (up to 211 cars/10 min) · KOPIS schedule",
+     "reason": "离场引导(结束后10分钟最多约211辆) · KOPIS日程",
      "staff": 3,
      "to": "21:10"
     }
@@ -24245,7 +24445,7 @@
     "url": "https://www.data.go.kr/data/15149169/fileData.do"
    }
   ],
-  "summary": "2026-11-29 活动4场。[占用模型] 预计满车 无，临时停车场 不需要(该模型不考虑演出重叠)。 ⚠ 演出重叠: 2026 다이나믹 듀오 단독 콘서트 ＂가끔씩 오래 보자＂ - 서울 (韩语标题) @ Olympic Hall 17:00 / [서울] 2026 조용필 ＆ 위대한탄생 콘서트 (韩语标题) @ KSPO DOME 17:00 (座位合计17,452)。[运营者重叠规则] 建议15:00开放临时停车场，引导人员+2 — 开演前120分钟开放、每多一个场馆+2人(默认示例，非数据得出)。 高占用日(全园1,766辆以上，不代表停满)在演出日的比例 82%(2025训练期)。"
+  "summary": "2026-11-29 活动4场(规模 大型)。[占用模型] 预计满车 无，临时停车场 不需要(该模型不考虑演出重叠)。 ⚠ 演出重叠: 2026 다이나믹 듀오 단독 콘서트 ＂가끔씩 오래 보자＂ - 서울 (韩语标题) @ Olympic Hall 17:00 / [서울] 2026 조용필 ＆ 위대한탄생 콘서트 (韩语标题) @ KSPO DOME 17:00 (座位合计17,452)。[运营者重叠规则] 建议15:00开放临时停车场，引导人员+2 — 开演前120分钟开放、每多一个场馆+2人(默认示例，非数据得出)。 高占用日(全园1,766辆以上，不代表停满)在演出日的比例 82%(2025训练期)。"
  },
  "get_ops_forecast {\"date\":\"2026-11-29\",\"lang\":\"en\",\"overflow_lead_min\":90,\"extra_staff_per_venue\":3}": {
   "card": "ops",
@@ -24257,23 +24457,31 @@
    "events": [
     {
      "scale": "small",
+     "start": "15:00",
      "title": "백 번째 리뷰 (Korean title)",
-     "venue": "muselive"
+     "venue": "muselive",
+     "venueName": "Muse Live (in Olympic Hall)"
     },
     {
      "scale": "medium",
+     "start": "17:00",
      "title": "2026 다이나믹 듀오 단독 콘서트 ＂가끔씩 오래 보자＂ - 서울 (Korean title)",
-     "venue": "olympichall"
+     "venue": "olympichall",
+     "venueName": "Olympic Hall"
     },
     {
      "scale": "large",
+     "start": "17:00",
      "title": "[서울] 2026 조용필 ＆ 위대한탄생 콘서트 (Korean title)",
-     "venue": "kspodome"
+     "venue": "kspodome",
+     "venueName": "KSPO DOME"
     },
     {
      "scale": "small",
+     "start": "14:00",
      "title": "최현우 30주년 기념 공연 - LEGACY (Korean title)",
-     "venue": "woori"
+     "venue": "woori",
+     "venueName": "Woori Financial Art Hall"
     }
    ],
    "fullAt": null,

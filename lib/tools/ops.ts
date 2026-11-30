@@ -26,7 +26,8 @@ const OVERFLOW_SHARE = 0.9;
 export interface OpsForecast {
   date: string;
   dayType: "weekday" | "weekend";
-  events: { title: string; venue?: string; scale: Scale }[];
+  /** venueName·start(그날 시작 시각, KOPIS 요일별 시각이 있을 때)는 2026-12-01 에 덧붙인 필드(F-05) */
+  events: { title: string; venue?: string; venueName?: string; start?: string; scale: Scale }[];
   scale: Scale | "none";
   occupancy: number[]; // 0~23시 점유 p50
   capacityEst: number;
@@ -51,6 +52,14 @@ export interface OpsForecast {
   nowcast: Nowcast | null;
 }
 
+/** 행사 규모 값의 표기(4개 언어). 데이터 값(small·medium·large·none)은 그대로 두고 문장·화면에서만 바꿔 쓴다 */
+export const SCALE_WORD: Record<Scale | "none", Record<"ko" | "en" | "ja" | "zh", string>> = {
+  large: { ko: "대형", en: "large", ja: "大型", zh: "大型" },
+  medium: { ko: "중형", en: "medium", ja: "中型", zh: "中型" },
+  small: { ko: "소형", en: "small", ja: "小型", zh: "小型" },
+  none: { ko: "없음", en: "none", ja: "なし", zh: "无" },
+};
+
 /** 겹침 권고 기본값(운영자가 바꿀 수 있는 예시 값, docs/ops-rules.md) */
 export const OPS_RULE_DEFAULT = { overflowLeadMin: 120, extraStaffPerVenue: 2 };
 
@@ -61,7 +70,7 @@ export async function opsForecast(date: string, lang: "ko" | "en" | "ja" | "zh",
   const [model, cong, ev] = await Promise.all([loadExitModel(), adapters.parkingCongestion.load(), listEvents(date, date, lang)]);
   if (!model) throw new Error("exit model missing");
   const dt = dayType(date);
-  const evs = ev.data.events.map((e) => ({ title: koTitle(e.title, lang), venue: e.venue, scale: (e.venue ? VENUE_MAP[e.venue]?.scale : "medium") ?? ("medium" as Scale) }));
+  const evs = ev.data.events.map((e) => ({ title: koTitle(e.title, lang), venue: e.venue, venueName: e.venueName, start: startTimesOn(e.schedule, date).join("·") || undefined, scale: (e.venue ? VENUE_MAP[e.venue]?.scale : "medium") ?? ("medium" as Scale) }));
   const scale: OpsForecast["scale"] = evs.length ? evs.reduce((a, b) => (SCALE_RANK[b.scale] > SCALE_RANK[a.scale] ? b : a)).scale : "none";
   const occ = model.occupancy[`${scale}|${dt}`] ?? model.occupancy[`medium|${dt}`] ?? model.occupancy[`none|${dt}`] ?? [];
   const cap = model.occupancyCapacityEst;
@@ -100,11 +109,11 @@ export async function opsForecast(date: string, lang: "ko" | "en" | "ja" | "zh",
     const startMin = last ? +last.start.slice(0, 2) * 60 + +last.start.slice(3, 5) : (dt === "weekend" ? 17 : 19) * 60;
     const endMin = last ? startMin + (last.rt ?? 150) : (dt === "weekend" ? 19 : 22) * 60;
     const clock = (m: number) => `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
-    const basisNote = last ? (lang === "ko" ? " · KOPIS 일정" : " · KOPIS schedule") : lang === "ko" ? " · 시작 시각 가정" : " · assumed start";
+    const basisNote = " · " + (last ? L(lang, { ko: "KOPIS 일정", en: "KOPIS schedule", ja: "KOPISの日程", zh: "KOPIS日程" }) : L(lang, { ko: "시작 시각 가정", en: "assumed start", ja: "開始時刻は仮定", zh: "开始时间为假设" }));
     const peak = Math.max(...c.exits.p90);
-    staffing.push({ from: clock(startMin - 120), to: clock(startMin), staff: Math.max(2, Math.ceil((peak * 0.6) / 100) * STAFF_PER_100_CARS), reason: (lang === "ko" ? "입차 안내(공연 시작 전 2시간)" : "Entry guidance (2h before start)") + basisNote });
-    staffing.push({ from: clock(endMin), to: clock(endMin + 120), staff: Math.max(2, Math.ceil(peak / 100) * STAFF_PER_100_CARS), reason: (lang === "ko" ? `출차 유도(종료 후 10분 최대 ${peak}대 예상)` : `Exit guidance (up to ${peak} cars/10 min)`) + basisNote });
-    if (ovIdx >= 0) staffing.push({ from: hh(Math.max(0, ovIdx - 1)), to: clock(endMin), staff: 2, reason: lang === "ko" ? "임시주차장 개방·안내" : "Open overflow lot" });
+    staffing.push({ from: clock(startMin - 120), to: clock(startMin), staff: Math.max(2, Math.ceil((peak * 0.6) / 100) * STAFF_PER_100_CARS), reason: L(lang, { ko: "입차 안내(공연 시작 전 2시간)", en: "Entry guidance (2h before start)", ja: "入庫案内(開演前2時間)", zh: "入场引导(开演前2小时)" }) + basisNote });
+    staffing.push({ from: clock(endMin), to: clock(endMin + 120), staff: Math.max(2, Math.ceil(peak / 100) * STAFF_PER_100_CARS), reason: L(lang, { ko: `출차 유도(종료 후 10분 최대 ${peak}대 예상)`, en: `Exit guidance (up to ${peak} cars/10 min)`, ja: `出庫誘導(終了後10分で最大${peak}台の見込み)`, zh: `离场引导(结束后10分钟最多约${peak}辆)` }) + basisNote });
+    if (ovIdx >= 0) staffing.push({ from: hh(Math.max(0, ovIdx - 1)), to: clock(endMin), staff: 2, reason: L(lang, { ko: "임시주차장 개방·안내", en: "Open overflow lot", ja: "臨時駐車場の開放・案内", zh: "开放临时停车场并引导" }) });
   }
   // 만차 확률·겹침 경고·나우캐스트(docs/ops-validation.md · docs/nowcast-validation.md)
   const shows = showsOn(date, ev.data.events);
@@ -188,10 +197,10 @@ export const getOpsForecast = defineTool({
       : "";
     // 두 판단의 출처를 나눈다: [점유 모델] 같은 규모·요일 행사일의 시간대별 점유 곡선 / [운영자 겹침 규칙] 공연이 겹칠 때 운영자가 정한 규칙
     const summary0 = L(lang, {
-      ko: `${d} 행사 ${data.events.length}건(규모 ${data.scale}). [점유 모델 기준] 만차 예상 ${data.fullAt ?? "없음"}, 임시주차장 ${data.overflowAt ? `${data.overflowAt}부터 필요` : "불필요"}(이 모델은 공연 겹침을 따로 반영하지 않음). 인력 제안: ${data.staffing.map((s) => `${s.from}~${s.to} ${s.staff}명`).join(", ") || "기본 운영"}.`,
+      ko: `${d} 행사 ${data.events.length}건(규모 ${SCALE_WORD[data.scale].ko}). [점유 모델 기준] 만차 예상 ${data.fullAt ?? "없음"}, 임시주차장 ${data.overflowAt ? `${data.overflowAt}부터 필요` : "불필요"}(이 모델은 공연 겹침을 따로 반영하지 않음). 인력 제안: ${data.staffing.map((s) => `${s.from}~${s.to} ${s.staff}명`).join(", ") || "기본 운영"}.`,
       en: `${d}: ${data.events.length} events (scale ${data.scale}). [Occupancy model] Expected full: ${data.fullAt ?? "no"}; overflow lot: ${data.overflowAt ? `needed from ${data.overflowAt}` : "not needed"} (this model does not account for overlapping shows). Staff: ${data.staffing.map((s) => `${s.from}-${s.to} ×${s.staff}`).join(", ") || "standard"}.`,
-      ja: `${d} 公演${data.events.length}件。[占有モデル基準] 満車予想 ${data.fullAt ?? "なし"}、臨時駐車場 ${data.overflowAt ? `${data.overflowAt}から必要` : "不要"}(公演の重複は反映しない)。`,
-      zh: `${d} 活动${data.events.length}场。[占用模型] 预计满车 ${data.fullAt ?? "无"}，临时停车场 ${data.overflowAt ? `${data.overflowAt}起需要` : "不需要"}(该模型不考虑演出重叠)。`,
+      ja: `${d} 公演${data.events.length}件(規模 ${SCALE_WORD[data.scale].ja})。[占有モデル基準] 満車予想 ${data.fullAt ?? "なし"}、臨時駐車場 ${data.overflowAt ? `${data.overflowAt}から必要` : "不要"}(公演の重複は反映しない)。`,
+      zh: `${d} 活动${data.events.length}场(规模 ${SCALE_WORD[data.scale].zh})。[占用模型] 预计满车 ${data.fullAt ?? "无"}，临时停车场 ${data.overflowAt ? `${data.overflowAt}起需要` : "不需要"}(该模型不考虑演出重叠)。`,
     });
     const summary = summary0 + ovTxt + fpTxt + ncTxt;
     return { data, sources, summary, card: "ops" };
