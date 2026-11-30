@@ -59,7 +59,8 @@ describe("judgeParking", () => {
     expect(j.comparable).toBe(false);
     expect(j.vsUsual).toBeNull();
     expect(j.pctOfEventDayPeak).toBeNull();
-    expect(j.level).toBe("smooth"); // 등급은 그대로 낸다
+    expect(j.level).toBeNull(); // D-084: 견줄 수 없는 시간대의 실시간 값은 단계를 내지 않는다(판단 보류) — 전에는 "smooth"
+    expect(j.held).toBe(true);
   });
 
   it("기준선이나 보정값이 없으면 판단을 지어내지 않는다", () => {
@@ -75,17 +76,18 @@ describe("판단 문장(4개 언어)", () => {
       for (const lang of LANGS) {
         const t = judgementText(j, lang);
         expect(t.length).toBeGreaterThan(40);
-        expect(t).toContain(`${j.occupancyPct}%`);
+        if (!j.held) expect(t).toContain(`${j.occupancyPct}%`); // 판단 보류 문장은 점유율로 붐빔을 암시하지 않는다(D-084)
         expect(t).toContain(j.usual.median.toLocaleString("en-US"));
         expect(t).not.toMatch(/판단 불가|기록이 없어|cannot (be )?(judge|determine)/);
       }
     }
   });
 
-  it("원인을 추측하는 말(밤샘 주차 등)을 넣지 않는다", () => {
+  it("원인을 추측하는 말(밤샘 주차 등)을 넣지 않는다 — 장기 주차는 제공 기관 설명으로만 말한다(D-084)", () => {
     const j = judgeParking(1070, "weekday", 1, cal, base)!;
-    for (const lang of LANGS) expect(judgementText(j, lang)).not.toMatch(/밤샘|장기 주차|overnight parking|long-term|泊まり|過夜|过夜/);
-    expect(judgementText(j, "ko")).toContain("원인은 데이터로 확인되지 않았어요");
+    for (const lang of LANGS) expect(judgementText(j, lang)).not.toMatch(/밤샘|overnight|泊まり|過夜|过夜/);
+    // 공공데이터포털 15168686 상세: "장기 주차인경우에는 종료일이 표기가 되어 있지 않아 실제 주차대수정보가 정확하지 않을수 있습니다"
+    expect(judgementText(j, "ko")).toContain("제공 기관 설명에 따르면 장기 주차는 종료일이 표기되지 않아");
   });
 
   it("ko 가 아닌 언어의 문장에 한글이 섞이지 않는다", () => {

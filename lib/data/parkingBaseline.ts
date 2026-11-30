@@ -38,8 +38,13 @@ export type VsUsual = "lower" | "similar" | "higher" | "muchHigher";
 
 /** 주차 혼잡 판단 — get_parking_status 응답의 judgement 필드 */
 export interface ParkingJudgement {
-  /** 종합 등급. 실시간 대수가 있으면 그 점유율로, 없으면 이 시간대 평소(중앙값) 점유율로 매긴다 */
-  level: CongestionLevel;
+  /**
+   * 종합 등급. 실시간 대수가 있으면 그 점유율로, 없으면 이 시간대 평소(중앙값) 점유율로 매긴다.
+   * null = 판단 보류(held): 실시간 대수를 2025 기록과 견줄 수 없는 시간대(comparable=false)에는 혼잡·만차 단계를 내지 않는다(D-084)
+   */
+  level: CongestionLevel | null;
+  /** 판단 보류 — basis 가 live 이고 comparable 이 false 일 때 true. 대수(occupancyPct 의 분자)는 그대로 준다 */
+  held: boolean;
   /** 등급을 무엇으로 매겼나: live = 지금 실시간 대수 / usual = 2025 같은 요일 유형·시간대 중앙값(실시간 값을 못 받았을 때) */
   basis: "live" | "usual";
   /** 등급에 쓴 점유율(%) = 대수 ÷ 세 구역 추정 수용량 */
@@ -50,8 +55,9 @@ export interface ParkingJudgement {
   vsUsual: VsUsual | null;
   /**
    * 실시간 값을 2025 입출차 기록의 평소 분포와 견줄 수 있는 시간대인가.
-   * 실시간 집계는 심야에도 약 1,090대(liveFloor)에서 거의 내려가지 않는데, 입출차 기록으로 센 심야 재차는 200대 안팎이다(집계 기준이 다름 — 원인은 데이터로 확인되지 않음).
-   * 그래서 평소 상위 10% 값이 이 바닥값에 못 미치는 시간대(대체로 밤 9시 ~ 아침 8시)는 "평소보다 많다/적다"와 공연일 최대 대비 비율을 내지 않는다
+   * 실시간 집계는 심야에도 약 1,090대(liveFloor)에서 거의 내려가지 않는데, 입출차 기록으로 센 심야 재차는 200대 안팎이다(집계 기준이 다름 —
+   * 제공 기관 설명(공공데이터포털 15168686): "장기 주차인경우에는 종료일이 표기가 되어 있지 않아 실제 주차대수정보가 정확하지 않을수 있습니다").
+   * 그래서 평소 상위 10% 값이 이 바닥값에 못 미치는 시간대(평일 21 ~ 8시, 주말·공휴일 22 ~ 9시)는 "평소보다 많다/적다"·공연일 최대 대비 비율·혼잡 단계를 내지 않는다
    */
   comparable: boolean;
   /** 실시간 집계의 심야 바닥값(실측 근거) */
@@ -64,6 +70,30 @@ export interface ParkingJudgement {
   pctOfEventDayPeak: number | null;
 }
 
+/**
+ * 실시간 대수를 2025 입출차 기록의 평소 분포와 견줄 수 있는 시간대인가 — 평소 상위 10% 값이 실시간 집계의 심야 바닥값 이상인 시간대.
+ * 바닥값이나 그 시간대 기준선이 없으면 견줄 수 있다고 본다(예전과 같음).
+ */
+export function liveComparable(dt: "weekday" | "weekend", hour: number, base: ParkingBaseline | null = parkingBaseline()): boolean {
+  const u = base?.hours[dt]?.[hour];
+  const floor = base?.liveNightFloor;
+  return !floor || !u || u.p90 >= floor.median;
+}
+
+/**
+ * 실시간 대수 → 점유율·혼잡 단계. 홈 주차 카드·챗봇·MCP(get_parking_status) 가 모두 이 함수로 단계를 받는다
+ * (lib/data/adapters/parkingLive.ts 의 withOccupancy, 아래 judgeParking). 견줄 수 없는 시간대면 단계 없음(null = 판단 보류, D-084)
+ */
+export function liveLevel(
+  total: number,
+  cal: { capacityEst: number; thresholds: { busyPct: number; fullPct: number } },
+  comparable: boolean,
+): { occupancyPct: number; level: CongestionLevel | null } {
+  const occupancyPct = Math.round((total / cal.capacityEst) * 100);
+  if (!comparable) return { occupancyPct, level: null };
+  return { occupancyPct, level: occupancyPct >= cal.thresholds.fullPct ? "full" : occupancyPct >= cal.thresholds.busyPct ? "busy" : "smooth" };
+}
+
 export function judgeParking(
   liveTotal: number | null,
   dt: "weekday" | "weekend",
@@ -74,14 +104,16 @@ export function judgeParking(
   const u = base?.hours[dt]?.[hour];
   if (!base || !u || !cal) return null;
   const ref = liveTotal ?? u.median;
-  const occupancyPct = Math.round((ref / cal.capacityEst) * 100);
-  const level: CongestionLevel = occupancyPct >= cal.thresholds.fullPct ? "full" : occupancyPct >= cal.thresholds.busyPct ? "busy" : "smooth";
   const floor = base.liveNightFloor;
   // 평소 상위 10% 값이 실시간 집계의 심야 바닥값에 못 미치는 시간대는 두 값의 집계 기준이 달라 견주지 않는다
-  const comparable = !floor || u.p90 >= floor.median;
+  const comparable = liveComparable(dt, hour, base);
+  // 실시간 대수는 견줄 수 없는 시간대면 단계를 내지 않는다(판단 보류). 실시간 값이 없을 때의 평소 중앙값 판단은 예전과 같다
+  const { occupancyPct, level } = liveLevel(ref, cal, liveTotal === null || comparable);
+  const held = liveTotal !== null && !comparable;
   const vsUsual: VsUsual | null = liveTotal === null || !comparable ? null : liveTotal < u.p25 ? "lower" : liveTotal <= u.p75 ? "similar" : liveTotal <= u.p90 ? "higher" : "muchHigher";
   return {
     level,
+    held,
     basis: liveTotal === null ? "usual" : "live",
     occupancyPct,
     capacityEst: cal.capacityEst,

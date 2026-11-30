@@ -36,6 +36,8 @@ export interface ParkingData {
   /** 추정 혼잡률(%) — 분모는 2025 동시주차 최대(추정), 임계값은 혼잡도 CSV 대조 */
   occupancyPct?: number;
   level?: CongestionLevel;
+  /** 판단 보류(D-084): 실시간 대수를 2025 기록과 견줄 수 없는 시간대라 혼잡·만차 단계(level)를 내지 않음. 대수(liveTotal)는 그대로 */
+  held?: boolean;
   capacityEst?: number;
   thresholds?: { busyPct: number; fullPct: number };
   state?: ParkingLiveEx["state"];
@@ -48,7 +50,7 @@ export interface ParkingData {
   recordRange: { from: string; to: string; days: number };
   /** 공원 근처 공영주차장(서울시). parkBusy 면 카드에서 펼쳐 보여 주고 요약 문장에도 넣는다 */
   publicLots?: PublicParkingLot[];
-  /** 지금 공원 주차장이 붐비는지: 판단 등급(judgement.level)이 '혼잡·만차' 이거나, 이 시간대 과거 기록의 30% 이상이 만차 */
+  /** 지금 공원 주차장이 붐비는지: 판단 등급(judgement.level)이 '혼잡·만차' 이거나, 이 시간대 과거 기록의 30% 이상이 만차. 판단 보류(held)면 false */
   parkBusy?: boolean;
 }
 
@@ -135,18 +137,22 @@ const num = (n: number) => n.toLocaleString("en-US");
  * 숫자는 모두 judgement 필드에서 온다. 원인(예: 밤샘 주차)은 데이터에 없으므로 말하지 않는다.
  */
 export function judgementText(j: ParkingJudgement, lang: PLang): string {
-  const lv = LEVEL_WORD[j.level][lang];
   const day = DAY_WORD[j.usual.dayType][lang];
   const u = j.usual;
   const cap = num(j.capacityEst);
-  // 심야·이른 아침: 실시간 집계와 입출차 기록 기준 재차의 집계 기준이 달라 평소와 견주지 않는다. 원인(밤샘 주차 등)은 데이터에 없어 말하지 않는다
-  if (j.basis === "live" && !j.comparable)
+  // 심야·이른 아침(D-084): 실시간 대수를 2025 기록과 견줄 수 없는 시간대라 혼잡·만차 단계를 내지 않는다(판단 보류). 대수는 앞 문장에 그대로 있다.
+  // 이유는 제공 기관 설명(공공데이터포털 15168686 상세 — "장기 주차인경우에는 종료일이 표기가 되어 있지 않아 실제 주차대수정보가 정확하지 않을수 있습니다")만 옮긴다
+  if (j.held || j.level === null) {
+    const fl = num(j.liveFloor?.median ?? 0);
+    const when = `${j.liveFloor?.date} ${j.liveFloor?.window}`;
     return {
-      ko: ` 판단: ${lv} — 세 구역 추정 수용량 ${cap}대의 약 ${j.occupancyPct}%예요(혼잡 ${j.thresholds.busyPct}%·만차 ${j.thresholds.fullPct}%부터, 추정). 이 시간대는 평소와 견주지 않아요: 실시간 집계는 심야에도 약 ${num(j.liveFloor?.median ?? 0)}대 아래로 잘 내려가지 않았는데(${j.liveFloor?.date} ${j.liveFloor?.window} 실측), 2025 입출차 기록으로 센 ${day} ${u.hour}시 재차는 중앙값 ${num(u.median)}대라 두 값의 집계 기준이 달라요. 그 차이의 원인은 데이터로 확인되지 않았어요.`,
-      en: ` Verdict: ${lv} — about ${j.occupancyPct}% of the estimated ${cap}-car capacity of the three zones (busy from ${j.thresholds.busyPct}%, full from ${j.thresholds.fullPct}%; estimate). No comparison with the usual level at this hour: the live counter rarely drops below about ${num(j.liveFloor?.median ?? 0)} cars even late at night (measured ${j.liveFloor?.date} ${j.liveFloor?.window}), while the 2025 entry/exit records give a median of ${num(u.median)} cars for a ${day} at ${u.hour}:00, so the two are counted on different bases. The data does not show the reason for that gap.`,
-      ja: ` 判断: ${lv} — 3区域の推定収容台数 ${cap}台の約${j.occupancyPct}%です(混雑 ${j.thresholds.busyPct}%・満車 ${j.thresholds.fullPct}%から、推定)。この時間帯はふだんとの比較をしません: リアルタイムの集計は深夜でも約${num(j.liveFloor?.median ?? 0)}台を下回りにくい一方(${j.liveFloor?.date} ${j.liveFloor?.window} 実測)、2025年の入出庫記録による${day} ${u.hour}時の台数は中央値 ${num(u.median)}台で、集計の基準が異なります。その差の原因はデータでは確認できていません。`,
-      zh: ` 判断: ${lv} — 约为三个区域估算容量 ${cap}辆的${j.occupancyPct}%(${j.thresholds.busyPct}%起为拥挤，${j.thresholds.fullPct}%起为满车，估算值)。这个时段不与平时比较: 实时统计在深夜也很少低于约${num(j.liveFloor?.median ?? 0)}辆(${j.liveFloor?.date} ${j.liveFloor?.window} 实测)，而2025年出入记录统计的${day} ${u.hour}点停车数中位数为 ${num(u.median)}辆，两者统计口径不同。造成差异的原因在数据中无法确认。`,
+      ko: ` 판단 보류 — 이 시간대(${day} ${u.hour}시)는 실시간 집계에 장기 주차가 섞여 있을 수 있어 혼잡 여부를 판단하지 않아요. 제공 기관 설명에 따르면 장기 주차는 종료일이 표기되지 않아 실제 주차 대수가 정확하지 않을 수 있어요. 실시간 집계는 심야에도 약 ${fl}대 아래로 잘 내려가지 않았고(${when} 실측), 2025 입출차 기록으로 센 ${day} ${u.hour}시 재차는 중앙값 ${num(u.median)}대예요.`,
+      en: ` Verdict withheld — at this hour (${day}, ${u.hour}:00) the live count may include long-term parked cars, so we do not judge whether the lots are busy. According to the provider's description, long-term parking has no end date recorded, so the live count may not be accurate. The live counter rarely dropped below about ${fl} cars even late at night (measured ${when}), while the 2025 entry/exit records give a median of ${num(u.median)} cars for a ${day} at ${u.hour}:00.`,
+      ja: ` 判断保留 — この時間帯(${day} ${u.hour}時)はリアルタイムの集計に長期駐車が含まれている可能性があるため、混雑かどうかを判断しません。提供機関の説明によると、長期駐車は終了日が記録されないため、実際の駐車台数が正確でない場合があります。リアルタイムの集計は深夜でも約${fl}台を下回りにくく(${when} 実測)、2025年の入出庫記録による${day} ${u.hour}時の台数は中央値 ${num(u.median)}台です。`,
+      zh: ` 暂不判断 — 这个时段(${day} ${u.hour}点)的实时统计可能包含长期停放的车辆，因此不判断是否拥挤。根据提供机构的说明，长期停车未记录结束日期，实际停车数量可能不准确。实时统计在深夜也很少低于约${fl}辆(${when} 实测)，而2025年出入记录统计的${day} ${u.hour}点停车数中位数为 ${num(u.median)}辆。`,
     }[lang];
+  }
+  const lv = LEVEL_WORD[j.level][lang];
   if (j.basis === "live")
     return {
       ko: ` 판단: ${lv} — 세 구역 추정 수용량 ${cap}대의 약 ${j.occupancyPct}%예요(혼잡 ${j.thresholds.busyPct}%·만차 ${j.thresholds.fullPct}%부터, 추정). 평소 ${day} ${u.hour}시(2025년 중앙값 ${num(u.median)}대, 상위 10%인 날 ${num(u.p90)}대)와 견주면 ${VS_WORD[j.vsUsual!].ko}. 공연 있는 날 하루 최대(중앙값 ${num(j.eventDayPeak.median)}대)의 약 ${j.pctOfEventDayPeak}%예요.`,
@@ -194,7 +200,9 @@ export const getParkingStatus = defineTool({
       liveScope: cur?.scope ?? "동2·남2·북2",
       judgement,
       occupancyPct: cur?.occupancyPct,
-      level: cur?.level,
+      // 단계는 판단(judgement)과 같은 함수(liveLevel)에서 온다 — 판단 보류면 단계 없음(D-084)
+      level: judgement?.basis === "live" ? (judgement.level ?? undefined) : cur?.level,
+      held: judgement?.held || undefined,
       capacityEst: cur?.capacityEst,
       thresholds: cur?.thresholds,
       state: cur?.state,
@@ -204,11 +212,14 @@ export const getParkingStatus = defineTool({
       ...prof,
       publicLots: pub.items,
     };
-    data.parkBusy =
-      data.level === "busy" ||
-      data.level === "full" ||
-      (judgement ? judgement.level !== "smooth" : false) ||
-      (prof.fullShareNow ?? 0) >= 0.3;
+    // 판단 보류(심야·이른 아침, D-084)면 붐빈다고 하지 않는다 — 같은 답에서 '판단하지 않아요'와 '붐비니 공영주차장'이 함께 나오지 않게
+    data.parkBusy = data.held
+      ? false
+      : data.level === "busy" ||
+        data.level === "full" ||
+        judgement?.level === "busy" ||
+        judgement?.level === "full" ||
+        (prof.fullShareNow ?? 0) >= 0.3;
     // 출처: 응답에 실제로 쓴 값의 출처만 적는다.
     //  - 실시간 주차현황: 대수를 쓴 경우에만(못 받아 예시로 떨어진 출처를 적으면 "예시 데이터"라고 잘못 안내하게 된다)
     //  - 입출차정보(전체구역) 2025: 판단(judgement)의 평소 분포·공연일 최대를 이 기록의 집계(parking-hour-baseline.json)에서 가져왔다
@@ -222,7 +233,7 @@ export const getParkingStatus = defineTool({
         `${l.name}(${l.free !== undefined ? (lang === "ko" ? `빈자리 ${l.free}면` : lang === "en" ? `${l.free} free` : lang === "ja" ? `空き${l.free}台` : `空位${l.free}个`) : lang === "ko" ? `${l.total}면` : lang === "en" ? `${l.total} spaces` : lang === "ja" ? `${l.total}台` : `${l.total}个车位`}${l.distanceKm !== undefined ? `, ${l.distanceKm}km` : ""})`;
       const list = recs.map(one).join(", ");
       // 실시간 값으로 붐빈다고 본 것인지, 평소 기록으로 본 것인지 구분해 말한다
-      const liveBusy = judgement?.basis === "live" ? judgement.level !== "smooth" : data.level === "busy" || data.level === "full";
+      const liveBusy = judgement?.basis === "live" ? judgement.level === "busy" || judgement.level === "full" : data.level === "busy" || data.level === "full";
       return {
         ko: liveBusy ? ` 공원 주차장이 붐비니 근처 공영주차장도 생각해 보세요: ${list}.` : ` 이 시간대는 붐비는 편이니 근처 공영주차장도 생각해 보세요: ${list}.`,
         en: liveBusy ? ` The park lots are busy — nearby public lots: ${list}.` : ` This hour tends to be busy — nearby public lots: ${list}.`,

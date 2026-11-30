@@ -423,8 +423,16 @@ export function ParkingView({ data }: { data: ParkingData }) {
           </details>
         </div>
       )}
+      {/* 판단 보류(D-084): 심야·이른 아침에는 실시간 대수만 보여 주고 혼잡·만차 단계는 내지 않는다 */}
+      {data.liveTotal !== null && data.held && (
+        <div className="mt-3 rounded-xl bg-ink-50 p-3">
+          <span className="chip">{tc("levelHeld")}</span>
+          <p className="mt-1.5 text-xs leading-relaxed text-ink-800">{tc("parkingHeld")}</p>
+          <p className="muted mt-1 text-xs leading-relaxed">{tc("parkingHeldWhy")}</p>
+        </div>
+      )}
       {/* 실시간 값을 못 받았을 때: 2025 같은 요일 유형·시간대 기록으로 내린 판단(F-07) */}
-      {data.liveTotal === null && j?.basis === "usual" && (
+      {data.liveTotal === null && j?.basis === "usual" && j.level && (
         <div className="mt-3 rounded-xl bg-ink-50 p-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className={`pill ${LEVEL_PILL[j.level]}`}>{tc(`level.${j.level}`)}</span>

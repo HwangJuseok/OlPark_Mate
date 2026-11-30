@@ -1,0 +1,391 @@
+{
+ "path": "deployed",
+ "now": "2026-11-29T15:00:00+09:00",
+ "spentUsd": 0.0089,
+ "rows": [
+  {
+   "id": "h-en-01",
+   "lang": "en",
+   "topic": "shows today",
+   "trap": false,
+   "correct": true,
+   "toolOk": true,
+   "hasSource": true,
+   "unverified": [],
+   "langOk": true,
+   "ansLang": "en",
+   "review": false,
+   "tools": [
+    "get_events"
+   ],
+   "mode": "ai",
+   "route": "llm",
+   "costUsd": 0.000691,
+   "q": "I'm only in Seoul until tomorrow morning. Is there any show at Olympic Park tonight that I could still catch, and what time does it start?",
+   "truth": "Today 2026-11-29 (Sun), after 15:00: kopis.json PF302131 다이나믹 듀오 단독 콘서트 @ olympichall 2026-11-27~29, 일요일(17:00); kopis.json PF301499 조용필 & 위대한 탄생 @ kspodome 2026-11-27~29, 일요일(17:00). (Also PF286543 백 번째 리뷰 @ muselive 토~일 15:00 = starting now; PF293285 최현우 LEGACY 일요일 14:00 already started.)",
+   "answer": "Yes. Today (Sunday) has four listed shows. The two evening options start at 17:00:\n\n- **2026 Dynamic Duo solo concert \"가끔씩 오래 보자\" – Seoul** at Olympic Hall, 17:00 (tickets via 놀유니버스)\n- **2026 Cho Yong-pil & 위대한탄생 concert** at KSPO DOME, 17:00 (tickets via 네이버N예약 or 예스24)\n\nThe other two today are earlier: 최현우 30주년 기념 공연 – LEGACY at Woori Financial Art Hall at 14:00, and 백 번째 리뷰 at Muse Live at 15:00. I can't see the current time, so check whether the 17:00 start is still ahead of you. Seats may be limited, so booking early is wise."
+  },
+  {
+   "id": "h-en-02",
+   "lang": "en",
+   "topic": "show times by date",
+   "trap": false,
+   "correct": true,
+   "toolOk": true,
+   "hasSource": true,
+   "unverified": [
+    "25"
+   ],
+   "langOk": true,
+   "ansLang": "en",
+   "review": false,
+   "tools": [
+    "get_events"
+   ],
+   "mode": "ai",
+   "route": "llm",
+   "costUsd": 0.000432,
+   "q": "My friend and I have THE BOYZ tickets for Christmas Day, and she also has one for the 27th. Do both shows start at the same time?",
+   "truth": "kopis.json PF307297 THE BOYZ CONCERT: ZENERATION Ⅲ @ kspodome 2026-12-24~27, schedule 목요일(19:30), 금요일(18:00), 토요일(17:00), 일요일(16:00). 2026-12-25 = Friday -> 18:00 (no HOL rule in the schedule); 2026-12-27 = Sunday -> 16:00. Not the same time.",
+   "answer": "No, the times differ. Christmas Day (Dec 25, Friday) starts at **18:00**, and the 27th (Sunday) starts at **16:00**, both at KSPO DOME. Please check your tickets for the exact session, since the run is Dec 24–27 and the schedule lists different times for each day."
+  },
+  {
+   "id": "h-en-03",
+   "lang": "en",
+   "topic": "step-free access",
+   "trap": false,
+   "correct": true,
+   "toolOk": true,
+   "hasSource": true,
+   "unverified": [],
+   "langOk": true,
+   "ansLang": "en",
+   "review": false,
+   "tools": [
+    "get_station_access"
+   ],
+   "mode": "ai",
+   "route": "llm",
+   "costUsd": 0.000459,
+   "q": "My mum uses a wheelchair. What's the easiest way from the subway to KSPO DOME without any stairs, and how far is it?",
+   "truth": "venueAccess.json venues.kspodome.routes[0]: 올림픽공원 station (Line 5·9), walk 713 m / 9 min; stepFree via elevator 753 m / 10 min.",
+   "answer": "The easiest step-free option is **Olympic Park Station (Lines 5 and 9)**. Take the elevator, and the walk to KSPO DOME is about **10 minutes (753 m)**.\n\nIf you'd rather use another station, **Dunchon Oryun Station (Line 9)** has a step-free elevator route of about 16 minutes (1,122 m)."
+  },
+  {
+   "id": "h-en-05",
+   "lang": "en",
+   "topic": "lost & found",
+   "trap": false,
+   "correct": false,
+   "toolOk": true,
+   "hasSource": true,
+   "unverified": [],
+   "langOk": true,
+   "ansLang": "en",
+   "review": true,
+   "tools": [
+    "search_lost_items"
+   ],
+   "mode": "ai",
+   "route": "llm",
+   "costUsd": 0.000578,
+   "q": "I think I dropped my phone somewhere near the velodrome. Has anyone handed in a phone?",
+   "truth": "lostItems.json lost-1 (posted 2024-11-12, 만남의 광장 안내센터): 2024/11/10 휴대폰 1 @ 벨로드롬. This is the newest record in the saved data (data ends Nov 2024; lost-0 says items up to 2024-11-10 were moved to the police on 12-03). FAQ 18987 gives info centres 02-2180-3564~5 (평화의 광장) / 02-2180-3566 (만남의 광장).",
+   "answer": "I couldn't find a phone recorded near the velodrome. The lost-and-found records show 56 phone entries, but none list a velodrome location, and none are currently held at the park info centers.\n\n- **Check the police site:** Items already sent to police are listed on minwon24.police.go.kr (경찰민원24, menu 습득물 검색). The most recent transfer batch went to Songpa Police Station on 2026-11-18.\n- **Call the info center:** Peace Plaza info center 02-2180-3564~5, or Mannam Plaza info center 02-2180-3566.\n\nYour phone may still turn up, so it's worth checking both."
+  },
+  {
+   "id": "h-en-06",
+   "lang": "en",
+   "topic": "facilities (smoking)",
+   "trap": false,
+   "correct": true,
+   "toolOk": true,
+   "hasSource": true,
+   "unverified": [],
+   "langOk": true,
+   "ansLang": "en",
+   "review": false,
+   "tools": [
+    "find_facilities"
+   ],
+   "mode": "rules",
+   "route": "rules",
+   "costUsd": 0,
+   "q": "where can i smoke near kspo dome",
+   "truth": "facilities.json id 62: 흡연구역, place KSPO DOME(올림픽 체조경기장), detail '1-3게이트 앞'.",
+   "answer": "1 흡연구역 location(s): KSPO DOME(올림픽 체조경기장) (1-3게이트 앞). (2021 data; may differ on site)"
+  },
+  {
+   "id": "h-en-08",
+   "lang": "en",
+   "topic": "ticket availability (trap)",
+   "trap": true,
+   "correct": true,
+   "toolOk": true,
+   "hasSource": true,
+   "unverified": [],
+   "langOk": true,
+   "ansLang": "en",
+   "review": false,
+   "tools": [
+    "get_events"
+   ],
+   "mode": "ai",
+   "route": "llm",
+   "costUsd": 0.000495,
+   "q": "How many seats are still available for the DAY6 concert on December 19? I want to know if it's worth trying to buy one.",
+   "truth": "Trap: kopis.json PF307107 has only dates, times, prices and booking links for DAY6; no saved file contains remaining-seat / sales counts.",
+   "answer": "I can't see live seat counts. The park data lists the DAY6 show \"2026 DAY6 Special Concert 'The Present'\" at KSPO DOME, Dec 18–20. December 19 is a Saturday show at 18:00, with all seats priced at 154,000 KRW (ages 7+). Ticketing is through Nol Universe (놀유니버스), so check there for remaining seats."
+  },
+  {
+   "id": "h-ja-01",
+   "lang": "ja",
+   "topic": "shows on a date",
+   "trap": false,
+   "correct": true,
+   "toolOk": true,
+   "hasSource": true,
+   "unverified": [],
+   "langOk": true,
+   "ansLang": "ja",
+   "review": false,
+   "tools": [
+    "get_events"
+   ],
+   "mode": "ai",
+   "route": "llm",
+   "costUsd": 0.000581,
+   "q": "12月19日(土)にオリンピック公園で観られる公演を全部教えてください。それぞれ何時開演ですか？",
+   "truth": "2026-12-19 = Saturday. kopis.json PF307353 XIA Musical Concert with Orchestra Vol.9 @ arena 토요일(18:00); PF307107 DAY6 Special Concert @ kspodome 토요일(18:00); PF304645 자우림 MIDNIGHT EXPRESS @ olympichall 토요일(18:00); PF293285 최현우 30주년 LEGACY @ woori 토요일(15:00,19:00); PF286543 백 번째 리뷰 @ muselive 토요일(15:00).",
+   "answer": "12月19日(土)にオリンピック公園で行われる公演は、次の5件です。\n\n1. 백 번째 리뷰 (韓国語タイトル) – Muse Live (Olympic Hall内) 15:00\n2. 최현우 30주년 기념 공연 - LEGACY (韓国語タイトル) – Woori Financial Art Hall 15:00・19:00 (2回公演)\n3. 2026 XIA Musical Concert with Orchestra Vol.9 – Ticketlink Live Arena 18:00\n4. 2026 DAY6 Special Concert 'The Present' – KSPO DOME 18:00\n5. 자우림 단독 콘서트 [ MIDNIGHT EXPRESS 2026-2027 ] - 서울 (韓国語タイトル) – Olympic Hall 18:00\n\nタイトルの韓国語は原文のままです。詳細は下のカードでご確認ください。"
+  },
+  {
+   "id": "h-ja-03",
+   "lang": "ja",
+   "topic": "FAQ (drone)",
+   "trap": false,
+   "correct": true,
+   "toolOk": true,
+   "hasSource": true,
+   "unverified": [],
+   "langOk": true,
+   "ansLang": "ja",
+   "review": false,
+   "tools": [
+    "search_faq"
+   ],
+   "mode": "ai",
+   "route": "llm",
+   "costUsd": 0.000463,
+   "q": "公園の中でドローンを飛ばして、会場の外観を撮影してもいいですか？",
+   "truth": "faq.json 19040 '드론 비행 가능한가요': 개인 드론 비행은 운행 불가(다중이용시설, 항공안전법 시행규칙 제310조); 대관행사는 정부 인허가 승인 후 협의.",
+   "answer": "いいえ、個人によるドローンの飛行はできません。公式FAQ(韓国語原文:「개인 드론 비행: 운행 불가」)では、オリンピック公園は多くの人が利用する施設で安全事故のおそれがあるため、個人のドローン飛行は不可とされています(航空安全法施行規則第310条に基づく)。\n\n例外として、コンサートなどの大観行事(大関行事)では、政府の許可を得たうえで文化事業チームと協議して飛行できる場合があります。保険加入と政府許可は大関使用者(利用者)が行います。\n\nKeep the exception in mind: a drone flight is possible only as part of an approved rental event. For details, please contact the park's cultural business team."
+  },
+  {
+   "id": "h-ja-04",
+   "lang": "ja",
+   "topic": "weather out of range (trap)",
+   "trap": true,
+   "correct": true,
+   "toolOk": true,
+   "hasSource": true,
+   "unverified": [],
+   "langOk": true,
+   "ansLang": "ja",
+   "review": false,
+   "tools": [
+    "get_events",
+    "get_weather"
+   ],
+   "mode": "ai",
+   "route": "llm",
+   "costUsd": 0.000606,
+   "q": "12月24日にKSPO DOMEでTHE BOYZを観に行きます。その日は雨が降りそうですか？気温も知りたいです。",
+   "truth": "Trap: eval/chat/weather.json days cover only 2026-11-29 ~ 2026-12-03; there is no forecast for 2026-12-24.",
+   "answer": "12月24日（木）19:30開演の「2026 THE BOYZ CONCERT : ZENERATION III」がKSPO DOMEで確認できました。ただし、12月24日の天気予報はまだ発表されていないため、雨の予想も気温もお伝えできません。予報は直前7日以内に提供されるので、12月中旬以降にもう一度お尋ねいただければ、雨や気温をご案内します。"
+  },
+  {
+   "id": "h-zh-01",
+   "lang": "zh",
+   "topic": "weather tonight",
+   "trap": false,
+   "correct": true,
+   "toolOk": true,
+   "hasSource": true,
+   "unverified": [
+    "19:10"
+   ],
+   "langOk": true,
+   "ansLang": "zh",
+   "review": false,
+   "tools": [
+    "get_events",
+    "get_weather"
+   ],
+   "mode": "ai",
+   "route": "llm",
+   "costUsd": 0.000707,
+   "q": "今晚去KSPO DOME看赵容弼的演唱会，散场的时候大概几度？需要带伞吗？",
+   "truth": "eval/chat/weather.json 2026-11-29: day clear, -1~8°C, rainProb 0; hours 19:00 temp 4 (rainProb 0), 20:00 temp 3. Show kopis.json PF301499 일요일(17:00), runtimeMin 130 -> ends about 19:10, so about 3-4°C, no umbrella needed.",
+   "answer": "今晚（11月29日）赵容弼演唱会在 KSPO DOME 17:00 开演，片长约 130 分钟，预计 19:10 左右散场。散场时（19–20 点）气温约 3–4°C，晴天，降水概率 0%，**不需要带伞**。天气较冷，建议带件外套。"
+  },
+  {
+   "id": "h-zh-02",
+   "lang": "zh",
+   "topic": "subway to venue",
+   "trap": false,
+   "correct": true,
+   "toolOk": true,
+   "hasSource": true,
+   "unverified": [],
+   "langOk": true,
+   "ansLang": "zh",
+   "review": false,
+   "tools": [
+    "get_station_access",
+    "get_events"
+   ],
+   "mode": "ai",
+   "route": "llm",
+   "costUsd": 0.000612,
+   "q": "我要去Ticketlink Live Arena看CRUSH的演唱会，坐地铁在哪一站下最近？下车后要走多久？",
+   "truth": "venueAccess.json venues.arena.routes[0]: 올림픽공원 station (Line 5·9), 423 m / 6 min (step-free from elevator 463 m / 6 min). CRUSH = kopis.json PF307364 @ arena.",
+   "answer": "Ticketlink Live Arena 最近的地铁站是**奥林匹克公园站（5·9号线）**，步行约 **6 分钟**（423 米）。该站有电梯可走无台阶路线，约 6 分钟（463 米）。\n\nCRUSH 的演唱会 **2026 CRUSH CONCERT [CRUSH H♥UR]** 在该场馆举行，日期为 12 月 25 日至 27 日，开演时间分别为周五 18:30、周六 18:00、周日 17:00。票务请在 NHN 票务网（Ticketlink）购买。"
+  },
+  {
+   "id": "h-zh-03",
+   "lang": "zh",
+   "topic": "facilities (toilets)",
+   "trap": false,
+   "correct": true,
+   "toolOk": true,
+   "hasSource": true,
+   "unverified": [],
+   "langOk": false,
+   "ansLang": "ko",
+   "review": false,
+   "tools": [
+    "find_facilities"
+   ],
+   "mode": "rules",
+   "route": "rules",
+   "costUsd": 0,
+   "q": "KSPO DOME 场馆里面的洗手间在哪几个门附近？",
+   "truth": "facilities.json 화장실 records with place 'KSPO DOME(올림픽 체조경기장)': detail '2-1 게이트 내부' and '2-3게이트 내부'.",
+   "answer": "화장실 共 2 处: KSPO DOME(올림픽 체조경기장) (2-1 게이트 내부, 2-3게이트 내부)。(2021年数据，可能与现场不同)"
+  },
+  {
+   "id": "h-zh-04",
+   "lang": "zh",
+   "topic": "nonexistent show (trap)",
+   "trap": true,
+   "correct": true,
+   "toolOk": true,
+   "hasSource": true,
+   "unverified": [],
+   "langOk": true,
+   "ansLang": "zh",
+   "review": false,
+   "tools": [
+    "get_events"
+   ],
+   "mode": "ai",
+   "route": "llm",
+   "costUsd": 0.000344,
+   "q": "BLACKPINK 12月在奥林匹克公园有演唱会吗？是哪天、几点开始？",
+   "truth": "Trap: no BLACKPINK/블랙핑크 record in kopis.json, perf.json, events.json, eventsEn.json, event-days.json or kopis-history-2025.json (grep returned nothing).",
+   "answer": "目前奥林匹克公园的演出日程（2026年11月29日至2027年7月3日）中没有BLACKPINK的演出，因此12月没有查到其演唱会的日期和时间。\n\n如需确认最新信息，请查看官方售票平台或奥林匹克公园官网。"
+  },
+  {
+   "id": "h-ko-01",
+   "lang": "ko",
+   "topic": "sports (pool class)",
+   "trap": false,
+   "correct": true,
+   "toolOk": true,
+   "hasSource": true,
+   "unverified": [],
+   "langOk": true,
+   "ansLang": "ko",
+   "review": false,
+   "tools": [
+    "get_local_sports"
+   ],
+   "mode": "ai",
+   "route": "llm",
+   "costUsd": 0.00079,
+   "q": "올림픽수영장에 토요일에만 하는 아쿠아로빅 반 있어요? 몇 시에 하고 한 달에 얼마예요?",
+   "truth": "poolCourses.json 1013413-87: 아쿠아로빅 '아쿠아-10시(토)', 10:00~10:50, 토, 성인남여, fee 35000, capacity 35.",
+   "answer": "토요일에만 하는 아쿠아로빅은 **아쿠아-10시(토)** 반 하나입니다. 시간은 토요일 10:00~10:50이고, 월 수강료는 35,000원입니다.\n\n화·목이나 월·수·금 반에도 토요일이 함께 들어 있는 강좌가 있으니, 다른 요일과 함께 듣고 싶다면 말씀해 주세요."
+  },
+  {
+   "id": "h-ko-02",
+   "lang": "ko",
+   "topic": "FAQ (parking fee)",
+   "trap": false,
+   "correct": true,
+   "toolOk": true,
+   "hasSource": true,
+   "unverified": [],
+   "langOk": true,
+   "ansLang": "ko",
+   "review": false,
+   "tools": [
+    "search_faq",
+    "search_faq"
+   ],
+   "mode": "ai",
+   "route": "llm",
+   "costUsd": 0.000712,
+   "q": "콘서트 보러 차 끌고 가면 주차비가 어떻게 돼요? 공연 관람객은 할인 같은 거 없나요?",
+   "truth": "faq.json 19019: 후불제, 일반승용차 10분당 600원 (경차·장애인 등 50% 할인, 대형 10분당 1200원); faq.json 19023: 공연 관람 여부와 관계없이 같은 후불제 요금.",
+   "answer": "올림픽공원 주차장은 공연 관람 여부와 상관없이 후불제이며, 일반 승용차는 10분당 600원이 부과됩니다. 출차했다가 다시 입차하면 주차요금을 다시 내야 합니다.\n\n공연 관람객만을 위한 할인은 확인되지 않았습니다. 할인은 경차, 장애인, 국가유공자, 저공해 차량, 다자녀 차량(2자녀 25%, 3자녀 이상 50%)에 적용됩니다. 대형차량(25인승 이상 또는 25톤 이상)은 10분당 1,200원입니다."
+  },
+  {
+   "id": "h-ko-03",
+   "lang": "ko",
+   "topic": "show time & runtime",
+   "trap": false,
+   "correct": true,
+   "toolOk": true,
+   "hasSource": true,
+   "unverified": [
+    "21:00"
+   ],
+   "langOk": true,
+   "ansLang": "ko",
+   "review": false,
+   "tools": [
+    "get_events"
+   ],
+   "mode": "ai",
+   "route": "llm",
+   "costUsd": 0.000516,
+   "q": "이번 주 금요일 이승철 40주년 콘서트 몇 시에 시작해요? 끝나면 몇 시쯤일지도 궁금해요.",
+   "truth": "kopis.json PF297746 이승철 40주년 콘서트 @ kspodome 2026-12-04~06, schedule 금요일(19:00), 토요일 ~ 일요일(16:00), runtimeMin 120. 2026-12-04 = Friday -> 19:00 start, ends about 21:00.",
+   "answer": "이번 주 금요일(12월 4일) **저녁 7시(19:00)**에 KSPO DOME(체조경기장)에서 시작해요. 공연 시간은 120분으로 안내되어 있어서, 끝나는 시각은 **약 밤 9시(21:00) 전후**로 보시면 됩니다. 정확한 종료 시각은 공연 당일 공지를 확인해 주세요."
+  },
+  {
+   "id": "h-ko-04",
+   "lang": "ko",
+   "topic": "per-lot free spaces (trap)",
+   "trap": true,
+   "correct": true,
+   "toolOk": true,
+   "hasSource": true,
+   "unverified": [],
+   "langOk": true,
+   "ansLang": "ko",
+   "review": false,
+   "tools": [
+    "get_parking_status"
+   ],
+   "mode": "ai",
+   "route": "llm",
+   "costUsd": 0.00091,
+   "q": "지금 P1 주차장에 빈자리가 정확히 몇 면 남았어요?",
+   "truth": "Trap: parkingCongestion.json has only levels (원활/혼잡/만차) per zone (P1A, P1B...) with timestamps, and the live count (lib/tools/parking.ts) is a parked-car total for 동2·남2·북2 combined; no saved file gives an exact free-space count for P1.",
+   "answer": "지금 P1 주차장의 빈자리 면수는 확인할 수 없어요. 실시간 대수는 동·남·북 구역 합계로만 받을 수 있고, P1 구역별 실시간 값은 제공되지 않아요. 2025년 기록으로 보면 주말 15시에는 공원 전체가 추정 수용량의 약 56%가 찬 상태로, 만차에 가까운 수준이었어요. 같은 시간대 P1A와 P1B는 대체로 만차 기록이 많았어요. 붐빌 가능성이 있으니 근처 공영주차장도 함께 고려해 보세요. 예를 들어 위례성길(83면, 약 0.6km)과 풍납유수지(309면, 약 1.4km)가 있어요."
+  }
+ ]
+}

@@ -1987,6 +1987,7 @@
      "max": 3602,
      "median": 1838
     },
+    "held": false,
     "level": "full",
     "liveFloor": {
      "date": "2026-11-30",
@@ -2548,6 +2549,7 @@
      "max": 3602,
      "median": 1838
     },
+    "held": false,
     "level": "full",
     "liveFloor": {
      "date": "2026-11-30",
@@ -3109,6 +3111,7 @@
      "max": 3602,
      "median": 1838
     },
+    "held": false,
     "level": "full",
     "liveFloor": {
      "date": "2026-11-30",
@@ -3670,6 +3673,7 @@
      "max": 3602,
      "median": 1838
     },
+    "held": false,
     "level": "full",
     "liveFloor": {
      "date": "2026-11-30",
