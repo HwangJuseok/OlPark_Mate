@@ -14,6 +14,7 @@ import type { PublicParkingLot } from "@/lib/data/types";
 import type { ParkingData } from "@/lib/tools/parking";
 import type { Lang } from "@/lib/tools/types";
 import { lostItemLabel } from "@/lib/i18n/labels";
+import { lostStatus } from "@/lib/data/lostStatus";
 
 export const LEVEL_COLOR = {
   smooth: "bg-ok",
@@ -638,9 +639,8 @@ export function LostEntries({
   const [open, setOpen] = useState<LostEntry | null>(null);
   const [now] = useState(() => Date.now()); // 처음 그릴 때 한 번만 읽는다(렌더링 순수성)
   if (!entries.length) return null;
-  // 공고 기준 6개월 보관 → 지났으면 '보관 기간 지남'(처분·경찰서 이관 가능), 아니면 '보관 중'
-  const expired = (e: LostEntry) =>
-    (now - Date.parse(`${e.date}T00:00:00+09:00`)) / 864e5 > 183;
+  // 공고 기준 6개월 보관 → 지났으면 '보관 기간 지남 — 문의 필요', 아니면 '보관 중'(lib/data/lostStatus, D-076 L1)
+  const expired = (e: LostEntry) => lostStatus(e, now) === "expired";
   const status = (e: LostEntry) =>
     e.contacted ? (
       <span className="pill pill-ok !py-0 !text-2xs whitespace-nowrap">

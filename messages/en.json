@@ -280,7 +280,9 @@
     "keepNote": "Per the notices, found items are usually kept for 6 months, then disposed of or handed to the police. For older items, check with the info center first.",
     "contactTip": "Contact the {center}.",
     "openDetail": "View details",
-    "expired": "Storage period over"
+    "expired": "Storage period over — ask the center",
+    "entriesSummary": "{n} items, {kept} still in storage",
+    "keptNote": "Items not marked 'in storage' are older than 6 months (per the notices) or already returned. Ask the info center first about older items."
   },
   "local": {
     "title": "Sports & Leisure",

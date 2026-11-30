@@ -6,6 +6,7 @@ import { FixtureNotice, SourceBadge } from "@/components/ui/SourceBadge";
 import type { LostEntry } from "@/lib/data/lostParse";
 import type { LostItem } from "@/lib/data/types";
 import { searchLostItems } from "@/lib/tools/lost";
+import { lostSummary } from "@/lib/data/lostStatus";
 import type { Lang } from "@/lib/tools/types";
 import { navMeta } from "@/lib/meta";
 
@@ -77,9 +78,10 @@ export default async function LostPage({
 
       <Card
         className="mt-3"
-        title={t("entries", { n: d.entries.length })}
+        title={t("entriesSummary", lostSummary(d.entries, Date.now()))}
         icon="bag"
       >
+        <p className="muted mb-2 text-xs">{t("keptNote")}</p>
         <LostEntries entries={d.entries} />
         <p className="muted mt-3 text-xs">
           {t("privacy")} · {t("contact")}

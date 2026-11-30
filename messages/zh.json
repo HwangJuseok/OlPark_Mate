@@ -280,7 +280,9 @@
     "keepNote": "根据公告，拾获物通常保管6个月后处理或移交警察局。较早的物品请先向咨询中心确认。",
     "contactTip": "请联系{center}。",
     "openDetail": "查看详情",
-    "expired": "已过保管期"
+    "expired": "已过保管期 — 需咨询",
+    "entriesSummary": "{n} 件中 {kept} 件在保管",
+    "keptNote": "非“在保管”的物品已超过受理后6个月(按公告)或已联系失主。较早的物品请先向服务中心确认。"
   },
   "local": {
     "title": "体育设施",
