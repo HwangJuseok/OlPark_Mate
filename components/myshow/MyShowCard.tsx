@@ -28,7 +28,8 @@ const snapshot = () => {
   }
 };
 /** 저장한 주차 구역 → 그 구역의 출입문 이름 */
-const ZONE_GATE: Record<string, string> = { east2: "동2문", south2: "남2문", north2: "북2문" };
+/** 주차 구역 → 가까운 문(이름은 messages 의 parking.gates — 4개 언어) */
+const ZONE_GATE = new Set(["east2", "south2", "north2"]);
 
 /**
  * 홈 맨 위 '내 공연' 여정 타임라인(D-3) — 저장한 공연이 있을 때만 보인다(브라우저 저장).
@@ -124,7 +125,7 @@ export function MyShowCard({ today }: { today: string }) {
           {spot && (
             <p className="rounded-lg bg-ink-50 px-3 py-2 text-xs text-ink-800">
               {j("parking.savedLine", { zone: j(`parking.zones.${spot.zone}`) })}
-              {ZONE_GATE[spot.zone] ? ` · ${j("steps.nearGate", { gate: ZONE_GATE[spot.zone] })}` : ""} · {j("steps.zoneNote")}
+              {ZONE_GATE.has(spot.zone) ? ` · ${j("steps.nearGate", { gate: j(`parking.gates.${spot.zone}`) })}` : ""} · {j("steps.zoneNote")}
               {spot.memo ? ` · ${spot.memo}` : ""}
             </p>
           )}

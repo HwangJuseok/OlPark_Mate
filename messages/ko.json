@@ -244,7 +244,8 @@
     "recommendedChip": "추천",
     "axisX": "종료 후 경과(분)",
     "axisY": "대기(분)",
-    "exitArrive": "출구 도착 시점"
+    "exitArrive": "출구 도착 시점",
+    "lineName": "{line}호선"
   },
   "calendar": {
     "title": "붐빔 캘린더",
@@ -625,6 +626,11 @@
         "south2": "남2문 쪽",
         "north2": "북2문 쪽",
         "other": "그 밖의 구역"
+      },
+      "gates": {
+        "east2": "동2문",
+        "south2": "남2문",
+        "north2": "북2문"
       }
     }
   }

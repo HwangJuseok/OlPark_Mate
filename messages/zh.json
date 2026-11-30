@@ -244,7 +244,8 @@
     "recommendedChip": "推荐",
     "axisX": "结束后经过(分钟)",
     "axisY": "等待(分钟)",
-    "exitArrive": "到达出口"
+    "exitArrive": "到达出口",
+    "lineName": "{line}号线"
   },
   "calendar": {
     "title": "拥挤日历",
@@ -625,6 +626,11 @@
         "south2": "南2门一侧",
         "north2": "北2门一侧",
         "other": "其他区域"
+      },
+      "gates": {
+        "east2": "东2门",
+        "south2": "南2门",
+        "north2": "北2门"
       }
     }
   }

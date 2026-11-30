@@ -244,7 +244,8 @@
     "recommendedChip": "Recommended",
     "axisX": "Minutes after the show",
     "axisY": "Wait (min)",
-    "exitArrive": "Reach the exit"
+    "exitArrive": "Reach the exit",
+    "lineName": "Line {line}"
   },
   "calendar": {
     "title": "Crowd Calendar",
@@ -625,6 +626,11 @@
         "south2": "South Gate 2 side",
         "north2": "North Gate 2 side",
         "other": "Other"
+      },
+      "gates": {
+        "east2": "East Gate 2",
+        "south2": "South Gate 2",
+        "north2": "North Gate 2"
       }
     }
   }

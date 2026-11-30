@@ -244,7 +244,8 @@
     "recommendedChip": "おすすめ",
     "axisX": "終了後の経過(分)",
     "axisY": "待ち(分)",
-    "exitArrive": "出口到着"
+    "exitArrive": "出口到着",
+    "lineName": "{line}号線"
   },
   "calendar": {
     "title": "混雑カレンダー",
@@ -625,6 +626,11 @@
         "south2": "南2門側",
         "north2": "北2門側",
         "other": "その他"
+      },
+      "gates": {
+        "east2": "東2門",
+        "south2": "南2門",
+        "north2": "北2門"
       }
     }
   }

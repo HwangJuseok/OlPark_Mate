@@ -139,7 +139,7 @@ export function TripView({ plan }: { plan: TripPlan }) {
               🚇{" "}
               {t("trainCrowd", {
                 list: plan.subway.congestion
-                  .map((c) => `${c.line}호선 ${c.pct}%`)
+                  .map((c) => `${t("lineName", { line: c.line })} ${c.pct}%`)
                   .join(" · "),
               })}
             </p>
