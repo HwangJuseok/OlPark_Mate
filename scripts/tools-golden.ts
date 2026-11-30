@@ -3,6 +3,7 @@
  *  - 조건: 저장본만(OLPARK_OFFLINE=1), '지금' = 2026-11-29 15:00 KST 고정 → 실시간 값·시각 의존 값이 끼지 않는다.
  *  - 사용: npx tsx --conditions=react-server scripts/tools-golden.ts            (eval/golden/tools.json 저장 — 처음 한 번, 또는 의도한 도구 변경 뒤에만)
  *         npx tsx --conditions=react-server scripts/tools-golden.ts --check    (저장본과 비교, 다르면 종료 코드 1 + 다른 호출 목록)
+ *         … --check --diff   (다른 호출마다 바뀐 값의 경로·키 집합 변화·빈 결과 여부를 함께 출력 — 데이터 갱신(a)/형식 변화(b)/퇴보(c) 분류용, D-078)
  *  - TMAP 저장본(data/processed/venueAccess.json)은 공개 저장소에 없다(D-072). 공개 대체 파일만 있으면 그 값을 쓰는
  *    plan_trip_home·get_station_access 호출은 "TMAP 저장본 없음(비공개)"으로 건너뛰고 나머지를 비교한다. 저장(--check 없이)은 거부한다.
  */
@@ -57,6 +58,31 @@ const stable = (v: unknown): unknown =>
         )
       : v;
 
+/** 두 응답의 차이 요약: 바뀐 값 경로(최대 6개), 키 집합이 달라진 경로(형식 변화), 배열 길이 변화, 빈 결과·오류 여부 */
+function classify(a: unknown, b: unknown): string {
+  const changed: string[] = [];
+  const shape: string[] = [];
+  const lens: string[] = [];
+  const walk = (x: unknown, y: unknown, p: string) => {
+    if (Array.isArray(x) && Array.isArray(y)) {
+      if (x.length !== y.length) lens.push(`${p}[${x.length}→${y.length}]`);
+      for (let i = 0; i < Math.min(x.length, y.length); i++) walk(x[i], y[i], `${p}[${i}]`);
+      return;
+    }
+    if (x && y && typeof x === "object" && typeof y === "object") {
+      const kx = Object.keys(x as object).sort().join(","), ky = Object.keys(y as object).sort().join(",");
+      if (kx !== ky) shape.push(`${p}{${kx}}→{${ky}}`);
+      for (const k of new Set([...Object.keys(x as object), ...Object.keys(y as object)])) walk((x as Record<string, unknown>)[k], (y as Record<string, unknown>)[k], p ? `${p}.${k}` : k);
+      return;
+    }
+    if (JSON.stringify(x) !== JSON.stringify(y)) changed.push(p);
+  };
+  walk(a, b, "");
+  const empty = (v: unknown) => !!v && typeof v === "object" && ("error" in (v as object) || Object.values((v as { data?: Record<string, unknown> }).data ?? {}).some((d) => Array.isArray(d) && d.length === 0));
+  const uniq = [...new Set(changed.map((c) => c.replace(/\[\d+\]/g, "[]")))];
+  return `값 ${changed.length}곳(${uniq.slice(0, 6).join(", ")}${uniq.length > 6 ? " …" : ""})${lens.length ? ` · 길이 ${[...new Set(lens.map((l) => l.replace(/\[\d+\](?=\[)/g, "[]")))].slice(0, 4).join(", ")}` : ""}${shape.length ? ` · **키 집합 변화** ${shape.slice(0, 3).join(", ")}` : " · 키 집합 같음"}${empty(b) && !empty(a) ? " · **빈 결과·오류로 퇴보**" : ""}`;
+}
+
 /** TMAP 저장본 값이 응답에 들어가는 도구(대체 파일에서 실제로 달라진 호출로 확인: 10건) */
 const TMAP_TOOLS = new Set(["plan_trip_home", "get_station_access"]);
 
@@ -90,7 +116,10 @@ async function main() {
     const diff = keys.filter((k) => JSON.stringify(saved[k]) !== JSON.stringify(now[k]));
     if (diff.length) {
       console.error(`도구 응답이 골든 파일과 다름: ${diff.length}건`);
-      for (const k of diff) console.error("  -", k);
+      for (const k of diff) {
+        console.error("  -", k);
+        if (process.argv.includes("--diff")) console.error("      " + classify(saved[k], now[k]));
+      }
       process.exit(1);
     }
     console.log(`도구 응답 ${keys.length}건 모두 골든 파일과 같음 (${TOOLS.length}종${skipped.length ? `, ${skipped.length}건 건너뜀` : ""})`);

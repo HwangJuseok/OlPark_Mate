@@ -72,5 +72,89 @@
 
 덮어쓰기 조건(모두 만족할 때만): 새 응답이 live 성공 · 건수 0 아님 · 정규화 형식 검사(항목 키 집합이 기존과 같음) 통과 · 건수가 30% 이상 줄면 원인 확인 뒤 결정. 더 나쁜 응답(빈 값·오류·샘플)이면 기존 파일 유지.
 
-## 3. 갱신 결과
-(갱신 뒤 `scripts/refresh-report.ts` 출력으로 채움)
+## 3. 갱신 결과 (`scripts/refresh-report.ts <백업 폴더>` 출력, 2026-11-30 13시 KST)
+수집: `snapshot-live.ts`(문화데이터광장 16종 + nearbyFacilities·publicParking, 호출 간격 5초·한 줄) · `process-raw.ts`(odcloud 15종, 차례로) · `check-apis.ts`(상태 점검 → `_api-status.json`). 보호 파일 중 `process-raw` 가 다시 쓴 eventsEn·parkingCongestion 과 `validate:all` 이 다시 쓴 검증 출력 6개는 백업본으로 되돌렸다(검증 출력은 생성 시각 외 같음을 확인한 뒤).
+
+**교체 33 · 유지(변화 없음) 1 · 되돌림 0 · 보호 30** — 되돌림 0: 새 응답이 모두 live 성공·건수 0 아님·항목 키 집합 같음이었고, 건수가 30% 이상 준 파일은 없다(lostItems 는 50 → 294 로 늘었다: D-077 새 수집 경로가 마지막 1,000행 구간을 받아 2012~2026년 고유 공고 294건). 게시판형(pool·skating·soccer·sportsCenter·photoGallery)의 "최신 날짜"는 regDate(적재 시각)라 11-28 → 11-30 으로 바뀌었을 뿐 글은 같다.
+
+| 파일 | 판정 | fetchedAt 전 → 후 | 건수 전 → 후 | 최신 날짜 전 → 후 | 이유 |
+|---|---|---|---|---|---|
+| _api-status.json | 교체(진단) | 검증에 쓰이지 않는 진단 파일(gen-docs 입력) — 조건 검사 대상 아님 | | | |
+| _inout-incomplete-days.json | 보호 | 그대로 | | | |
+| _inout2025-profile.json | 보호 | 그대로 | | | |
+| _odcloud-probe.json | 유지 | 변화 없음 | | | |
+| _quality-file.json | 교체(진단) | 검증에 쓰이지 않는 진단 파일(gen-docs 입력) — 조건 검사 대상 아님 | | | |
+| _quality-linked.json | 보호 | 그대로 | | | |
+| _validate-linked.json | 보호 | 그대로 | | | |
+| bundang.json | 교체 | 2026-11-28 → 2026-11-30 | 50 → 50 | 2023-01-05 → 2023-01-05 | 조건 충족 |
+| bundangCourses.json | 교체 | 2026-11-28 → 2026-11-30 | 313 → 313 | 2026-12-01 → 2026-12-01 | 조건 충족 |
+| courses.json | 교체 | 2026-11-28 → 2026-11-30 | 46 → 46 | — → — | 조건 충족 |
+| ecoGallery.json | 교체 | 2026-11-28 → 2026-11-30 | 268 → 268 | — → — | 조건 충족 |
+| ecoPhotos.json | 보호 | 그대로 | | | |
+| event-days.json | 보호 | 그대로 | | | |
+| events.json | 보호 | 그대로 | | | |
+| eventsEn.json | 보호 | 그대로 | | | |
+| exit-model.json | 보호 | 그대로 | | | |
+| exit-samples-2024.json | 보호 | 그대로 | | | |
+| exit-samples.json | 보호 | 그대로 | | | |
+| exit-validation.json | 보호 | 그대로 | | | |
+| facilities.json | 교체 | 2026-11-28 → 2026-11-30 | 161 → 161 | — → — | 조건 충족 |
+| faq.json | 교체 | 2026-11-28 → 2026-11-30 | 49 → 49 | 2026-08-19 → 2026-08-19 | 조건 충족 |
+| full-model.json | 보호 | 그대로 | | | |
+| hotNews.json | 교체 | 2026-11-28 → 2026-11-30 | 126 → 126 | 2032-07-31 → 2032-07-31 | 조건 충족 |
+| ilsan.json | 교체 | 2026-11-28 → 2026-11-30 | 50 → 50 | 2026-11-23 → 2026-11-23 | 조건 충족 |
+| ilsanCourses.json | 교체 | 2026-11-28 → 2026-11-30 | 359 → 359 | 2026-12-01 → 2026-12-01 | 조건 충족 |
+| inout.json | 보호 | 그대로 | | | |
+| inout2025.json | 보호 | 그대로 | | | |
+| kopis-history-2025.json | 보호 | 그대로 | | | |
+| kopis.json | 보호 | 그대로 | | | |
+| lawn.json | 교체 | 2026-11-28 → 2026-11-30 | 7 → 7 | — → — | 조건 충족 |
+| library.json | 교체 | 2026-11-28 → 2026-11-30 | 100 → 100 | — → — | 조건 충족 |
+| linked.json | 보호 | 그대로 | | | |
+| lostItems.json | 교체 | 2026-11-28 → 2026-11-30 | 50 → 294 | 2024-12-17 → 2026-11-18 | 조건 충족 |
+| monthlyParking.json | 교체 | 2026-11-28 → 2026-11-30 | 72 → 72 | — → — | 조건 충족 |
+| nearbyFacilities.json | 교체 | 2026-11-28 → 2026-11-30 | 908 → 908 | — → — | 조건 충족 |
+| news.json | 교체 | 2026-11-28 → 2026-11-30 | 50 → 50 | 2024-12-17 → 2024-12-17 | 조건 충족 |
+| notices.json | 교체 | 2026-11-28 → 2026-11-30 | 50 → 50 | 2021-02-24 → 2021-02-24 | 조건 충족 |
+| nowcast-interval.json | 보호 | 그대로 | | | |
+| nowcast-model.json | 보호 | 그대로 | | | |
+| nowcast-validation.json | 보호 | 그대로 | | | |
+| ops-validation.json | 보호 | 그대로 | | | |
+| parking-calibration.json | 보호 | 그대로 | | | |
+| parkingCongestion.json | 보호 | 그대로 | | | |
+| parkingFiles.json | 보호 | 그대로 | | | |
+| perf.json | 보호 | 그대로 | | | |
+| photoGallery.json | 교체 | 2026-11-28 → 2026-11-30 | 50 → 50 | 2026-11-28 → 2026-11-30 | 조건 충족 |
+| pool.json | 교체 | 2026-11-28 → 2026-11-30 | 50 → 50 | 2026-11-28 → 2026-11-30 | 조건 충족 |
+| poolCourses.json | 교체 | 2026-11-28 → 2026-11-30 | 281 → 281 | 2026-12-01 → 2026-12-01 | 조건 충족 |
+| publicParking.json | 교체 | 2026-11-28 → 2026-11-30 | 22 → 22 | — → — | 조건 충족 |
+| realistic.json | 교체 | 2026-11-28 → 2026-11-30 | 14 → 14 | — → — | 조건 충족 |
+| rentals.json | 교체 | 2026-11-28 → 2026-11-30 | 717 → 717 | — → — | 조건 충족 |
+| review-checks.json | 보호 | 그대로 | | | |
+| robustness.json | 보호 | 그대로 | | | |
+| roseSquare.json | 교체 | 2026-11-28 → 2026-11-30 | 182 → 182 | — → — | 조건 충족 |
+| roses.json | 교체 | 2026-11-28 → 2026-11-30 | 182 → 182 | — → — | 조건 충족 |
+| skating.json | 교체 | 2026-11-28 → 2026-11-30 | 11 → 11 | 2026-11-28 → 2026-11-30 | 조건 충족 |
+| skatingEvents.json | 교체 | 2026-11-28 → 2026-11-30 | 23 → 23 | 2015-02-01 → 2015-02-01 | 조건 충족 |
+| soccer.json | 교체 | 2026-11-28 → 2026-11-30 | 50 → 50 | 2026-11-28 → 2026-11-30 | 조건 충족 |
+| sportsCenter.json | 교체 | 2026-11-28 → 2026-11-30 | 50 → 50 | 2026-11-28 → 2026-11-30 | 조건 충족 |
+| sportsCourses.json | 교체 | 2026-11-28 → 2026-11-30 | 1344 → 1344 | 2026-06-01 → 2026-06-01 | 조건 충족 |
+| sportsEvents.json | 교체 | 2026-11-28 → 2026-11-30 | 301 → 301 | 2026-06-17 → 2026-06-17 | 조건 충족 |
+| sportsItems.json | 교체 | 2026-11-28 → 2026-11-30 | 375 → 375 | 2025-06-16 → 2025-06-16 | 조건 충족 |
+| venueAccess.json | 보호 | 그대로 | | | |
+| venueAccess.public.json | 보호 | 그대로 | | | |
+
+## 4. 재검증
+- **validate:all**: 검증 출력 JSON 7개(exit-validation·nowcast-validation·ops-validation·robustness·review-checks·parking-calibration·event-days)를 생성 시각 키를 뺀 뒤 비교 → **모두 같음**(event-days 는 바이트까지 같음). docs 7개(data-coverage·exit-curve-validation·leakage-check·nowcast-validation·ops-validation·review-checks·tour-day1)는 생성 시각 1줄만 달라 되돌렸다. 보호 목록 오류 없음.
+- **check-numbers**: 42개 수치 모두 일치(모델·검증 수치는 보호 파일이라 바뀌지 않음).
+- **npm test**: 117/117(기준 102 + D-077 15).
+- **골든(도구 75건)**: 다른 호출 35건을 `tools-golden.ts --check --diff` 로 분류했다. 모두 **(a) 데이터가 새로워져 값만 바뀜**(data 키 집합 같음, 배열 항목의 키 합집합 같음, 빈 결과·오류로 퇴보 0건) → 골든을 다시 만들었다. (b)·(c) 0건.
+
+| 도구 | 호출 | 바뀐 것 | 분류 |
+|---|---|---|---|
+| get_notices · get_crowd_calendar · get_local_sports(nearby) · suggest_park_course | 4+4+1+4 | `sources[].note` 의 스냅샷 날짜(2026-11-28 → 11-30)만 | (a) |
+| get_park_news | 4 | 위 + `items[].date`(올팍소식 regDate = 적재 시각이 11-30 으로) | (a) |
+| get_parking_status | 4 | 근처 공영주차장 `free`·`parked`·`updatedAt`(서울시 실시간 대수 스냅샷) | (a) |
+| get_local_sports(pool·center) | 4+1 | 수영장 공지 43 → 44건, 스포츠센터 공지 95 → 93건(글 교체), 항목별 선택 필드(imageUrl·summary) 유무가 글마다 다름 — 필드 합집합은 같음 | (a) |
+| search_lost_items | 5 | 유실물 50 → 294건: entries 31 → 55 / 52 → 100, notices 0 → 10, items 24 → 30 | (a) |
+| get_data_quality_report | 4 | `rows[].count`(lostItems 50 → 294) | (a) |
