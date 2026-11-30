@@ -19,7 +19,10 @@ export function boardAdapter(key: string, category?: string, opts: { timeoutMs?:
   return createAdapter<KcisaRecord[], BoardPost>({
     key,
     ttl: 3600,
-    fetchLive: () => fetchKcisa(key, datasetInfo(key).endpoint!, { numOfRows: 50, ...opts }), // 타임아웃은 fetchKcisaPage 기본값(배경 12초 / 화면 대기 2.5초), 어댑터가 넘기면 그 값
+    // 게시판형 응답은 본문 HTML 에 이미지가 내장되면 50건만으로도 2MB 를 넘는다(스포츠센터 35.6MB, 2026-12-01 에는 일산 공지도 넘음).
+    // 2MB 를 넘으면 Next 데이터 캐시에 못 들어가고 Next 가 **키가 든 요청 주소 전체를 경고 로그에 남긴다** → 게시판형은 늘 no-store 로 받는다(키를 로그에 남기지 않는 원칙).
+    // 어댑터 메모리 캐시(1시간)와 저장본이 있으므로 화면은 그대로다
+    fetchLive: () => fetchKcisa(key, datasetInfo(key).endpoint!, { numOfRows: 50, ...opts, noStore: true }), // 타임아웃은 fetchKcisaPage 기본값(배경 12초 / 화면 대기 2.5초), 어댑터가 넘기면 그 값
     normalize: (raw) =>
       raw
         .filter((r) => clean(r.title))
