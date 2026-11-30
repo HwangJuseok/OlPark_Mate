@@ -305,7 +305,7 @@ claude mcp add --transport http olpark https://opmate.vercel.app/api/mcp
 npm install
 cp .env.example .env.local        # 키는 없어도 됩니다(저장본·샘플로 동작)
 npm run dev                        # http://localhost:3000
-npm test                           # 단위 테스트(vitest, 2026-12-01 기준 182개)
+npm test                           # 단위 테스트(vitest, 2026-12-01 기준 187개)
 npm run validate:all               # 모든 검증 표 다시 만들기(원본이 없으면 data/validation 집계본 사용)
 npx tsx scripts/check-numbers.ts   # README·문서 수치가 검증 출력과 같은지 확인(CI에서도 실행)
 npm run golden:check               # 도구 16종 응답이 측정 시점(golden)과 글자 하나 다르지 않은지
