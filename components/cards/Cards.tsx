@@ -742,8 +742,8 @@ export function LostEntries({
                 <span className="muted block truncate text-xs">
                   {e.date} · {e.place ?? "—"}
                 </span>
+                <span className="mt-1 block">{status(e)}</span>
               </span>
-              {status(e)}
               <span aria-hidden className="muted">
                 ›
               </span>

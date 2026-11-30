@@ -26,5 +26,5 @@ export function groupLostEntries<T extends { date: string; item: string; place?:
 /** 머리글 요약용: 전체 중 아직 보관 중(문의하면 찾을 수 있는) 개수 */
 export function lostSummary(entries: { date: string; contacted?: boolean }[], nowMs: number) {
   const kept = entries.filter((e) => lostStatus(e, nowMs) === "waiting").length;
-  return { total: entries.length, kept };
+  return { n: entries.length, kept }; // messages.lost.entriesSummary 의 {n}·{kept}
 }

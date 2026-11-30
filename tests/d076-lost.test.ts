@@ -11,6 +11,6 @@ describe("유실물 보관 상태", () => {
     expect(lostStatus({ date: "2026-05-01", contacted: true }, now)).toBe("contacted");
   });
   it("요약: 전체 N건 중 보관 중 M건(만료·연락됨 제외)", () => {
-    expect(lostSummary([{ date: "2026-11-01" }, { date: "2026-05-01" }, { date: "2026-11-20", contacted: true }], now)).toEqual({ total: 3, kept: 1 });
+    expect(lostSummary([{ date: "2026-11-01" }, { date: "2026-05-01" }, { date: "2026-11-20", contacted: true }], now)).toEqual({ n: 3, kept: 1 });
   });
 });
