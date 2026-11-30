@@ -37,7 +37,8 @@ const specCache = new Map<string, OdcloudSpec>();
 export async function resolveOdcloud(pk: string, timeoutMs = 2500): Promise<OdcloudSpec> {
   const hit = specCache.get(pk);
   if (hit) return hit;
-  const r = await fetch(`https://infuser.odcloud.kr/oas/docs?namespace=${pk}/v1`, { signal: AbortSignal.timeout(timeoutMs) });
+  // Swagger 문서는 작고(2KB) 키가 없는 URL 이라 Next 데이터 캐시(하루)에 넣어 인스턴스 사이에 공유한다(D-077). Next 밖(스크립트)에서는 무시된다
+  const r = await fetch(`https://infuser.odcloud.kr/oas/docs?namespace=${pk}/v1`, { signal: AbortSignal.timeout(timeoutMs), next: { revalidate: 86400 } } as RequestInit);
   if (!r.ok) throw new Error(`swagger HTTP ${r.status}`);
   const j = (await r.json()) as { paths: Record<string, { get?: { summary?: string } }> };
   const list = Object.entries(j.paths).map(([p, v]) => ({ uddi: p.split("/").pop()!, summary: v.get?.summary ?? "" }));
@@ -50,7 +51,7 @@ export async function resolveOdcloud(pk: string, timeoutMs = 2500): Promise<Odcl
 }
 
 /** 전 페이지 수집 (perPage 최대 1000 으로 사용) */
-export async function fetchOdcloudAll(pk: string, key: string, opts: { perPage?: number; maxRows?: number; timeoutMs?: number } = {}) {
+export async function fetchOdcloudAll(pk: string, key: string, opts: { perPage?: number; maxRows?: number; timeoutMs?: number; revalidate?: number } = {}) {
   const timeoutMs = opts.timeoutMs ?? 2500; // 화면이 기다리는 호출 기준(D-073). 배경 어댑터는 길게 넘긴다
   const spec = await resolveOdcloud(pk, timeoutMs);
   const perPage = opts.perPage ?? 1000;
@@ -60,7 +61,8 @@ export async function fetchOdcloudAll(pk: string, key: string, opts: { perPage?:
     const u = `https://api.odcloud.kr/api/${pk}/v1/${spec.uddi}?page=${page}&perPage=${perPage}&serviceKey=${encodeURIComponent(key)}`;
     let r: Response;
     try {
-      r = await fetch(u, { signal: AbortSignal.timeout(timeoutMs) });
+      // revalidate 가 있으면 Next 데이터 캐시(인스턴스 간 공유). 큰 응답(2MB 초과)은 캐시에 못 들어가고 Next 가 키가 든 URL 을 경고 로그에 남기므로, 어댑터는 작은 데이터셋에만 넘긴다(D-077)
+      r = await fetch(u, { signal: AbortSignal.timeout(timeoutMs), ...(opts.revalidate !== undefined ? { next: { revalidate: opts.revalidate } } : { cache: "no-store" as const }) } as RequestInit);
     } catch {
       throw new ApiError("no-response", "응답 없음(타임아웃)");
     }
@@ -70,6 +72,8 @@ export async function fetchOdcloudAll(pk: string, key: string, opts: { perPage?:
     total = j.totalCount;
     rows.push(...(j.data ?? []));
     if (!j.data?.length) break;
+    // 행 수 상한을 넘는 데이터셋(강좌 3종: 8,238·13,466·18,036행)은 첫 페이지의 totalCount 로 바로 알 수 있다 → 나머지 페이지를 받지 않는다(실측 5~8회 호출·5.7MB → 1회, D-077)
+    if (opts.maxRows && total > opts.maxRows) break;
   }
   return { rows, spec, total };
 }

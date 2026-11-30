@@ -133,6 +133,7 @@
 | AI 도우미 | 40문항(4개 언어, 함정 5) · 저장본·시각 고정 재현 · LLM/규칙 두 경로 | [docs/chat-eval.md](docs/chat-eval.md) |
 | MCP 외부 연결 | 공식 클라이언트 → 배포 서버 → Claude 가 도구만으로 답한 전체 기록 | [docs/mcp-demo.md](docs/mcp-demo.md) |
 | 데이터 품질 | 발견한 문제와 개방 요청 | [docs/data-feedback.md](docs/data-feedback.md) |
+| 외부 API 지연 | 어댑터 49종을 3회씩 재어 느린 원인·조치·외부 원인 여부를 전/후로 표로 | [docs/api-latency.md](docs/api-latency.md) |
 
 **데이터에서 찾은 큰 문제 3가지**(모두 제공 기관에 알릴 내용으로 정리)
 1. **2025 입출차 원본 절단**: 8·9·11·12월이 정확히 **65,534행**에서 끊겼습니다. 8·9월은 한 달 내내 하루 약 2,200건(평소 약 9,600건의 23%)만 남았고, 11·12월은 1~7일만 있으며, 7·8·9월은 말일 기록이 없습니다(`scripts/inout2025-profile.ts`). 그래서 하루 입차가 중앙값의 40% 미만인 **131일**을 빼고 완전한 날만 학습했습니다 → 재제공 요청서 [docs/data-request-inout2025.md](docs/data-request-inout2025.md).

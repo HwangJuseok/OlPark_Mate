@@ -33,7 +33,7 @@ export interface KcisaPage {
   totalCount: number;
 }
 
-export async function fetchKcisaPage(datasetKey: string, endpoint: string, opts: { numOfRows?: number; pageNo?: number; revalidate?: number; timeoutMs?: number; xml?: boolean } = {}): Promise<KcisaPage> {
+export async function fetchKcisaPage(datasetKey: string, endpoint: string, opts: { numOfRows?: number; pageNo?: number; revalidate?: number; timeoutMs?: number; xml?: boolean; noStore?: boolean } = {}): Promise<KcisaPage> {
   const key = kcisaKey(datasetKey);
   if (!key) throw new ApiError("no-key", "키 없음");
   const qs = `serviceKey=${encodeURIComponent(key)}&numOfRows=${opts.numOfRows ?? 100}&pageNo=${opts.pageNo ?? 1}`;
@@ -46,7 +46,8 @@ export async function fetchKcisaPage(datasetKey: string, endpoint: string, opts:
         headers: opts.xml ? { Accept: "application/xml" } : undefined, // API_CCA_* 는 Accept 로 XML 을 명시해야 전 필드가 온다
         // 큰 페이지(1000건)는 2MB 를 넘어 Next 데이터 캐시에 못 들어가고, 그때 Next 가 키가 든 전체 URL 을 경고 로그로 남긴다(실측)
         // → 큰 페이지는 Next 캐시를 쓰지 않는다(어댑터 메모리 캐시·저장본으로 충분)
-        ...((opts.numOfRows ?? 100) >= 500 ? { cache: "no-store" as const } : { next: { revalidate: opts.revalidate ?? 3600 } }),
+        // noStore: 응답이 2MB 를 넘는 것이 확인된 데이터(스포츠센터 공지 50건 = 35.6MB, 본문에 이미지 내장, 2026-11-30 실측)도 같은 이유로 Next 캐시를 쓰지 않는다(D-077)
+        ...((opts.numOfRows ?? 100) >= 500 || opts.noStore ? { cache: "no-store" as const } : { next: { revalidate: opts.revalidate ?? 3600 } }),
       } as RequestInit);
     } catch {
       throw new ApiError("no-response", "응답 없음(타임아웃)");
@@ -76,7 +77,7 @@ export async function fetchKcisaPage(datasetKey: string, endpoint: string, opts:
 }
 
 /** 하위 호환: 항목만 */
-export async function fetchKcisa(datasetKey: string, endpoint: string, opts: { numOfRows?: number; pageNo?: number; timeoutMs?: number } = {}) {
+export async function fetchKcisa(datasetKey: string, endpoint: string, opts: { numOfRows?: number; pageNo?: number; timeoutMs?: number; noStore?: boolean } = {}) {
   return (await fetchKcisaPage(datasetKey, endpoint, opts)).items;
 }
 

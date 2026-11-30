@@ -15,11 +15,11 @@ const img = (r: KcisaRecord) => {
   return v && /^https?:\/\//.test(v) ? v : undefined;
 };
 
-export function boardAdapter(key: string, category?: string) {
+export function boardAdapter(key: string, category?: string, opts: { timeoutMs?: number; noStore?: boolean } = {}) {
   return createAdapter<KcisaRecord[], BoardPost>({
     key,
     ttl: 3600,
-    fetchLive: () => fetchKcisa(key, datasetInfo(key).endpoint!, { numOfRows: 50 }), // 타임아웃은 fetchKcisaPage 기본값(배경 12초 / 화면 대기 2.5초)
+    fetchLive: () => fetchKcisa(key, datasetInfo(key).endpoint!, { numOfRows: 50, ...opts }), // 타임아웃은 fetchKcisaPage 기본값(배경 12초 / 화면 대기 2.5초), 어댑터가 넘기면 그 값
     normalize: (raw) =>
       raw
         .filter((r) => clean(r.title))

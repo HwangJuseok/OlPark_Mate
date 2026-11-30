@@ -3,6 +3,7 @@ import { ApiError } from "../keys";
 import { createAdapter } from "../adapter";
 import type { EventItem } from "../types";
 import { addDays, todayKST } from "@/lib/time";
+import { mapLimit } from "../concurrency";
 
 /**
  * 공연예술통합전산망(KOPIS) — www.kopis.or.kr/openApi/restful (KOPIS_API_KEY, 파라미터 service=)
@@ -15,10 +16,11 @@ import { addDays, todayKST } from "@/lib/time";
  *   이용 조건: 키 유효 1년, 3개월 미사용 시 승인 취소. KOPIS API 활용 시 출처 명시 필수.
  */
 const FACILITY = "FC001247";
+/** 상세 호출 동시 수(외부 기관 서버 부담 제한: KOPIS 동시 4개 이하) */
+export const KOPIS_CONCURRENCY = 4;
 /** 공연장 코드(mt13id 뒤 2자리) → 앱 공연장 id. 벨로드롬·K-아트홀·평화광장 등은 앱 공연장 목록에 없어 미지정 */
 const HALL: Record<string, string> = { "01": "kspodome", "02": "arena", "03": "olympichall", "04": "muselive", "05": "woori", "07": "lawn88", "08": "waterstage" };
 const parser = new XMLParser({ ignoreAttributes: true, parseTagValue: false, trimValues: true });
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const dot = (s?: string) => (s && /^\d{4}\.\d{2}\.\d{2}$/.test(s) ? s.replace(/\./g, "-") : undefined);
 const arr = <T,>(x: T | T[] | undefined): T[] => (x === undefined ? [] : Array.isArray(x) ? x : [x]);
 type Rec = Record<string, unknown>;
@@ -87,18 +89,18 @@ export const kopis = createAdapter<Rec[], EventItem>({
       list.push(...rows);
       if (rows.length < 100) break;
     }
-    const details: Rec[] = [];
-    for (const it of list) {
-      const id = str(it.mt20id);
-      if (!id) continue;
-      try {
-        details.push((await call(`pblprfr/${id}`))[0] ?? it);
-      } catch {
-        details.push(it); // 상세 실패 시 목록 정보만
-      }
-      await sleep(150);
-    }
-    return details;
+    // 상세는 동시 4개까지(D-077, 외부 기관 부담 제한). 실측 2026-11-30: 차례로 부르면 26건 5.3초 → 동시 4개 약 1.5초. 상세 실패 시 목록 정보만
+    return mapLimit(
+      list.filter((it) => str(it.mt20id)),
+      KOPIS_CONCURRENCY,
+      async (it) => {
+        try {
+          return (await call(`pblprfr/${str(it.mt20id)}`))[0] ?? it;
+        } catch {
+          return it;
+        }
+      },
+    );
   },
   normalize: (raw) => raw.map(normalizeKopis).filter((x): x is EventItem => !!x),
 });
