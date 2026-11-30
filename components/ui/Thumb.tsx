@@ -20,8 +20,11 @@ const canOptimize = (src: string) => {
  */
 export function Thumb({ src, width, height, className = "", alt = "", sizes }: { src: string; width: number; height: number; className?: string; alt?: string; sizes?: string }) {
   const [plain, setPlain] = useState(!canOptimize(src));
+  const [failed, setFailed] = useState(false);
+  // 원본도 못 불러오면 빈 회색 상자 대신 자리를 접는다(D-076 H4·E16) — 모든 썸네일에 같은 규칙
+  if (failed) return null;
   if (plain)
     // eslint-disable-next-line @next/next/no-img-element -- 최적화 허용 목록 밖의 호스트 또는 최적화 실패 시 원본
-    return <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" className={className} />;
+    return <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" className={className} onError={() => setFailed(true)} />;
   return <Image src={src} alt={alt} width={width} height={height} sizes={sizes ?? `${width}px`} quality={70} loading="lazy" className={className} onError={() => setPlain(true)} />;
 }
