@@ -291,7 +291,8 @@
     "dupGrouped": "{n} identical rows grouped",
     "latestPost": "Latest notice in the source data: {date} · update cycle per the dataset spec: once a year",
     "boardLink": "For the newest found items, check the lost & found board on the park website",
-    "latestUnknown": "The notice dates in the source data could not be determined"
+    "latestUnknown": "The notice dates in the source data could not be determined",
+    "entriesSummaryCapped": "{kept} of the {n} most recent items still in storage — narrow by date or keyword to see older items"
   },
   "local": {
     "title": "Sports & Leisure",

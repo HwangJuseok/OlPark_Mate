@@ -291,7 +291,8 @@
     "dupGrouped": "同じ項目{n}件をまとめ",
     "latestPost": "元データの最新告知: {date} · 仕様上の更新周期: 年1回",
     "boardLink": "最新の拾得物は公式サイトの遺失物掲示板でご確認ください",
-    "latestUnknown": "元データの告知日を確認できません"
+    "latestUnknown": "元データの告知日を確認できません",
+    "entriesSummaryCapped": "最近の{n}件中 {kept}件 保管中 — 古い物は日付・キーワードで絞ってください"
   },
   "local": {
     "title": "スポーツ・施設",

@@ -291,7 +291,8 @@
     "dupGrouped": "合并{n}条相同记录",
     "latestPost": "源数据中的最新公告: {date} · 规范上的更新周期: 每年1次",
     "boardLink": "最新拾获物请在官网失物招领公告栏查看",
-    "latestUnknown": "无法确认源数据的公告日期"
+    "latestUnknown": "无法确认源数据的公告日期",
+    "entriesSummaryCapped": "最近 {n} 件中 {kept} 件在保管 — 更早的物品请用日期或关键词筛选"
   },
   "local": {
     "title": "体育设施",

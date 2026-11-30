@@ -17,6 +17,8 @@ export const generateMetadata = navMeta("lost");
 
 export const dynamic = "force-dynamic";
 
+/** search_lost_items 가 돌려주는 물건 수 상한(lib/tools/lost.ts slice(0, 100)) */
+const LOST_ENTRY_CAP = 100;
 /** 한국체육산업개발 누리집 유실물센터 게시판(2026-11-30 확인: 300건, 최신 2026-11-18) */
 export const LOST_BOARD_URL = "https://www.ksponco.or.kr/olympicpark/menu.es?mid=a20711020100";
 
@@ -86,7 +88,8 @@ export default async function LostPage({
 
       <Card
         className="mt-3"
-        title={t("entriesSummary", lostSummary(groupLostEntries(d.entries), Date.parse(`${todayKST()}T12:00:00+09:00`)))}
+        // 도구는 물건을 최신순 100개까지 돌려준다(응답 불변). 상한에 닿았으면 '최근 100개 중'으로 적는다(D-078: 유실물 294건 공고 → 물건 397건)
+        title={t(d.entries.length >= LOST_ENTRY_CAP ? "entriesSummaryCapped" : "entriesSummary", lostSummary(groupLostEntries(d.entries), Date.parse(`${todayKST()}T12:00:00+09:00`)))}
         icon="bag"
       >
         <p className="muted mb-1 text-xs">
