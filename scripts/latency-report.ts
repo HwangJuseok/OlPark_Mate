@@ -16,7 +16,7 @@ const recheck = recheckFile ? (JSON.parse(readFileSync(recheckFile, "utf8")) as 
 
 /** 느린 원인·조치(코드 변경과 실측에서 확인한 것만) */
 const NOTE: Record<string, { cause: string; action: string; external: boolean }> = {
-  perf: { cause: "응답이 큼(1,000행×2페이지 8.3MB) + 순차 페이지(호출 제한 5초당 1회) + 필터 인자 없음(59,081건 중 한국체육산업개발 약 32건)", action: "없음 — 배경 갱신·저장본·6시간 캐시 유지. 실패 1회는 30초 타임아웃(원천 지연)", external: true },
+  perf: { cause: "응답이 큼(1,000행×2페이지 8.3MB) + 순차 페이지(호출 제한 5초당 1회) + 연계기관 검색 인자(keyword)를 쓰지 않고 전체를 받아 걸러 냄(59,081건 중 한국체육산업개발 약 32건 — '필터 인자 없음'은 틀린 기록, D-083)", action: "없음 — 배경 갱신·저장본·6시간 캐시 유지. 실패 1회는 30초 타임아웃(원천 지연)", external: true },
   sportsCenter: { cause: "응답이 큼(50건 35.6MB — 본문 HTML 에 이미지가 base64 로 들어 있음)", action: "타임아웃 12→30초(배경), Next 캐시 no-store(2MB 초과 응답은 캐시 실패 경고에 키가 든 URL 이 남음)", external: true },
   kopis: { cause: "순차 상세 호출(목록 1 + 공연별 상세 26회, 150ms 간격)", action: "상세를 동시 4개로 병렬(mapLimit, KOPIS 동시 4개 이하)", external: false },
   lostItems: { cause: "원천 서버 지연(간헐 504·15초 타임아웃) + 첫 페이지만 받아 최신 공고 누락(정렬 인자 없음, 최신은 마지막 페이지)", action: "totalCount 로 마지막 1,000행 구간을 한 번에(numOfRows 1,007) — 2부 유실물", external: true },
@@ -104,6 +104,8 @@ if (recheck) {
 L.push("");
 L.push("## 인스턴스별 첫 요청(메모리 캐시 비어 있음)");
 L.push("- Next 데이터 캐시(`next: { revalidate }`)는 인스턴스 간 공유되지만 2MB 를 넘는 응답은 들어가지 않고, 실패 시 Next 가 키가 든 전체 URL 을 경고 로그로 남긴다(실측) → 1,000행 이상 KCISA 페이지·35.6MB 스포츠센터 공지는 `no-store`(공유 안 됨, 이유 기록). 작은 odcloud 데이터셋·Swagger 문서는 이번에 캐시에 넣었다.");
-L.push("- `/api/cron/refresh`(매일 05:00 KST)는 `datasetStatuses()`(어댑터마다 최대 8초 대기)와 날씨를 불러 그 인스턴스의 메모리 캐시를 데운다. 8초를 넘는 공연정보 통합(perf)·유실물(새 적재가 있을 때 2회 호출)은 호출을 시작만 하고 응답은 뒤에서 받아 캐시된다(`after()`).");
+L.push("- `/api/cron/refresh`(매일 05:00 KST)는 `datasetStatuses()`(어댑터마다 최대 8초 대기)와 날씨를 불러 그 인스턴스의 메모리 캐시를 데운다. 8초를 넘을 수 있는 공연정보(통합)(perf, 첫 호출 12~24초)·유실물(새 적재가 있을 때 2회 호출)은 호출을 시작만 하고 응답은 뒤에서 받아 캐시된다(`after()`).");
+// D-083 절: 2026-12-01 실측(측정 파일 밖)이라 기록을 그대로 덧붙인다 — 다시 만들어도 지워지지 않게
+L.push(...["", "## D-083: 공연정보(통합)(perf) — keyword 인자로 바꾼 뒤 (2026-12-01, 로컬 서울)", "이 절의 숫자는 위 D-077 측정 파일이 아니라 2026-12-01 실측이다(직접 호출 5회 + `scripts/measure-latency.ts <out> 3 perf` 1회 실행 + 어댑터 `loadFresh()` 1회). 위 표의 perf 줄은 바꾸기 전 기록으로 남긴다.", "", "| | 전(필터 없이 1~2페이지) | 후(`keyword=한국체육산업개발(주)` 1페이지) |", "|---|---|---|", "| 호출 | 2회(사이 5.5초 대기) | 1회 |", "| 응답 크기 | 8.5MB(4.69 + 3.81MB, 2026-12-01) · D-077 기록 8.3MB | 3.3MB(3,334,097바이트, 4회 모두 같음) |", "| 소요 시간 | 직접 호출 4.5 + 3.1초 + 대기 5.5초 ≈ 13.1초(2026-12-01) · D-077 어댑터 중앙값 13.6초, 최대 51.7초 | 어댑터 3회 24.3 · 2.4 · 2.4초(중앙값 2.4초), 어댑터 1회 12.3초, 직접 호출 18.2 · 2.3 · 2.0초 — 실행마다 첫 호출만 12 ~ 24초 |", "| 받는 항목 | 2,000행 중 한국체육산업개발 77건 | 1,000행 전부 한국체육산업개발(주) → 종료일 2024-12-01 이후 281건 |", "| 다가오는 공연(2026-12-01 이후 종료) | 21건 | 21건(같은 공연) |", "", "- 정책: 첫 호출이 여전히 12 ~ 24초라 **배경 갱신(저장본을 먼저 보여 줌)·30초 타임아웃·6시간 캐시는 그대로** 둔다. 화면을 막지 않는 구조는 바뀌지 않았다. 페이지 사이 5.5초 대기는 필요 없어져 뺐다.", "- 응답이 2MB 를 넘으므로 Next 데이터 캐시는 쓰지 않는다(numOfRows ≥ 500 → `cache: \"no-store\"`, 키가 든 주소가 경고 로그에 남지 않게).", "- 예전 표의 원인 '필터 인자 없음'은 틀렸다 — `keyword`(연계기관명) 인자가 있었다(D-083, docs/data-feedback.md)."]);
 writeFileSync("docs/api-latency.md", L.join("\n") + "\n");
 console.log(`→ docs/api-latency.md (${keys.length} datasets) live ${liveCount(before)}→${liveCount(after)}, fixture-stuck ${stuck(before, "fixture").length}→${stuck(after, "fixture").length}, file-stuck ${stuck(before, "file").length}→${stuck(after, "file").length}`);

@@ -298,12 +298,12 @@
   },
   "sources": [
    {
-    "dataset": "공연정보 통합",
+    "dataset": "한국문화정보원 외_공연정보(통합)",
     "fetchedAt": "<timestamp>",
     "key": "perf",
     "mode": "file",
     "note": "실시간 API 스냅샷(2026-11-28) — 장애 시 폴백용",
-    "provider": "한국체육산업개발(주)",
+    "provider": "한국문화정보원 외 10개 기관(한국체육산업개발 포함)",
     "url": "https://www.culture.go.kr/data"
    },
    {
@@ -634,12 +634,12 @@
   },
   "sources": [
    {
-    "dataset": "공연정보 통합",
+    "dataset": "한국문화정보원 외_공연정보(통합)",
     "fetchedAt": "<timestamp>",
     "key": "perf",
     "mode": "file",
     "note": "실시간 API 스냅샷(2026-11-28) — 장애 시 폴백용",
-    "provider": "한국체육산업개발(주)",
+    "provider": "한국문화정보원 외 10개 기관(한국체육산업개발 포함)",
     "url": "https://www.culture.go.kr/data"
    },
    {
@@ -970,12 +970,12 @@
   },
   "sources": [
    {
-    "dataset": "공연정보 통합",
+    "dataset": "한국문화정보원 외_공연정보(통합)",
     "fetchedAt": "<timestamp>",
     "key": "perf",
     "mode": "file",
     "note": "실시간 API 스냅샷(2026-11-28) — 장애 시 폴백용",
-    "provider": "한국체육산업개발(주)",
+    "provider": "한국문화정보원 외 10개 기관(한국체육산업개발 포함)",
     "url": "https://www.culture.go.kr/data"
    },
    {
@@ -1306,12 +1306,12 @@
   },
   "sources": [
    {
-    "dataset": "공연정보 통합",
+    "dataset": "한국문화정보원 외_공연정보(통합)",
     "fetchedAt": "<timestamp>",
     "key": "perf",
     "mode": "file",
     "note": "실시간 API 스냅샷(2026-11-28) — 장애 시 폴백용",
-    "provider": "한국체육산업개발(주)",
+    "provider": "한국문화정보원 외 10개 기관(한국체육산업개발 포함)",
     "url": "https://www.culture.go.kr/data"
    },
    {
@@ -1935,12 +1935,12 @@
   },
   "sources": [
    {
-    "dataset": "공연정보 통합",
+    "dataset": "한국문화정보원 외_공연정보(통합)",
     "fetchedAt": "<timestamp>",
     "key": "perf",
     "mode": "file",
     "note": "실시간 API 스냅샷(2026-11-28) — 장애 시 폴백용",
-    "provider": "한국체육산업개발(주)",
+    "provider": "한국문화정보원 외 10개 기관(한국체육산업개발 포함)",
     "url": "https://www.culture.go.kr/data"
    },
    {
@@ -6339,12 +6339,12 @@
     "url": "https://www.data.go.kr/data/15084084/openapi.do"
    },
    {
-    "dataset": "공연정보 통합",
+    "dataset": "한국문화정보원 외_공연정보(통합)",
     "fetchedAt": "<timestamp>",
     "key": "perf",
     "mode": "file",
     "note": "실시간 API 스냅샷(2026-11-28) — 장애 시 폴백용",
-    "provider": "한국체육산업개발(주)",
+    "provider": "한국문화정보원 외 10개 기관(한국체육산업개발 포함)",
     "url": "https://www.culture.go.kr/data"
    },
    {
@@ -6553,12 +6553,12 @@
     "url": "https://www.data.go.kr/data/15084084/openapi.do"
    },
    {
-    "dataset": "공연정보 통합",
+    "dataset": "한국문화정보원 외_공연정보(통합)",
     "fetchedAt": "<timestamp>",
     "key": "perf",
     "mode": "file",
     "note": "실시간 API 스냅샷(2026-11-28) — 장애 시 폴백용",
-    "provider": "한국체육산업개발(주)",
+    "provider": "한국문화정보원 외 10개 기관(한국체육산업개발 포함)",
     "url": "https://www.culture.go.kr/data"
    },
    {
@@ -6767,12 +6767,12 @@
     "url": "https://www.data.go.kr/data/15084084/openapi.do"
    },
    {
-    "dataset": "공연정보 통합",
+    "dataset": "한국문화정보원 외_공연정보(통합)",
     "fetchedAt": "<timestamp>",
     "key": "perf",
     "mode": "file",
     "note": "실시간 API 스냅샷(2026-11-28) — 장애 시 폴백용",
-    "provider": "한국체육산업개발(주)",
+    "provider": "한국문화정보원 외 10개 기관(한국체육산업개발 포함)",
     "url": "https://www.culture.go.kr/data"
    },
    {
@@ -6981,12 +6981,12 @@
     "url": "https://www.data.go.kr/data/15084084/openapi.do"
    },
    {
-    "dataset": "공연정보 통합",
+    "dataset": "한국문화정보원 외_공연정보(통합)",
     "fetchedAt": "<timestamp>",
     "key": "perf",
     "mode": "file",
     "note": "실시간 API 스냅샷(2026-11-28) — 장애 시 폴백용",
-    "provider": "한국체육산업개발(주)",
+    "provider": "한국문화정보원 외 10개 기관(한국체육산업개발 포함)",
     "url": "https://www.culture.go.kr/data"
    },
    {
@@ -7212,12 +7212,12 @@
     "url": "https://www.data.go.kr/data/15084084/openapi.do"
    },
    {
-    "dataset": "공연정보 통합",
+    "dataset": "한국문화정보원 외_공연정보(통합)",
     "fetchedAt": "<timestamp>",
     "key": "perf",
     "mode": "file",
     "note": "실시간 API 스냅샷(2026-11-28) — 장애 시 폴백용",
-    "provider": "한국체육산업개발(주)",
+    "provider": "한국문화정보원 외 10개 기관(한국체육산업개발 포함)",
     "url": "https://www.culture.go.kr/data"
    },
    {
@@ -20913,12 +20913,12 @@
   },
   "sources": [
    {
-    "dataset": "공연정보 통합",
+    "dataset": "한국문화정보원 외_공연정보(통합)",
     "fetchedAt": "<timestamp>",
     "key": "perf",
     "mode": "file",
     "note": "실시간 API 스냅샷(2026-11-28) — 장애 시 폴백용",
-    "provider": "한국체육산업개발(주)",
+    "provider": "한국문화정보원 외 10개 기관(한국체육산업개발 포함)",
     "url": "https://www.culture.go.kr/data"
    },
    {
@@ -21636,12 +21636,12 @@
   },
   "sources": [
    {
-    "dataset": "공연정보 통합",
+    "dataset": "한국문화정보원 외_공연정보(통합)",
     "fetchedAt": "<timestamp>",
     "key": "perf",
     "mode": "file",
     "note": "실시간 API 스냅샷(2026-11-28) — 장애 시 폴백용",
-    "provider": "한국체육산업개발(주)",
+    "provider": "한국문화정보원 외 10개 기관(한국체육산업개발 포함)",
     "url": "https://www.culture.go.kr/data"
    },
    {
@@ -22359,12 +22359,12 @@
   },
   "sources": [
    {
-    "dataset": "공연정보 통합",
+    "dataset": "한국문화정보원 외_공연정보(통합)",
     "fetchedAt": "<timestamp>",
     "key": "perf",
     "mode": "file",
     "note": "실시간 API 스냅샷(2026-11-28) — 장애 시 폴백용",
-    "provider": "한국체육산업개발(주)",
+    "provider": "한국문화정보원 외 10개 기관(한국체육산업개발 포함)",
     "url": "https://www.culture.go.kr/data"
    },
    {
@@ -23082,12 +23082,12 @@
   },
   "sources": [
    {
-    "dataset": "공연정보 통합",
+    "dataset": "한국문화정보원 외_공연정보(통합)",
     "fetchedAt": "<timestamp>",
     "key": "perf",
     "mode": "file",
     "note": "실시간 API 스냅샷(2026-11-28) — 장애 시 폴백용",
-    "provider": "한국체육산업개발(주)",
+    "provider": "한국문화정보원 외 10개 기관(한국체육산업개발 포함)",
     "url": "https://www.culture.go.kr/data"
    },
    {
@@ -23626,12 +23626,12 @@
   },
   "sources": [
    {
-    "dataset": "공연정보 통합",
+    "dataset": "한국문화정보원 외_공연정보(통합)",
     "fetchedAt": "<timestamp>",
     "key": "perf",
     "mode": "file",
     "note": "실시간 API 스냅샷(2026-11-28) — 장애 시 폴백용",
-    "provider": "한국체육산업개발(주)",
+    "provider": "한국문화정보원 외 10개 기관(한국체육산업개발 포함)",
     "url": "https://www.culture.go.kr/data"
    },
    {
@@ -23878,12 +23878,12 @@
   },
   "sources": [
    {
-    "dataset": "공연정보 통합",
+    "dataset": "한국문화정보원 외_공연정보(통합)",
     "fetchedAt": "<timestamp>",
     "key": "perf",
     "mode": "file",
     "note": "실시간 API 스냅샷(2026-11-28) — 장애 시 폴백용",
-    "provider": "한국체육산업개발(주)",
+    "provider": "한국문화정보원 외 10개 기관(한국체육산업개발 포함)",
     "url": "https://www.culture.go.kr/data"
    },
    {
@@ -24130,12 +24130,12 @@
   },
   "sources": [
    {
-    "dataset": "공연정보 통합",
+    "dataset": "한국문화정보원 외_공연정보(통합)",
     "fetchedAt": "<timestamp>",
     "key": "perf",
     "mode": "file",
     "note": "실시간 API 스냅샷(2026-11-28) — 장애 시 폴백용",
-    "provider": "한국체육산업개발(주)",
+    "provider": "한국문화정보원 외 10개 기관(한국체육산업개발 포함)",
     "url": "https://www.culture.go.kr/data"
    },
    {
@@ -24382,12 +24382,12 @@
   },
   "sources": [
    {
-    "dataset": "공연정보 통합",
+    "dataset": "한국문화정보원 외_공연정보(통합)",
     "fetchedAt": "<timestamp>",
     "key": "perf",
     "mode": "file",
     "note": "실시간 API 스냅샷(2026-11-28) — 장애 시 폴백용",
-    "provider": "한국체육산업개발(주)",
+    "provider": "한국문화정보원 외 10개 기관(한국체육산업개발 포함)",
     "url": "https://www.culture.go.kr/data"
    },
    {
@@ -24634,12 +24634,12 @@
   },
   "sources": [
    {
-    "dataset": "공연정보 통합",
+    "dataset": "한국문화정보원 외_공연정보(통합)",
     "fetchedAt": "<timestamp>",
     "key": "perf",
     "mode": "file",
     "note": "실시간 API 스냅샷(2026-11-28) — 장애 시 폴백용",
-    "provider": "한국체육산업개발(주)",
+    "provider": "한국문화정보원 외 10개 기관(한국체육산업개발 포함)",
     "url": "https://www.culture.go.kr/data"
    },
    {
@@ -24815,15 +24815,16 @@
     },
     {
      "count": 77,
-     "cycle": "실시간",
+     "cycle": "상시",
      "issues": [],
      "key": "perf",
-     "lagDays": null,
+     "lagDays": 2,
      "liveError": "offline",
      "mode": "file",
-     "name": "공연정보 통합",
+     "modified": "2026-11-27",
+     "name": "한국문화정보원 외_공연정보(통합)",
      "stale": false,
-     "tier": "S"
+     "tier": "X"
     },
     {
      "count": 28,
@@ -25348,7 +25349,7 @@
    ]
   },
   "sources": [],
-  "summary": "한국체육산업개발 데이터 38종: live 0 · file 36 · fixture 1. 갱신 지연 2종. 입출차 출차일시 누락 0%."
+  "summary": "한국체육산업개발 데이터 37종: live 0 · file 35 · fixture 1. 갱신 지연 2종. 입출차 출차일시 누락 0%."
  },
  "get_data_quality_report {\"lang\":\"en\"}": {
   "card": "quality",
@@ -25462,15 +25463,16 @@
     },
     {
      "count": 77,
-     "cycle": "실시간",
+     "cycle": "상시",
      "issues": [],
      "key": "perf",
-     "lagDays": null,
+     "lagDays": 2,
      "liveError": "offline",
      "mode": "file",
-     "name": "Integrated performance info (upcoming Olympic Park shows)",
+     "modified": "2026-11-27",
+     "name": "Integrated performance info (KSPO&CO-linked entries)",
      "stale": false,
-     "tier": "S"
+     "tier": "X"
     },
     {
      "count": 28,
@@ -25995,7 +25997,7 @@
    ]
   },
   "sources": [],
-  "summary": "38 KSPO datasets: live 0, file 36, fixture 1. 2 stale. Missing exit time 0%."
+  "summary": "37 KSPO datasets: live 0, file 35, fixture 1. 2 stale. Missing exit time 0%."
  },
  "get_data_quality_report {\"lang\":\"ja\"}": {
   "card": "quality",
@@ -26109,15 +26111,16 @@
     },
     {
      "count": 77,
-     "cycle": "실시간",
+     "cycle": "상시",
      "issues": [],
      "key": "perf",
-     "lagDays": null,
+     "lagDays": 2,
      "liveError": "offline",
      "mode": "file",
-     "name": "Integrated performance info (upcoming Olympic Park shows)",
+     "modified": "2026-11-27",
+     "name": "Integrated performance info (KSPO&CO-linked entries)",
      "stale": false,
-     "tier": "S"
+     "tier": "X"
     },
     {
      "count": 28,
@@ -26642,7 +26645,7 @@
    ]
   },
   "sources": [],
-  "summary": "データ38種: live 0・file 36・fixture 1。更新遅延 2種。"
+  "summary": "データ37種: live 0・file 35・fixture 1。更新遅延 2種。"
  },
  "get_data_quality_report {\"lang\":\"zh\"}": {
   "card": "quality",
@@ -26756,15 +26759,16 @@
     },
     {
      "count": 77,
-     "cycle": "실시간",
+     "cycle": "상시",
      "issues": [],
      "key": "perf",
-     "lagDays": null,
+     "lagDays": 2,
      "liveError": "offline",
      "mode": "file",
-     "name": "Integrated performance info (upcoming Olympic Park shows)",
+     "modified": "2026-11-27",
+     "name": "Integrated performance info (KSPO&CO-linked entries)",
      "stale": false,
-     "tier": "S"
+     "tier": "X"
     },
     {
      "count": 28,
@@ -27289,6 +27293,6 @@
    ]
   },
   "sources": [],
-  "summary": "数据38种: live 0·file 36·fixture 1。更新延迟 2种。"
+  "summary": "数据37种: live 0·file 35·fixture 1。更新延迟 2种。"
  }
 }

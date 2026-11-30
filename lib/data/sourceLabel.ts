@@ -12,6 +12,7 @@ import { DATASET_MAP } from "./registry";
 
 export const PROVIDER: Record<string, Record<Exclude<Lang, "ko">, string>> = {
   "한국체육산업개발(주)": { en: "Korea Sports Promotion Co. (KSPO&CO)", ja: "韓国体育産業開発(KSPO&CO)", zh: "韩国体育产业开发(KSPO&CO)" },
+  "한국문화정보원 외 10개 기관(한국체육산업개발 포함)": { en: "Korea Culture Information Service Agency and 10 other agencies (incl. KSPO&CO)", ja: "韓国文化情報院ほか10機関(韓国体育産業開発を含む)", zh: "韩国文化信息院等11个机构(含韩国体育产业开发)" },
   "(재)예술경영지원센터 공연예술통합전산망(KOPIS)": { en: "Korea Arts Management Service (KOPIS)", ja: "芸術経営支援センター(KOPIS)", zh: "艺术经营支援中心(KOPIS)" },
   "(재)예술경영지원센터": { en: "Korea Arts Management Service", ja: "芸術経営支援センター", zh: "艺术经营支援中心" },
   기상청: { en: "Korea Meteorological Administration", ja: "韓国気象庁", zh: "韩国气象厅" },

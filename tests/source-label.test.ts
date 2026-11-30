@@ -45,7 +45,8 @@ describe("출처 줄 다국어", () => {
       expect(text).toMatch(/\(올림픽공원 입출차정보\(전체구역\)\)/);
     }
     const ko = await c.callTool({ name: "get_ops_forecast", arguments: { date: "2026-11-29", lang: "ko" } });
-    expect((ko.content as { text: string }[])[0].text).toMatch(/\n출처: 한국체육산업개발\(주\), /);
+    // 첫 출처는 공동 제공 데이터(한국문화정보원 외_공연정보(통합), D-083)일 수 있다 — 한국어 출처 줄과 한국체육산업개발 표기만 확인
+    expect((ko.content as { text: string }[])[0].text).toMatch(/\n출처: .*한국체육산업개발\(주\), /);
     await c.close();
   });
 });

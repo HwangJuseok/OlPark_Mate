@@ -208,7 +208,7 @@ export const getOpsForecast = defineTool({
 });
 
 /** 갱신 주기 → 허용 지연 일수 */
-const CYCLE_DAYS: Record<string, number> = { 실시간: 90, 월간: 45, 반기: 200, 연간: 400, "1회성": 100000 };
+const CYCLE_DAYS: Record<string, number> = { 실시간: 90, 상시: 90, 월간: 45, 반기: 200, 연간: 400, "1회성": 100000 };
 
 export const getDataQualityReport = defineTool({
   name: "get_data_quality_report",

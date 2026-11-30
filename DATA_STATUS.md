@@ -3,7 +3,7 @@
 > 자동 생성: `npx tsx --conditions=react-server --env-file=.env scripts/check-apis.ts && npx tsx scripts/gen-docs.ts`
 > 점검 시각: 2026-11-30T04:16:09.884Z · 실제 호출 결과(키 값은 기록하지 않음). 실행 중 상태는 앱 **/developers**, **/admin → 데이터 품질 리포트**.
 
-**한국체육산업개발 데이터 38종** — live 31 · file 3 · 키 없음 0 · 키오류 0 · 응답없음 0 · 기타 4
+**한국체육산업개발 데이터 37종** — live 30 · file 3 · 키 없음 0 · 키오류 0 · 응답없음 0 · 기타 4
 
 상태 정의
 - **live**: 실시간 API 정상 응답
@@ -23,7 +23,7 @@
 | S | `parkingCongestion` | 주차장 혼잡도 정보 | `DATA_GO_KR_KEY` | **live** | — | 699 | 2026-08-12 | ⚠ 오래됨(최종수정 2026-09-22) | [스펙](docs/datasets/parkingCongestion.md) |
 | S | `eventsEn` | 영문 공연정보 | `DATA_GO_KR_KEY` | **live** | — | 286 | 2026-10-17 | 2026-09-21 | [스펙](docs/datasets/eventsEn.md) |
 | S | `events` | 올림픽공원 공연정보 | `KCISA_KEY_EVENTS` | **live** | — | 164 | 2024-11-01 | 2026-09-21 | [스펙](docs/datasets/events.md) |
-| S | `perf` | 공연정보 통합 | `KCISA_KEY_PERF` | **live** | — | 77 | 2027-02-20 |  | [스펙](docs/datasets/perf.md) |
+| X | `perf` | 한국문화정보원 외_공연정보(통합) | `KCISA_KEY_PERF` | **live** | — | 77 | 2027-02-20 | 2026-11-27 | [스펙](docs/datasets/perf.md) |
 | X | `kopis` | 공연예술통합전산망(KOPIS) 공연정보 | `KOPIS_API_KEY` | **live** | — | 26 | 2027-03-23 |  | [스펙](docs/datasets/kopis.md) |
 | S | `rentals` | 올림픽공원 대관정보 | `KCISA_KEY_RENTALS` | **live** | — | 717 |  | 2026-11-23 | [스펙](docs/datasets/rentals.md) |
 | S | `operations` | 올림픽공원 운영현황 | `KCISA_KEY_OPERATIONS` | **응답 형식 이상** | fixture | 36 | 2025-12-01 | 2026-09-21 | [스펙](docs/datasets/operations.md) |

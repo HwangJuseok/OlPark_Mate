@@ -33,10 +33,30 @@ export interface KcisaPage {
   totalCount: number;
 }
 
-export async function fetchKcisaPage(datasetKey: string, endpoint: string, opts: { numOfRows?: number; pageNo?: number; revalidate?: number; timeoutMs?: number; xml?: boolean; noStore?: boolean } = {}): Promise<KcisaPage> {
+export interface KcisaOpts {
+  numOfRows?: number;
+  pageNo?: number;
+  /**
+   * 검색어 인자(공연정보(통합) API_CCA_144 의 keyword = 연계기관명). 명세: numOfRows·pageNo 외 조건이 있으면 빈 값이라도 &keyword= 를 넣어 호출.
+   * undefined 면 보내지 않고, 빈 문자열이면 "&keyword=" 로 보낸다(D-083).
+   */
+  keyword?: string;
+  revalidate?: number;
+  timeoutMs?: number;
+  xml?: boolean;
+  noStore?: boolean;
+}
+
+/** 요청 쿼리 문자열(키 포함 — 로그·오류 메시지에 넣지 않는다) */
+export function kcisaQuery(key: string, opts: Pick<KcisaOpts, "numOfRows" | "pageNo" | "keyword"> = {}): string {
+  const base = `serviceKey=${encodeURIComponent(key)}&numOfRows=${opts.numOfRows ?? 100}&pageNo=${opts.pageNo ?? 1}`;
+  return opts.keyword === undefined ? base : `${base}&keyword=${encodeURIComponent(opts.keyword)}`;
+}
+
+export async function fetchKcisaPage(datasetKey: string, endpoint: string, opts: KcisaOpts = {}): Promise<KcisaPage> {
   const key = kcisaKey(datasetKey);
   if (!key) throw new ApiError("no-key", "키 없음");
-  const qs = `serviceKey=${encodeURIComponent(key)}&numOfRows=${opts.numOfRows ?? 100}&pageNo=${opts.pageNo ?? 1}`;
+  const qs = kcisaQuery(key, opts);
   for (let attempt = 0; attempt < 3; attempt++) {
     let res: Response;
     try {
