@@ -7,7 +7,9 @@ import {
   type ParkingLiveEx,
 } from "@/lib/data/adapters/parkingLive";
 import { judgeParking, type ParkingJudgement } from "@/lib/data/parkingBaseline";
+import { datasetInfo } from "@/lib/data/registry";
 import type {
+  SourceMeta,
   CongestionLevel,
   CongestionRecord,
   PublicParkingLot,
@@ -207,9 +209,12 @@ export const getParkingStatus = defineTool({
       data.level === "full" ||
       (judgement ? judgement.level !== "smooth" : false) ||
       (prof.fullShareNow ?? 0) >= 0.3;
-    const sources = pub.items.length
-      ? [live.source, cong.source, pub.source]
-      : [live.source, cong.source];
+    // 출처: 응답에 실제로 쓴 값의 출처만 적는다.
+    //  - 실시간 주차현황: 대수를 쓴 경우에만(못 받아 예시로 떨어진 출처를 적으면 "예시 데이터"라고 잘못 안내하게 된다)
+    //  - 입출차정보(전체구역) 2025: 판단(judgement)의 평소 분포·공연일 최대를 이 기록의 집계(parking-hour-baseline.json)에서 가져왔다
+    const baseInfo = datasetInfo("inout2025");
+    const baselineSource: SourceMeta = { key: baseInfo.key, dataset: baseInfo.nameKo, provider: baseInfo.provider, url: baseInfo.url, fetchedAt: "2026-12-01", mode: "file", note: "2025 입출차 기록의 시간대별 세 구역 재차 집계(data/processed/parking-hour-baseline.json)" };
+    const sources: SourceMeta[] = [...(liveTotal !== null ? [live.source] : []), ...(judgement ? [baselineSource] : []), cong.source, ...(pub.items.length ? [pub.source] : [])];
     const recs = data.parkBusy ? pickPublicLots(pub.items) : [];
     const recText = (lang: PLang) => {
       if (!recs.length) return "";

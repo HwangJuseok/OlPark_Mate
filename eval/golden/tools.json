@@ -2505,12 +2505,13 @@
   },
   "sources": [
    {
-    "dataset": "실시간 주차현황",
+    "dataset": "올림픽공원 입출차정보(전체구역)",
     "fetchedAt": "<timestamp>",
-    "key": "parkingLive",
-    "mode": "fixture",
+    "key": "inout2025",
+    "mode": "file",
+    "note": "2025 입출차 기록의 시간대별 세 구역 재차 집계(data/processed/parking-hour-baseline.json)",
     "provider": "한국체육산업개발(주)",
-    "url": "https://www.data.go.kr/data/15168686/openapi.do"
+    "url": "https://www.data.go.kr/data/15159093/openapi.do"
    },
    {
     "dataset": "주차장 혼잡도 정보",
@@ -3065,12 +3066,13 @@
   },
   "sources": [
    {
-    "dataset": "실시간 주차현황",
+    "dataset": "올림픽공원 입출차정보(전체구역)",
     "fetchedAt": "<timestamp>",
-    "key": "parkingLive",
-    "mode": "fixture",
+    "key": "inout2025",
+    "mode": "file",
+    "note": "2025 입출차 기록의 시간대별 세 구역 재차 집계(data/processed/parking-hour-baseline.json)",
     "provider": "한국체육산업개발(주)",
-    "url": "https://www.data.go.kr/data/15168686/openapi.do"
+    "url": "https://www.data.go.kr/data/15159093/openapi.do"
    },
    {
     "dataset": "주차장 혼잡도 정보",
@@ -3625,12 +3627,13 @@
   },
   "sources": [
    {
-    "dataset": "실시간 주차현황",
+    "dataset": "올림픽공원 입출차정보(전체구역)",
     "fetchedAt": "<timestamp>",
-    "key": "parkingLive",
-    "mode": "fixture",
+    "key": "inout2025",
+    "mode": "file",
+    "note": "2025 입출차 기록의 시간대별 세 구역 재차 집계(data/processed/parking-hour-baseline.json)",
     "provider": "한국체육산업개발(주)",
-    "url": "https://www.data.go.kr/data/15168686/openapi.do"
+    "url": "https://www.data.go.kr/data/15159093/openapi.do"
    },
    {
     "dataset": "주차장 혼잡도 정보",
@@ -4185,12 +4188,13 @@
   },
   "sources": [
    {
-    "dataset": "실시간 주차현황",
+    "dataset": "올림픽공원 입출차정보(전체구역)",
     "fetchedAt": "<timestamp>",
-    "key": "parkingLive",
-    "mode": "fixture",
+    "key": "inout2025",
+    "mode": "file",
+    "note": "2025 입출차 기록의 시간대별 세 구역 재차 집계(data/processed/parking-hour-baseline.json)",
     "provider": "한국체육산업개발(주)",
-    "url": "https://www.data.go.kr/data/15168686/openapi.do"
+    "url": "https://www.data.go.kr/data/15159093/openapi.do"
    },
    {
     "dataset": "주차장 혼잡도 정보",
