@@ -135,7 +135,7 @@
     "crowdLiveTitle": "Live population (Seoul)",
     "toCalendar": "Open crowd calendar",
     "hourly": "Hourly forecast",
-    "hourLabel": "{h}h",
+    "hourLabel": "{h}:00",
     "parkExhibits": "Exhibitions & programs in the park now",
     "nextDays": "Next 3 days"
   },
@@ -247,7 +247,7 @@
     "title": "Crowd Calendar",
     "intro": "Combines rentals, events and operations data to show how busy each day is.",
     "legend": "Crowd level",
-    "events": "{n} events",
+    "events": "{n, plural, one {# event} other {# events}}",
     "range": "quiet → busy",
     "parts": "events +{e} · weekend/holiday +{w} · season {s} (base 20)",
     "monthTitle": "{y}. {m}",
