@@ -20,6 +20,8 @@ export interface AdapterSpec<Raw, T> {
   ttl?: number;
   /** true: 캐시가 없거나 만료돼도 기다리지 않고 저장본(data/processed)을 바로 돌려주고, 실시간 호출은 뒤에서 갱신 (느린 API용). 생략하면 BACKGROUND_KEYS 기준 */
   background?: boolean;
+  /** 스냅샷(data/processed/<key>.json)에 함께 적을 부가 정보 — 다음 실시간 호출이 처음부터 다시 알아내지 않아도 되는 값(예: 유실물 totalCount, D-078) */
+  snapshotMeta?: () => Record<string, unknown>;
 }
 
 export interface AdapterStatus {
@@ -248,7 +250,7 @@ export function createAdapter<Raw, T>(spec: AdapterSpec<Raw, T>) {
     return got ?? load();
   }
 
-  return { key: spec.key, info, load, loadChecked, loadFresh }; // loadFresh: 캐시·저장본을 건너뛰고 실시간으로 받기(스냅샷 스크립트용)
+  return { key: spec.key, info, load, loadChecked, loadFresh, snapshotMeta: spec.snapshotMeta }; // loadFresh: 캐시·저장본을 건너뛰고 실시간으로 받기(스냅샷 스크립트용)
 }
 
 export function getStatuses(): AdapterStatus[] {

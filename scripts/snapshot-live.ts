@@ -22,7 +22,7 @@ async function main() {
       if (ds.source.mode === "live" && ds.items.length) {
         writeFileSync(
           `data/processed/${key}.json`,
-          JSON.stringify({ source: { ...ds.source, mode: "file" }, fetchedAt: ds.source.fetchedAt, note: `실시간 API 스냅샷(${ds.source.fetchedAt.slice(0, 10)}) — 장애 시 폴백용`, items: ds.items })
+          JSON.stringify({ source: { ...ds.source, mode: "file" }, fetchedAt: ds.source.fetchedAt, note: `실시간 API 스냅샷(${ds.source.fetchedAt.slice(0, 10)}) — 장애 시 폴백용`, ...(a.snapshotMeta ? { meta: a.snapshotMeta() } : {}), items: ds.items })
         );
         console.log(`${key.padEnd(14)} snapshot ${ds.items.length}`);
         break;

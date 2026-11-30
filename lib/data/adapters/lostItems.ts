@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { createAdapter } from "../adapter";
 import { fetchKcisaPage, htmlToText, type KcisaRecord } from "../kcisa";
 import { chooseLostDate, lostDedupeKey } from "../lostDates";
@@ -14,7 +16,8 @@ import type { LostItem } from "../types";
  *  - 레코드 = 습득물 공고 글(title "2026년 10월 21일까지 습득물 현황입니다.", description 에 접수일자·품명·수량·습득장소·특징 표, 게시일 문구, 안내센터 전화).
  *  - numOfRows 는 1000 을 넘겨도 된다(1007 확인). 호출 제한 5초당 1회, 간헐 504.
  * 수집(D-077): totalCount 로 **마지막 1000행 구간**만 받는다 — P = floor(T/1000), N = ceil(T/P) 로 한 번에(4~5MB, 약 3.5초).
- *   T 는 메모리에 기억한 값(없으면 numOfRows=1 조회로 알아냄). 받은 응답의 totalCount 가 더 크면(새 적재) 다음 페이지도 받는다. 1000행 이상 응답은 Next 캐시에 넣지 않는다(no-store).
+ *   T 는 메모리에 기억한 값 → 없으면 저장본의 meta.totalCount(snapshot-live 가 적음, 인스턴스가 처음 뜰 때 1회 호출로 끝나 /developers 의 8초 안에 든다) → 그것도 없으면 numOfRows=1 조회.
+ *   받은 응답의 totalCount 가 더 크면(새 적재) 다음 페이지도 받는다(5.5초 간격, 이때는 8초를 넘어 /developers 가 저장본으로 표시될 수 있다 — 정직한 표시). 1000행 이상 응답은 Next 캐시에 넣지 않는다(no-store).
  * 정규화: 같은 공고(제목+본문)는 하나로, 날짜는 lib/data/lostDates 규칙(접수일자 → 게시일 → 제목 끝 날짜, regDate 미사용), 최신순 정렬. 개인정보 마스킹.
  */
 const WINDOW = 1000;
@@ -22,11 +25,21 @@ const GAP_MS = 5500; // 문화데이터광장 호출 제한(5초당 1회)
 let lastTotal = 0;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-/** 마지막 WINDOW 행 구간을 받는다(테스트에서 gapMs 를 0 으로) */
-export async function fetchLostTail(gapMs = GAP_MS): Promise<KcisaRecord[]> {
+/** 저장본에 적힌 totalCount(없으면 0) */
+async function seedFromSnapshot(): Promise<number> {
+  try {
+    const j = JSON.parse(await readFile(path.join(/* turbopackIgnore: true */ process.cwd(), "data/processed/lostItems.json"), "utf8")) as { meta?: { totalCount?: number } };
+    return Number(j.meta?.totalCount) || 0;
+  } catch {
+    return 0;
+  }
+}
+
+/** 마지막 WINDOW 행 구간을 받는다(테스트에서 gapMs 를 0, useSnapshotSeed 를 false 로) */
+export async function fetchLostTail(gapMs = GAP_MS, useSnapshotSeed = true): Promise<KcisaRecord[]> {
   const ep = datasetInfo("lostItems").endpoint!;
   const opts = { timeoutMs: 30000 };
-  let known = lastTotal;
+  let known = lastTotal || (useSnapshotSeed ? await seedFromSnapshot() : 0);
   if (!known) {
     known = (await fetchKcisaPage("lostItems", ep, { numOfRows: 1, pageNo: 1, ...opts })).totalCount;
     await sleep(gapMs);
@@ -74,4 +87,5 @@ export const lostItems = createAdapter<KcisaRecord[], LostItem>({
   ttl: 3600,
   fetchLive: () => fetchLostTail(),
   normalize: normalizeLostItems,
+  snapshotMeta: () => ({ totalCount: lastTotal }),
 });

@@ -94,7 +94,7 @@ describe("마지막 구간 수집(모킹) — totalCount 로 페이지 계산", 
     process.env.KCISA_KEY_LOSTITEMS ||= "test-key-for-lost";
     const calls = mockApi(57376);
     const { fetchLostTail } = await import("@/lib/data/adapters/lostItems");
-    const rows = await fetchLostTail(0);
+    const rows = await fetchLostTail(0, false);
     expect(calls).toEqual([{ numOfRows: 1, pageNo: 1 }, { numOfRows: 1007, pageNo: 57 }]);
     expect(rows.length).toBe(57376 - 56 * 1007); // 984
     expect(rows.at(-1)?.title).toBe("row 57376");
@@ -102,7 +102,7 @@ describe("마지막 구간 수집(모킹) — totalCount 로 페이지 계산", 
   it("총 건수가 늘었으면(새 적재) 기억한 값으로 한 번 받고 다음 페이지를 한 번 더 받는다", async () => {
     const calls = mockApi(57976);
     const { fetchLostTail } = await import("@/lib/data/adapters/lostItems");
-    const rows = await fetchLostTail(0);
+    const rows = await fetchLostTail(0, false);
     expect(calls).toEqual([{ numOfRows: 1007, pageNo: 57 }, { numOfRows: 1007, pageNo: 58 }]);
     expect(rows.at(-1)?.title).toBe("row 57976");
     expect(rows.length).toBe(57976 - 56 * 1007);
