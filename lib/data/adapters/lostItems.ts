@@ -3,6 +3,7 @@ import path from "node:path";
 import { createAdapter } from "../adapter";
 import { fetchKcisaPage, htmlToText, type KcisaRecord } from "../kcisa";
 import { chooseLostDate, lostDedupeKey } from "../lostDates";
+import { isTransferNotice, parseTransferSentences } from "../lostTransfer";
 import { maskPII } from "../mask";
 import { datasetInfo } from "../registry";
 import type { LostItem } from "../types";
@@ -66,7 +67,9 @@ export function normalizeLostItems(raw: KcisaRecord[]): LostItem[] {
     if (seen.has(k)) continue;
     seen.add(k);
     const text = htmlToText(r.description);
-    const d = chooseLostDate(r.title, text).date;
+    // 이관 안내 글("11월 10일 이전 습득물 이관 안내"처럼 제목에 연도가 없는 글 포함)은 본문 문장의 습득 기간 끝 날짜로(D-080) — 날짜를 못 잡아 빠지면 그 기간 물건의 이관 사실을 알 수 없다
+    const transfer = isTransferNotice(r.title);
+    const d = chooseLostDate(r.title, text).date ?? (transfer ? parseTransferSentences(`${r.title}. ${text}`)[0]?.to : undefined);
     if (!d) continue;
     const center = text.match(/\(([^)]*안내센터)\)/)?.[1];
     out.push({
@@ -76,7 +79,7 @@ export function normalizeLostItems(raw: KcisaRecord[]): LostItem[] {
       place: center,
       foundDate: d,
       park: /미사/.test(`${r.collectionDb} ${text}`) ? "미사경정공원" : "올림픽공원",
-      status: "공고",
+      status: transfer ? "이관 안내" : "공고",
     });
   }
   return out.sort((a, b) => b.foundDate.localeCompare(a.foundDate));

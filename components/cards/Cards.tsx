@@ -14,7 +14,9 @@ import type { PublicParkingLot } from "@/lib/data/types";
 import type { ParkingData } from "@/lib/tools/parking";
 import type { Lang } from "@/lib/tools/types";
 import { lostItemLabel } from "@/lib/i18n/labels";
-import { groupLostEntries, lostStatus } from "@/lib/data/lostStatus";
+import { groupLostEntries, lostStatus, type LostStatusResult } from "@/lib/data/lostStatus";
+import type { LostTransfer } from "@/lib/data/lostTransfer";
+import { POLICE_LOST_URL } from "@/lib/data/lostLinks";
 
 export const LEVEL_COLOR = {
   smooth: "bg-ok",
@@ -625,9 +627,12 @@ export function LostList({ items }: { items: LostItem[] }) {
 /** 유실물: 공고 본문의 표를 물건 단위로 — 넓은 화면은 한 줄 표(상태 칸 따로), 좁은 화면은 한 줄 카드. 누르면 상세 창 */
 export function LostEntries({
   entries,
+  transfers = [],
   compact = false,
 }: {
   entries: LostEntry[];
+  /** 이관 기록(공고의 이관 안내 문장에서, lib/data/lostTransfer). 없으면 연락됨 외에는 '확인 필요' */
+  transfers?: LostTransfer[];
   compact?: boolean;
 }) {
   const t = useTranslations("lost");
@@ -643,22 +648,9 @@ export function LostEntries({
   if (!entries.length) return null;
   const rows = groupLostEntries(entries); // 같은 접수일·품명·장소는 한 줄(D-076 L2)
   const dupTag = (n: number) => (n > 1 ? <span className="muted ml-1 text-2xs font-normal">({t("dupGrouped", { n })})</span> : null);
-  // 공고 기준 6개월 보관 → 지났으면 '보관 기간 지남 — 문의 필요', 아니면 '보관 중'(lib/data/lostStatus, D-076 L1)
-  const expired = (e: LostEntry) => lostStatus(e, now) === "expired";
-  const status = (e: LostEntry) =>
-    e.contacted ? (
-      <span className="pill pill-ok !py-0 !text-2xs">
-        {t("contacted")}
-      </span>
-    ) : expired(e) ? (
-      <span className="pill !py-0 !text-2xs bg-ink-50 text-ink-600">
-        {t("expired")}
-      </span>
-    ) : (
-      <span className="pill pill-warn !py-0 !text-2xs">
-        {t("waiting")}
-      </span>
-    );
+  // 보관 상태는 공고의 이관 안내로만 판정한다: 주인 연락됨 / 경찰서로 이관됨(날짜) / 안내센터 보관 중(이관 예정) / 확인 필요(lib/data/lostStatus, D-080)
+  const stateOf = (e: LostEntry) => lostStatus(e, transfers, now);
+  const status = (e: LostEntry) => <LostStatePill r={stateOf(e)} small />;
   const onKey = (e: React.KeyboardEvent, x: LostEntry) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
@@ -754,7 +746,7 @@ export function LostEntries({
       {open && (
         <LostDetail
           entry={open}
-          expired={expired(open)}
+          state={stateOf(open)}
           onClose={() => setOpen(null)}
         />
       )}
@@ -762,14 +754,29 @@ export function LostEntries({
   );
 }
 
+/** 유실물 보관 상태 알약. 색은 기존 토큰만: 연락됨 = ok, 안내센터 보관 = warn, 이관됨·확인 필요 = 회색 */
+function LostStatePill({ r, small = false }: { r: LostStatusResult; small?: boolean }) {
+  const t = useTranslations("lost");
+  const size = small ? "!py-0 !text-2xs" : "shrink-0";
+  if (r.status === "contacted") return <span className={`pill pill-ok ${size}`}>{t("contacted")}</span>;
+  if (r.status === "held") return <span className={`pill pill-warn ${size}`}>{t("statusHeld")}</span>;
+  if (r.status === "transferred" && r.transfer)
+    return (
+      <span className={`pill bg-ink-50 text-ink-600 ${size}`}>
+        {t("statusTransferred", { police: t(r.transfer.police === "송파경찰서" ? "policeSongpa" : "policeGeneric"), date: r.transfer.on })}
+      </span>
+    );
+  return <span className={`pill bg-ink-50 text-ink-600 ${size}`}>{t("statusCheck")}</span>;
+}
+
 /** 유실물 상세 창(모달). Esc·바깥 누르기·닫기 버튼으로 닫힌다 */
 function LostDetail({
   entry: e,
-  expired,
+  state,
   onClose,
 }: {
   entry: LostEntry;
-  expired: boolean;
+  state: LostStatusResult;
   onClose: () => void;
 }) {
   const t = useTranslations("lost");
@@ -812,15 +819,7 @@ function LostDetail({
               {itemText(e.item)}
             </h2>
           </div>
-          {e.contacted ? (
-            <span className="pill pill-ok shrink-0">{t("contacted")}</span>
-          ) : expired ? (
-            <span className="pill shrink-0 bg-ink-50 text-ink-600">
-              {t("expired")}
-            </span>
-          ) : (
-            <span className="pill pill-warn shrink-0">{t("waiting")}</span>
-          )}
+          <LostStatePill r={state} />
         </div>
         <dl className="mt-4 divide-y divide-[var(--line)]">
           {row(t("colDate"), e.date)}
@@ -836,7 +835,20 @@ function LostDetail({
         </dl>
         <div className="mt-4 space-y-2 rounded-2xl bg-ink-50 p-4 text-xs leading-relaxed text-ink-800">
           {e.how && <p>{t("howTip", { how: e.how })}</p>}
-          {e.center && <p>{t("contactTip", { center: e.center })}</p>}
+          {state.status === "transferred" && state.transfer ? (
+            <>
+              <p>{t("transferredTip", { police: t(state.transfer.police === "송파경찰서" ? "policeSongpa" : "policeGeneric"), date: state.transfer.on })}</p>
+              <p>
+                <a href={POLICE_LOST_URL} target="_blank" rel="noreferrer" className="-my-1 inline-block py-1 font-semibold underline underline-offset-2">
+                  {t("policeLink")}
+                </a>
+              </p>
+            </>
+          ) : state.status === "check" ? (
+            <p>{t("checkTip")}</p>
+          ) : (
+            e.center && <p>{t("contactTip", { center: e.center })}</p>
+          )}
           <p className="muted text-xs">{t("keepNote")}</p>
         </div>
         <form method="dialog" className="mt-5">

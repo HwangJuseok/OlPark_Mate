@@ -65,10 +65,10 @@ export function lostDedupeKey(title?: string, description?: string) {
   return `${(title ?? "").trim()}|${(description ?? "").replace(/\s+/g, " ").trim()}`;
 }
 
-/** 목록에서 가장 최근 공고 날짜(화면 머리 "원천 데이터의 가장 최근 공고") */
-export function newestLostDate(items: { foundDate: string }[]): string | undefined {
+/** 목록에서 가장 최근 **습득물 공고** 날짜(화면 머리). 이관 안내 글(제목에 '이관')은 습득물 목록이 아니므로 뺀다(D-080) */
+export function newestLostDate(items: { foundDate: string; item?: string }[]): string | undefined {
   let best: string | undefined;
-  for (const i of items) if (/^\d{4}-\d{2}-\d{2}$/.test(i.foundDate) && (!best || i.foundDate > best)) best = i.foundDate;
+  for (const i of items) if (!/이관/.test(i.item ?? "") && /^\d{4}-\d{2}-\d{2}$/.test(i.foundDate) && (!best || i.foundDate > best)) best = i.foundDate;
   return best;
 }
 

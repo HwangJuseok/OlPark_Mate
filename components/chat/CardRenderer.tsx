@@ -1,5 +1,6 @@
 "use client";
 
+import { buildTransfers } from "@/lib/data/lostTransfer";
 import { CrowdGauge, EventList, FaqList, LostEntries, LostList, ParkingView, WeatherView } from "@/components/cards/Cards";
 import type { ChatCard } from "@/lib/chat/types";
 import type { LostEntry } from "@/lib/data/lostParse";
@@ -28,7 +29,8 @@ export function CardRenderer({ card }: { card: ChatCard }) {
     case "lost":
       return box(
         (d.entries as LostEntry[] | undefined)?.length ? (
-          <LostEntries entries={(d.entries as LostEntry[]).slice(0, 6)} compact />
+          // 이관 기록은 도구가 notices 앞에 넣어 주는 이관 안내 글에서 만든다(화면 /lost 와 같은 판정, D-080)
+          <LostEntries entries={(d.entries as LostEntry[]).slice(0, 6)} transfers={buildTransfers((d.notices as LostItem[] | undefined) ?? [])} compact />
         ) : (
           <LostList items={((d.items as LostItem[]) ?? []).slice(0, 6)} />
         )

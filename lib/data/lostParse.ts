@@ -25,6 +25,24 @@ export interface LostEntry {
 const HOW_START = /(상호명|색상|성함|이름|형태|브랜드|모델|특징|내용물|외관|기종)/;
 const DONE = /\s*(연락\s*완료|인계\s*완료|수령\s*완료|반환\s*완료)\s*$/;
 
+/** '확인 가능'(+ 연락완료 등) 뒤에 다시 "<품명> <수량> <장소> <확인 방법 시작어>"가 오면 거기서 나눈다. 그 꼴이 아니면 나누지 않는다(확인 방법 뒤의 덧말 보호) */
+const ITEM_HEAD = new RegExp(`^(.+?)\\s+(\\d{1,3})\\s+(.*?)${HOW_START.source}`);
+export function splitSameDateItems(rest: string): string[] {
+  const out: string[] = [];
+  let cur = rest;
+  for (;;) {
+    const m = cur.match(/확인\s*가능(?:\s*(?:연락|인계|수령|반환)\s*완료)?/);
+    if (!m || m.index === undefined) break;
+    const cut = m.index + m[0].length;
+    const next = cur.slice(cut).trim();
+    if (!next || !ITEM_HEAD.test(next)) break;
+    out.push(cur.slice(0, cut).trim());
+    cur = next;
+  }
+  out.push(cur);
+  return out;
+}
+
 export function parseLostEntries(detail?: string): LostEntry[] {
   if (!detail) return [];
   const out: LostEntry[] = [];
@@ -42,19 +60,22 @@ export function parseLostEntries(detail?: string): LostEntry[] {
     for (const row of rows) {
       const d = row.match(/^(\d{4})\s*\/\s*(\d{1,2})\s*\/\s*(\d{1,2})/)!;
       const date = `${d[1]}-${d[2].padStart(2, "0")}-${d[3].padStart(2, "0")}`;
-      let rest = row.slice(d[0].length).trim();
-      const contacted = DONE.test(rest);
-      rest = rest.replace(DONE, "").trim();
-      const m = rest.match(/^(.+?)\s+(\d{1,3})\s+(.+)$/);
-      if (!m) {
-        if (rest) out.push({ date, item: rest, contacted, center });
-        continue;
+      // 한 날짜 칸에 물건이 여러 개인 공고(표의 날짜 칸이 여러 줄에 걸침): 둘째 물건부터는 날짜가 없어 앞 물건의 '확인 방법'에 붙어 사라졌다(D-080 — 397행 중 18행).
+      // "… 확인 가능 [반환완료] <품명> <수량> <장소> <확인 방법> …" 꼴이면 물건마다 한 줄로 나눈다
+      for (const seg of splitSameDateItems(row.slice(d[0].length).trim())) {
+        const contacted = DONE.test(seg);
+        const rest = seg.replace(DONE, "").trim();
+        const m = rest.match(/^(.+?)\s+(\d{1,3})\s+(.+)$/);
+        if (!m) {
+          if (rest) out.push({ date, item: rest, contacted, center });
+          continue;
+        }
+        const [, item, qty, tail] = m;
+        const hi = tail.search(HOW_START);
+        const place = (hi > 0 ? tail.slice(0, hi) : hi === 0 ? "" : tail).trim() || undefined;
+        const how = hi >= 0 ? tail.slice(hi).trim() : undefined;
+        out.push({ date, item: item.trim(), qty: Number(qty), place, how, contacted, center });
       }
-      const [, item, qty, tail] = m;
-      const hi = tail.search(HOW_START);
-      const place = (hi > 0 ? tail.slice(0, hi) : hi === 0 ? "" : tail).trim() || undefined;
-      const how = hi >= 0 ? tail.slice(hi).trim() : undefined;
-      out.push({ date, item: item.trim(), qty: Number(qty), place, how, contacted, center });
     }
   }
   return out;

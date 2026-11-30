@@ -9,6 +9,8 @@ import { searchLostItems } from "@/lib/tools/lost";
 import { groupLostEntries, lostSummary } from "@/lib/data/lostStatus";
 import { adapters } from "@/lib/data";
 import { newestLostDate } from "@/lib/data/lostDates";
+import { LOST_BOARD_URL, POLICE_LOST_URL, VENUE_LOST_URL } from "@/lib/data/lostLinks";
+import { buildTransfers, isTransferNotice, latestTransfer } from "@/lib/data/lostTransfer";
 import { todayKST } from "@/lib/time";
 import type { Lang } from "@/lib/tools/types";
 import { navMeta } from "@/lib/meta";
@@ -19,8 +21,6 @@ export const dynamic = "force-dynamic";
 
 /** search_lost_items 가 돌려주는 물건 수 상한(lib/tools/lost.ts slice(0, 100)) */
 const LOST_ENTRY_CAP = 100;
-/** 한국체육산업개발 누리집 유실물센터 게시판(2026-11-30 확인: 300건, 최신 2026-11-18) */
-export const LOST_BOARD_URL = "https://www.ksponco.or.kr/olympicpark/menu.es?mid=a20711020100";
 
 /** 유실물: 공고 본문의 습득물 표를 물건 단위로 펼쳐 보여 주고, 표가 없는 공고(이관 안내 등)는 아래에 접어 둔다 */
 export default async function LostPage({
@@ -44,8 +44,15 @@ export default async function LostPage({
     notices: LostItem[];
     total: number;
   };
-  // 원천 데이터의 가장 최근 공고 날짜(전체 공고 기준, D-077). 같은 요청의 메모리 캐시라 추가 호출은 없다
-  const latest = newestLostDate((await adapters.lostItems.load()).items);
+  // 전체 공고 기준(검색어와 무관): 가장 최근 습득물 공고 날짜(이관 안내 제외)와 이관 기록(D-077·D-080). 같은 요청의 메모리 캐시라 추가 호출은 없다
+  const all = (await adapters.lostItems.load()).items;
+  const latest = newestLostDate(all);
+  const transfers = buildTransfers(all);
+  const lastTransfer = latestTransfer(transfers);
+  const policeName = (name: string) => t(name === "송파경찰서" ? "policeSongpa" : "policeGeneric");
+  const nowMs = Date.parse(`${todayKST()}T12:00:00+09:00`);
+  const linkCls = "-my-1 inline-block py-1 underline underline-offset-2";
+  const otherNotices = d.notices.filter((n) => !isTransferNotice(n.item));
   return (
     <>
       <PageTitle title={t("title")} intro={t("intro")} />
@@ -88,18 +95,34 @@ export default async function LostPage({
 
       <Card
         className="mt-3"
-        // 도구는 물건을 최신순 100개까지 돌려준다(응답 불변). 상한에 닿았으면 '최근 100개 중'으로 적는다(D-078: 유실물 294건 공고 → 물건 397건)
-        title={t(d.entries.length >= LOST_ENTRY_CAP ? "entriesSummaryCapped" : "entriesSummary", lostSummary(groupLostEntries(d.entries), Date.parse(`${todayKST()}T12:00:00+09:00`)))}
+        // 도구는 물건을 최신순 100개까지 돌려준다. 상한에 닿았으면 '최근 100개 중'으로 적는다(D-078). 상태별 개수는 공고의 이관 안내로 판정(D-080)
+        title={t(d.entries.length >= LOST_ENTRY_CAP ? "entriesSummaryCapped" : "entriesSummary", lostSummary(groupLostEntries(d.entries), transfers, nowMs))}
         icon="bag"
       >
-        <p className="muted mb-1 text-xs">
-          {latest ? t("latestPost", { date: latest }) : t("latestUnknown")} ·{" "}
-          <a href={LOST_BOARD_URL} target="_blank" rel="noreferrer" className="-my-1 inline-block py-1 underline underline-offset-2">
-            {t("boardLink")}
-          </a>
-        </p>
-        <p className="muted mb-2 text-xs">{t("keptNote")}</p>
-        <LostEntries entries={d.entries} />
+        <ul className="muted mb-2 space-y-0.5 text-xs">
+          <li>
+            {latest ? t("latestPost", { date: latest }) : t("latestUnknown")} ·{" "}
+            <a href={LOST_BOARD_URL} target="_blank" rel="noreferrer" className={linkCls}>
+              {t("boardLink")}
+            </a>
+          </li>
+          {lastTransfer && (
+            <li>
+              {t("latestTransfer", { from: lastTransfer.from, to: lastTransfer.to, date: lastTransfer.on, police: policeName(lastTransfer.police) })} ·{" "}
+              <a href={POLICE_LOST_URL} target="_blank" rel="noreferrer" className={linkCls}>
+                {t("policeLink")}
+              </a>
+            </li>
+          )}
+          <li>
+            <a href={VENUE_LOST_URL} target="_blank" rel="noreferrer" className={linkCls}>
+              {t("venueLost")}
+            </a>
+          </li>
+          <li>{t("keptNote")}</li>
+          {d.entries.length >= LOST_ENTRY_CAP && <li>{t("cappedNote")}</li>}
+        </ul>
+        <LostEntries entries={d.entries} transfers={transfers} />
         <p className="muted mt-3 text-xs">
           {t("privacy")} · {t("contact")}
         </p>
@@ -107,10 +130,20 @@ export default async function LostPage({
         <FixtureNotice sources={r.sources} />
       </Card>
 
-      {d.notices.length > 0 && (
+      {(otherNotices.length > 0 || transfers.length > 0) && (
         <Card className="mt-3" title={t("notices")} icon="info">
+          {transfers.length > 0 && (
+            <details className="mb-2 rounded-xl bg-ink-50 px-3 py-2 text-sm">
+              <summary className="cursor-pointer font-semibold text-ink-900">{t("transferLog", { n: transfers.length })}</summary>
+              <ul className="mt-1.5 space-y-0.5 text-xs leading-relaxed text-ink-800">
+                {[...transfers].reverse().map((x) => (
+                  <li key={`${x.to}-${x.on}`}>{t("transferRow", { from: x.from, to: x.to, date: x.on, police: policeName(x.police) })}</li>
+                ))}
+              </ul>
+            </details>
+          )}
           <ul className="space-y-2">
-            {d.notices.map((n) => (
+            {otherNotices.map((n) => (
               <li key={n.id}>
                 <details className="rounded-xl bg-ink-50 px-3 py-2 text-sm">
                   <summary className="cursor-pointer font-semibold text-ink-900">
