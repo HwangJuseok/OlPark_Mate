@@ -1,6 +1,7 @@
 /**
  * README·기획서용 화면 캡처. (접근성 점검은 scripts/a11y.ts 가 docs/a11y-report.md 를 만든다)
- * 지도 화면: 10-journey 는 TMAP 실시간 경로, 11-journey-osm 은 /api/route-map 응답을 가로채 OSM 폴백을 찍는다
+ * 지도 화면: 10-journey 는 일반 길(서버에 TMAP 키가 있으면 TMAP 실시간 경로, TMAP_DISABLE=1 로 띄우면 OSM 기준 경로),
+ *   11-journey-osm 은 /api/route-map 응답을 가로챈 OSM 폴백 + 계단 없는 길 스위치를 켠 모습(2026-12-01, F-14·F-16)
  * 선행: 앱 실행 (npm run build && npx next start -p 3101)
  * 사용: BASE_URL=http://localhost:3101 npx tsx --env-file=.env scripts/screenshots.ts
  * 결과: screenshots/<lang>/<page>.png (웹사이트 폭 1280px, 전체 페이지), docs/a11y-report.md
@@ -26,6 +27,8 @@ const PAGES: {
   maxH?: number;
   myshow?: boolean;
   osm?: boolean;
+  /** 계단 없는 길 스위치를 켠 상태로 */
+  stepFree?: boolean;
 }[] = [
   { name: "01-home", path: "/" },
   { name: "02-chat", path: "/chat", chat: true },
@@ -37,7 +40,7 @@ const PAGES: {
   { name: "08-admin", path: "/admin?date=2025-11-24", maxH: 1500 },
   { name: "09-developers", path: "/developers", maxH: 1500 },
   { name: "10-journey", path: "/", myshow: true, maxH: 1500 },
-  { name: "11-journey-osm", path: "/", myshow: true, osm: true, maxH: 1500 },
+  { name: "11-journey-osm", path: "/", myshow: true, osm: true, stepFree: true, maxH: 1500 },
 ];
 const CHAT_Q: Record<string, string> = {
   ko: "공연 끝나고 차로 가면 얼마나 기다려?",
@@ -54,6 +57,7 @@ async function main() {
       "--use-gl=angle",
       "--use-angle=swiftshader",
       "--enable-unsafe-swiftshader",
+      "--mute-audio",
     ],
   });
   for (const lang of ["ko", "en"]) {
@@ -81,6 +85,7 @@ async function main() {
       // 채팅창은 화면 높이에 맞춰지므로 조금 높은 창으로
       if (pg.chat) await page.setViewportSize({ width: WIDTH, height: 1100 });
       if (pg.myshow) await page.addInitScript((v) => localStorage.setItem("olpark_myshow", v), MYSHOW);
+      if (pg.stepFree) await page.addInitScript(() => localStorage.setItem("olpark-stepfree", "1"));
       // OSM 폴백 화면: TMAP 서버 함수 응답을 가로채 '키 없음'으로 — 서버·저장본은 그대로
       if (pg.osm) await page.route("**/api/route-map", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ source: "osm", reason: "no-key" }) }));
       await page.goto(BASE + pg.path, { waitUntil: "load" });
@@ -130,7 +135,20 @@ async function main() {
         await page
           .waitForSelector(".recharts-surface", { timeout: 15000 })
           .catch(() => {});
-      await page.waitForTimeout(400);
+      // 화면 밖의 lazy 이미지는 전체 페이지 캡처에 빈칸으로 찍힌다(산책 코스 사진) — 찍기 전에 불러온다(앱 동작은 그대로)
+      if (!pg.chat && !pg.seats) {
+        const h = await page.evaluate(() => document.documentElement.scrollHeight);
+        for (let y = 0; y < h; y += 600) {
+          await page.evaluate((v) => window.scrollTo(0, v), y);
+          await page.waitForTimeout(200);
+        }
+        await page.evaluate(async () => {
+          const imgs = [...document.querySelectorAll<HTMLImageElement>("img")];
+          await Promise.all(imgs.map((i) => Promise.race([i.decode().catch(() => {}), new Promise((done) => setTimeout(done, 5000))])));
+          window.scrollTo(0, 0);
+        });
+      }
+      await page.waitForTimeout(600);
       // 전체 페이지 캡처 시 고정 헤더·하단 탭이 중간에 겹치지 않도록 정적 배치
       await page.addStyleTag({
         content:

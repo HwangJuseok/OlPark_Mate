@@ -197,7 +197,7 @@ async function chatChecks(ctx: BrowserContext) {
 
 async function main() {
   mkdirSync("screenshots/_tmp/qa", { recursive: true });
-  const b = await chromium.launch();
+  const b = await chromium.launch({ args: ["--mute-audio"] }); // 버튼을 모두 눌러 보므로 좌석 '설명 듣기'(음성 읽기)가 실제로 소리를 낸다 — 점검 중에는 끈다
   if (ONLY === "chat") {
     const only = await ctxFor(b, "ko", 1280);
     await chatChecks(only);
