@@ -133,8 +133,9 @@ export function ChatClient({
                         <FixtureNotice sources={m.reply.sources} />
                       </>
                     )}
+                    {/* 도구 이름 줄(개발자용 정보)은 넓은 화면에서만 보인다(F-03). 공공데이터 출처는 화면 아래 '데이터 출처'에 늘 남는다(SourceBadge) */}
                     {m.reply && m.reply.tools.length > 0 && (
-                      <p className="muted mt-1 text-2xs">
+                      <p className="muted mt-1 hidden text-2xs lg:block">
                         {t("toolUsed")}:{" "}
                         {[...new Set(m.reply.tools)].join(", ")}
                       </p>

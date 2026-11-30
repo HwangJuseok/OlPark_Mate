@@ -2,6 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { kakaoRoute, stationPoint, venueAccess } from "@/lib/data/venueAccess";
+import { Icon } from "@/components/ui/Icon";
 import { stationName } from "@/lib/map/stationNames";
 import type { Lang } from "@/lib/tools/types";
 import { VENUE_MAP } from "@/lib/data/venues";
@@ -43,7 +44,7 @@ export function StationRoutes({
                 </span>
                 {r.stepFree && (
                   <span className="muted block text-xs">
-                    ♿{" "}
+                    <Icon name="access" className="mr-0.5 inline h-3.5 w-3.5 align-[-2px]" />
                     {t(
                       r.stepFree.via === "lift" ? "stepFreeLift" : "stepFree",
                       { min: r.stepFree.timeMin },

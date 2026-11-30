@@ -6,6 +6,7 @@ import { useSyncExternalStore } from "react";
 import { RoutePanel } from "@/components/map/RoutePanel";
 import { ParkingSpotButton, useParkingSpot } from "@/components/myshow/ParkingSpot";
 import { Icon, type IconName } from "@/components/ui/Icon";
+import { STEP_FREE_ICON, Switch } from "@/components/ui/Switch";
 import { venueAccess } from "@/lib/data/venueAccess";
 import { mw, stationName } from "@/lib/map/stationNames";
 import { useStepFree } from "@/lib/map/useStepFree";
@@ -94,10 +95,7 @@ export function MyShowCard({ today }: { today: string }) {
           ) : (
             <p className="muted">{j("steps.gateNone")}</p>
           )}
-          <label className="mt-2 flex cursor-pointer items-center gap-2">
-            <input type="checkbox" checked={stepFree} onChange={(e) => setStepFree(e.target.checked)} className="h-5 w-5 accent-[var(--brand-600)]" />
-            <span className="font-semibold">{j("stepFree.label")}</span>
-          </label>
+          <Switch checked={stepFree} onChange={setStepFree} label={j("stepFree.label")} icon={STEP_FREE_ICON} className="mt-2" />
         </div>
       ),
     },

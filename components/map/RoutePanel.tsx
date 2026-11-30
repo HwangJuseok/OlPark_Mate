@@ -9,6 +9,7 @@ import { routeView, tmapStart, type OsmFeature, type TmapResult } from "@/lib/ma
 import { lineLabel, mw, stationName } from "@/lib/map/stationNames";
 import { useStepFree } from "@/lib/map/useStepFree";
 import type { Lang } from "@/lib/tools/types";
+import { STEP_FREE_ICON, Switch } from "@/components/ui/Switch";
 import type { MapMarker } from "./LeafletMap";
 
 const LeafletMap = dynamic(() => import("./LeafletMap"), { ssr: false, loading: () => <div className="skeleton h-64 w-full sm:h-80" aria-hidden /> });
@@ -92,19 +93,12 @@ export function RoutePanel({ venue, title }: { venue?: string; title?: string })
   const loading = !cur;
   const stepsText: string[] = useTmap && lang === "ko" && view.steps.length ? view.steps : [`${stationName(st, lang)} ${fromLabel}`.trim(), ...view.via, `${vName} ${mw("entrance", lang)}`];
   const distText = view.distanceM != null && view.timeMin != null ? `${view.distanceM.toLocaleString()} m · ${mw("minutes", lang, { n: view.timeMin })}` : "";
-  const btn = (on: boolean) => `rounded-full px-3 py-1.5 text-sm font-semibold ${on ? "bg-brand-600 text-white" : "border border-[var(--line)] bg-[var(--card)] text-ink-800"}`;
 
   return (
     <section aria-label={title ?? `${stationName(st, lang)} → ${vName}`} className="@container space-y-2">
       {title && <p className="text-sm font-semibold text-ink-900">{title}</p>}
-      <div className="flex flex-wrap items-center gap-2" role="group" aria-label={mw("legend", lang)}>
-        <button type="button" aria-pressed={!stepFree} onClick={() => setStepFree(false)} className={btn(!stepFree)}>
-          {mw("normal", lang)}
-        </button>
-        <button type="button" aria-pressed={stepFree} onClick={() => setStepFree(true)} className={btn(stepFree)}>
-          {mw("stepFree", lang)}
-        </button>
-      </div>
+      {/* 계단 없는 길 스위치 — 홈·여정 카드와 같은 컴포넌트·같은 설정값(F-16) */}
+      <Switch checked={stepFree} onChange={setStepFree} label={mw("stepFreeGuide", lang)} icon={STEP_FREE_ICON} />
       {/* 출발 역: 걷는 시간 순 칩 — 노선 색 점 + 호선 + 걷는 시간, 가장 가까운 역에 표시. 좁은 화면에서는 줄바꿈 */}
       {stations.length > 1 && (
         <div role="group" aria-label={mw("stationPick", lang)}>

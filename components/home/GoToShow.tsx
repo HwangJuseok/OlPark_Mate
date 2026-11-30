@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useRef, useState, useSyncExternalStore } from "react";
 import { Icon } from "@/components/ui/Icon";
+import { STEP_FREE_ICON, Switch } from "@/components/ui/Switch";
 import { useStepFree } from "@/lib/map/useStepFree";
 import { MY_SHOW_KEY, showDates, writeMyShow, type MyShow } from "@/lib/myshow";
 import { performsOn } from "@/lib/model/kopisSchedule";
@@ -77,14 +78,12 @@ export function GoToShow({ shows, today }: { shows: PickableShow[]; today: strin
         {t("title")}
       </h2>
       <p className="mt-1 text-sm text-white lg:text-base">{t("sub")}</p>
-      <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+      <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-stretch">
         <button type="button" onClick={() => dlg.current?.showModal()} aria-haspopup="dialog" className="flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-base font-bold text-brand-solid shadow-card hover:bg-brand-50">
           <Icon name="music" className="h-5 w-5" /> {t("pick")}
         </button>
-        <label className="flex min-h-11 cursor-pointer items-center gap-2 py-1 text-sm">
-          <input type="checkbox" checked={stepFree} onChange={(e) => setStepFree(e.target.checked)} className="h-6 w-6 accent-white" />
-          <span className="font-semibold">{ts("label")}</span>
-        </label>
+        {/* 계단 없는 길 선택: 옆 버튼과 같은 높이·모서리의 스위치(F-16) */}
+        <Switch checked={stepFree} onChange={setStepFree} label={ts("label")} icon={STEP_FREE_ICON} tone="brand" size="lg" />
       </div>
       <dialog ref={dlg} className="sheet" aria-labelledby="goto-sheet-title" onClose={() => setPicked(null)}>
         <div className="max-h-[85dvh] overflow-y-auto p-5">

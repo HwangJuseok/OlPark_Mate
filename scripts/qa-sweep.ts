@@ -101,10 +101,10 @@ async function clickAll(page: Page, where: string) {
     const label = (await btn.textContent().catch(() => ""))?.trim().slice(0, 30) || (await btn.getAttribute("aria-label").catch(() => "")) || `#${i}`;
     const type = await btn.getAttribute("type").catch(() => null);
     if (type === "submit") continue;
-    const before = await page.evaluate(() => `${location.href}|${document.body.innerHTML.length}|${document.querySelectorAll("[aria-pressed=true],[aria-expanded=true],dialog[open],details[open]").length}`);
+    const before = await page.evaluate(() => `${location.href}|${document.body.innerHTML.length}|${document.querySelectorAll("[aria-pressed=true],[aria-checked=true],[aria-expanded=true],dialog[open],details[open]").length}`);
     await btn.click({ timeout: 3000, force: true }).catch((e) => add(where, "클릭 실패", `${label}: ${String(e).slice(0, 60)}`));
     await page.waitForTimeout(400);
-    const after = await page.evaluate(() => `${location.href}|${document.body.innerHTML.length}|${document.querySelectorAll("[aria-pressed=true],[aria-expanded=true],dialog[open],details[open]").length}`);
+    const after = await page.evaluate(() => `${location.href}|${document.body.innerHTML.length}|${document.querySelectorAll("[aria-pressed=true],[aria-checked=true],[aria-expanded=true],dialog[open],details[open]").length}`);
     if (before === after) add(where, "눌러도 변화 없음", label);
     await page.keyboard.press("Escape").catch(() => {});
     if (!page.url().startsWith(BASE + where.split(" ").pop()!.split("?")[0])) { await page.goBack({ waitUntil: "load" }).catch(() => {}); await page.waitForTimeout(500); }

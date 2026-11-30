@@ -132,7 +132,10 @@ export function TripView({ plan }: { plan: TripPlan }) {
       {(plan.subway.stepFreeMin !== undefined || plan.subway.congestion) && (
         <div className="space-y-0.5 px-1 text-xs text-ink-800">
           {plan.subway.stepFreeMin !== undefined && (
-            <p>♿ {t("stepFree", { min: plan.subway.stepFreeMin })}</p>
+            <p>
+              <Icon name="access" className="mr-1 inline h-4 w-4 align-[-3px]" />
+              {t("stepFree", { min: plan.subway.stepFreeMin })}
+            </p>
           )}
           {plan.subway.congestion && (
             <p>

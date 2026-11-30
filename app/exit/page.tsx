@@ -45,6 +45,14 @@ export default async function ExitPage({
       runtimeMin: e.runtimeMin,
     }));
 
+  // 모델 파일(보호 목록 — 바꾸지 않는다)의 설명 문구를 화면에 낼 때(F-15): 영어 값(small·medium·large)은 화면 언어의 규모 이름으로,
+  // 파일 경로(data/raw/…, lib/data/…)는 데이터 이름·설명으로 바꿔 보여 준다. 경로는 docs 에만 둔다
+  const showText = (v: string) =>
+    v
+      .replace(/data\/raw\/inout2025\.csv/g, t("dataInout2025"))
+      .replace(/lib\/data\/venues\.ts/g, t("dataVenueTable"))
+      .replace(/\b(small|medium|large)\b/g, (m) => t(`scaleLabel.${m}`));
+
   return (
     <>
       <PageTitle title={t("title")} intro={t("intro")} />
@@ -66,7 +74,7 @@ export default async function ExitPage({
                       n: model.inputs.records.toLocaleString(),
                       ex: model.inputs.excludedMissingExit.toLocaleString(),
                     })}{" "}
-                    · {model.inputs.source}
+                    · {showText(model.inputs.source)}
                   </li>
                   <li>{t("capacity", { n: model.capacityPerMin })}</li>
                   <li>
@@ -79,7 +87,7 @@ export default async function ExitPage({
                   <li>
                     {t("assumptions")}:{" "}
                     {Object.entries(model.assumptions)
-                      .map(([k, v]) => `${k} ${v}`)
+                      .map(([k, v]) => `${k} ${showText(String(v))}`)
                       .join(" · ")}
                   </li>
                   <li>

@@ -119,7 +119,7 @@ async function main() {
   await hold(page, 3000);
 
   // 4. 계단 없는 길 지도
-  await page.getByRole("button", { name: /계단 없는 길/ }).first().click();
+  await page.getByRole("switch", { name: /계단 없는 길/ }).first().click();
   await page.waitForTimeout(3500);
   await caption(page, "④ ♿ 계단 없는 길 — 엘리베이터에서 공연장까지 지도");
   await hold(page, 3500);

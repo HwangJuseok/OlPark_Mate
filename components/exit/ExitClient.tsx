@@ -134,11 +134,13 @@ export function ExitClient({
 
   const sel =
     "w-full rounded-lg border border-[var(--line)] bg-[var(--card)] px-2 py-2 text-sm";
-  // 넓은 화면: 왼쪽 [조건·비교·그래프], 오른쪽 [차 vs 지하철·기다리는 동안 산책 코스]
+  // 넓은 화면(F-15): 왼쪽 [조건·비교·그래프·산책 코스], 오른쪽 [차 vs 지하철·지도·예측 방법] — 두 열의 높이가 비슷해지게 나눴다
+  // (전에는 예측 방법 카드가 왼쪽 열 끝에서 남는 높이를 채워 카드 안에 큰 빈 공간이 생겼다).
+  // 좁은 화면: 두 묶음을 풀어(contents) 한 줄로 세우고 order 로 전과 같은 순서를 유지한다 — 조건 → 비교 → 그래프 → 예측 방법 → 차 vs 지하철 → 지도 → 산책 코스
   return (
-    <div className="grid gap-3 lg:grid-cols-[3fr_2fr] lg:gap-4">
-      <div className="flex min-w-0 flex-col gap-3 lg:gap-4">
-        <Card>
+    <div className="flex flex-col gap-3 lg:grid lg:grid-cols-[3fr_2fr] lg:items-start lg:gap-4">
+      <div className="contents min-w-0 lg:flex lg:flex-col lg:gap-4">
+        <Card className="max-lg:order-1">
           <label className="mb-1 block text-xs font-semibold" htmlFor="ev">
             {t("selectEvent")}
           </label>
@@ -258,14 +260,14 @@ export function ExitClient({
         {err && (
           <p
             role="alert"
-            className="rounded-lg bg-[var(--bad-bg)] px-3 py-2 text-sm text-bad"
+            className="rounded-lg bg-[var(--bad-bg)] px-3 py-2 text-sm text-bad max-lg:order-2"
           >
             ⚠ {t("error")}
           </p>
         )}
         {res && (
           <>
-            <Card title={t("compare", { n: 25 })} icon="car">
+            <Card title={t("compare", { n: 25 })} icon="car" className="max-lg:order-3">
               <CompareView pred={res.pred} />
               <p className="muted mt-2 text-2xs">
                 {t(`scaleLabel.${res.pred.scale}`)} ·{" "}
@@ -276,7 +278,7 @@ export function ExitClient({
                   : ""}
               </p>
             </Card>
-            <Card title={t("chartTitle")}>
+            <Card title={t("chartTitle")} className="max-lg:order-4">
               <WaitChart
                 minutes={res.pred.minutes}
                 p50={res.pred.waitP50}
@@ -296,20 +298,8 @@ export function ExitClient({
             </Card>
           </>
         )}
-        {/* 예측 방법 카드가 왼쪽 열의 남는 높이를 채운다(오른쪽 산책 코스가 더 길 때 빈 공간 방지) */}
-        {methodSlot && (
-          <div className="lg:flex-1 [&>section]:h-full">{methodSlot}</div>
-        )}
-      </div>
-      {res && (
-        <div className="min-w-0 space-y-3 lg:space-y-4">
-          <Card id="transit" title={`${t("car")} vs ${t("subway")}`} icon="train">
-            <TripView plan={res.plan} />
-          </Card>
-          <Card title={t("routeMap")} icon="train">
-            <RoutePanel venue={venue} />
-          </Card>
-          <Card title={t("suggestCourse")} icon="tree">
+        {res && (
+          <Card title={t("suggestCourse")} icon="tree" className="max-lg:order-8">
             {course ? (
               <>
                 <CourseView data={course.data} />
@@ -322,8 +312,21 @@ export function ExitClient({
               </Link>
             )}
           </Card>
-        </div>
-      )}
+        )}
+      </div>
+      <div className="contents min-w-0 lg:flex lg:flex-col lg:gap-4">
+        {res && (
+          <>
+            <Card id="transit" title={`${t("car")} vs ${t("subway")}`} icon="train" className="max-lg:order-6">
+              <TripView plan={res.plan} />
+            </Card>
+            <Card title={t("routeMap")} icon="train" className="max-lg:order-7">
+              <RoutePanel venue={venue} />
+            </Card>
+          </>
+        )}
+        {methodSlot && <div className="max-lg:order-5">{methodSlot}</div>}
+      </div>
     </div>
   );
 }

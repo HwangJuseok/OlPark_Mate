@@ -22,6 +22,8 @@ export const dynamic = "force-dynamic";
 
 /** search_lost_items 가 돌려주는 물건 수 상한(lib/tools/lost.ts slice(0, 100)) */
 const LOST_ENTRY_CAP = 100;
+/** 처음 보이는 물건 수, '더 보기'로 펼치는 단위 */
+const LOST_PAGE_SIZE = 10;
 
 /** 유실물: 공고 본문의 습득물 표를 물건 단위로 펼쳐 보여 주고, 표가 없는 공고(이관 안내 등)는 아래에 접어 둔다 */
 export default async function LostPage({
@@ -100,7 +102,10 @@ export default async function LostPage({
         title={t(d.entries.length >= LOST_ENTRY_CAP ? "entriesSummaryCapped" : "entriesSummary", lostSummary(groupLostEntries(d.entries), transfers, nowMs))}
         icon="bag"
       >
-        <ul className="muted mb-2 space-y-0.5 text-xs">
+        <LostEntries key={`${q}|${sp.from ?? ""}`} entries={d.entries} transfers={transfers} pageSize={LOST_PAGE_SIZE} />
+        {d.entries.length === 0 && <p className="muted text-sm">{t("empty")}</p>}
+        {/* 안내(최근 공고·이관·공연장 분실물·상태 판정 설명)는 목록 아래에 둔다 — 위에는 요약 한 줄(카드 제목)만(F-01) */}
+        <ul className="muted mt-4 space-y-0.5 border-t border-[var(--line)] pt-3 text-xs">
           <li>
             {latest ? t("latestPost", { date: latest }) : t("latestUnknown")} ·{" "}
             <a href={LOST_BOARD_URL} target="_blank" rel="noreferrer" className={linkCls}>
@@ -123,7 +128,6 @@ export default async function LostPage({
           <li>{t("keptNote")}</li>
           {d.entries.length >= LOST_ENTRY_CAP && <li>{t("cappedNote")}</li>}
         </ul>
-        <LostEntries entries={d.entries} transfers={transfers} />
         <p className="muted mt-3 text-xs">
           {t("privacy")} · {t("contact")}
         </p>

@@ -3,18 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { pathsUnderMore, TOP_NAV } from "@/lib/nav/items";
 import { LinkPending } from "./LinkPending";
 
-/** 넓은 화면(lg, 1024px 이상) 상단 내비게이션. 좁은 화면은 하단 탭(BottomTabs) */
-const LINKS: { href: string; key: string }[] = [
-  { href: "/", key: "home" },
-  { href: "/chat", key: "chat" },
-  { href: "/exit", key: "exit" },
-  { href: "/calendar", key: "calendar" },
-  { href: "/seats", key: "seats" },
-  { href: "/lost", key: "lost" },
-  { href: "/more", key: "more" },
-];
+/** 넓은 화면(lg, 1024px 이상) 상단 내비게이션. 좁은 화면은 하단 탭(BottomTabs). 목록은 lib/nav/items.ts 한 곳 */
+const LINKS = TOP_NAV;
+const MORE_PATHS = pathsUnderMore(TOP_NAV).filter((p) => p !== "/more");
 
 export function TopNav() {
   const t = useTranslations("nav");
@@ -26,11 +20,7 @@ export function TopNav() {
           const active =
             l.href === "/"
               ? path === "/"
-              : path.startsWith(l.href) ||
-                (l.href === "/more" &&
-                  ["/admin", "/developers", "/local"].some((p) =>
-                    path.startsWith(p),
-                  ));
+              : path.startsWith(l.href) || (l.href === "/more" && MORE_PATHS.some((p) => path.startsWith(p)));
           return (
             <li key={l.href}>
               <Link

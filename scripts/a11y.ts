@@ -157,19 +157,19 @@ async function keyboard(browser: Awaited<ReturnType<typeof chromium.launch>>) {
   const saved = await page.evaluate(() => !!localStorage.getItem("olpark_myshow"));
   ok("바텀시트에서 공연·날짜 선택(Enter·Tab)", opened > 0 && saved, `시트 열림 ${opened > 0}, 저장 ${saved}`);
   await ctx.close();
-  // 2) 여정: 경로 전환 버튼(aria-pressed) → Space, 주차 저장 창 → 라디오 → 메모 → 저장
+  // 2) 여정: 계단 없는 길 스위치(role=switch, aria-checked — F-16) → Space, 주차 저장 창 → 라디오 → 메모 → 저장
   ctx = await ctxFor(browser, "ko", {});
   page = await ctx.newPage();
   await page.addInitScript((v) => localStorage.setItem("olpark_myshow", v), MYSHOW);
   await goto(page, "/");
   await waitMap(page);
-  const sf = page.locator("section[aria-labelledby=myshow-title] button[aria-pressed]", { hasText: /계단 없는 길/ }).first();
+  const sf = page.locator("section[aria-labelledby=myshow-title] button[role=switch]", { hasText: /계단 없는 길/ }).first();
   await sf.focus();
   await page.keyboard.press("Space");
   await settle(page, 800);
-  const pressed = await sf.getAttribute("aria-pressed");
+  const pressed = await sf.getAttribute("aria-checked");
   const stored = await page.evaluate(() => localStorage.getItem("olpark-stepfree"));
-  ok("여정 타임라인: 경로 전환(Space) → 계단 없는 길 켜짐·저장", pressed === "true" && stored === "1", `aria-pressed=${pressed}, 저장=${stored}`);
+  ok("여정 타임라인: 경로 전환(Space) → 계단 없는 길 켜짐·저장", pressed === "true" && stored === "1", `aria-checked=${pressed}, 저장=${stored}`);
   const pk = page.locator("section[aria-labelledby=myshow-title] button[aria-haspopup=dialog]").first();
   await pk.focus();
   await page.keyboard.press("Enter");
