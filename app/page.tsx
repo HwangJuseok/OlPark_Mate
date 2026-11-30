@@ -25,6 +25,7 @@ import { MyShowCard } from "@/components/myshow/MyShowCard";
 import { GoToShow } from "@/components/home/GoToShow";
 import { withoutOldPosts } from "@/lib/data/freshness";
 import { addDays, todayKST } from "@/lib/time";
+import { cityLevelLabel } from "@/lib/i18n/labels";
 
 export const dynamic = "force-dynamic";
 
@@ -131,7 +132,7 @@ export default async function Home() {
             <ParkingCard parkingP={parkingP} />
           </Suspense>
           <Suspense fallback={<SkCard className="order-5 lg:order-none" lines={3} />}>
-            <CrowdCard crowdP={crowdP} cityP={cityP} />
+            <CrowdCard crowdP={crowdP} cityP={cityP} lang={lang} />
           </Suspense>
         </div>
       </div>
@@ -323,7 +324,7 @@ async function ParkingCard({ parkingP }: { parkingP: Promise<Tool> }) {
   );
 }
 
-async function CrowdCard({ crowdP, cityP }: { crowdP: Promise<Crowd>; cityP: Promise<City> }) {
+async function CrowdCard({ crowdP, cityP, lang }: { crowdP: Promise<Crowd>; cityP: Promise<City>; lang: Lang }) {
   const t = await getTranslations();
   const [crowd, city] = await Promise.all([crowdP, cityP]);
   const cd = crowd.days[0];
@@ -341,7 +342,7 @@ async function CrowdCard({ crowdP, cityP }: { crowdP: Promise<Crowd>; cityP: Pro
             <span
               className={`pill ${/붐빔/.test(city.data.level) ? "pill-bad" : /보통/.test(city.data.level) ? "pill-warn" : "pill-ok"}`}
             >
-              {city.data.level}
+              {cityLevelLabel(city.data.level, lang)}
             </span>
             {t("home.crowdLive", {
               min: city.data.min.toLocaleString(),
