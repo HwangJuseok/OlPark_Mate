@@ -7,6 +7,8 @@ import type { LostEntry } from "@/lib/data/lostParse";
 import type { LostItem } from "@/lib/data/types";
 import { searchLostItems } from "@/lib/tools/lost";
 import { groupLostEntries, lostSummary } from "@/lib/data/lostStatus";
+import { adapters } from "@/lib/data";
+import { newestLostDate } from "@/lib/data/lostDates";
 import { todayKST } from "@/lib/time";
 import type { Lang } from "@/lib/tools/types";
 import { navMeta } from "@/lib/meta";
@@ -14,6 +16,9 @@ import { navMeta } from "@/lib/meta";
 export const generateMetadata = navMeta("lost");
 
 export const dynamic = "force-dynamic";
+
+/** 한국체육산업개발 누리집 유실물센터 게시판(2026-11-30 확인: 300건, 최신 2026-11-18) */
+export const LOST_BOARD_URL = "https://www.ksponco.or.kr/olympicpark/menu.es?mid=a20711020100";
 
 /** 유실물: 공고 본문의 습득물 표를 물건 단위로 펼쳐 보여 주고, 표가 없는 공고(이관 안내 등)는 아래에 접어 둔다 */
 export default async function LostPage({
@@ -37,6 +42,8 @@ export default async function LostPage({
     notices: LostItem[];
     total: number;
   };
+  // 원천 데이터의 가장 최근 공고 날짜(전체 공고 기준, D-077). 같은 요청의 메모리 캐시라 추가 호출은 없다
+  const latest = newestLostDate((await adapters.lostItems.load()).items);
   return (
     <>
       <PageTitle title={t("title")} intro={t("intro")} />
@@ -82,6 +89,12 @@ export default async function LostPage({
         title={t("entriesSummary", lostSummary(groupLostEntries(d.entries), Date.parse(`${todayKST()}T12:00:00+09:00`)))}
         icon="bag"
       >
+        <p className="muted mb-1 text-xs">
+          {latest ? t("latestPost", { date: latest }) : t("latestUnknown")} ·{" "}
+          <a href={LOST_BOARD_URL} target="_blank" rel="noreferrer" className="-my-1 inline-block py-1 underline underline-offset-2">
+            {t("boardLink")}
+          </a>
+        </p>
         <p className="muted mb-2 text-xs">{t("keptNote")}</p>
         <LostEntries entries={d.entries} />
         <p className="muted mt-3 text-xs">

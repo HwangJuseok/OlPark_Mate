@@ -264,7 +264,7 @@
     "from": "Found after",
     "results": "{n} items",
     "translated": "Searched as: {q}",
-    "contact": "Contact: Olympic Park management office",
+    "contact": "Lost & found: Peace Plaza info center 02-2180-3564~5 · Mannam Plaza info center 02-2180-3566",
     "privacy": "Personal information is masked.",
     "colDate": "Received",
     "colItem": "Item",
@@ -288,7 +288,10 @@
     "expired": "Storage period over — ask the center",
     "entriesSummary": "{n} items, {kept} still in storage",
     "keptNote": "Items not marked 'in storage' are older than 6 months (per the notices) or already returned. Ask the info center first about older items.",
-    "dupGrouped": "{n} identical rows grouped"
+    "dupGrouped": "{n} identical rows grouped",
+    "latestPost": "Latest notice in the source data: {date} · update cycle per the dataset spec: once a year",
+    "boardLink": "For the newest found items, check the lost & found board on the park website",
+    "latestUnknown": "The notice dates in the source data could not be determined"
   },
   "local": {
     "title": "Sports & Leisure",

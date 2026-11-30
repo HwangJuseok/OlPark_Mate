@@ -34,12 +34,13 @@ export function parseLostEntries(detail?: string): LostEntry[] {
     const afterHeader = part.split(/비\s*고/).slice(1).join(" ");
     if (!afterHeader) continue;
     const table = afterHeader.split("※")[0];
+    // 접수일자는 "2024/10/20" 또는 공백이 섞인 "2026/ 10/ 9"(2026년 공고 실측, D-077)
     const rows = table
-      .split(/(?=\d{4}\/\d{1,2}\/\d{1,2})/)
+      .split(/(?=\d{4}\s*\/\s*\d{1,2}\s*\/\s*\d{1,2})/)
       .map((s) => s.trim())
-      .filter((s) => /^\d{4}\/\d{1,2}\/\d{1,2}/.test(s));
+      .filter((s) => /^\d{4}\s*\/\s*\d{1,2}\s*\/\s*\d{1,2}/.test(s));
     for (const row of rows) {
-      const d = row.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})/)!;
+      const d = row.match(/^(\d{4})\s*\/\s*(\d{1,2})\s*\/\s*(\d{1,2})/)!;
       const date = `${d[1]}-${d[2].padStart(2, "0")}-${d[3].padStart(2, "0")}`;
       let rest = row.slice(d[0].length).trim();
       const contacted = DONE.test(rest);
