@@ -1,3 +1,4 @@
+import { MonthArg } from "./args";
 import { z } from "zod";
 import { adapters } from "@/lib/data";
 import type {
@@ -168,7 +169,7 @@ export const getCrowdCalendar = defineTool({
   description:
     "대관·공연·운영현황 데이터를 합쳐 월간 날짜별 붐빔 지수(0~100)와 근거를 반환합니다. Monthly crowd index per day from rentals, events and operations data.",
   input: z.object({
-    month: z.string().optional().describe("YYYY-MM, 기본값 이번 달"),
+    month: MonthArg.optional().describe("YYYY-MM, 기본값 이번 달"),
     lang: LangSchema,
   }),
   async run({ month, lang }) {

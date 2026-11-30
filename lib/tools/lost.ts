@@ -6,6 +6,7 @@ import { lostStatus, lostSummary } from "@/lib/data/lostStatus";
 import { buildTransfers, isTransferNotice, latestTransfer, type LostTransfer } from "@/lib/data/lostTransfer";
 import { toKoreanKeywords } from "@/lib/lexicon";
 import { nowKST } from "@/lib/time";
+import { DateArg } from "./args";
 import { LangSchema } from "./events";
 import { defineTool, L } from "./types";
 
@@ -44,7 +45,7 @@ export const searchLostItems = defineTool({
     "올림픽공원·미사경정공원 유실물을 검색합니다. 영어·일본어·중국어 질의는 한국어 품명 키워드로 변환해 검색합니다. Multilingual lost & found search (query is mapped to Korean item names).",
   input: z.object({
     query: z.string().describe("찾는 물건 (any language), 예: 지갑 / wallet / 財布 / 钱包"),
-    date_from: z.string().optional().describe("YYYY-MM-DD 이후 습득분"),
+    date_from: DateArg.optional().describe("YYYY-MM-DD 이후 습득분"),
     lang: LangSchema,
   }),
   async run({ query, date_from, lang }) {
@@ -81,6 +82,7 @@ export const searchLostItems = defineTool({
     const c = lostSummary(entries, transfers, nowMs);
     const last = latestTransfer(transfers);
     const kw = kws.join(", ");
+    const q = query.length > 60 ? `${query.slice(0, 60)}…` : query; // 요약에 되풀이하는 검색어는 60자까지(아주 긴 입력을 그대로 되돌려 주지 않는다)
     const counts = L(lang, {
       ko: `안내센터 보관 ${c.held} · 경찰서 이관 ${c.transferred} · 확인 필요 ${c.check}${c.contacted ? ` · 주인 연락됨 ${c.contacted}` : ""}`,
       en: `at the park info centers ${c.held} · transferred to the police ${c.transferred} · needs checking ${c.check}${c.contacted ? ` · owner contacted ${c.contacted}` : ""}`,
@@ -104,10 +106,10 @@ export const searchLostItems = defineTool({
     });
     const summary =
       L(lang, {
-        ko: `'${query}'(검색어: ${kw || "전체"})로 물건 ${entries.length}개를 찾았어요(${counts}).${top ? ` 가장 최근은 ${top.date} ${top.place ?? ""}에서 주운 ${top.item}이에요(${stateText(top, transfers, nowMs, "ko")}).` : ""}`,
-        en: `'${query}' → searched as [${kw || "all"}]: ${entries.length} items (${counts})${top ? `. Latest: ${top.date} ${top.item} found at ${top.place ?? ""} (${stateText(top, transfers, nowMs, "en")})` : ""}.`,
-        ja: `'${query}' → 検索語 [${kw || "全体"}]、物 ${entries.length}件(${counts})${top ? `。最新: ${top.date} ${top.item}、${top.place ?? ""}(${stateText(top, transfers, nowMs, "ja")})` : ""}。`,
-        zh: `'${query}' → 搜索词 [${kw || "全部"}]，物品 ${entries.length} 件(${counts})${top ? `。最新: ${top.date} ${top.item}，${top.place ?? ""}(${stateText(top, transfers, nowMs, "zh")})` : ""}。`,
+        ko: `'${q}'(검색어: ${kw || "전체"})로 물건 ${entries.length}개를 찾았어요(${counts}).${top ? ` 가장 최근은 ${top.date} ${top.place ?? ""}에서 주운 ${top.item}이에요(${stateText(top, transfers, nowMs, "ko")}).` : ""}`,
+        en: `'${q}' → searched as [${kw || "all"}]: ${entries.length} items (${counts})${top ? `. Latest: ${top.date} ${top.item} found at ${top.place ?? ""} (${stateText(top, transfers, nowMs, "en")})` : ""}.`,
+        ja: `'${q}' → 検索語 [${kw || "全体"}]、物 ${entries.length}件(${counts})${top ? `。最新: ${top.date} ${top.item}、${top.place ?? ""}(${stateText(top, transfers, nowMs, "ja")})` : ""}。`,
+        zh: `'${q}' → 搜索词 [${kw || "全部"}]，物品 ${entries.length} 件(${counts})${top ? `。最新: ${top.date} ${top.item}，${top.place ?? ""}(${stateText(top, transfers, nowMs, "zh")})` : ""}。`,
       }) +
       lastLine +
       guide;

@@ -1,3 +1,4 @@
+import { DateArg } from "./args";
 import { z } from "zod";
 import { adapters } from "@/lib/data";
 import type { EventItem, SourceMeta } from "@/lib/data/types";
@@ -116,11 +117,8 @@ export const getEvents = defineTool({
   description:
     "올림픽공원 공연·행사 일정을 조회합니다 (한국체육산업개발 공연정보 + 영문 공연정보, 포스터 이미지 포함). Returns Olympic Park performances/events between two dates.",
   input: z.object({
-    date_from: z.string().optional().describe("YYYY-MM-DD, 기본값 오늘"),
-    date_to: z
-      .string()
-      .optional()
-      .describe("YYYY-MM-DD, 기본값 date_from+30일"),
+    date_from: DateArg.optional().describe("YYYY-MM-DD, 기본값 오늘"),
+    date_to: DateArg.optional().describe("YYYY-MM-DD, 기본값 date_from+30일"),
     lang: LangSchema,
   }),
   async run({ date_from, date_to, lang }) {
@@ -184,7 +182,8 @@ export const getEvents = defineTool({
         })
       : "";
     const nextTxt = next
-      ? `${next.date}${next.time ? ` ${next.time}` : ""} ${one(next.e)}`
+      ? // 시작 시각을 모르는 공연(KOPIS 요일별 시각이 없는 것)은 그렇다고 적는다 — 밤늦게 '오늘' 날짜만 보이면 아직 안 한 공연처럼 읽혔다(최종 점검 2-2)
+        `${next.date}${next.time ? ` ${next.time}` : ` ${L(lang, { ko: "(시작 시각 정보 없음)", en: "(start time not listed)", ja: "(開始時刻の情報なし)", zh: "(无开始时间信息)" })}`} ${one(next.e)}`
       : "-";
     const summary =
       n > 0

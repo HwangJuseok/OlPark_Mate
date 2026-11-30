@@ -1,3 +1,4 @@
+import { DateArg } from "./args";
 import { z } from "zod";
 import { loadWeather } from "@/lib/data/weather";
 import { inferVenue, VENUE_MAP, VENUES } from "@/lib/data/venues";
@@ -67,14 +68,27 @@ export const STATION_WALK: Record<
 const STATION_DELAY: Record<Scale, number> = { small: 2, medium: 5, large: 12 };
 const HEADWAY_WAIT = 4;
 
+/** 이름·id 로 공연장을 찾는다(못 찾으면 undefined) */
+export function matchVenue(v?: string) {
+  if (!v) return undefined;
+  return VENUE_MAP[v] ?? inferVenue(v) ?? VENUES.find((x) => x.nameEn.toLowerCase() === v.toLowerCase());
+}
 export function resolveVenue(v?: string) {
-  if (!v) return VENUE_MAP.kspodome;
-  return (
-    VENUE_MAP[v] ??
-    inferVenue(v) ??
-    VENUES.find((x) => x.nameEn.toLowerCase() === v.toLowerCase()) ??
-    VENUE_MAP.kspodome
-  );
+  return matchVenue(v) ?? VENUE_MAP.kspodome;
+}
+/**
+ * 공연장 이름을 못 알아봤을 때 답 앞에 붙이는 말(최종 점검 2-3). 전에는 아무 말 없이 KSPO DOME 값으로 답해 다른 공연장 답으로 오해할 수 있었다.
+ * 알아본 이름·빈 값이면 빈 문자열(기존 답 그대로).
+ */
+export function venueFallbackNote(v: string | undefined, lang: Lang): string {
+  if (!v || matchVenue(v)) return "";
+  const shown = v.slice(0, 40);
+  return L(lang, {
+    ko: `'${shown}' 공연장을 찾지 못해 KSPO DOME 기준으로 안내해요. `,
+    en: `Couldn't find a venue named '${shown}', so this is for KSPO DOME. `,
+    ja: `'${shown}' という会場が見つからないため、KSPO DOME 基準でご案内します。 `,
+    zh: `找不到名为 '${shown}' 的场馆，以下按 KSPO DOME 说明。 `,
+  });
 }
 
 export interface ExitPrediction {
@@ -212,7 +226,7 @@ export const predictExitWait = defineTool({
       .describe(
         "kspodome | arena | olympichall | muselive | woori | lawn88 | waterstage (또는 공연장 이름)",
       ),
-    event_date: z.string().optional().describe("YYYY-MM-DD"),
+    event_date: DateArg.optional().describe("YYYY-MM-DD"),
     minutes_after_end: z
       .number()
       .min(0)
@@ -253,7 +267,7 @@ export const predictExitWait = defineTool({
       ja: ` 根拠: 類似公演${pred.n}件(${pred.curveFrom})。`,
       zh: ` 依据: ${pred.n}场类似演出(${pred.curveFrom})。`,
     });
-    return { data: pred, sources, summary: summary + evidence + ncTxt, card: "exit" };
+    return { data: pred, sources, summary: venueFallbackNote(args.venue, lang) + summary + evidence + ncTxt, card: "exit" };
   },
 });
 
@@ -303,7 +317,7 @@ export const planTripHome = defineTool({
       .enum(["car", "subway"])
       .default("car")
       .describe("사용자가 고려 중인 수단"),
-    event_date: z.string().optional(),
+    event_date: DateArg.optional(),
     lang: LangSchema,
   }),
   async run({ venue, event_date, lang }) {
@@ -372,7 +386,7 @@ export const planTripHome = defineTool({
     return {
       data: { plan, prediction: pred },
       sources,
-      summary: summary + stepTxt,
+      summary: venueFallbackNote(venue, lang) + summary + stepTxt,
       card: "trip",
     };
   },

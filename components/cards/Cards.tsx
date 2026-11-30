@@ -1,5 +1,6 @@
 "use client";
 
+import { todayKST } from "@/lib/time";
 import { Thumb } from "@/components/ui/Thumb";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
@@ -216,7 +217,7 @@ function PublicLots({
   busy: boolean;
 }) {
   const tc = useTranslations("common");
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayKST(); // 실시간 대수의 갱신 시각(updatedAt)은 KST 벽시계라 오늘도 KST 로(전에는 UTC 날짜라 00~09시에 어제로 봤다)
   const dlg = useRef<HTMLDialogElement>(null);
   const [sort, setSort] = useState<LotSort>("rec");
   // 장애인 전용 주차구역이 있는 곳만(구청 주차장정보 파일 기준 — 서울시 API 만 있는 곳은 알 수 없어 뺀다)

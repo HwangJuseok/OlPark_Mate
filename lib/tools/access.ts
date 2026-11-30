@@ -3,7 +3,7 @@ import { STATION_EN, venueAccess } from "@/lib/data/venueAccess";
 import { VENUE_MAP } from "@/lib/data/venues";
 import type { SourceMeta } from "@/lib/data/types";
 import { LangSchema } from "./events";
-import { resolveVenue } from "./exit";
+import { resolveVenue, venueFallbackNote } from "./exit";
 import { defineTool, L } from "./types";
 
 /** 역에서 공연장까지 — 접근성 질문(휠체어·유모차·계단 없는 길)을 이름만 보고 고를 수 있게 따로 둔 도구(D-058). 저장본만 읽는다 */
@@ -67,7 +67,7 @@ export const getStationAccess = defineTool({
     return {
       data: { venue: v.id, poiName: a.poiName, routes: a.routes },
       sources,
-      summary,
+      summary: venueFallbackNote(venue, lang) + summary,
     };
   },
 });

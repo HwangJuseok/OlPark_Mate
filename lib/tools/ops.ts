@@ -1,3 +1,4 @@
+import { DateArg } from "./args";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { z } from "zod";
@@ -150,7 +151,7 @@ export const getOpsForecast = defineTool({
   description:
     "운영자용: 날짜별 행사 규모로 시간대별 주차 점유·만차 예상시각, 주차구역별 만차 시작 시간대(혼잡도 이력), 안내 인력·임시주차장 필요 시점을 제안합니다. 공연 겹침 경고(좌석 2,000석 이상 공연장끼리 시작 ±60분), 고점유일 기준 비율(2025 학습 기간), 공연 중에는 실시간 세 구역 재차로 보정한 종료 후 3시간 출차량(80% 구간)도 줍니다. Operator demand forecast for a date: overlap warning for concurrent shows with operator-set advice rules, the 2025 base rate of high-occupancy days, and a live nowcast of post-show exits during a show (promising in a pre-registered analysis, not confirmed).",
   input: z.object({
-    date: z.string().optional().describe("YYYY-MM-DD"),
+    date: DateArg.optional().describe("YYYY-MM-DD"),
     overflow_lead_min: z.number().min(0).max(360).optional().describe("겹침 권고: 첫 공연 시작 몇 분 전 임시주차장 개방(운영자 설정, 기본 120 — 데이터 근거 없는 예시 값)"),
     extra_staff_per_venue: z.number().min(0).max(20).optional().describe("겹침 권고: 겹친 공연장 1곳 추가마다 안내 인력 몇 명(운영자 설정, 기본 2 — 예시 값)"),
     lang: LangSchema,

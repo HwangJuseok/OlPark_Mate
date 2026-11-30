@@ -1,3 +1,4 @@
+import { DateArg } from "./args";
 import { z } from "zod";
 import { loadWeather, type WeatherDay } from "@/lib/data/weather";
 import { listEvents } from "./events";
@@ -10,7 +11,7 @@ export const getWeather = defineTool({
   title: "날씨·야외공연 우천 경고",
   description:
     "올림픽공원 날씨 예보와, 해당 날짜 야외 공연장(88잔디마당·수변무대) 공연이 있으면 우천 경고를 반환합니다. Weather forecast for Olympic Park plus rain warnings for outdoor-venue events.",
-  input: z.object({ date: z.string().optional().describe("YYYY-MM-DD, 기본값 오늘"), lang: LangSchema }),
+  input: z.object({ date: DateArg.optional().describe("YYYY-MM-DD, 기본값 오늘"), lang: LangSchema }),
   async run({ date, lang }) {
     const d = date ?? todayKST();
     const w = await loadWeather();
