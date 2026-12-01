@@ -1,11 +1,11 @@
 /**
  * 홈 'AI에게 바로 묻기' 흐름 점검 — 실제 브라우저(Playwright)에서
  *  ① 입력창에 질문을 쓰고 Enter → /chat?q=… 로 이동 → 같은 질문이 사용자 말풍선으로 보내지고 → 답(출처 포함)이 온다
- *  ② 예시 칩 3개를 하나씩 눌러 같은 흐름으로 답이 오는지(4개 언어)
- *  ③ 좁은 화면(390px)에서 입력창·보내기·칩이 가로로 넘치지 않는지
+ *  ② (2026-12-01 정돈) 예시 칩이 없고, 보내기 버튼이 입력창 안 오른쪽에 있으며, 아래 텍스트 링크 '보러 갈 공연 고르기'가 공연 선택 창을 연다
+ *  ③ 좁은 화면(390px)에서 입력창·보내기·링크가 가로로 넘치지 않는지
  * 선행: npm run build && npx next start -p 3101 (실제 키로 답을 받으려면 .env)
  * 사용: BASE_URL=http://localhost:3101 npx tsx scripts/check-home-ask.ts [--langs=ko,en] [--no-chips] [--no-myshow]
- *  ④ '내 공연'을 저장한 상태(초록 영역이 여정 카드로 바뀜)에서도 입력창 1개·칩 3개가 있고 같은 흐름으로 답하는지
+ *  ④ '내 공연'을 저장한 상태: 초록 영역 제목이 공연 이름, 링크가 '여정 보기'(#myshow)이고 입력창 1개로 같은 흐름으로 답하는지
  * 하나라도 실패하면 종료 코드 1. 답은 앞 140자만 출력한다.
  */
 import { chromium, type Page } from "@playwright/test";
@@ -60,7 +60,7 @@ async function main() {
     await input.waitFor({ timeout: 15000 });
     // ③ 좁은 화면 넘침
     const over = await page.evaluate(() => {
-      const els = [...document.querySelectorAll('form[role="search"], form[role="search"] *, form[role="search"] + ul a')];
+      const els = [...document.querySelectorAll('form[role="search"], form[role="search"] *, #goto-title ~ button, #goto-title ~ a')];
       return els.filter((e) => e.getBoundingClientRect().right > window.innerWidth + 0.5).map((e) => e.tagName + ":" + (e.textContent ?? "").slice(0, 20));
     });
     if (over.length) fail(`390px 에서 가로로 넘침: ${over.join(", ")}`);
@@ -71,17 +71,21 @@ async function main() {
     await input.fill(q);
     await input.press("Enter");
     console.log(`  ✓ 입력 '${q}' → ${(await waitReply(page, q)).slice(0, 140)}`);
-    // ② 예시 칩
+    // ② 칩 없음 · 보내기 버튼이 입력창 안 · 텍스트 링크가 공연 선택 창을 연다
     if (CHIPS) {
       await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
-      const chips = await page.locator('form[role="search"] + ul a').allInnerTexts();
-      if (chips.length !== 3) fail(`예시 칩이 3개가 아님: ${chips.length}`);
-      for (const c of chips) {
-        await pause();
-        await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
-        await page.locator('form[role="search"] + ul a', { hasText: c }).click();
-        console.log(`  ✓ 칩 '${c}' → ${(await waitReply(page, c.trim())).slice(0, 140)}`);
-      }
+      const chips = await page.locator('form[role="search"] + ul a').count();
+      if (chips !== 0) fail(`예시 칩이 남아 있음: ${chips}`);
+      const inside = await page.evaluate(() => {
+        const i = document.querySelector('form[role="search"] input')!.getBoundingClientRect();
+        const b = document.querySelector('form[role="search"] button[type="submit"]')!.getBoundingClientRect();
+        return b.left >= i.left && b.right <= i.right + 0.5 && b.top >= i.top && b.bottom <= i.bottom + 0.5 && Math.round(i.height);
+      });
+      if (!inside) fail("보내기 버튼이 입력창 안에 있지 않음");
+      await page.locator("section[aria-labelledby=goto-title] button[aria-haspopup=dialog]").click();
+      const opened = await page.locator("dialog[open]").count();
+      if (!opened) fail("'보러 갈 공연 고르기'가 선택 창을 열지 않음");
+      console.log(`  ✓ 칩 0개 · 보내기 버튼 입력창 안(높이 ${inside}px) · 링크 → 공연 선택 창 ${opened ? "열림" : "안 열림"}`);
     }
     await ctx.close();
   }
@@ -97,14 +101,15 @@ async function main() {
       await page.locator('[aria-labelledby="myshow-title"]').waitFor({ timeout: 15000 });
       const forms = await page.locator('form[role="search"]').count();
       if (forms !== 1) fail(`입력창이 ${forms}개(1개여야 함)`);
-      const chips = await page.locator('form[role="search"] + ul a').count();
-      if (chips !== 3) fail(`예시 칩이 ${chips}개`);
+      const title = (await page.locator("#goto-title").innerText()).trim();
+      if (title !== JSON.parse(MYSHOW).title) fail(`초록 영역 제목이 공연 이름이 아님: ${title}`);
+      if (!(await page.locator('section[aria-labelledby=goto-title] a[href="#myshow"]').count())) fail("'여정 보기' 링크(#myshow)가 없음");
       const input = page.locator('form[role="search"] input[name="q"]');
       const q = TYPED[lang];
       await pause();
       await input.fill(q);
       await input.press("Enter");
-      console.log(`  ✓ 입력창 1개·칩 ${chips}개, 입력 '${q}' → ${(await waitReply(page, q)).slice(0, 140)}`);
+      console.log(`  ✓ 제목 = 공연 이름 · 여정 보기 링크 · 입력창 ${forms}개, 입력 '${q}' → ${(await waitReply(page, q)).slice(0, 140)}`);
       await ctx.close();
     }
   }

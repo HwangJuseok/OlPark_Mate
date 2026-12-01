@@ -359,7 +359,7 @@ export function ParkingView({ data }: { data: ParkingData }) {
   })).filter((g) => g.zones.length);
   return (
     <div>
-      <p className="text-2xl font-bold leading-tight text-ink-900">
+      <p className="text-3xl font-bold leading-tight text-ink-900">
         {data.liveTotal !== null
           ? tc("parkingNow", { n: data.liveTotal.toLocaleString() })
           : "—"}
@@ -523,13 +523,17 @@ export function WeatherView({
   day,
   hours,
   days,
+  fold = false,
 }: {
   now?: { temp?: number; sky: WeatherDay["sky"] };
   day?: WeatherDay;
   hours?: WeatherHour[];
   days?: WeatherDay[];
+  /** 홈 카드: 지금 기온 한 줄을 먼저 보이고 시간대별·앞으로 3일은 '자세히'로 접는다(2026-12-01 정돈) */
+  fold?: boolean;
 }) {
   const t = useTranslations("home");
+  const tc = useTranslations("common");
   const locale = useLocale();
   const wd = (d: string) =>
     new Intl.DateTimeFormat(locale, {
@@ -537,6 +541,65 @@ export function WeatherView({
       timeZone: "UTC",
     }).format(new Date(`${d}T00:00:00Z`));
   if (!day && !now) return <p className="muted text-sm">—</p>;
+  const extra = (
+    <>
+        {hours && hours.length > 0 && (
+          <div
+            className="mt-3 flex gap-2 overflow-x-auto pb-1 text-center text-xs"
+            tabIndex={0}
+            role="region"
+            aria-label={t("hourly")}
+          >
+            {hours
+              .filter((_, i) => i % 3 === 0)
+              .map((h) => (
+                <div
+                  key={h.time}
+                  className="min-w-12 rounded-lg bg-ink-50 px-1.5 py-1"
+                >
+                  <div className="muted">
+                    {t("hourLabel", { h: Number(h.time.slice(11, 13)) })}
+                  </div>
+                  <div className="font-semibold text-ink-900">
+                    {h.temp !== undefined ? Math.round(h.temp) : "-"}°
+                  </div>
+                  <div className="text-2xs text-ink-700">
+                    <Icon name="umbrella" className="inline h-3.5 w-3.5 align-[-2px]" />{h.rainProb ?? 0}%
+                  </div>
+                </div>
+              ))}
+          </div>
+        )}
+        {days && days.length > 0 && (
+          <div className="mt-3">
+            <p className="muted mb-1 text-xs">{t("nextDays")}</p>
+            <ul className="divide-y divide-[var(--line)]">
+              {days.map((d) => (
+                <li
+                  key={d.date}
+                  className="flex items-center gap-2 py-1.5 text-xs"
+                >
+                  <span className="w-16 shrink-0 font-semibold text-ink-800">
+                    {d.date.slice(5).replace("-", "/")} ({wd(d.date)})
+                  </span>
+                  <Icon
+                    name={SKY_ICON[d.sky || "cloudy"]}
+                    className="h-4 w-4 shrink-0 text-brand-500"
+                  />
+                  <span className="text-ink-900">
+                    {d.tMin !== undefined ? Math.round(d.tMin) : "-"}° /{" "}
+                    {d.tMax !== undefined ? Math.round(d.tMax) : "-"}°
+                  </span>
+                  <span className="ml-auto text-ink-700">
+                    <Icon name="umbrella" className="inline h-3.5 w-3.5 align-[-2px]" /> {d.rainProb ?? "-"}%
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+    </>
+  );
   return (
     <div>
       <div className="flex items-center gap-3">
@@ -545,7 +608,7 @@ export function WeatherView({
           className="h-10 w-10 text-brand-500"
         />
         <div>
-          <p className="text-2xl font-bold leading-tight text-ink-900">
+          <p className="text-3xl font-bold leading-tight text-ink-900">
             {now?.temp !== undefined
               ? `${Math.round(now.temp)}°C`
               : `${day?.tMax ?? "-"}°C`}
@@ -558,60 +621,13 @@ export function WeatherView({
           )}
         </div>
       </div>
-      {hours && hours.length > 0 && (
-        <div
-          className="mt-3 flex gap-2 overflow-x-auto pb-1 text-center text-xs"
-          tabIndex={0}
-          role="region"
-          aria-label={t("hourly")}
-        >
-          {hours
-            .filter((_, i) => i % 3 === 0)
-            .map((h) => (
-              <div
-                key={h.time}
-                className="min-w-12 rounded-lg bg-ink-50 px-1.5 py-1"
-              >
-                <div className="muted">
-                  {t("hourLabel", { h: Number(h.time.slice(11, 13)) })}
-                </div>
-                <div className="font-semibold text-ink-900">
-                  {h.temp !== undefined ? Math.round(h.temp) : "-"}°
-                </div>
-                <div className="text-2xs text-ink-700">
-                  <Icon name="umbrella" className="inline h-3.5 w-3.5 align-[-2px]" />{h.rainProb ?? 0}%
-                </div>
-              </div>
-            ))}
-        </div>
-      )}
-      {days && days.length > 0 && (
-        <div className="mt-3">
-          <p className="muted mb-1 text-xs">{t("nextDays")}</p>
-          <ul className="divide-y divide-[var(--line)]">
-            {days.map((d) => (
-              <li
-                key={d.date}
-                className="flex items-center gap-2 py-1.5 text-xs"
-              >
-                <span className="w-16 shrink-0 font-semibold text-ink-800">
-                  {d.date.slice(5).replace("-", "/")} ({wd(d.date)})
-                </span>
-                <Icon
-                  name={SKY_ICON[d.sky || "cloudy"]}
-                  className="h-4 w-4 shrink-0 text-brand-500"
-                />
-                <span className="text-ink-900">
-                  {d.tMin !== undefined ? Math.round(d.tMin) : "-"}° /{" "}
-                  {d.tMax !== undefined ? Math.round(d.tMax) : "-"}°
-                </span>
-                <span className="ml-auto text-ink-700">
-                  <Icon name="umbrella" className="inline h-3.5 w-3.5 align-[-2px]" /> {d.rainProb ?? "-"}%
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
+      {fold ? (
+        <details className="mt-2">
+          <summary className="tap inline-flex min-h-11 cursor-pointer items-center text-sm font-semibold text-brand-700">{tc("detail")}</summary>
+          {extra}
+        </details>
+      ) : (
+        extra
       )}
     </div>
   );
@@ -624,7 +640,7 @@ export function CrowdGauge({ day }: { day: CrowdDay }) {
       <p className="muted text-xs">{t("crowdToday")}</p>
       <div className="mt-0.5 flex items-center gap-2">
         <span
-          className={`text-2xl font-bold leading-tight ${CROWD_COLOR[day.level]}`}
+          className={`text-3xl font-bold leading-tight ${CROWD_COLOR[day.level]}`}
         >
           {day.score}
         </span>

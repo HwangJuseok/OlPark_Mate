@@ -297,6 +297,7 @@ async function WeatherCard({ today, weatherP }: { today: string; weatherP: Promi
         days={weather?.data.days
           .filter((d) => d.date > today)
           .slice(0, 3)}
+        fold
       />
       {weather && <SourceBadge sources={[weather.source]} />}
     </Card>
@@ -331,7 +332,9 @@ async function CrowdCard({ crowdP, cityP, lang }: { crowdP: Promise<Crowd>; city
     >
       <CrowdGauge day={cd} />
       {city && (
-        <div className="mt-3 rounded-xl bg-ink-50 p-3">
+        <details className="mt-2">
+          <summary className="tap inline-flex min-h-11 cursor-pointer items-center text-sm font-semibold text-brand-700">{t("common.detail")}</summary>
+        <div className="mt-1 rounded-xl bg-ink-50 p-3">
           <p className="muted text-xs">{t("home.crowdLiveTitle")}</p>
           <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-sm font-semibold text-ink-900">
             <span
@@ -348,6 +351,7 @@ async function CrowdCard({ crowdP, cityP, lang }: { crowdP: Promise<Crowd>; city
             {t("common.observedAt", { time: city.data.time.slice(11) })}
           </p>
         </div>
+        </details>
       )}
       <SourceBadge
         sources={[...crowd.sources, ...(city ? [city.source] : [])]}
