@@ -1,0 +1,30 @@
+{"id":"c-ko-01","lang":"ko","q":"똥마려","expect":["find_facilities"]}
+{"id":"c-ko-02","lang":"ko","q":"화장실 어디","expect":["find_facilities"]}
+{"id":"c-ko-03","lang":"ko","q":"주차 몇시에 빼야됨","expect":["predict_exit_wait","plan_trip_home"]}
+{"id":"c-ko-04","lang":"ko","q":"공연끝나구 언제나가","expect":["predict_exit_wait","plan_trip_home"]}
+{"id":"c-ko-05","lang":"ko","q":"지금 주차장 꽉찼냐","expect":["get_parking_status"]}
+{"id":"c-ko-06","lang":"ko","q":"물마실데 있음?","expect":["find_facilities"]}
+{"id":"c-ko-07","lang":"ko","q":"담배 어디서 피움","expect":["find_facilities"]}
+{"id":"c-ko-08","lang":"ko","q":"낼 비옴?","expect":["get_weather"]}
+{"id":"c-ko-09","lang":"ko","q":"지갑 잃어버림 ㅠㅠ","expect":["search_lost_items","search_faq"]}
+{"id":"c-ko-10","lang":"ko","q":"케이스포돔 가는길 계단없는걸로","expect":["get_station_access","plan_trip_home"]}
+{"id":"c-en-01","lang":"en","q":"where toilet","expect":["find_facilities"]}
+{"id":"c-en-02","lang":"en","q":"need a restroom asap","expect":["find_facilities"]}
+{"id":"c-en-03","lang":"en","q":"when shud i leave after the show","expect":["predict_exit_wait","plan_trip_home"]}
+{"id":"c-en-04","lang":"en","q":"parking full rn?","expect":["get_parking_status"]}
+{"id":"c-en-05","lang":"en","q":"any concerts this wknd","expect":["get_events"]}
+{"id":"c-en-06","lang":"en","q":"gonna rain tmrw?","expect":["get_weather"]}
+{"id":"c-en-07","lang":"en","q":"lost my phone help","expect":["search_lost_items","search_faq"]}
+{"id":"c-en-08","lang":"en","q":"wheelchair route to kspo dome from subway","expect":["get_station_access","plan_trip_home"]}
+{"id":"c-ja-01","lang":"ja","q":"トイレどこ","expect":["find_facilities"]}
+{"id":"c-ja-02","lang":"ja","q":"駐車場いまいっぱい？","expect":["get_parking_status"]}
+{"id":"c-ja-03","lang":"ja","q":"ライブ終わったらいつ出ればいい？","expect":["predict_exit_wait","plan_trip_home"]}
+{"id":"c-ja-04","lang":"ja","q":"あした雨ふる？","expect":["get_weather"]}
+{"id":"c-ja-05","lang":"ja","q":"財布おとした","expect":["search_lost_items","search_faq"]}
+{"id":"c-ja-06","lang":"ja","q":"自販機ある？","expect":["find_facilities"]}
+{"id":"c-zh-01","lang":"zh","q":"厕所在哪","expect":["find_facilities"]}
+{"id":"c-zh-02","lang":"zh","q":"停车场现在满了吗","expect":["get_parking_status"]}
+{"id":"c-zh-03","lang":"zh","q":"演唱会结束啥时候走","expect":["predict_exit_wait","plan_trip_home"]}
+{"id":"c-zh-04","lang":"zh","q":"明天下雨不","expect":["get_weather"]}
+{"id":"c-zh-05","lang":"zh","q":"手机丢了咋办","expect":["search_lost_items","search_faq"]}
+{"id":"c-zh-06","lang":"zh","q":"这周末有啥演出","expect":["get_events"]}
