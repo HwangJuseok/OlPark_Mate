@@ -4,7 +4,8 @@
  *  ② 예시 칩 3개를 하나씩 눌러 같은 흐름으로 답이 오는지(4개 언어)
  *  ③ 좁은 화면(390px)에서 입력창·보내기·칩이 가로로 넘치지 않는지
  * 선행: npm run build && npx next start -p 3101 (실제 키로 답을 받으려면 .env)
- * 사용: BASE_URL=http://localhost:3101 npx tsx scripts/check-home-ask.ts [--langs=ko,en] [--no-chips]
+ * 사용: BASE_URL=http://localhost:3101 npx tsx scripts/check-home-ask.ts [--langs=ko,en] [--no-chips] [--no-myshow]
+ *  ④ '내 공연'을 저장한 상태(초록 영역이 여정 카드로 바뀜)에서도 입력창 1개·칩 3개가 있고 같은 흐름으로 답하는지
  * 하나라도 실패하면 종료 코드 1. 답은 앞 140자만 출력한다.
  */
 import { chromium, type Page } from "@playwright/test";
@@ -13,6 +14,9 @@ const BASE = process.env.BASE_URL ?? "http://localhost:3101";
 const arg = (k: string) => process.argv.find((a) => a.startsWith(`--${k}=`))?.split("=")[1];
 const LANGS = (arg("langs") ?? "ko,en,ja,zh").split(",") as ("ko" | "en" | "ja" | "zh")[];
 const CHIPS = !process.argv.includes("--no-chips");
+const MYSHOW_CHECK = !process.argv.includes("--no-myshow");
+/** '내 공연' 저장값(scripts/screenshots.ts 와 같은 공연) */
+const MYSHOW = JSON.stringify({ id: "PF297746", title: "[서울] 2026 이승철 40주년 콘서트 [THE VOICE: LEE SEUNG CHUL]", venue: "kspodome", venueName: "KSPO DOME(체조경기장)", startDate: "2026-12-04", endDate: "2026-12-06", schedule: "금요일(19:00), 토요일 ~ 일요일(16:00)", runtimeMin: 120, date: "2026-12-04" });
 const TYPED: Record<string, string> = { ko: "올림픽공원 주차장 지금 붐벼요?", en: "Is the Olympic Park parking busy now?", ja: "オリンピック公園の駐車場は今混んでいますか？", zh: "奥林匹克公园停车场现在拥挤吗？" };
 
 // 챗봇은 IP 당 분당 8회(lib/chat/guard.ts) — 질문 사이에 8초를 둔다. 제한에 걸린 답은 실패로 센다
@@ -80,6 +84,29 @@ async function main() {
       }
     }
     await ctx.close();
+  }
+  // ④ '내 공연' 저장 상태: 초록 영역이 여정 카드로 바뀌어도 입력창이 하나 있고 같은 흐름으로 답한다
+  if (MYSHOW_CHECK) {
+    for (const lang of LANGS) {
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+      await ctx.addCookies([{ name: "olpark_locale", value: lang, domain: host, path: "/" }]);
+      await ctx.addInitScript((v) => localStorage.setItem("olpark_myshow", v), MYSHOW);
+      const page = await ctx.newPage();
+      console.log(`[${lang} · 내 공연 저장]`);
+      await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
+      await page.locator('[aria-labelledby="myshow-title"]').waitFor({ timeout: 15000 });
+      const forms = await page.locator('form[role="search"]').count();
+      if (forms !== 1) fail(`입력창이 ${forms}개(1개여야 함)`);
+      const chips = await page.locator('form[role="search"] + ul a').count();
+      if (chips !== 3) fail(`예시 칩이 ${chips}개`);
+      const input = page.locator('form[role="search"] input[name="q"]');
+      const q = TYPED[lang];
+      await pause();
+      await input.fill(q);
+      await input.press("Enter");
+      console.log(`  ✓ 입력창 1개·칩 ${chips}개, 입력 '${q}' → ${(await waitReply(page, q)).slice(0, 140)}`);
+      await ctx.close();
+    }
   }
   await browser.close();
   console.log(bad ? `실패 ${bad}건` : "모두 통과");

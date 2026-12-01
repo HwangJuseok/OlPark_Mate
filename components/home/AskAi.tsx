@@ -15,14 +15,15 @@ export function chatHref(q: string) {
  * 홈 첫 화면(초록 면) 'AI에게 바로 묻기': 입력창 + 보내기 + 예시 질문 칩 3개.
  * 주 행동('어떤 공연이에요?'·계단 없는 길 스위치) 아래 줄에 둔다 — 위계는 그 두 버튼이 먼저.
  */
-export function AskAi() {
+export function AskAi({ standalone = false }: { standalone?: boolean } = {}) {
   const t = useTranslations("journey.ask");
   const router = useRouter();
   const id = useId();
   const [q, setQ] = useState("");
   const examples = [t("ex1"), t("ex2"), t("ex3")];
   return (
-    <div className="mt-4 border-t border-white/40 pt-4">
+    <div className={standalone ? "" : "mt-4 border-t border-white/40 pt-4"}>
+      {standalone && <p className="mb-3 text-base font-bold">{t("label")}</p>}
       <form
         role="search"
         aria-label={t("label")}

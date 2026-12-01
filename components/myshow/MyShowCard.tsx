@@ -12,6 +12,7 @@ import { mw, stationName } from "@/lib/map/stationNames";
 import { useStepFree } from "@/lib/map/useStepFree";
 import { downloadIcs, MY_SHOW_KEY, parseMyShow, SEATVIEW_OF, showTimes, writeMyShow } from "@/lib/myshow";
 import type { Lang } from "@/lib/tools/types";
+import { AskAi } from "@/components/home/AskAi";
 
 const subscribe = (cb: () => void) => {
   window.addEventListener("storage", cb);
@@ -40,6 +41,7 @@ const ZONE_GATE = new Set(["east2", "south2", "north2"]);
 export function MyShowCard({ today }: { today: string }) {
   const t = useTranslations("myshow");
   const j = useTranslations("journey");
+  const a = useTranslations("journey.ask");
   const locale = useLocale();
   const lang = locale as Lang;
   const raw = useSyncExternalStore(subscribe, snapshot, () => null);
@@ -136,6 +138,7 @@ export function MyShowCard({ today }: { today: string }) {
   ];
 
   return (
+    <>
     <section className="card mb-3 p-5 shadow-card lg:mb-4 lg:p-6" aria-labelledby="myshow-title">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
@@ -190,5 +193,10 @@ export function MyShowCard({ today }: { today: string }) {
         <span className="muted ml-auto">{j("estimateNote")}</span>
       </div>
     </section>
+    {/* '내 공연'을 저장하면 홈의 초록 영역(GoToShow)이 이 여정 카드로 바뀐다 — AI에게 바로 묻기는 그 아래 같은 초록 면에 그대로 둔다 */}
+    <section className="card mb-3 bg-brand-solid p-5 text-white lg:mb-4 lg:p-6" aria-label={a("label")}>
+      <AskAi standalone />
+    </section>
+    </>
   );
 }

@@ -32,6 +32,16 @@ describe("홈 초록 영역", () => {
     expect(readFileSync("app/page.tsx", "utf8")).not.toMatch(/home\.askAi/);
   });
 
+  it("'내 공연' 저장 상태: 초록 영역이 여정 카드로 바뀌어도 그 아래 초록 면에 같은 입력창·칩을 그린다", () => {
+    const card = readFileSync("components/myshow/MyShowCard.tsx", "utf8");
+    expect(card).toMatch(/<AskAi standalone \/>/);
+    // 여정 카드 섹션 뒤(같은 반환 안)에 있다
+    expect(card.indexOf("<AskAi standalone />")).toBeGreaterThan(card.indexOf('aria-labelledby="myshow-title"'));
+    // 저장한 공연이 없을 때만 보이는 GoToShow 와 저장했을 때만 보이는 MyShowCard 가 둘 다 입력창을 갖는다 → 어느 상태든 홈에 입력창이 하나 있다
+    expect(readFileSync("components/home/GoToShow.tsx", "utf8")).toMatch(/if \(parseMyShow\(raw\)\) return null;/);
+    expect(card).toMatch(/if \(!s\) return null;/);
+  });
+
   it("4개 언어 문구: 라벨·자리표시·보내기·예시 칩 3개가 모두 있고, ko·en 자리표시는 정한 문구다", () => {
     for (const l of LANGS) {
       const a = msgs[l].journey.ask;
