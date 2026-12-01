@@ -3,7 +3,7 @@ import path from "node:path";
 import { createAdapter } from "../adapter";
 import { ApiError, parkingKey } from "../keys";
 import type { ParkingLive } from "../types";
-import { liveComparable, liveLevel } from "../parkingBaseline";
+import { liveComparable, liveLevel, liveLongTermEst } from "../parkingBaseline";
 import { dayType } from "../../time";
 
 /**
@@ -25,6 +25,10 @@ export interface ParkingLiveEx extends ParkingLive {
   level?: "smooth" | "busy" | "full";
   /** 판단 보류: 받은 시각(KST)이 실시간 대수를 2025 기록과 견줄 수 없는 시간대라 단계(level)를 내지 않음(D-084). 대수는 그대로 */
   held?: boolean;
+  /** 보정(D-085): 견줄 수 있는 시간대면 장기 주차 추정분을 뺀 대수로 occupancyPct·level 을 매긴다. total 은 원시 대수 그대로 */
+  correctedTotal?: number;
+  longTermEst?: number;
+  rawOccupancyPct?: number;
   capacityEst?: number;
   thresholds?: { busyPct: number; fullPct: number };
 }
@@ -42,7 +46,8 @@ export function calibration(): { capacityEst: number; thresholds: { busyPct: num
 
 /**
  * 실시간 대수 → 점유율·단계(lib/data/parkingBaseline.ts 의 liveLevel 과 같은 함수). 받은 시각(KST)의 요일 유형·시간대가
- * 견줄 수 없는 시간대(liveComparable=false, 평일 21 ~ 8시·주말·공휴일 22 ~ 9시)면 단계를 내지 않고 held 로 표시한다(D-084)
+ * 견줄 수 없는 시간대(liveComparable=false, 평일 21 ~ 8시·주말·공휴일 22 ~ 9시)면 단계를 내지 않고 held 로 표시한다(D-084).
+ * 견줄 수 있는 시간대는 장기 주차 추정분을 뺀 보정 대수로 매긴다(D-085)
  */
 export function withOccupancy(total: number, observedAt: string, state: ParkingLiveEx["state"]): ParkingLiveEx {
   const cal = calibration();
@@ -50,8 +55,9 @@ export function withOccupancy(total: number, observedAt: string, state: ParkingL
   if (!cal) return base;
   const kst = new Date(Date.parse(observedAt) + 9 * 3600_000);
   const comparable = liveComparable(dayType(kst.toISOString().slice(0, 10)), kst.getUTCHours());
-  const { occupancyPct, level } = liveLevel(total, cal, comparable);
-  return { ...base, occupancyPct, ...(level ? { level } : { held: true }), capacityEst: cal.capacityEst, thresholds: cal.thresholds };
+  const { occupancyPct, level, correctedTotal, longTermEst, rawOccupancyPct } = liveLevel(total, cal, comparable, liveLongTermEst());
+  const corr = correctedTotal !== undefined ? { correctedTotal, longTermEst, rawOccupancyPct } : {};
+  return { ...base, occupancyPct, ...(level ? { level } : { held: true }), ...corr, capacityEst: cal.capacityEst, thresholds: cal.thresholds };
 }
 
 type Raw = { parking_sum?: number | string; resultCode?: string; error?: string }[] | { resultCode?: string; error?: string };

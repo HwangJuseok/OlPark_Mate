@@ -56,6 +56,7 @@
     "levelHeld": "Not judged",
     "parkingHeld": "At this hour the live count may include long-term parked cars, so we do not judge whether the lots are busy.",
     "parkingHeldWhy": "According to the provider, long-term parking has no end date recorded, so the live count may not be accurate.",
+    "parkingCorrected": "Subtracting an estimated ~{lt} long-term parked cars leaves about {ct}, {pct}% of the estimated capacity ({cap} cars). The long-term figure is an estimate based on late-night live counts measured on {date}.",
     "howCalc": "How this is calculated",
     "occupancyHow": "100% = the most cars parked at once in 2025 ({cap}). Compared with per-zone congestion records, zones were often busy above {busy}% and full above {full}%. This is an estimate, not official capacity.",
     "zonesTitle": "Congestion by zone",

@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { CongestionLevel } from "./types";
+import { dayType } from "../time";
 
 /**
  * 시간대별 주차 기준선(F-07, D-082) — data/processed/parking-hour-baseline.json(scripts/build-parking-baseline.ts 가
@@ -68,6 +69,15 @@ export interface ParkingJudgement {
   eventDayPeak: { median: number; max: number; days: number };
   /** 지금 대수가 공연일 하루 최대(중앙값)의 몇 %인가. 실시간 값이 없으면 평소 중앙값 기준. 견줄 수 없는 시간대의 실시간 값이면 null */
   pctOfEventDayPeak: number | null;
+  /**
+   * 보정 대수(D-085) = max(0, 실시간 대수 − 장기 주차 추정분). 견줄 수 있는 시간대의 실시간 값에만 있다 —
+   * 이때 level·occupancyPct·vsUsual·pctOfEventDayPeak 는 모두 이 값으로 매긴다. 원시 대수는 응답의 liveTotal 에 그대로 있다
+   */
+  correctedTotal?: number;
+  /** 장기 주차 추정분(대) — 2026-11-30 심야 실측 바닥값 중앙값 − 그날 요일 유형·시간대의 2025 재차 중앙값(liveLongTermEst) */
+  longTermEst?: number;
+  /** 원시 대수(빼기 전) 기준 점유율(%) */
+  rawOccupancyPct?: number;
 }
 
 /**
@@ -81,17 +91,45 @@ export function liveComparable(dt: "weekday" | "weekend", hour: number, base: Pa
 }
 
 /**
+ * 장기 주차 추정분(D-085) = 실시간 심야 바닥값(liveNightFloor) 중앙값 − 바닥값을 잰 날의 요일 유형·시간대 2025 재차 중앙값.
+ * 제공 기관 설명(장기 주차는 종료일이 표기되지 않아 실제 주차 대수가 정확하지 않을 수 있음)에 따라, 실시간 집계에 늘 얹혀 있는 몫을
+ * 2026-11-30 심야 실측으로 추정한 값이다(약 868대 = 1,090 − 222). 파일 값에서 계산하고 숫자를 따로 적어 두지 않는다. 값이 없으면 null(보정 안 함)
+ */
+export function liveLongTermEst(base: ParkingBaseline | null = parkingBaseline()): number | null {
+  const f = base?.liveNightFloor;
+  const hour = Number(f?.window.slice(0, 2));
+  const u = f && Number.isInteger(hour) ? base!.hours[dayType(f.date)]?.[hour] : undefined;
+  return f && u ? Math.max(0, f.median - u.median) : null;
+}
+
+export interface LiveLevel {
+  occupancyPct: number;
+  level: CongestionLevel | null;
+  /** 보정했을 때만: 보정 대수·장기 주차 추정분·원시 기준 점유율(D-085) */
+  correctedTotal?: number;
+  longTermEst?: number;
+  rawOccupancyPct?: number;
+}
+
+/**
  * 실시간 대수 → 점유율·혼잡 단계. 홈 주차 카드·챗봇·MCP(get_parking_status) 가 모두 이 함수로 단계를 받는다
- * (lib/data/adapters/parkingLive.ts 의 withOccupancy, 아래 judgeParking). 견줄 수 없는 시간대면 단계 없음(null = 판단 보류, D-084)
+ * (lib/data/adapters/parkingLive.ts 의 withOccupancy, 아래 judgeParking). 견줄 수 없는 시간대면 단계 없음(null = 판단 보류, D-084).
+ * longTermEst 를 주면(실시간 값) 견줄 수 있는 시간대에는 보정 대수 max(0, total − longTermEst)로 점유율·단계를 매긴다(D-085).
+ * 견줄 수 없는 시간대는 D-084 와 똑같다(원시 대수의 점유율, 단계 없음)
  */
 export function liveLevel(
   total: number,
   cal: { capacityEst: number; thresholds: { busyPct: number; fullPct: number } },
   comparable: boolean,
-): { occupancyPct: number; level: CongestionLevel | null } {
-  const occupancyPct = Math.round((total / cal.capacityEst) * 100);
-  if (!comparable) return { occupancyPct, level: null };
-  return { occupancyPct, level: occupancyPct >= cal.thresholds.fullPct ? "full" : occupancyPct >= cal.thresholds.busyPct ? "busy" : "smooth" };
+  longTermEst: number | null = null,
+): LiveLevel {
+  const pct = (n: number) => Math.round((n / cal.capacityEst) * 100);
+  const rawOccupancyPct = pct(total);
+  if (!comparable) return { occupancyPct: rawOccupancyPct, level: null };
+  const correctedTotal = longTermEst === null ? total : Math.max(0, total - longTermEst);
+  const occupancyPct = pct(correctedTotal);
+  const level: CongestionLevel = occupancyPct >= cal.thresholds.fullPct ? "full" : occupancyPct >= cal.thresholds.busyPct ? "busy" : "smooth";
+  return longTermEst === null ? { occupancyPct, level } : { occupancyPct, level, correctedTotal, longTermEst, rawOccupancyPct };
 }
 
 export function judgeParking(
@@ -108,9 +146,12 @@ export function judgeParking(
   // 평소 상위 10% 값이 실시간 집계의 심야 바닥값에 못 미치는 시간대는 두 값의 집계 기준이 달라 견주지 않는다
   const comparable = liveComparable(dt, hour, base);
   // 실시간 대수는 견줄 수 없는 시간대면 단계를 내지 않는다(판단 보류). 실시간 값이 없을 때의 평소 중앙값 판단은 예전과 같다
-  const { occupancyPct, level } = liveLevel(ref, cal, liveTotal === null || comparable);
+  // 실시간 값이면 장기 주차 추정분을 빼고(D-085) 매긴다. 평소 중앙값(입출차 기록)은 빼지 않는다
+  const lv = liveLevel(ref, cal, liveTotal === null || comparable, liveTotal === null ? null : liveLongTermEst(base));
+  const { occupancyPct, level } = lv;
+  const cmp = lv.correctedTotal ?? ref;
   const held = liveTotal !== null && !comparable;
-  const vsUsual: VsUsual | null = liveTotal === null || !comparable ? null : liveTotal < u.p25 ? "lower" : liveTotal <= u.p75 ? "similar" : liveTotal <= u.p90 ? "higher" : "muchHigher";
+  const vsUsual: VsUsual | null = liveTotal === null || !comparable ? null : cmp < u.p25 ? "lower" : cmp <= u.p75 ? "similar" : cmp <= u.p90 ? "higher" : "muchHigher";
   return {
     level,
     held,
@@ -123,6 +164,7 @@ export function judgeParking(
     liveFloor: floor ? { median: floor.median, date: floor.date, window: floor.window } : undefined,
     usual: { dayType: dt, hour, median: u.median, p90: u.p90, p25: u.p25, p75: u.p75, days: u.n },
     eventDayPeak: { median: base.eventDayPeak.median, max: base.eventDayPeak.max, days: base.eventDayPeak.days },
-    pctOfEventDayPeak: liveTotal !== null && !comparable ? null : Math.round((ref / base.eventDayPeak.median) * 100),
+    pctOfEventDayPeak: liveTotal !== null && !comparable ? null : Math.round((cmp / base.eventDayPeak.median) * 100),
+    ...(lv.correctedTotal !== undefined ? { correctedTotal: lv.correctedTotal, longTermEst: lv.longTermEst, rawOccupancyPct: lv.rawOccupancyPct } : {}),
   };
 }

@@ -1,12 +1,14 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { judgeParking, type ParkingBaseline } from "@/lib/data/parkingBaseline";
+import { judgeParking, liveLongTermEst, type ParkingBaseline } from "@/lib/data/parkingBaseline";
 import { judgementText } from "@/lib/tools/parking";
 
 /** F-07: 혼잡도 기록이 없는 시간대·실시간 값을 못 받을 때도 주차 혼잡 판단을 내린다 */
 const base = JSON.parse(readFileSync("data/processed/parking-hour-baseline.json", "utf8")) as ParkingBaseline;
 const cal = JSON.parse(readFileSync("data/processed/parking-calibration.json", "utf8")) as { capacityEst: number; thresholds: { busyPct: number; fullPct: number } };
 const LANGS = ["ko", "en", "ja", "zh"] as const;
+/** D-085: 낮 시간대 실시간 값은 장기 주차 추정분을 뺀 뒤 매긴다 — 아래 기대값은 보정 대수 기준으로 원시 대수에 추정분을 더해 넣는다 */
+const est = liveLongTermEst(base)!;
 
 describe("주차 기준선 파일", () => {
   it("요일 유형마다 24시간이 있고 분위수가 순서대로다", () => {
@@ -26,7 +28,7 @@ describe("주차 기준선 파일", () => {
 
 describe("judgeParking", () => {
   it("실시간 값이 있으면 보정값(추정 수용량·혼잡·만차 기준)으로 등급을 매긴다", () => {
-    const at = (n: number) => judgeParking(n, "weekend", 15, cal, base)!;
+    const at = (n: number) => judgeParking(n + est, "weekend", 15, cal, base)!; // n = 보정 대수
     const busyAt = Math.ceil((cal.thresholds.busyPct / 100) * cal.capacityEst) + 5;
     const fullAt = Math.ceil((cal.thresholds.fullPct / 100) * cal.capacityEst) + 5;
     expect(at(300).level).toBe("smooth");
@@ -37,11 +39,12 @@ describe("judgeParking", () => {
 
   it("낮 시간대는 평소(같은 요일 유형·시간대)와 견주고 공연일 하루 최대 대비 비율을 준다", () => {
     const u = base.hours.weekend[15];
-    expect(judgeParking(u.p25 - 1, "weekend", 15, cal, base)!.vsUsual).toBe("lower");
-    expect(judgeParking(u.median, "weekend", 15, cal, base)!.vsUsual).toBe("similar");
-    expect(judgeParking(u.p75 + 1, "weekend", 15, cal, base)!.vsUsual).toBe("higher");
-    expect(judgeParking(u.p90 + 1, "weekend", 15, cal, base)!.vsUsual).toBe("muchHigher");
-    const j = judgeParking(u.median, "weekend", 15, cal, base)!;
+    // 원시 대수 = 보정 대수 + 추정분(D-085)
+    expect(judgeParking(u.p25 - 1 + est, "weekend", 15, cal, base)!.vsUsual).toBe("lower");
+    expect(judgeParking(u.median + est, "weekend", 15, cal, base)!.vsUsual).toBe("similar");
+    expect(judgeParking(u.p75 + 1 + est, "weekend", 15, cal, base)!.vsUsual).toBe("higher");
+    expect(judgeParking(u.p90 + 1 + est, "weekend", 15, cal, base)!.vsUsual).toBe("muchHigher");
+    const j = judgeParking(u.median + est, "weekend", 15, cal, base)!;
     expect(j.comparable).toBe(true);
     expect(j.pctOfEventDayPeak).toBe(Math.round((u.median / base.eventDayPeak.median) * 100));
   });

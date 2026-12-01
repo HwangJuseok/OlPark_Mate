@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { judgeParking, liveComparable, liveLevel, type ParkingBaseline } from "@/lib/data/parkingBaseline";
+import { judgeParking, liveComparable, liveLevel, liveLongTermEst, type ParkingBaseline } from "@/lib/data/parkingBaseline";
 import { withOccupancy } from "@/lib/data/adapters/parkingLive";
 import { judgementText, type ParkingData } from "@/lib/tools/parking";
 
@@ -17,6 +17,9 @@ const oldLevel = (n: number) => {
   const pct = Math.round((n / cal.capacityEst) * 100);
   return pct >= cal.thresholds.fullPct ? "full" : pct >= cal.thresholds.busyPct ? "busy" : "smooth";
 };
+/** D-085: 견줄 수 있는 시간대의 실시간 값은 장기 주차 추정분을 뺀 (대수 − 추정분)에 옛 식을 적용한 것과 같다 */
+const est = liveLongTermEst(base)!;
+const corrLevel = (n: number) => oldLevel(Math.max(0, n - est));
 
 describe("비교 불가 시간대: 단계 없음(판단 보류)", () => {
   it("평일 6시 1,551대 → 단계 없음·held, 대수와 점유율 숫자는 그대로", () => {
@@ -63,19 +66,19 @@ describe("비교 불가 시간대: 단계 없음(판단 보류)", () => {
   });
 });
 
-describe("비교 가능 시간대: 예전과 같다", () => {
-  it("liveLevel 은 견줄 수 있으면 예전 식과 같은 단계를 낸다", () => {
-    for (let n = 0; n <= 4000; n += 7) expect(liveLevel(n, cal, true).level).toBe(oldLevel(n));
+describe("비교 가능 시간대: (대수 − 장기 주차 추정분)에 예전 식을 적용한다(D-085)", () => {
+  it("liveLevel 은 견줄 수 있으면 (대수 − 추정분)에 예전 식을 적용한 단계를 낸다", () => {
+    for (let n = 0; n <= 4000; n += 7) expect(liveLevel(n, cal, true, est).level).toBe(corrLevel(n));
   });
 
-  it("평일 15시 1,551대 → 예전처럼 단계·평소 대비·공연일 최대 대비를 낸다", () => {
+  it("평일 15시 1,551대 → 보정 대수로 단계·평소 대비·공연일 최대 대비를 낸다", () => {
     const j = judgeParking(1551, "weekday", 15, cal, base)!;
     expect(j.held).toBe(false);
-    expect(j.level).toBe(oldLevel(1551));
+    expect(j.level).toBe(corrLevel(1551));
     expect(j.vsUsual).not.toBeNull();
     expect(j.pctOfEventDayPeak).not.toBeNull();
     const r = withOccupancy(1551, "2026-12-01T06:00:00.000Z", "ok"); // 15:00 KST
-    expect(r.level).toBe(oldLevel(1551));
+    expect(r.level).toBe(corrLevel(1551));
     expect(r.held).toBeUndefined();
   });
 
@@ -118,12 +121,12 @@ describe("get_parking_status: 판단 보류면 공영주차장을 권하지 않�
     }
   });
 
-  it("15:00(화) 같은 대수: 예전처럼 단계를 내고, 붐비면 공영주차장을 권한다", async () => {
+  it("15:00(화) 같은 대수: 보정 대수로 단계를 내고, 붐비면 공영주차장을 권한다(D-085)", async () => {
     const rs = await run("2026-12-01T15:00:00+09:00");
     for (const r of rs) {
       expect(r.data.held).toBeUndefined();
-      expect(r.data.level).toBe(oldLevel(1551));
-      expect(r.data.parkBusy).toBe(oldLevel(1551) !== "smooth");
+      expect(r.data.level).toBe(corrLevel(1551));
+      expect(r.data.parkBusy).toBe(corrLevel(1551) !== "smooth" || (r.data.fullShareNow ?? 0) >= 0.3);
       if (r.data.parkBusy && r.data.publicLots?.length) expect(r.summary).toMatch(/공영주차장|public lots|公営駐車場|公营停车场/);
     }
   });

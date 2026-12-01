@@ -131,6 +131,8 @@ const VS_WORD: Record<NonNullable<ParkingJudgement["vsUsual"]>, Record<PLang, st
   muchHigher: { ko: "아주 많은 편이에요(상위 10%를 넘어요)", en: "much more than usual (above the top 10%)", ja: "かなり多めです(上位10%超)", zh: "明显偏多(超过前10%)" },
 };
 const num = (n: number) => n.toLocaleString("en-US");
+/** 추정이 섞인 대수는 10대 단위로 말한다(D-085: 868 → 약 870) */
+const r10 = (n: number) => Math.round(n / 10) * 10;
 
 /**
  * 판단 문장(4개 언어 같은 내용) — 혼잡도 기록이 없는 시간대에도, 실시간 값을 못 받아도 "판단 불가"로 끝내지 않는다(F-07).
@@ -153,6 +155,18 @@ export function judgementText(j: ParkingJudgement, lang: PLang): string {
     }[lang];
   }
   const lv = LEVEL_WORD[j.level][lang];
+  // 낮(견줄 수 있는 시간대, D-085): 원시 대수(앞 문장)에서 장기 주차 추정분을 뺀 보정 대수로 단계·평소 대비·공연일 최대 대비를 말한다. 표시는 10대 단위로 반올림
+  if (j.basis === "live" && j.correctedTotal !== undefined && j.longTermEst !== undefined) {
+    const lt = num(r10(j.longTermEst));
+    const ct = num(r10(j.correctedTotal));
+    const date = j.liveFloor?.date ?? "";
+    return {
+      ko: ` 판단: ${lv} — 장기 주차 추정 약 ${lt}대를 빼면 약 ${ct}대로, 세 구역 추정 수용량 ${cap}대의 ${j.occupancyPct}%예요(혼잡 ${j.thresholds.busyPct}%·만차 ${j.thresholds.fullPct}%부터, 추정). 장기 주차 추정분은 ${date} 심야 실측에 근거한 추정이에요. 뺀 대수를 평소 ${day} ${u.hour}시(2025년 중앙값 ${num(u.median)}대, 상위 10%인 날 ${num(u.p90)}대)와 견주면 ${VS_WORD[j.vsUsual!].ko}. 공연 있는 날 하루 최대(중앙값 ${num(j.eventDayPeak.median)}대)의 약 ${j.pctOfEventDayPeak}%예요.`,
+      en: ` Verdict: ${lv} — subtracting an estimated ~${lt} long-term parked cars leaves about ${ct} cars, ${j.occupancyPct}% of the estimated ${cap}-car capacity of the three zones (busy from ${j.thresholds.busyPct}%, full from ${j.thresholds.fullPct}%; estimate). The long-term parking figure is an estimate based on late-night live counts measured on ${date}. Compared with a usual ${day} at ${u.hour}:00 (2025 median ${num(u.median)} cars, top-10% days ${num(u.p90)}), the corrected count is ${VS_WORD[j.vsUsual!].en}. It is about ${j.pctOfEventDayPeak}% of a typical show-day peak (median ${num(j.eventDayPeak.median)} cars).`,
+      ja: ` 判断: ${lv} — 長期駐車の推定 約${lt}台を差し引くと約${ct}台で、3区域の推定収容台数 ${cap}台の${j.occupancyPct}%です(混雑 ${j.thresholds.busyPct}%・満車 ${j.thresholds.fullPct}%から、推定)。長期駐車の推定分は${date}深夜の実測にもとづく推定です。差し引いた台数をふだんの${day} ${u.hour}時(2025年の中央値 ${num(u.median)}台、上位10%の日 ${num(u.p90)}台)と比べると${VS_WORD[j.vsUsual!].ja}。公演のある日の1日最大(中央値 ${num(j.eventDayPeak.median)}台)の約${j.pctOfEventDayPeak}%です。`,
+      zh: ` 判断: ${lv} — 减去长期停放车辆估算约${lt}辆后约为${ct}辆，为三个区域估算容量 ${cap}辆的${j.occupancyPct}%(${j.thresholds.busyPct}%起为拥挤，${j.thresholds.fullPct}%起为满车，估算值)。长期停车估算值根据${date}深夜实测得出。扣除后的数量与平时${day} ${u.hour}点(2025年中位数 ${num(u.median)}辆，前10%的日子 ${num(u.p90)}辆)相比${VS_WORD[j.vsUsual!].zh}。约为有演出日单日最高值(中位数 ${num(j.eventDayPeak.median)}辆)的${j.pctOfEventDayPeak}%。`,
+    }[lang];
+  }
   if (j.basis === "live")
     return {
       ko: ` 판단: ${lv} — 세 구역 추정 수용량 ${cap}대의 약 ${j.occupancyPct}%예요(혼잡 ${j.thresholds.busyPct}%·만차 ${j.thresholds.fullPct}%부터, 추정). 평소 ${day} ${u.hour}시(2025년 중앙값 ${num(u.median)}대, 상위 10%인 날 ${num(u.p90)}대)와 견주면 ${VS_WORD[j.vsUsual!].ko}. 공연 있는 날 하루 최대(중앙값 ${num(j.eventDayPeak.median)}대)의 약 ${j.pctOfEventDayPeak}%예요.`,

@@ -340,6 +340,9 @@ function PublicLots({
   );
 }
 
+/** 추정이 섞인 대수는 10대 단위로 보여 준다(D-085) */
+const r10 = (n: number) => Math.round(n / 10) * 10;
+
 /** 주차 현황: 큰 숫자 → 한 줄 상태 → 3칸 단계 막대 → (펼치면) 계산 방법 → 구역별 혼잡도(상태별로 묶음) */
 export function ParkingView({ data }: { data: ParkingData }) {
   const t = useTranslations("home");
@@ -396,10 +399,18 @@ export function ParkingView({ data }: { data: ParkingData }) {
               </div>
             ))}
           </div>
-          <p className="muted mt-1.5 text-xs">
-            {tc("parkingScale", { cap, pct: data.occupancyPct })}{" "}
-            <span className="chip !py-0 text-2xs">{tc("estimate")}</span>
-          </p>
+          {/* 낮(D-085): 큰 숫자는 원시 대수 그대로, 단계·점유율은 장기 주차 추정분을 뺀 보정 대수로 — 둘 다 보인다 */}
+          {j?.basis === "live" && j.correctedTotal !== undefined && j.longTermEst !== undefined ? (
+            <p className="muted mt-1.5 text-xs leading-relaxed">
+              {tc("parkingCorrected", { lt: r10(j.longTermEst).toLocaleString(), ct: r10(j.correctedTotal).toLocaleString(), cap, pct: j.occupancyPct, date: j.liveFloor?.date ?? "" })}{" "}
+              <span className="chip !py-0 text-2xs">{tc("estimate")}</span>
+            </p>
+          ) : (
+            <p className="muted mt-1.5 text-xs">
+              {tc("parkingScale", { cap, pct: data.occupancyPct })}{" "}
+              <span className="chip !py-0 text-2xs">{tc("estimate")}</span>
+            </p>
+          )}
           {j?.basis === "live" && j.vsUsual && (
             <p className="mt-1.5 text-xs leading-relaxed text-ink-800">
               <b>{tc(`parkingVs.${j.vsUsual}`, { day: tc(j.usual.dayType), hour: j.usual.hour })}</b>{" "}

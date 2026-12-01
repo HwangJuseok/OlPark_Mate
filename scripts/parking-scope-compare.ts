@@ -5,6 +5,7 @@
  * 사용: npx tsx scripts/parking-scope-compare.ts → docs/parking-scope.md
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { liveComparable, liveLongTermEst, parkingBaseline } from "../lib/data/parkingBaseline";
 
 const cal = JSON.parse(readFileSync("data/processed/parking-calibration.json", "utf8"));
 const P = cal.previous as { capacityEst: number; busyPct: number; fullPct: number };
@@ -31,6 +32,16 @@ for (const f of files)
   }
 if (best) rows.unshift([`실측 17:00 무렵(${best[2]})`, best[1]]);
 
+// D-085 낮 시간 보정: 장기 주차 추정분(심야 바닥값 중앙값 − 그날 요일 유형·시간대 2025 중앙값)을 parking-hour-baseline.json 에서 계산
+const base = parkingBaseline()!;
+const floor = base.liveNightFloor!;
+const est = liveLongTermEst(base)!;
+const floorHour = Number(floor.window.slice(0, 2));
+const u9 = base.hours.weekday[9];
+const cmpHours = (dt: "weekday" | "weekend") => {
+  const hs = [...Array(24).keys()].filter((h) => liveComparable(dt, h, base));
+  return `${hs[0]} ~ ${hs.at(-1)}시`;
+};
 const thr = (c: typeof N) => `혼잡 ${c.busyPct}%(${Math.round((c.capacityEst * c.busyPct) / 100).toLocaleString()}대) · 만차 ${c.fullPct}%(${Math.round((c.capacityEst * c.fullPct) / 100).toLocaleString()}대)`;
 const md = [
   "# 주차 점유율: 분모·기준의 범위 맞추기",
@@ -68,6 +79,26 @@ const md = [
   "",
   "- **영향 없음.** 사전 고정 예측(`2026-11-29.prediction.json`), 채점 규칙(`2026-11-29-rules.md`), 나우캐스트 모델(`nowcast-model.json`)과 규칙(`2026-11-29-nowcast.md`)은 모두 세 구역 **재차 대수**와 그 감소량만 쓴다. 점유율(%)이나 혼잡·만차 기준은 쓰지 않는다.",
   "- 그래서 이 변경은 오늘 채점 결과를 바꾸지 않는다. 사전 고정 파일은 수정하지 않았다(해시 그대로).",
+  "",
+  "## 낮 시간 보정: 장기 주차 추정분을 뺀다 (2026-12-01, D-085)",
+  "",
+  `- 위 표의 단계는 실시간 **원시** 대수에 분모·기준을 그대로 적용한 것이다. 2026-12-01(화, 공연 없는 날) 09:05·09:10 실측 2,103·2,107대는 평일 9시 2025 중앙값 ${u9.median.toLocaleString()}대(상위 10% ${u9.p90.toLocaleString()}대)보다 약 750대 많아 68 ~ 69% '만차에 가까움'으로 나왔다.`,
+  `- 실시간 집계는 심야에도 약 ${floor.median.toLocaleString()}대 아래로 잘 내려가지 않는다(${floor.date} ${floor.window} 실측). 제공 기관(공공데이터포털 15168686 상세)은 "장기 주차인경우에는 종료일이 표기가 되어 있지 않아 실제 주차대수정보가 정확하지 않을수 있습니다"라고 적었다.`,
+  `- 그래서 견줄 수 있는 시간대(평일 ${cmpHours("weekday")}, 주말·공휴일 ${cmpHours("weekend")})의 실시간 값은 **장기 주차 추정분 ${est.toLocaleString()}대**를 뺀 보정 대수 max(0, 대수 − ${est.toLocaleString()})로 단계·점유율·평소 대비·공연일 최대 대비를 낸다. 추정분 = 심야 바닥값 중앙값 ${floor.median.toLocaleString()}대 − 그날(${floor.date}) 같은 요일 유형 ${floorHour}시의 2025 재차 중앙값 ${(floor.median - est).toLocaleString()}대(\`liveLongTermEst\`, \`data/processed/parking-hour-baseline.json\` 값에서 계산). **${floor.date} 하룻밤 심야 실측에 근거한 추정**이다.`,
+  "- 분모·기준(위)·견줄 수 있는 시간대의 정의는 그대로다. 홈 주차 카드·챗봇·MCP 는 원시 대수와 보정 대수를 함께 보여 준다(`judgement.correctedTotal`·`longTermEst`·`rawOccupancyPct`). 심야·이른 아침은 판단 보류(D-084) 그대로다.",
+  "",
+  "| 값 | 세 구역 재차(원시) | 원시 기준 | 보정 대수 | 보정 기준(D-085) |",
+  "|---|---|---|---|---|",
+  ...rows.map(([n, v]) => {
+    const a = level(v, N), c = Math.max(0, v - est), b = level(c, N);
+    return `| ${n} | ${v.toLocaleString()}대 | ${a.p}% ${a.lv} | ${c.toLocaleString()}대 | ${b.p}% ${b.lv} |`;
+  }),
+  ...[["2026-12-01(화) 09:05 실측", 2103], ["2026-12-01(화) 09:10 실측", 2107]].map(([n, v]) => {
+    const a = level(v as number, N), c = Math.max(0, (v as number) - est), b = level(c, N);
+    return `| ${n} | ${(v as number).toLocaleString()}대 | ${a.p}% ${a.lv} | ${c.toLocaleString()}대 | ${b.p}% ${b.lv} |`;
+  }),
+  "",
+  "- 사전 고정 예측·채점·나우캐스트는 대수만 쓰므로 이 보정의 영향을 받지 않는다(위 절과 같음).",
   "",
 ];
 writeFileSync("docs/parking-scope.md", md.filter((l, i, a) => !(l === "" && a[i - 1] === "")).join("\n"));
