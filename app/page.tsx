@@ -9,6 +9,7 @@ import {
   WeatherView,
 } from "@/components/cards/Cards";
 import { Card } from "@/components/ui/Card";
+import { Fold } from "@/components/ui/Fold";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Sk, SkCard, SkLines } from "@/components/ui/Skeleton";
 import { FixtureNotice, SourceBadge } from "@/components/ui/SourceBadge";
@@ -22,6 +23,8 @@ import { getEvents, type EventsData } from "@/lib/tools/events";
 import { getParkingStatus, type ParkingData } from "@/lib/tools/parking";
 import type { Lang } from "@/lib/tools/types";
 import { MyShowCard } from "@/components/myshow/MyShowCard";
+import { pickUpcoming } from "@/lib/home/upcoming";
+import { VENUE_SEATS } from "@/lib/model/opsModels";
 import { GoToShow } from "@/components/home/GoToShow";
 import { withoutStalePosts } from "@/lib/data/freshness";
 import { addDays, todayKST } from "@/lib/time";
@@ -69,6 +72,9 @@ export default async function Home() {
     events: up.events.filter((e) => !todayIds.has(e.id)),
   };
 
+  // 공연 선택 시트·'다가오는 공연' 카드가 함께 쓰는 목록(홈 '오늘 공연·행사' 카드와 같은 데이터)
+  const shows = [...ev.events, ...nextUp.events].map((e) => ({ id: e.id, title: e.title, venue: e.venue, venueName: e.venueName, startDate: e.startDate, endDate: e.endDate, schedule: e.schedule, runtimeMin: e.runtimeMin }));
+
   /*
    * 배치: 좁은 화면 1열 → sm 2열 → lg 3열(웹사이트형).
    * lg: 왼쪽 열 [요약 · 공연·행사 · 공지 · 바로가기], 오른쪽 열 [날씨 · 주차 · 붐빔] 가 서로 높이를 맞추지 않고 따로 쌓인다
@@ -76,10 +82,7 @@ export default async function Home() {
   return (
     <>
       {/* 첫 화면 행동 문구: 공연을 고르면 '내 공연' 여정. 저장한 공연이 있으면 여정 카드가 대신 보인다(브라우저 저장) */}
-      <GoToShow
-        today={today}
-        shows={[...ev.events, ...nextUp.events].map((e) => ({ id: e.id, title: e.title, venue: e.venue, venueName: e.venueName, startDate: e.startDate, endDate: e.endDate, schedule: e.schedule, runtimeMin: e.runtimeMin }))}
-      />
+      <GoToShow today={today} shows={shows} next={pickUpcoming(shows, today, (v) => (VENUE_SEATS[v ?? ""] ?? 0) >= 2000)} />
       <MyShowCard today={today} />
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:items-start lg:gap-6">
         {/* 넓은 화면: 왼쪽(2칸)과 오른쪽 열이 따로 쌓인다 — 주차 카드가 길어져도 왼쪽 카드에 빈칸이 생기지 않게.
@@ -314,7 +317,7 @@ async function ParkingCard({ parkingP }: { parkingP: Promise<Tool> }) {
       icon="parking"
       className="order-3 lg:order-none"
     >
-      <ParkingView data={parking.data as ParkingData} />
+      <ParkingView data={parking.data as ParkingData} fold />
       <SourceBadge sources={parking.sources} />
     </Card>
   );
@@ -332,8 +335,7 @@ async function CrowdCard({ crowdP, cityP, lang }: { crowdP: Promise<Crowd>; city
     >
       <CrowdGauge day={cd} />
       {city && (
-        <details className="mt-2">
-          <summary className="tap inline-flex min-h-11 cursor-pointer items-center text-sm font-semibold text-brand-700">{t("common.detail")}</summary>
+        <Fold label={t("common.detail")}>
         <div className="mt-1 rounded-xl bg-ink-50 p-3">
           <p className="muted text-xs">{t("home.crowdLiveTitle")}</p>
           <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-sm font-semibold text-ink-900">
@@ -351,7 +353,7 @@ async function CrowdCard({ crowdP, cityP, lang }: { crowdP: Promise<Crowd>; city
             {t("common.observedAt", { time: city.data.time.slice(11) })}
           </p>
         </div>
-        </details>
+        </Fold>
       )}
       <SourceBadge
         sources={[...crowd.sources, ...(city ? [city.source] : [])]}

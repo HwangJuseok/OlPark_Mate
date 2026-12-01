@@ -1,5 +1,6 @@
 "use client";
 
+import { Fold } from "@/components/ui/Fold";
 import { todayKST } from "@/lib/time";
 import { Thumb } from "@/components/ui/Thumb";
 import Link from "next/link";
@@ -344,7 +345,12 @@ function PublicLots({
 const r10 = (n: number) => Math.round(n / 10) * 10;
 
 /** 주차 현황: 큰 숫자 → 한 줄 상태 → 3칸 단계 막대 → (펼치면) 계산 방법 → 구역별 혼잡도(상태별로 묶음) */
-export function ParkingView({ data }: { data: ParkingData }) {
+/**
+ * 주차 현황. fold(홈 카드): 큰 숫자 · 구역 합계 · 단계 배지 + 한 줄 판단 + '추정' 표시 · 단계 막대만 먼저 보이고,
+ * 장기 주차 추정분 계산·수용량 대비 비율·평소 비교·계산 방법·구역별 기록은 '자세히'(Fold)로 접는다(2026-12-01 정돈).
+ * 판단 보류 배지와 한 줄 이유, 갱신 상태 경고, 공영주차장 안내는 접지 않는다. 채팅 카드(fold 없음)는 전처럼 모두 펼친다.
+ */
+export function ParkingView({ data, fold = false }: { data: ParkingData; fold?: boolean }) {
   const t = useTranslations("home");
   const tc = useTranslations("common");
   const zoneLocale = useLocale();
@@ -357,6 +363,87 @@ export function ParkingView({ data }: { data: ParkingData }) {
     level,
     zones: data.zones.filter((z) => (z.typicalLevel ?? z.lastLevel) === level),
   })).filter((g) => g.zones.length);
+  const zoneGroups = groups.length > 0 ? (
+      <div className="mt-4">
+            <p className="text-sm font-bold text-ink-900">{tc("zonesTitle")}</p>
+            <p className="muted text-xs">
+              {zonesTypical
+                ? tc("zonesTypical", { day: tc(data.dayType), hour: data.hour })
+                : tc("zonesLast")}
+            </p>
+            <ul className="mt-2 space-y-2">
+              {groups.map((g) => (
+                <li key={g.level} className="flex items-start gap-2">
+                  <span
+                    className={`pill mt-0.5 w-12 shrink-0 justify-center ${LEVEL_PILL[g.level]}`}
+                  >
+                    {tc(`level.${g.level}`)}
+                  </span>
+                  <div className="flex min-w-0 flex-wrap gap-1">
+                    {g.zones.map((z) => (
+                      <span
+                        key={z.zone}
+                        className="rounded-md bg-ink-50 px-2 py-0.5 text-xs font-semibold text-ink-800"
+                      >
+                        {z.zone}
+                        {!z.typicalLevel && (
+                          <span className="muted ml-1 text-2xs font-normal">
+                            {tc("lastFullOn", { date: zoneDate(z.lastDate) })}
+                          </span>
+                        )}
+                      </span>
+                    ))}
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <p className="muted mt-2 text-2xs">
+              {tc("recordRange", {
+                from: data.recordRange.from,
+                to: data.recordRange.to,
+                days: data.recordRange.days,
+              })}
+            </p>
+          </div>
+  ) : null;
+  // 근거(장기 주차 추정분 계산·수용량 대비 비율·평소 비교·계산 방법) — 홈 카드에서는 '자세히' 안으로
+  const parkingBasis = data.occupancyPct !== undefined && lv ? (
+    <>
+            {/* 낮(D-085): 큰 숫자는 원시 대수 그대로, 단계·점유율은 장기 주차 추정분을 뺀 보정 대수로 — 둘 다 보인다 */}
+            {j?.basis === "live" && j.correctedTotal !== undefined && j.longTermEst !== undefined ? (
+              <p className="muted mt-1.5 text-xs leading-relaxed">
+                {tc("parkingCorrected", { lt: r10(j.longTermEst).toLocaleString(), ct: r10(j.correctedTotal).toLocaleString(), cap, pct: j.occupancyPct, date: j.liveFloor?.date ?? "" })}{" "}
+                <span className="chip !py-0 text-2xs">{tc("estimate")}</span>
+              </p>
+            ) : (
+              <p className="muted mt-1.5 text-xs">
+                {tc("parkingScale", { cap, pct: data.occupancyPct })}{" "}
+                <span className="chip !py-0 text-2xs">{tc("estimate")}</span>
+              </p>
+            )}
+            {j?.basis === "live" && j.vsUsual && (
+              <p className="mt-1.5 text-xs leading-relaxed text-ink-800">
+                <b>{tc(`parkingVs.${j.vsUsual}`, { day: tc(j.usual.dayType), hour: j.usual.hour })}</b>{" "}
+                <span className="muted">
+                  {tc("parkingUsual", { median: j.usual.median.toLocaleString(), p90: j.usual.p90.toLocaleString() })}
+                  {j.pctOfEventDayPeak !== null && <> · {tc("parkingPeakShare", { peak: j.eventDayPeak.median.toLocaleString(), pct: j.pctOfEventDayPeak })}</>}
+                </span>
+              </p>
+            )}
+            <details className="mt-1.5 text-xs">
+              <summary className="cursor-pointer font-medium text-brand-600">
+                {tc("howCalc")}
+              </summary>
+              <p className="muted mt-1 leading-relaxed">
+                {tc("occupancyHow", {
+                  cap,
+                  busy: data.thresholds?.busyPct ?? 0,
+                  full: data.thresholds?.fullPct ?? 0,
+                })}
+              </p>
+            </details>
+    </>
+  ) : null;
   return (
     <div>
       <p className="text-3xl font-bold leading-tight text-ink-900">
@@ -375,6 +462,7 @@ export function ParkingView({ data }: { data: ParkingData }) {
             <span className="text-sm font-semibold text-ink-900">
               {tc(`parkingMsg.${lv}`)}
             </span>
+            {fold && <span className="chip !py-0 text-2xs">{tc("estimate")}</span>}
           </div>
           {/* 3단계 막대: 지금 단계만 색칠 */}
           <div
@@ -399,39 +487,7 @@ export function ParkingView({ data }: { data: ParkingData }) {
               </div>
             ))}
           </div>
-          {/* 낮(D-085): 큰 숫자는 원시 대수 그대로, 단계·점유율은 장기 주차 추정분을 뺀 보정 대수로 — 둘 다 보인다 */}
-          {j?.basis === "live" && j.correctedTotal !== undefined && j.longTermEst !== undefined ? (
-            <p className="muted mt-1.5 text-xs leading-relaxed">
-              {tc("parkingCorrected", { lt: r10(j.longTermEst).toLocaleString(), ct: r10(j.correctedTotal).toLocaleString(), cap, pct: j.occupancyPct, date: j.liveFloor?.date ?? "" })}{" "}
-              <span className="chip !py-0 text-2xs">{tc("estimate")}</span>
-            </p>
-          ) : (
-            <p className="muted mt-1.5 text-xs">
-              {tc("parkingScale", { cap, pct: data.occupancyPct })}{" "}
-              <span className="chip !py-0 text-2xs">{tc("estimate")}</span>
-            </p>
-          )}
-          {j?.basis === "live" && j.vsUsual && (
-            <p className="mt-1.5 text-xs leading-relaxed text-ink-800">
-              <b>{tc(`parkingVs.${j.vsUsual}`, { day: tc(j.usual.dayType), hour: j.usual.hour })}</b>{" "}
-              <span className="muted">
-                {tc("parkingUsual", { median: j.usual.median.toLocaleString(), p90: j.usual.p90.toLocaleString() })}
-                {j.pctOfEventDayPeak !== null && <> · {tc("parkingPeakShare", { peak: j.eventDayPeak.median.toLocaleString(), pct: j.pctOfEventDayPeak })}</>}
-              </span>
-            </p>
-          )}
-          <details className="mt-1.5 text-xs">
-            <summary className="cursor-pointer font-medium text-brand-600">
-              {tc("howCalc")}
-            </summary>
-            <p className="muted mt-1 leading-relaxed">
-              {tc("occupancyHow", {
-                cap,
-                busy: data.thresholds?.busyPct ?? 0,
-                full: data.thresholds?.fullPct ?? 0,
-              })}
-            </p>
-          </details>
+          {!fold && parkingBasis}
         </div>
       )}
       {/* 판단 보류(D-084): 심야·이른 아침에는 실시간 대수만 보여 주고 혼잡·만차 단계는 내지 않는다 */}
@@ -439,7 +495,7 @@ export function ParkingView({ data }: { data: ParkingData }) {
         <div className="mt-3 rounded-xl bg-ink-50 p-3">
           <span className="chip">{tc("levelHeld")}</span>
           <p className="mt-1.5 text-xs leading-relaxed text-ink-800">{tc("parkingHeld")}</p>
-          <p className="muted mt-1 text-xs leading-relaxed">{tc("parkingHeldWhy")}</p>
+          {!fold && <p className="muted mt-1 text-xs leading-relaxed">{tc("parkingHeldWhy")}</p>}
         </div>
       )}
       {/* 실시간 값을 못 받았을 때: 2025 같은 요일 유형·시간대 기록으로 내린 판단(F-07) */}
@@ -461,48 +517,14 @@ export function ParkingView({ data }: { data: ParkingData }) {
         </p>
       )}
 
-      {groups.length > 0 && (
-        <div className="mt-4">
-          <p className="text-sm font-bold text-ink-900">{tc("zonesTitle")}</p>
-          <p className="muted text-xs">
-            {zonesTypical
-              ? tc("zonesTypical", { day: tc(data.dayType), hour: data.hour })
-              : tc("zonesLast")}
-          </p>
-          <ul className="mt-2 space-y-2">
-            {groups.map((g) => (
-              <li key={g.level} className="flex items-start gap-2">
-                <span
-                  className={`pill mt-0.5 w-12 shrink-0 justify-center ${LEVEL_PILL[g.level]}`}
-                >
-                  {tc(`level.${g.level}`)}
-                </span>
-                <div className="flex min-w-0 flex-wrap gap-1">
-                  {g.zones.map((z) => (
-                    <span
-                      key={z.zone}
-                      className="rounded-md bg-ink-50 px-2 py-0.5 text-xs font-semibold text-ink-800"
-                    >
-                      {z.zone}
-                      {!z.typicalLevel && (
-                        <span className="muted ml-1 text-2xs font-normal">
-                          {tc("lastFullOn", { date: zoneDate(z.lastDate) })}
-                        </span>
-                      )}
-                    </span>
-                  ))}
-                </div>
-              </li>
-            ))}
-          </ul>
-          <p className="muted mt-2 text-2xs">
-            {tc("recordRange", {
-              from: data.recordRange.from,
-              to: data.recordRange.to,
-              days: data.recordRange.days,
-            })}
-          </p>
-        </div>
+      {fold ? (
+        (parkingBasis || zoneGroups || (data.liveTotal !== null && data.held)) && <Fold label={tc("detail")}>
+          {parkingBasis}
+          {data.liveTotal !== null && data.held && <p className="muted mt-1 text-xs leading-relaxed">{tc("parkingHeldWhy")}</p>}
+          {zoneGroups}
+        </Fold>
+      ) : (
+        zoneGroups
       )}
       {data.publicLots && data.publicLots.length > 0 && (
         <PublicLots lots={data.publicLots} busy={!!data.parkBusy} />
@@ -622,10 +644,7 @@ export function WeatherView({
         </div>
       </div>
       {fold ? (
-        <details className="mt-2">
-          <summary className="tap inline-flex min-h-11 cursor-pointer items-center text-sm font-semibold text-brand-700">{tc("detail")}</summary>
-          {extra}
-        </details>
+        <Fold label={tc("detail")}>{extra}</Fold>
       ) : (
         extra
       )}

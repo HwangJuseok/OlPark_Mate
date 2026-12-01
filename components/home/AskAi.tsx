@@ -12,10 +12,11 @@ export function chatHref(q: string) {
 
 /**
  * 홈 첫 화면(초록 면) 'AI에게 바로 묻기' 입력창(2026-12-01 정돈): 흰 입력창 하나, 아이콘 없이, 보내기는 입력창 안 오른쪽 초록 정사각(위 화살표).
- * 높이 약 56px · 모서리 14px · PC 최대 폭 약 620px. 예시 질문 칩은 뺐다. 보내면 /chat?q= 로 가서 바로 답을 받는다.
+ * 높이 약 56px · 모서리 14px. 넓은 화면에서 오른쪽 카드가 있으면 왼쪽 열을 꽉 채우고, 없으면 최대 약 760px. 예시 질문 칩은 뺐다. 보내면 /chat?q= 로 가서 바로 답을 받는다.
  * 글자색은 흰 면 위 고정값(진한 회색·보조 회색)이라 다크·고대비에서도 대비가 유지된다.
  */
-export function AskAi() {
+/** wide: 오른쪽 카드가 없을 때(약 760px). 카드가 있으면 왼쪽 열 폭을 꽉 채운다(넓은 화면 2열) */
+export function AskAi({ wide = false }: { wide?: boolean } = {}) {
   const t = useTranslations("journey.ask");
   const router = useRouter();
   const id = useId();
@@ -28,7 +29,7 @@ export function AskAi() {
         e.preventDefault();
         if (q.trim()) router.push(chatHref(q));
       }}
-      className="relative mt-5 w-full max-w-[620px]"
+      className={`relative mt-5 w-full ${wide ? "max-w-[760px]" : "lg:max-w-none max-w-[620px]"}`}
     >
       <label htmlFor={id} className="sr-only">
         {t("label")}

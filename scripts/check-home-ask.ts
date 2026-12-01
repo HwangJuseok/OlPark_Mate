@@ -5,7 +5,9 @@
  *  ③ 좁은 화면(390px)에서 입력창·보내기·링크가 가로로 넘치지 않는지
  * 선행: npm run build && npx next start -p 3101 (실제 키로 답을 받으려면 .env)
  * 사용: BASE_URL=http://localhost:3101 npx tsx scripts/check-home-ask.ts [--langs=ko,en] [--no-chips] [--no-myshow]
- *  ④ '내 공연'을 저장한 상태: 초록 영역 제목이 공연 이름, 링크가 '여정 보기'(#myshow)이고 입력창 1개로 같은 흐름으로 답하는지
+ *  ④ '내 공연'을 저장한 상태: 초록 영역의 공연 행(좁은 화면)이 저장한 공연 + '여정 보기'(#myshow)이고 입력창 1개로 같은 흐름으로 답하는지
+ *  ⑤ '다가오는 공연' 행을 누르면 공연 선택 흐름이 열린다(날짜가 여럿이면 날짜 고르기 시트, 하나면 바로 '내 공연' 저장)
+ *  ⑥ 주차 현황 카드 '자세히': 처음엔 aria-expanded=false·근거 숨김, 누르면 true·근거 보임, 다시 누르면 닫힘
  * 하나라도 실패하면 종료 코드 1. 답은 앞 140자만 출력한다.
  */
 import { chromium, type Page } from "@playwright/test";
@@ -86,6 +88,36 @@ async function main() {
       const opened = await page.locator("dialog[open]").count();
       if (!opened) fail("'보러 갈 공연 고르기'가 선택 창을 열지 않음");
       console.log(`  ✓ 칩 0개 · 보내기 버튼 입력창 안(높이 ${inside}px) · 링크 → 공연 선택 창 ${opened ? "열림" : "안 열림"}`);
+      // ⑤ 다가오는 공연 행
+      await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
+      const rowBtn = page.locator('[data-feature="row"] button');
+      if (await rowBtn.count()) {
+        const name = await rowBtn.getAttribute("aria-label");
+        const h = await rowBtn.evaluate((e) => Math.round(e.getBoundingClientRect().height));
+        await rowBtn.click();
+        await page.waitForTimeout(500);
+        const dlgOpen = await page.locator("dialog[open]").count();
+        const saved = await page.evaluate(() => !!localStorage.getItem("olpark_myshow"));
+        if (!dlgOpen && !saved) fail("'다가오는 공연' 행이 공연 선택 흐름을 열지 않음");
+        if (h < 56) fail(`행 높이 ${h}px(56px 이상이어야 함)`);
+        console.log(`  ✓ 다가오는 공연 행(높이 ${h}px, 이름 '${name}') → ${dlgOpen ? "날짜 고르기 시트" : "내 공연 저장"}`);
+        await page.evaluate(() => localStorage.removeItem("olpark_myshow"));
+      } else console.log("  · 다가오는 공연 없음(행 숨김)");
+      // ⑥ 주차 카드 '자세히'
+      await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
+      const fold = page.locator("#parking button[aria-expanded]").first();
+      if (await fold.count()) {
+        const region = page.locator(`[id="${await fold.getAttribute("aria-controls")}"]`);
+        const a0 = await fold.getAttribute("aria-expanded");
+        const v0 = await region.isVisible();
+        await fold.click();
+        const a1 = await fold.getAttribute("aria-expanded");
+        const v1 = await region.isVisible();
+        await fold.click();
+        const a2 = await fold.getAttribute("aria-expanded");
+        if (a0 !== "false" || v0 || a1 !== "true" || !v1 || a2 !== "false") fail(`주차 '자세히' 동작 이상: ${a0}/${v0} → ${a1}/${v1} → ${a2}`);
+        else console.log("  ✓ 주차 '자세히': 닫힘(숨김) → 열림(보임) → 닫힘");
+      }
     }
     await ctx.close();
   }
@@ -101,15 +133,15 @@ async function main() {
       await page.locator('[aria-labelledby="myshow-title"]').waitFor({ timeout: 15000 });
       const forms = await page.locator('form[role="search"]').count();
       if (forms !== 1) fail(`입력창이 ${forms}개(1개여야 함)`);
-      const title = (await page.locator("#goto-title").innerText()).trim();
-      if (title !== JSON.parse(MYSHOW).title) fail(`초록 영역 제목이 공연 이름이 아님: ${title}`);
-      if (!(await page.locator('section[aria-labelledby=goto-title] a[href="#myshow"]').count())) fail("'여정 보기' 링크(#myshow)가 없음");
+      const row = page.locator('[data-feature="row"] a[href="#myshow"]');
+      const rowName = (await row.count()) ? await row.getAttribute("aria-label") : null;
+      if (!rowName?.includes(JSON.parse(MYSHOW).title)) fail(`공연 행이 저장한 공연을 보이지 않음: ${rowName}`);
       const input = page.locator('form[role="search"] input[name="q"]');
       const q = TYPED[lang];
       await pause();
       await input.fill(q);
       await input.press("Enter");
-      console.log(`  ✓ 제목 = 공연 이름 · 여정 보기 링크 · 입력창 ${forms}개, 입력 '${q}' → ${(await waitReply(page, q)).slice(0, 140)}`);
+      console.log(`  ✓ 행 = 저장한 공연('${rowName}') · 입력창 ${forms}개, 입력 '${q}' → ${(await waitReply(page, q)).slice(0, 140)}`);
       await ctx.close();
     }
   }

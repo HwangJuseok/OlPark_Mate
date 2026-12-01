@@ -30,12 +30,12 @@ describe("홈 초록 영역(2026-12-01 정돈)", () => {
   const card = readFileSync("components/myshow/MyShowCard.tsx", "utf8");
 
   it("제목 · 설명 한 줄 · 입력창 · 텍스트 링크 하나: 예시 칩·계단 없는 길 스위치는 홈에서 뺐고, 오늘 요약의 'AI 도우미에게 질문하기' 링크도 없다", () => {
-    expect(hero).toMatch(/<AskAi \/>/);
+    expect(hero).toMatch(/<AskAi wide=\{!feat\} \/>/);
     expect(hero).not.toMatch(/<Switch /);
     expect(readFileSync("components/home/AskAi.tsx", "utf8")).not.toMatch(/ex1|examples/);
-    // 입력창 다음에 링크(보러 갈 공연 고르기 / 여정 보기)
-    expect(hero.indexOf('t("pick")', hero.indexOf("<AskAi />"))).toBeGreaterThan(hero.indexOf("<AskAi />"));
-    expect(hero.indexOf('t("journey")')).toBeGreaterThan(hero.indexOf("<AskAi />"));
+    // 입력창 다음에 링크(보러 갈 공연 고르기)
+    const ask = hero.indexOf("<AskAi wide=");
+    expect(hero.indexOf('t("pick")', ask)).toBeGreaterThan(ask);
     expect(readFileSync("app/page.tsx", "utf8")).not.toMatch(/home\.askAi/);
   });
 
@@ -45,9 +45,9 @@ describe("홈 초록 영역(2026-12-01 정돈)", () => {
     expect(msgs.ko.journey.ask.send).toBe("보내기");
   });
 
-  it("'내 공연' 저장 상태: 초록 영역이 숨지 않고 제목 = 공연 이름, 링크 = '여정 보기'(#myshow)로 바뀌며 입력창은 계속 하나만 있다", () => {
+  it("'내 공연' 저장 상태: 초록 영역이 숨지 않고 오른쪽 카드(좁은 화면은 행)가 저장한 공연 + '여정 보기'(#myshow)로 바뀌며 입력창은 계속 하나만 있다", () => {
     expect(hero).not.toMatch(/if \(parseMyShow\(raw\)\) return null;/);
-    expect(hero).toMatch(/\{mine \? mine\.title : t\("title"\)\}/);
+    expect(hero).toMatch(/const feat = mine\s*\? \{ saved: true, title: mine\.title/);
     expect(hero).toMatch(/href="#myshow"/);
     expect(card).toMatch(/id="myshow"/);
     // 여정 카드에는 입력창을 따로 두지 않는다(홈 입력창은 초록 영역 하나)
