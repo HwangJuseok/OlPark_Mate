@@ -10,7 +10,7 @@
 |---|---|
 | 배포 | https://opmate.vercel.app (Vercel, 서울 리전) |
 | 저장소 | https://github.com/HwangJuseok/OlPark_Mate (공개, 코드 MIT — `LICENSE`) |
-| 동결 태그 | `contest-final-2026`(주석 태그 — 가리키는 커밋은 `docs/decisions.md` 의 마지막 동결 기록 D-085) |
+| 동결 태그 | `contest-final-2026`(주석 태그 — 가리키는 커밋은 `docs/decisions.md` 의 마지막 동결 기록 D-089) |
 | MCP 엔드포인트 | https://opmate.vercel.app/api/mcp (Streamable HTTP, 인증 없음, 읽기 전용 도구 16종) |
 | 개발자 안내·데이터 상태 | https://opmate.vercel.app/developers |
 | 운영자 대시보드(데모) | https://opmate.vercel.app/admin — 데모 비밀번호는 **제출 기획서에 별도 기재**(이 문서·저장소에는 적지 않는다). 10분 안에 5번 틀리면 10분 잠금. — `app/admin/page.tsx`, `lib/auth/loginLimit.ts` |
