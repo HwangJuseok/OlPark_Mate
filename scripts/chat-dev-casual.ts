@@ -19,7 +19,8 @@ async function main() {
   const { routeFor } = await import("../lib/chat/routing");
   const { ruleBasedReply } = await import("../lib/chat/fallback");
   const { llmReply } = await import("../lib/chat/llm");
-  const rows = [];
+  type Row = { id: string; lang: string; q: string; path: string; mode: string; tools: string[]; toolOk: boolean; answer: string };
+  const rows: Row[] = [];
   for (const q of QS) {
     const path = routeFor(q.q, true);
     let r;

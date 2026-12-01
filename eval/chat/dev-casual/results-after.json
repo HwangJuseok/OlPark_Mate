@@ -1,0 +1,382 @@
+{
+ "label": "after",
+ "at": "2026-12-01T03:34:51.832Z",
+ "rows": [
+  {
+   "id": "c-ko-01",
+   "lang": "ko",
+   "q": "똥마려",
+   "path": "llm",
+   "mode": "ai",
+   "tools": [
+    "find_facilities",
+    "find_facilities"
+   ],
+   "toolOk": true,
+   "answer": "급하시면 **만남의광장 제일제면소 건물 뒤쪽** 화장실이 KSPO DOME 기준 가장 가까워요(도보 약 5분). 그다음은 **KSPO DOME 2-1 게이트 내부**(약 6분)와 **2-3 게이트 내부**(약 8분)입니다. 이 화장실들은 여자화장실로 표시돼 있어요. 위치 정보는 2021"
+  },
+  {
+   "id": "c-ko-02",
+   "lang": "ko",
+   "q": "화장실 어디",
+   "path": "rules",
+   "mode": "rules",
+   "tools": [
+    "find_facilities"
+   ],
+   "toolOk": true,
+   "answer": "화장실 15곳이 있어요: 실내테니스장 (실내 테니스장 근처), 88마당 (야생화학습장 가는길, 수영장 방향, 수영경기장 근처), 평화의 광장 (스포츠360플레이 옆, career center 뒤), KSPO DOME(올림픽 체조경기장) (2-1 게이트 내부, 2-3게이트 내부), 까치다"
+  },
+  {
+   "id": "c-ko-03",
+   "lang": "ko",
+   "q": "주차 몇시에 빼야됨",
+   "path": "llm",
+   "mode": "ai",
+   "tools": [
+    "get_parking_status",
+    "get_events",
+    "predict_exit_wait",
+    "predict_exit_wait"
+   ],
+   "toolOk": true,
+   "answer": "**조용필 콘서트(KSPO DOME, 17시 시작·약 130분)** 기준으로 **공연이 끝나는 19시 10분 무렵**에 바로 나서는 게 좋아요. 끝나고 바로 나서면 출구 대기가 약 18분(혼잡하면 24분)이고, 25분 뒤에 나서면 약 23분으로 늘어나요. 다이나믹 듀오 공연(올림픽홀, "
+  },
+  {
+   "id": "c-ko-04",
+   "lang": "ko",
+   "q": "공연끝나구 언제나가",
+   "path": "llm",
+   "mode": "ai",
+   "tools": [
+    "get_parking_status",
+    "get_events",
+    "predict_exit_wait"
+   ],
+   "toolOk": true,
+   "answer": "오늘(11/29) 올림픽공원에서 KSPO DOME 조용필 공연은 17시 시작, 러닝타임 130분이라 **약 19시 10분에 끝날 것으로 보여요**(휴식 시간 없다는 가정). 올림픽홀 다이나믹 듀오 공연도 17시 시작이라, 관람한 공연이 다르면 알려주세요. 공연이 끝나고 바로 나서면 차까"
+  },
+  {
+   "id": "c-ko-05",
+   "lang": "ko",
+   "q": "지금 주차장 꽉찼냐",
+   "path": "rules",
+   "mode": "rules",
+   "tools": [
+    "get_parking_status"
+   ],
+   "toolOk": true,
+   "answer": "지금 실시간 주차 대수는 받을 수 없어요(동2·남2·북2 합계 기준). 대신 2025년 기록으로 판단하면: 주말·공휴일 15시에는 보통 1,733대(상위 10%인 날 2,667대)가 주차해 있었어요. 세 구역 추정 수용량 3,073대의 약 56%예요(혼잡 42%·만차 55%부터, 추정)"
+  },
+  {
+   "id": "c-ko-06",
+   "lang": "ko",
+   "q": "물마실데 있음?",
+   "path": "llm",
+   "mode": "ai",
+   "tools": [
+    "find_facilities"
+   ],
+   "toolOk": true,
+   "answer": "올림픽공원에는 음수대가 7곳 있어요. 다만 조각공원 음수대는 코로나19로 사용할 수 없고, 나머지는 까치다리(북2문 부근), 만남의광장, 몽촌역사관(정문 앞), 청룡교(북2문 앞), 야생화학습장(배드민턴장), 몽촌해자(체육진흥공단 본사 부근)입니다. 위치 정보는 2021년 자료라 현장과"
+  },
+  {
+   "id": "c-ko-07",
+   "lang": "ko",
+   "q": "담배 어디서 피움",
+   "path": "rules",
+   "mode": "rules",
+   "tools": [
+    "find_facilities"
+   ],
+   "toolOk": true,
+   "answer": "흡연구역 3곳이 있어요: KSPO DOME(올림픽 체조경기장) (1-3게이트 앞), 올림픽수영경기장 (1-1게이트 부근), SK핸드볼경기장(올림픽펜싱경기장) (1층 주차장 구역). 2021년 공단 데이터라 현장과 다를 수 있어요."
+  },
+  {
+   "id": "c-ko-08",
+   "lang": "ko",
+   "q": "낼 비옴?",
+   "path": "llm",
+   "mode": "ai",
+   "tools": [
+    "get_weather"
+   ],
+   "toolOk": true,
+   "answer": "내일(11/30)은 대체로 맑고, 비 올 확률은 30%로 낮은 편이에요. 낮 기온은 4~17°C예요. 올림픽공원 야외 공연 우천 경고는 없습니다."
+  },
+  {
+   "id": "c-ko-09",
+   "lang": "ko",
+   "q": "지갑 잃어버림 ㅠㅠ",
+   "path": "llm",
+   "mode": "ai",
+   "tools": [
+    "search_lost_items"
+   ],
+   "toolOk": true,
+   "answer": "지갑 잃어버리셔서 많이 놀라셨겠어요. 올림픽공원 유실물에 '지갑' 관련 기록이 100건 있고, 가장 최근 것은 2026-11-18 곰말다리 부근에서 주운 카드지갑입니다(평화의 광장 안내센터 보관 중). 분실물을 찾으시려면 평화의 광장 안내센터(02-2180-3564~5) 또는 만남의 광"
+  },
+  {
+   "id": "c-ko-10",
+   "lang": "ko",
+   "q": "케이스포돔 가는길 계단없는걸로",
+   "path": "llm",
+   "mode": "ai",
+   "tools": [
+    "get_station_access"
+   ],
+   "toolOk": true,
+   "answer": "올림픽공원역(5·9호선)에서 계단 없이 가는 길이 가장 가깝습니다. 엘리베이터를 이용해 도보 약 10분(753m)입니다. 다른 역의 계단 없는 길은 다음과 같습니다. - 둔촌오륜역(9호선): 엘리베이터 이용 약 16분(1,122m) - 한성백제역(9호선): 엘리베이터 이용 약 20분(1"
+  },
+  {
+   "id": "c-en-01",
+   "lang": "en",
+   "q": "where toilet",
+   "path": "rules",
+   "mode": "rules",
+   "tools": [
+    "find_facilities"
+   ],
+   "toolOk": true,
+   "answer": "15 화장실 location(s): 실내테니스장 (실내 테니스장 근처), 88마당 (야생화학습장 가는길, 수영장 방향, 수영경기장 근처), 평화의 광장 (스포츠360플레이 옆, career center 뒤), KSPO DOME(올림픽 체조경기장) (2-1 게이트 내부, 2-3게이트 내부"
+  },
+  {
+   "id": "c-en-02",
+   "lang": "en",
+   "q": "need a restroom asap",
+   "path": "rules",
+   "mode": "rules",
+   "tools": [
+    "find_facilities"
+   ],
+   "toolOk": true,
+   "answer": "15 화장실 location(s): 실내테니스장 (실내 테니스장 근처), 88마당 (야생화학습장 가는길, 수영장 방향, 수영경기장 근처), 평화의 광장 (스포츠360플레이 옆, career center 뒤), KSPO DOME(올림픽 체조경기장) (2-1 게이트 내부, 2-3게이트 내부"
+  },
+  {
+   "id": "c-en-03",
+   "lang": "en",
+   "q": "when shud i leave after the show",
+   "path": "llm",
+   "mode": "ai",
+   "tools": [
+    "get_events",
+    "predict_exit_wait",
+    "predict_exit_wait",
+    "predict_exit_wait"
+   ],
+   "toolOk": true,
+   "answer": "If you're going to the **[서울] 2026 조용필 & 위대한탄생 콘서트** at KSPO DOME (17:00 start, about 130 min, so it ends around 19:10), leaving about **60 minutes after the en"
+  },
+  {
+   "id": "c-en-04",
+   "lang": "en",
+   "q": "parking full rn?",
+   "path": "rules",
+   "mode": "rules",
+   "tools": [
+    "get_parking_status"
+   ],
+   "toolOk": true,
+   "answer": "The live parking count is not available right now (East2/South2/North2 total). Judging from 2025 records instead: on a weekend/holiday at 15:00 there were usual"
+  },
+  {
+   "id": "c-en-05",
+   "lang": "en",
+   "q": "any concerts this wknd",
+   "path": "llm",
+   "mode": "ai",
+   "tools": [
+    "get_events"
+   ],
+   "toolOk": true,
+   "answer": "This weekend (Nov 29), Olympic Park has two concerts today: Cho Yong-pil & Witch Birth at KSPO DOME (17:00) and Dynamic Duo's solo concert at Olympic Hall (17:0"
+  },
+  {
+   "id": "c-en-06",
+   "lang": "en",
+   "q": "gonna rain tmrw?",
+   "path": "rules",
+   "mode": "rules",
+   "tools": [
+    "get_weather"
+   ],
+   "toolOk": true,
+   "answer": "2026-11-29: clear, -1–8°C, rain 0%."
+  },
+  {
+   "id": "c-en-07",
+   "lang": "en",
+   "q": "lost my phone help",
+   "path": "llm",
+   "mode": "ai",
+   "tools": [
+    "search_lost_items",
+    "search_faq"
+   ],
+   "toolOk": true,
+   "answer": "I'm sorry about your phone. The park's lost-and-found records currently show no phones held at the info centers, but items are often transferred to the police, "
+  },
+  {
+   "id": "c-en-08",
+   "lang": "en",
+   "q": "wheelchair route to kspo dome from subway",
+   "path": "llm",
+   "mode": "ai",
+   "tools": [
+    "get_station_access"
+   ],
+   "toolOk": true,
+   "answer": "The closest step-free option is **Olympic Park Station (Lines 5·9)**: about 10 minutes (753 m) via the station elevator to KSPO DOME. Other step-free routes, fr"
+  },
+  {
+   "id": "c-ja-01",
+   "lang": "ja",
+   "q": "トイレどこ",
+   "path": "rules",
+   "mode": "rules",
+   "tools": [
+    "find_facilities"
+   ],
+   "toolOk": true,
+   "answer": "화장실 15か所: 실내테니스장 (실내 테니스장 근처)、88마당 (야생화학습장 가는길, 수영장 방향, 수영경기장 근처)、평화의 광장 (스포츠360플레이 옆, career center 뒤)、KSPO DOME(올림픽 체조경기장) (2-1 게이트 내부, 2-3게이트 내부)、까치다리 (북2문 부"
+  },
+  {
+   "id": "c-ja-02",
+   "lang": "ja",
+   "q": "駐車場いまいっぱい？",
+   "path": "rules",
+   "mode": "rules",
+   "tools": [
+    "get_parking_status"
+   ],
+   "toolOk": true,
+   "answer": "現在、リアルタイムの駐車台数は取得できません(東2・南2・北2の合計)。 代わりに2025年の記録で判断すると: 週末・祝日 15時はふだん 1,733台(上位10%の日 2,667台)が駐車していました。3区域の推定収容台数 3,073台の約56%です(混雑 42%・満車 55%から、推定) → この時間帯のふだんの"
+  },
+  {
+   "id": "c-ja-03",
+   "lang": "ja",
+   "q": "ライブ終わったらいつ出ればいい？",
+   "path": "llm",
+   "mode": "ai",
+   "tools": [
+    "get_events",
+    "predict_exit_wait",
+    "predict_exit_wait"
+   ],
+   "toolOk": true,
+   "answer": "本日は17:00開始の公演が2つあります。どちらの会場かによって目安が変わります。 - **KSPO DOME**「2026 조용필 ＆ 위대한탄생 콘서트」(조용필公演、上映時間約130分、終演は約19:10の見込み): 終演10分後に出ると、出口到着までの待ちは中央値約24分、混雑時は約34分です。 - **Oly"
+  },
+  {
+   "id": "c-ja-04",
+   "lang": "ja",
+   "q": "あした雨ふる？",
+   "path": "rules",
+   "mode": "rules",
+   "tools": [
+    "get_weather"
+   ],
+   "toolOk": true,
+   "answer": "2026-11-29 晴れ、-1〜8°C、降水確率 0%。"
+  },
+  {
+   "id": "c-ja-05",
+   "lang": "ja",
+   "q": "財布おとした",
+   "path": "llm",
+   "mode": "ai",
+   "tools": [
+    "search_lost_items"
+   ],
+   "toolOk": true,
+   "answer": "公園の遺失物には財布(지갑)が100件登録されています。ご自身の財布と一致するかは、遺失物一覧で確認できます。最近拾得された物は平和の広場案内センターで保管されています。 - **公園内でなくした場合**: 平和の広場 案内センター 02-2180-3564~5、出会いの広場 案内センター 02-2180-3566 に"
+  },
+  {
+   "id": "c-ja-06",
+   "lang": "ja",
+   "q": "自販機ある？",
+   "path": "rules",
+   "mode": "rules",
+   "tools": [
+    "find_facilities"
+   ],
+   "toolOk": true,
+   "answer": "자판기 22か所: 올림픽홀(뮤즈라이브) (ticket box 근처)、장미광장 (광장 근처)、우리금융아트홀(올림픽역도경기장) (아트홀 근처)、88마당 (놀이시설 앞, 체조경기장2-2게이트 방향)、SK핸드볼경기장(올림픽펜싱경기장) (2-3게이트 앞)、소마미술관 (도보산책로 근처)、평화의 광"
+  },
+  {
+   "id": "c-zh-01",
+   "lang": "zh",
+   "q": "厕所在哪",
+   "path": "rules",
+   "mode": "rules",
+   "tools": [
+    "find_facilities"
+   ],
+   "toolOk": true,
+   "answer": "화장실 共 15 处: 실내테니스장 (실내 테니스장 근처)，88마당 (야생화학습장 가는길, 수영장 방향, 수영경기장 근처)，평화의 광장 (스포츠360플레이 옆, career center 뒤)，KSPO DOME(올림픽 체조경기장) (2-1 게이트 내부, 2-3게이트 내부)，까치다리 (북2문"
+  },
+  {
+   "id": "c-zh-02",
+   "lang": "zh",
+   "q": "停车场现在满了吗",
+   "path": "rules",
+   "mode": "rules",
+   "tools": [
+    "get_parking_status"
+   ],
+   "toolOk": true,
+   "answer": "目前无法获取实时停车数量(东2·南2·北2合计)。 改用2025年记录判断: 周末·节假日 15点通常停有 1,733辆(前10%的日子 2,667辆)，约为三个区域估算容量 3,073辆的56%(42%起为拥挤，55%起为满车，估算值) → 这个时段平时的判断: 接近满车。有演出的日子单日最高值的中位数为 1,838"
+  },
+  {
+   "id": "c-zh-03",
+   "lang": "zh",
+   "q": "演唱会结束啥时候走",
+   "path": "llm",
+   "mode": "ai",
+   "tools": [
+    "get_parking_status",
+    "get_events",
+    "predict_exit_wait",
+    "predict_exit_wait",
+    "predict_exit_wait"
+   ],
+   "toolOk": true,
+   "answer": "对于 KSPO DOME 的《조용필 & 위대한탄생》(今天 17:00 开演，片长约 130 分钟，预计 19:10 左右结束)，建议**演出结束后立即离场**，大约在结束后 0 分钟出发。出口等待中位数约 18 分钟(拥挤时约 24 分钟)，清场大约在结束后 110 分钟。若晚 30 分钟离场，等待约 22 分钟，"
+  },
+  {
+   "id": "c-zh-04",
+   "lang": "zh",
+   "q": "明天下雨不",
+   "path": "rules",
+   "mode": "rules",
+   "tools": [
+    "get_weather"
+   ],
+   "toolOk": true,
+   "answer": "2026-11-30 晴，4~17°C，降水概率 30%。"
+  },
+  {
+   "id": "c-zh-05",
+   "lang": "zh",
+   "q": "手机丢了咋办",
+   "path": "llm",
+   "mode": "ai",
+   "tools": [
+    "search_lost_items"
+   ],
+   "toolOk": true,
+   "answer": "如果在올림픽공원内丢了手机，建议按以下步骤处理： 1. **先联系服务中心**：和平广场服务中心 02-2180-3564~5，相逢广场服务中心 02-2180-3566。目前两个服务中心都没有保管的手机。 2. **查询已移交警察的物品**：去韩国警察网站 minwon24.police.go.kr，点击菜单「습득물"
+  },
+  {
+   "id": "c-zh-06",
+   "lang": "zh",
+   "q": "这周末有啥演出",
+   "path": "llm",
+   "mode": "ai",
+   "tools": [
+    "get_events"
+   ],
+   "toolOk": true,
+   "answer": "这个周末（11月29日至30日）在奥林匹克公园共有 **4 场演出**，都集中在 11 月 29 日（周日）： 1. **백 번째 리뷰**（话剧，Muse Live，15:00，票价 50,000 韩元） 2. **2026 다이나믹 듀오 단독 콘서트 \"가끔씩 오래 보자\" - 서울**（流行音乐，Olympic"
+  }
+ ]
+}
