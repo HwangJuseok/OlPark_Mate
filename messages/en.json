@@ -195,7 +195,7 @@
   "exit": {
     "routeMap": "Station to venue map",
     "title": "Post-show Exit Forecast",
-    "intro": "When should you leave after the show to wait less? We linked parking entry/exit data with events and weather.",
+    "intro": "We linked parking entry/exit data with events and weather.",
     "venue": "Venue",
     "date": "Show date",
     "dayType": "Day type",

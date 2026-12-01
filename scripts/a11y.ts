@@ -1,7 +1,7 @@
 /**
  * 접근성 전수 점검(E-2) — axe-core(WCAG 2.1 A/AA).
  *  - 모든 화면 × ko·en, 주요 화면(홈·내 공연·출차·챗봇) × ja·zh
- *  - 라이트·다크·고대비 모드(쿠키 olpark_dark / olpark_contrast)
+ *  - 라이트·다크·고대비·글자 크게 모드(쿠키 olpark_dark / olpark_contrast / olpark_lg)
  *  - 열린 상태: 공연 선택 바텀시트, 내 공연 여정(지도 패널), 주차 위치 저장 창, 공영주차장 창, 대중교통 창
  *  - 키보드만으로: 여정 타임라인 → 경로 전환 → 주차 저장 → 바텀시트 조작
  * 선행: 앱 실행(npm run build && npx next start -p 3101)
@@ -36,6 +36,8 @@ const MODES: [string, Record<string, string>][] = [
   ["light", {}],
   ["dark", { olpark_dark: "1" }],
   ["hc", { olpark_contrast: "1" }],
+  // 글자 크게(루트 125%) — 2026-12-01 디자인 정돈 때 추가: 글자 체계를 바꿨으므로 큰 글자에서도 위반이 없는지 같은 범위로 본다
+  ["lg", { olpark_lg: "1" }],
 ];
 type Row = { lang: string; mode: string; page: string; state: string; n: number; detail: string };
 const rows: Row[] = [];
@@ -208,7 +210,7 @@ function report() {
     `\`scripts/a11y.ts\` 출력(${new Date().toISOString()}). 대상 ${BASE} · 1280×900.`,
     "",
     `- 점검 ${total}건(화면 × 언어 × 모드 × 상태) 중 위반이 있는 점검 **${bad.length}건**, 위반 규칙 합계 ${bad.reduce((a, r) => a + r.n, 0)}개.`,
-    "- 언어: 모든 화면 ko·en, 주요 화면(홈 2종·출차·챗봇) ja·zh. 모드: 라이트·다크·고대비. 열린 상태: 공연 선택 바텀시트, 공영주차장 창, 여정 지도 패널, 주차 위치 저장 창, 대중교통 창.",
+    "- 언어: 모든 화면 ko·en, 주요 화면(홈 2종·출차·챗봇) ja·zh. 모드: 라이트·다크·고대비·글자 크게. 열린 상태: 공연 선택 바텀시트, 공영주차장 창, 여정 지도 패널, 주차 위치 저장 창, 대중교통 창.",
     "",
     "## 키보드만으로 조작",
     "",
