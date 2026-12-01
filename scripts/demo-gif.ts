@@ -1,6 +1,6 @@
 /**
  * README용 시연 GIF(약 60초 분량, 휴대폰 화면) — 화면을 0.5초마다 찍어 이어 붙인다(GitHub README 에서 바로 재생되는 형식).
- * 흐름: 홈(행동 문구) → 공연 선택(바텀시트) → 내 공연 여정 → 계단 없는 길 지도 → 좌석 시야 → 주차 위치 저장 → 출차 예보 → AI 도우미 → AI 도우미 → 생활체육 공지 펼치기
+ * 흐름: 홈(행동 문구·AI에게 바로 묻기) → 공연 선택(바텀시트) → 내 공연 여정 → 계단 없는 길 지도 → 좌석 시야 → 주차 위치 저장 → 출차 예보 → AI 도우미
  * 선행: 앱 실행(npm run build && node node_modules/next/dist/bin/next start -p 3000)
  * 사용: BASE_URL=http://localhost:3000 npx tsx scripts/demo-gif.ts   → screenshots/demo.gif (python + Pillow 로 합침)
  */
