@@ -15,6 +15,9 @@ import { chromium, type Page } from "@playwright/test";
 const BASE = process.env.BASE_URL ?? "http://localhost:3101";
 const WIDTH = 1280;
 const ONLY = process.env.ONLY ? process.env.ONLY.split(",").map((s) => s.trim()) : null;
+/** 휴대폰 화면 일부만: MOBILE_ONLY=1-home(쉼표로 여러 개) — ONLY 와 함께 쓰면 그 화면들과 이 휴대폰 화면만 찍는다 */
+const MOBILE_ONLY = process.env.MOBILE_ONLY ? process.env.MOBILE_ONLY.split(",").map((s) => s.trim()) : null;
+const wantMobile = (n: string) => !MOBILE_ONLY || MOBILE_ONLY.includes(n);
 const ADMIN = createHash("sha256")
   .update(`olpark:${process.env.ADMIN_PASSWORD || "olpark2026"}`)
   .digest("hex")
@@ -171,7 +174,7 @@ async function main() {
     }
     await ctx.close();
   }
-  if (!ONLY) await mobile(browser);
+  if (!ONLY || MOBILE_ONLY) await mobile(browser);
   await browser.close();
 }
 
@@ -191,6 +194,7 @@ async function mobile(browser: Awaited<ReturnType<typeof chromium.launch>>) {
     path: string,
     prep?: (p: Page) => Promise<void>,
   ) => {
+    if (!wantMobile(name)) return;
     const page = await ctx.newPage();
     await page.goto(BASE + path, { waitUntil: "networkidle" });
     if (prep) await prep(page);
@@ -227,7 +231,7 @@ async function mobile(browser: Awaited<ReturnType<typeof chromium.launch>>) {
     await p.waitForTimeout(800);
   });
   // 내 공연 여정(지도) — 휴대폰 첫 화면
-  {
+  if (wantMobile("5-journey")) {
     const page = await ctx.newPage();
     await page.addInitScript((v) => localStorage.setItem("olpark_myshow", v), MYSHOW);
     await page.goto(BASE + "/", { waitUntil: "load" });

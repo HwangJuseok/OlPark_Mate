@@ -176,12 +176,6 @@ async function Briefing({ lang, today, ev, weatherP, crowdP, parkingP }: { lang:
           </ul>
         )}
       </div>
-      <Link
-        href="/chat"
-        className="mt-4 inline-flex items-center gap-1.5 self-start text-sm font-semibold text-brand-700 underline-offset-2 hover:underline"
-      >
-        <Icon name="chat" className="h-5 w-5" /> {t("home.askAi")} →
-      </Link>
     </section>
   );
 }

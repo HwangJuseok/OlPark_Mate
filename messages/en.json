@@ -632,6 +632,15 @@
       "none": "No upcoming shows in the saved data",
       "note": "Your choice is stored only in this browser"
     },
+    "ask": {
+      "label": "Ask the AI assistant",
+      "placeholder": "Ask anything — parking, step-free route, when to leave…",
+      "send": "Send",
+      "examples": "Example questions",
+      "ex1": "Is there step-free access from the subway to KSPO DOME?",
+      "ex2": "When should I leave after a KSPO DOME show to wait less?",
+      "ex3": "I lost my wallet in the park. Where can I check?"
+    },
     "stepFree": {
       "label": "Step-free directions",
       "note": "Maps and station directions show elevator/lift routes first"

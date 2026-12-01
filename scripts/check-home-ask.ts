@@ -1,0 +1,92 @@
+/**
+ * 홈 'AI에게 바로 묻기' 흐름 점검 — 실제 브라우저(Playwright)에서
+ *  ① 입력창에 질문을 쓰고 Enter → /chat?q=… 로 이동 → 같은 질문이 사용자 말풍선으로 보내지고 → 답(출처 포함)이 온다
+ *  ② 예시 칩 3개를 하나씩 눌러 같은 흐름으로 답이 오는지(4개 언어)
+ *  ③ 좁은 화면(390px)에서 입력창·보내기·칩이 가로로 넘치지 않는지
+ * 선행: npm run build && npx next start -p 3101 (실제 키로 답을 받으려면 .env)
+ * 사용: BASE_URL=http://localhost:3101 npx tsx scripts/check-home-ask.ts [--langs=ko,en] [--no-chips]
+ * 하나라도 실패하면 종료 코드 1. 답은 앞 140자만 출력한다.
+ */
+import { chromium, type Page } from "@playwright/test";
+
+const BASE = process.env.BASE_URL ?? "http://localhost:3101";
+const arg = (k: string) => process.argv.find((a) => a.startsWith(`--${k}=`))?.split("=")[1];
+const LANGS = (arg("langs") ?? "ko,en,ja,zh").split(",") as ("ko" | "en" | "ja" | "zh")[];
+const CHIPS = !process.argv.includes("--no-chips");
+const TYPED: Record<string, string> = { ko: "올림픽공원 주차장 지금 붐벼요?", en: "Is the Olympic Park parking busy now?", ja: "オリンピック公園の駐車場は今混んでいますか？", zh: "奥林匹克公园停车场现在拥挤吗？" };
+
+// 챗봇은 IP 당 분당 8회(lib/chat/guard.ts) — 질문 사이에 8초를 둔다. 제한에 걸린 답은 실패로 센다
+const GAP_MS = 8000;
+const RATE_LIMITED = /요청이 너무 많|Too many requests|多すぎ|请求过多/i;
+const pause = () => new Promise((r) => setTimeout(r, GAP_MS));
+let bad = 0;
+const fail = (m: string) => {
+  bad++;
+  console.log(`  ✗ ${m}`);
+};
+
+async function waitReply(page: Page, q: string) {
+  await page.waitForURL(/\/chat\?q=/, { timeout: 15000 });
+  const url = new URL(page.url());
+  if (url.searchParams.get("q") !== q) fail(`주소의 q 가 질문과 다름: ${url.searchParams.get("q")}`);
+  const user = page.locator("ol[aria-live] > li").first();
+  await user.waitFor({ timeout: 15000 });
+  if ((await user.innerText()).trim() !== q) fail(`사용자 말풍선이 질문과 다름: ${await user.innerText()}`);
+  const reply = page.locator("ol[aria-live] > li").nth(1).locator("div").first();
+  await reply.waitFor({ timeout: 90000 });
+  await page.waitForFunction(() => document.querySelector("ol[aria-live]")?.getAttribute("aria-busy") === "false", null, { timeout: 90000 });
+  const text = (await reply.innerText()).replace(/\s+/g, " ").trim();
+  if (text.length < 20 || text === "⚠" || RATE_LIMITED.test(text)) {
+    fail(`답이 비었거나 오류: ${text}`);
+    return `(실패) ${text}`;
+  }
+  return text;
+}
+
+async function main() {
+  const browser = await chromium.launch();
+  const host = new URL(BASE).hostname;
+  for (const lang of LANGS) {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+    await ctx.addCookies([{ name: "olpark_locale", value: lang, domain: host, path: "/" }]);
+    const page = await ctx.newPage();
+    console.log(`[${lang}]`);
+    await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
+    const input = page.locator('form[role="search"] input[name="q"]');
+    await input.waitFor({ timeout: 15000 });
+    // ③ 좁은 화면 넘침
+    const over = await page.evaluate(() => {
+      const els = [...document.querySelectorAll('form[role="search"], form[role="search"] *, form[role="search"] + ul a')];
+      return els.filter((e) => e.getBoundingClientRect().right > window.innerWidth + 0.5).map((e) => e.tagName + ":" + (e.textContent ?? "").slice(0, 20));
+    });
+    if (over.length) fail(`390px 에서 가로로 넘침: ${over.join(", ")}`);
+    else console.log("  ✓ 390px 넘침 없음");
+    // ① 입력 → Enter
+    const q = TYPED[lang];
+    await pause();
+    await input.fill(q);
+    await input.press("Enter");
+    console.log(`  ✓ 입력 '${q}' → ${(await waitReply(page, q)).slice(0, 140)}`);
+    // ② 예시 칩
+    if (CHIPS) {
+      await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
+      const chips = await page.locator('form[role="search"] + ul a').allInnerTexts();
+      if (chips.length !== 3) fail(`예시 칩이 3개가 아님: ${chips.length}`);
+      for (const c of chips) {
+        await pause();
+        await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
+        await page.locator('form[role="search"] + ul a', { hasText: c }).click();
+        console.log(`  ✓ 칩 '${c}' → ${(await waitReply(page, c.trim())).slice(0, 140)}`);
+      }
+    }
+    await ctx.close();
+  }
+  await browser.close();
+  console.log(bad ? `실패 ${bad}건` : "모두 통과");
+  process.exit(bad ? 1 : 0);
+}
+
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

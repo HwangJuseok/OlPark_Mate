@@ -50,7 +50,7 @@
 | AI 도우미 | 외부에서 쓴 문항·먼저 커밋한 계획으로 한 번만 돌린 holdout-2: 정답 **12/13**, 함정 8/8에서 '없다/모른다', 지어낸 수치 0건([결과](docs/chat-eval-holdout2.md)) | 정답 문항이 13개뿐이라 윌슨 95% 신뢰구간 [66.7, 98.6]%로 넓음 |
 | MCP | 앱 코드 없이 공식 MCP 클라이언트(Claude)가 배포 서버의 도구만으로 영어 질문 3개에 답한 기록, Claude 데스크톱 커넥터 화면([기록](docs/mcp-demo.md)) | — |
 | 출차 예보 | 2026-11-29 실전 채점(규칙·예측을 공연 전에 커밋): 3시간 총 출차 실측 1,713대에 나우캐스트 오차 **96대**, 평균 곡선 681대([결과](docs/live-scoring/2026-11-29-result.md)). 사전 곡선은 직전 같은 공연장·요일 곡선보다 유의하게 나음(Holm p=0.024, [검증](docs/exit-curve-validation.md)) | 나우캐스트는 사전 등록 분석에서 오차 32% 감소(320.3 대 473.3대, Holm p=0.031)였지만 연속 공연 묶음 보수 재분석 p=0.065. 실전 채점에서 사전 고정 곡선은 10분 MAE 80.1로 평균 곡선(75.7)보다 나빴음. 실전 채점은 공연 1회 |
-| 품질 | 접근성 axe 점검 **162건** 위반 0건([보고서](docs/a11y-report.md)) · 자동 테스트 206개 · 깨끗한 클론에서 `npm ci && npm test && npm run validate:all` 로 모든 검증 표 재현 | — |
+| 품질 | 접근성 axe 점검 **162건** 위반 0건([보고서](docs/a11y-report.md)) · 자동 테스트 210개 · 깨끗한 클론에서 `npm ci && npm test && npm run validate:all` 로 모든 검증 표 재현 | — |
 
 - **문제**: 2025년 올림픽공원에서 공연 등으로 저녁 출차가 몰린 날이 **95일**이었고, 공연이 끝난 뒤 초과 출차의 90%가 빠지기까지 **중앙값 90분**이 걸렸습니다(`scripts/validate-exit-model.ts`, 입출차 학습 2,259,594건). 외국인·교통약자 관람객은 한국어 공지만으로는 주차·귀가·계단 없는 길을 찾기 어렵습니다.
 - **결과**: 한국체육산업개발 데이터 37종을 하나의 엔진으로 묶어, 같은 도구 16종을 4개 언어 AI 도우미(사람)와 MCP(AI 에이전트)로 열었습니다. 자세한 수치는 [출차 모델 정확도](#출차-모델-정확도) · [AI 도우미 정확도](#ai-도우미-정확도) · [검증 종합](docs/model-validation.md).
@@ -316,7 +316,7 @@ flowchart LR
 npm install
 cp .env.example .env.local        # 키는 없어도 됩니다(저장본·샘플로 동작)
 npm run dev                        # http://localhost:3000
-npm test                           # 단위 테스트(vitest, 2026-12-01 기준 206개)
+npm test                           # 단위 테스트(vitest, 2026-12-01 기준 210개)
 npm run validate:all               # 모든 검증 표 다시 만들기(원본이 없으면 data/validation 집계본 사용)
 npx tsx scripts/check-numbers.ts   # README·문서 수치가 검증 출력과 같은지 확인(CI에서도 실행)
 npm run golden:check               # 도구 16종 응답이 측정 시점(golden)과 글자 하나 다르지 않은지

@@ -7,6 +7,7 @@ import { STEP_FREE_ICON, Switch } from "@/components/ui/Switch";
 import { useStepFree } from "@/lib/map/useStepFree";
 import { MY_SHOW_KEY, parseMyShow, showDates, writeMyShow, type MyShow } from "@/lib/myshow";
 import { performsOn } from "@/lib/model/kopisSchedule";
+import { AskAi } from "./AskAi";
 
 export type PickableShow = Omit<MyShow, "date">;
 
@@ -85,6 +86,8 @@ export function GoToShow({ shows, today }: { shows: PickableShow[]; today: strin
         {/* 계단 없는 길 선택: 옆 버튼과 같은 높이·모서리의 스위치(F-16) */}
         <Switch checked={stepFree} onChange={setStepFree} label={ts("label")} icon={STEP_FREE_ICON} tone="brand" size="lg" />
       </div>
+      {/* AI에게 바로 묻기: 주 행동(위 두 버튼) 아래 줄. 보내면 /chat?q= 로 가서 바로 답을 받는다 */}
+      <AskAi />
       <dialog ref={dlg} className="sheet" aria-labelledby="goto-sheet-title" onClose={() => setPicked(null)}>
         <div className="max-h-[85dvh] overflow-y-auto p-5">
           <div className="mb-2 flex items-center justify-between">
