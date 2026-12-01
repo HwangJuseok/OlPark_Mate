@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { createElement } from "react";
+import { createElement, type ComponentProps } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { NextIntlClientProvider } from "next-intl";
 import { describe, expect, it } from "vitest";
@@ -10,7 +10,11 @@ const items = Array.from({ length: 15 }, (_, i) => ({ id: String(i + 1), type: "
 const nearest = items.slice(4, 7).map((f, i) => ({ ...f, walk: { meters: [15, 379, 402][i], minutes: [1, 5, 5][i] } }));
 const render = (lang: "ko" | "en", data: unknown) =>
   renderToStaticMarkup(
-    createElement(NextIntlClientProvider, { locale: lang, timeZone: "Asia/Seoul", messages: JSON.parse(readFileSync(`messages/${lang}.json`, "utf8")), children: createElement(MoreCards, { card: { tool: "find_facilities", card: "facilities", data } }) }),
+    createElement(
+      NextIntlClientProvider,
+      { locale: lang, timeZone: "Asia/Seoul", messages: JSON.parse(readFileSync(`messages/${lang}.json`, "utf8")) } as unknown as ComponentProps<typeof NextIntlClientProvider>,
+      createElement(MoreCards, { card: { tool: "find_facilities", card: "facilities", data } }),
+    ),
   );
 
 describe("시설 카드", () => {
