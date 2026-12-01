@@ -10,7 +10,7 @@
 [서비스 바로 쓰기](https://opmate.vercel.app) · [40초 시연](#시연) · [출차 예측은 이렇게 검증했어요](#출차-모델-정확도) · [데이터가 실제로 도는지 확인하기](#실제-데이터로-도는지-확인하기) · [MCP로 데이터 쓰기](#mcp-서버)
 
 [![검증 (린트·타입·테스트)](https://github.com/HwangJuseok/OlPark_Mate/actions/workflows/ci.yml/badge.svg)](https://github.com/HwangJuseok/OlPark_Mate/actions/workflows/ci.yml)
-[![데이터 월간 자동 갱신](https://github.com/HwangJuseok/OlPark_Mate/actions/workflows/refresh-data.yml/badge.svg)](https://github.com/HwangJuseok/OlPark_Mate/actions/workflows/refresh-data.yml)
+[![데이터 월간 갱신](https://github.com/HwangJuseok/OlPark_Mate/actions/workflows/refresh-data.yml/badge.svg)](https://github.com/HwangJuseok/OlPark_Mate/actions/workflows/refresh-data.yml)
 ![접근성 WCAG 2.1 AA 위반 0](https://img.shields.io/badge/%EC%A0%91%EA%B7%BC%EC%84%B1%20WCAG%202.1%20AA-%EC%9C%84%EB%B0%98%200%EA%B1%B4-2ea44f)
 ![4개 언어](https://img.shields.io/badge/%EC%96%B8%EC%96%B4-ko%20%C2%B7%20en%20%C2%B7%20ja%20%C2%B7%20zh-0c8541)
 
@@ -335,7 +335,7 @@ BASE_URL=http://localhost:3000 npx tsx scripts/demo-gif.ts                      
 ## 운영
 
 - **자동 점검**: push 마다 GitHub Actions(`ci.yml`)가 린트·타입 검사·테스트를 돌립니다.
-- **월간 자동 갱신**: 매월 2일 06:00(`refresh-data.yml`)에 아래를 새로 받고, 바뀐 게 있으면 커밋해서 Vercel이 자동으로 재배포합니다.
+- **월간 갱신**: 매월 2일 06:00에 도는 갱신 워크플로(`refresh-data.yml`)가 있어 아래를 새로 받고, 바뀐 게 있으면 커밋해서 Vercel이 재배포합니다. 심사 기간에는 제출본을 고정하려고 이 워크플로를 꺼 두고 필요할 때만 수동으로 실행합니다([D-086](docs/decisions.md)).
   - 파일데이터
   - 키가 있는 실시간 데이터 저장본
   - 송파·강동구 주차장(전국주차장 API)

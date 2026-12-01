@@ -110,7 +110,7 @@
 | 항목 | 내용 | 한도·주기 | 근거 |
 |---|---|---|---|
 | 호스팅 | Vercel Hobby(무료), 서울 리전(icn1), GitHub 연동 자동 배포 | Cron 하루 1회(`/api/cron/refresh`, 매일 05:00 KST) | `docs/ops-plan.md` 1절, `vercel.json` |
-| 데이터 자동 갱신 | GitHub Actions `refresh-data.yml`(공개 저장소 무료 분) | 월 1회 | `.github/workflows/refresh-data.yml`, `docs/ops-plan.md` 3절 |
+| 데이터 월간 갱신 | GitHub Actions `refresh-data.yml`(공개 저장소 무료 분) | 월 1회(매월 2일 06:00 KST) — 심사 기간에는 제출본을 고정하려고 꺼 두고 수동 실행만(D-086) | `.github/workflows/refresh-data.yml`, `docs/ops-plan.md` 3절 |
 | CI | GitHub Actions `ci.yml`(린트·타입·테스트·수치 대조·골든·검증 재현) | push 마다 | `.github/workflows/ci.yml` |
 | LLM | Claude API, 모델 `claude-haiku-5-5`(입력 $0.10 / 출력 $0.50 per 1M tokens — 2026-11-03 기준 단가표), effort low, 응답 최대 1,024 토큰, 도구 왕복 최대 3회 | IP당 분당 8회, 질문 1,000자, 하루 추정 지출 $0.15(`CHAT_DAILY_BUDGET_USD`)를 넘으면 그날은 규칙 기반으로만 답함. 키가 없어도 규칙 기반으로 동작 | `lib/chat/llm.ts`, `lib/chat/budget.ts`, `lib/chat/guard.ts`, `.env.example`, `docs/ops-plan.md` 2절 |
 | KOPIS 키 | 공연예술통합전산망 오픈API(포스터·요일별 시작 시각·가격·예매처) | **유효 1년, 3개월 미사용 시 취소** → 해마다 재발급. 출처 표기 필수 | `.env.example`, `lib/data/adapters/kopis.ts` 주석 |
