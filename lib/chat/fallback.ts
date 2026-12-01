@@ -5,6 +5,8 @@ import { addDays, todayKST } from "@/lib/time";
 import { isClearlyOffTopic, looksLikeInjection } from "./guard";
 import { facilityTypeFromText } from "@/lib/tools/facilities";
 import type { ChatReply } from "./types";
+import { withContext, type ChatContext } from "./context";
+import { replyActions } from "./actions";
 
 /**
  * 규칙 기반 컨시어지 — 배포에서는 '명확히 한 의도에만 맞는 단순 질문'에 먼저 쓰고(isSimpleQuestion), 키·예산이 없을 때 대신 쓴다.
@@ -23,7 +25,7 @@ const NEAR_WORDS = ["KSPO DOME", "체조경기장", "핸드볼", "올림픽홀",
 const INTENTS: Intent[] = [
   { tool: "find_facilities", words: /화장실|음수대|물 마실|쓰레기통|자판기|편의점|매점|흡연|담배|toilet|restroom|bathroom|drinking|vending|convenience|smok|trash|トイレ|お手洗い|自販機|売店|喫煙|厕所|洗手间|卫生间|吸烟/i, args: (q, lang) => ({ type: facilityTypeFromText(q) ?? "화장실", near: NEAR_WORDS.find((w) => q.replace(/\s/g, "").toLowerCase().includes(w.replace(/\s/g, "").toLowerCase())), lang }) },
   { tool: "search_lost_items", words: /분실|잃어버|유실|찾고 싶|lost|lose|missing|forgot|なくし|忘れ物|落とし物|丢|遗失|失物/i, args: (q, lang) => ({ query: q, lang }) },
-  { tool: "predict_exit_wait", words: /출차|빠져나|기다려|대기|나가는|exit|leave|wait|出庫|待ち|离场|出场|等多久/i, args: (_q, lang) => ({ venue: "kspodome", lang }) },
+  { tool: "predict_exit_wait", words: /출차|빠져나|기다려|대기|나가는|언제 나가|언제 출발|빼야|차 빼|exit|leave|wait|出庫|待ち|离场|出场|等多久/i, args: (_q, lang) => ({ venue: "kspodome", lang }) },
   { tool: "plan_trip_home", words: /귀가|집에|돌아가|go home|way home|帰り|帰宅|回家/i, args: (_q, lang) => ({ venue: "kspodome", mode: "car", lang }) },
   { tool: "get_parking_status", words: /주차|parking|car park|駐車|停车/i, args: (_q, lang) => ({ lang }) },
   { tool: "get_weather", words: /날씨|비 와|비와|우산|기온|몇 도|춥|덥|weather|rain|umbrella|temperature|degrees|cold|warm|天気|雨|傘|気温|寒い|暑い|天气|下雨|伞|几度|气温|冷|热/i, args: (q, lang) => ({ date: /내일|tomorrow|明日|明天/i.test(q) ? addDays(todayKST(), 1) : todayKST(), lang }) },
@@ -119,7 +121,7 @@ export function isSimpleQuestion(q: string) {
   return INTENTS.filter((i) => i.words.test(s) && TOOL_MAP[i.tool]).length === 1;
 }
 
-export async function ruleBasedReply(q: string, lang: Lang): Promise<ChatReply> {
+export async function ruleBasedReply(q: string, lang: Lang, ctx: ChatContext = {}): Promise<ChatReply> {
   const base: Omit<ChatReply, "text"> = { cards: [], sources: [], mode: "rules", tools: [], lang };
   if (looksLikeInjection(q)) return { ...base, text: T.injection[lang] };
 
@@ -130,7 +132,7 @@ export async function ruleBasedReply(q: string, lang: Lang): Promise<ChatReply> 
   if (parkInfo) {
     const faq = await callTool("search_faq", { query: parkInfo, lang });
     if (!(faq.data as { results: unknown[] }).results.length) return noData(["search_faq"], faq.sources);
-    return { ...base, text: faq.summary, tools: ["search_faq"], cards: faq.card ? [{ tool: "search_faq", card: faq.card, data: faq.data }] : [], sources: faq.sources, toolSummaries: [faq.summary] };
+    return { ...base, text: faq.summary, tools: ["search_faq"], cards: faq.card ? [{ tool: "search_faq", card: faq.card, data: faq.data }] : [], sources: faq.sources, toolSummaries: [faq.summary], actions: replyActions([{ tool: "search_faq", r: faq }]) };
   }
   // 주차장별 빈자리·정확한 수치는 데이터에 없다(세 구역 합계만) — 합계를 그 답처럼 내놓지 않는다
   if (matched.some((m) => m.tool === "get_parking_status") && (PER_LOT.test(q) || EXACT.test(q))) return noData();
@@ -143,7 +145,7 @@ export async function ruleBasedReply(q: string, lang: Lang): Promise<ChatReply> 
   for (const m of matched) {
     try {
       const date = m.tool === "get_events" ? explicitDate(q) : null;
-      const args = date ? { date_from: date, date_to: date, lang } : m.args(q, lang);
+      const args = date ? { date_from: date, date_to: date, lang } : withContext(m.tool, m.args(q, lang), ctx);
       results.push({ tool: m.tool, r: await callTool(m.tool, args) });
     } catch {
       /* 개별 도구 실패는 무시하고 다음 */
@@ -184,5 +186,6 @@ export async function ruleBasedReply(q: string, lang: Lang): Promise<ChatReply> 
     cards: results.filter(({ r }) => r.card).map(({ tool, r }) => ({ tool, card: r.card, data: r.data })),
     sources: results.flatMap((x) => x.r.sources),
     toolSummaries: results.map((x) => x.r.summary),
+    actions: replyActions(results),
   };
 }

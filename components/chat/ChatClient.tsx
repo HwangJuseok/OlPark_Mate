@@ -1,11 +1,31 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { FixtureNotice, SourceBadge } from "@/components/ui/SourceBadge";
 import type { ChatReply } from "@/lib/chat/types";
+import { followUps } from "@/lib/chat/followups";
+import { useStepFree } from "@/lib/map/useStepFree";
+import { MY_SHOW_KEY, parseMyShow, showTimes, type MyShow } from "@/lib/myshow";
 import { CardRenderer } from "./CardRenderer";
+
+// '내 공연' 저장값 읽기(GoToShow 와 같은 방식 — 다른 탭에서 바꿔도 따라온다)
+const subscribeShow = (cb: () => void) => {
+  window.addEventListener("storage", cb);
+  window.addEventListener("olpark-myshow", cb);
+  return () => {
+    window.removeEventListener("storage", cb);
+    window.removeEventListener("olpark-myshow", cb);
+  };
+};
+const readShow = () => {
+  try {
+    return localStorage.getItem(MY_SHOW_KEY);
+  } catch {
+    return null;
+  }
+};
 
 type Msg =
   | { role: "user"; content: string }
@@ -35,6 +55,33 @@ export function ChatClient({
   const [busy, setBusy] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const sentInitial = useRef(false);
+  // 맥락(2026-12-01): 허락한 위치는 이 화면 메모리에만 둔다(저장·전송 기록 없음). 내 공연·계단 없는 길은 이 브라우저 설정
+  const [loc, setLoc] = useState<{ lat: number; lon: number } | null>(null);
+  const [locState, setLocState] = useState<"idle" | "asking" | "on" | "denied">("idle");
+  const [stepFree] = useStepFree();
+  const myShow: MyShow | null = parseMyShow(useSyncExternalStore(subscribeShow, readShow, () => null));
+  const askLocation = () => {
+    if (locState === "on") {
+      setLoc(null);
+      setLocState("idle");
+      return;
+    }
+    if (!("geolocation" in navigator)) return setLocState("denied");
+    setLocState("asking");
+    navigator.geolocation.getCurrentPosition(
+      (p) => {
+        setLoc({ lat: p.coords.latitude, lon: p.coords.longitude });
+        setLocState("on");
+      },
+      () => setLocState("denied"),
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 },
+    );
+  };
+  const context = () => ({
+    ...(loc ? { loc } : {}),
+    ...(stepFree ? { stepFree: true } : {}),
+    ...(myShow ? { myShow: { title: myShow.title, venue: myShow.venue, venueName: myShow.venueName, date: myShow.date, start: showTimes(myShow, myShow.date)?.start } } : {}),
+  });
 
   async function send(text: string) {
     const q = text.trim();
@@ -50,6 +97,7 @@ export function ChatClient({
         body: JSON.stringify({
           lang: locale,
           messages: next.map((m) => ({ role: m.role, content: m.content })),
+          context: context(),
         }),
       });
       if (res.status === 429) {
@@ -143,6 +191,34 @@ export function ChatClient({
                         <FixtureNotice sources={m.reply.sources} />
                       </>
                     )}
+                    {/* 행동 버튼: 도구 결과의 실제 좌표·번호로만(lib/chat/actions.ts) */}
+                    {m.reply?.actions && m.reply.actions.length > 0 && (
+                      <ul className="mt-2 flex flex-wrap gap-1.5" aria-label={t("actions")}>
+                        {m.reply.actions.map((a) => (
+                          <li key={a.href}>
+                            <a
+                              href={a.href}
+                              {...(a.kind === "call" ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+                              className="inline-flex min-h-9 items-center gap-1 rounded-full border border-brand-600 bg-[var(--card)] px-3 py-1.5 text-xs font-semibold text-brand-700 hover:bg-brand-50"
+                            >
+                              {t(a.kind === "map" ? "actMap" : a.kind === "stepFree" ? "actStepFree" : "actCall", { name: a.name })}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {/* 다음 질문 칩: 부른 도구별로 미리 정한 질문 2개(lib/chat/followups.ts) — LLM 이 지어내지 않는다 */}
+                    {m.reply && !m.error && i === msgs.length - 1 && !busy && (
+                      <ul className="mt-2 flex flex-wrap gap-1.5" aria-label={t("next")}>
+                        {followUps(m.reply.tools, (["ko", "en", "ja", "zh"].includes(locale) ? locale : "ko") as "ko" | "en" | "ja" | "zh", msgs[i - 1]?.content).map((fq) => (
+                          <li key={fq}>
+                            <button type="button" onClick={() => send(fq)} className="chip border-ink-100 bg-[var(--card)] px-3 py-1.5 text-xs text-ink-800 hover:bg-ink-100">
+                              {fq}
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                     {/* 도구 이름 줄(개발자용 정보)은 넓은 화면에서만 보인다(F-03). 공공데이터 출처는 화면 아래 '데이터 출처'에 늘 남는다(SourceBadge) */}
                     {m.reply && m.reply.tools.length > 0 && (
                       <p className="muted mt-1 hidden text-2xs lg:block">
@@ -174,6 +250,21 @@ export function ChatClient({
             ))}
           </div>
         )}
+        {/* 맥락: 위치는 버튼을 눌렀을 때만 묻는다. 내 공연·계단 없는 길 설정이 있으면 무엇을 기준으로 답하는지 보여 준다 */}
+        <div className="mb-2 flex flex-wrap items-center gap-2 text-xs">
+          <button
+            type="button"
+            onClick={askLocation}
+            aria-pressed={locState === "on"}
+            className={`chip px-3 py-1.5 ${locState === "on" ? "chip-on border-brand-600 text-brand-700" : "border-ink-100 bg-ink-50 text-ink-800 hover:bg-ink-100"}`}
+          >
+            <Icon name="search" className="h-4 w-4" /> {locState === "on" ? t("locOn") : locState === "asking" ? t("locAsking") : t("locBtn")}
+          </button>
+          {myShow && <span className="muted">{t("myShowCtx", { title: myShow.title })}</span>}
+          {stepFree && <span className="muted">· {t("stepFreeCtx")}</span>}
+          {locState === "denied" && <span className="muted" role="status">{t("locDenied")}</span>}
+          {locState === "on" && <span className="muted">{t("locNote")}</span>}
+        </div>
         <form
           className="flex gap-2 rounded-2xl border border-[var(--line)] bg-ink-50 p-1.5"
           onSubmit={(e) => {

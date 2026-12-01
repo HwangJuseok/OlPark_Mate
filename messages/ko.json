@@ -178,7 +178,19 @@
     "rateLimited": "질문이 많이 몰렸어요. 잠시 뒤에 다시 물어봐 주세요.",
     "disclaimer": "올림픽공원에 관한 질문에 답해요. 공공데이터로 답해서 실제와 조금 다를 수 있어요.",
     "toolUsed": "찾아본 데이터",
-    "thinking": "답을 찾고 있어요…"
+    "thinking": "답을 찾고 있어요…",
+    "locBtn": "내 위치로 찾기",
+    "locOn": "내 위치 사용 중 — 끄기",
+    "locAsking": "위치 확인 중…",
+    "locDenied": "위치를 쓸 수 없어요(권한 거부 또는 미지원). 공연장 기준으로 답해요.",
+    "locNote": "위치는 이 대화의 질문에만 쓰고 저장하지 않아요.",
+    "myShowCtx": "내 공연 '{title}' 기준으로 답해요",
+    "stepFreeCtx": "계단 없는 길 기준",
+    "next": "이어서 물어보기",
+    "actions": "바로 하기",
+    "actMap": "지도에서 보기: {name}",
+    "actStepFree": "계단 없는 길: {name}",
+    "actCall": "전화 {name}"
   },
   "exit": {
     "routeMap": "역에서 공연장까지 지도",

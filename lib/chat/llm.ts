@@ -8,6 +8,8 @@ import { costUsd, recordSpend } from "./budget";
 import { ruleBasedReply } from "./fallback";
 import { isOnTopic } from "./guard";
 import { looksFactual, replyLang, toolPayload } from "./payload";
+import { contextNote, withContext, type ChatContext } from "./context";
+import { replyActions } from "./actions";
 import type { ChatReply, ChatTurn } from "./types";
 
 /**
@@ -56,7 +58,7 @@ function getClient() {
   return client;
 }
 
-export async function llmReply(history: ChatTurn[], lang: Lang): Promise<ChatReply> {
+export async function llmReply(history: ChatTurn[], lang: Lang, ctx: ChatContext = {}): Promise<ChatReply> {
   const tools: Anthropic.Tool[] = toolJsonSchemas().map((t) => ({
     name: t.name,
     description: t.description,
@@ -65,7 +67,7 @@ export async function llmReply(history: ChatTurn[], lang: Lang): Promise<ChatRep
   const last = history.at(-1)!;
   const messages: Anthropic.MessageParam[] = [
     ...history.slice(-1 - HISTORY_TURNS, -1).map((h) => ({ role: h.role, content: h.content.slice(0, 600) }) as Anthropic.MessageParam),
-    { role: "user", content: `[context] today=${todayKST()} (Asia/Seoul), ui_lang=${lang}, reply_language=${LANG_NAME[lang]} (write the whole answer in this language and pass lang="${lang}" to every tool)\n\n${last.content}` },
+    { role: "user", content: `[context] today=${todayKST()} (Asia/Seoul), ui_lang=${lang}, reply_language=${LANG_NAME[lang]} (write the whole answer in this language and pass lang="${lang}" to every tool)${contextNote(ctx)}\n\n${last.content}` },
   ];
   const results: { tool: string; r: ToolResult }[] = [];
   let text = "";
@@ -119,7 +121,7 @@ export async function llmReply(history: ChatTurn[], lang: Lang): Promise<ChatRep
     const toolResults = await Promise.all(
       uses.map(async (u): Promise<Anthropic.ToolResultBlockParam> => {
         try {
-          const r = await callTool(u.name, u.input);
+          const r = await callTool(u.name, withContext(u.name, (u.input ?? {}) as Record<string, unknown>, ctx));
           results.push({ tool: u.name, r });
           // LLM 에는 요약 + 간추린 데이터 + 출처 모드만 전달 — 잘라 내지 않고 항목 수를 줄여 넘긴다(lib/chat/payload.ts)
           const payload = toolPayload({ summary: r.summary, sources: r.sources.map((s) => ({ provider: providerLabel(s.provider, lang), dataset: datasetLabel(s, lang), mode: s.mode })), data: r.llm ?? r.data });
@@ -135,7 +137,7 @@ export async function llmReply(history: ChatTurn[], lang: Lang): Promise<ChatRep
 
   // 되물은 뒤에도 도구 없이 사실을 말했다면 그 답은 버리고 규칙 경로의 답(도구 요약문)을 준다
   if (!results.length && recheck && factualTopic && looksFactual(text)) {
-    const r = await ruleBasedReply(last.content, lang);
+    const r = await ruleBasedReply(last.content, lang, ctx);
     return { ...r, costUsd: Math.round(spent * 1e6) / 1e6 };
   }
 
@@ -148,5 +150,6 @@ export async function llmReply(history: ChatTurn[], lang: Lang): Promise<ChatRep
     lang,
     costUsd: Math.round(spent * 1e6) / 1e6,
     toolSummaries: results.map((r) => r.r.summary),
+    actions: replyActions(results),
   };
 }

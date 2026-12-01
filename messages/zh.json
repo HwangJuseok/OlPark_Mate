@@ -178,7 +178,19 @@
     "rateLimited": "请求过多，请稍后再试。",
     "disclaimer": "仅回答与奥林匹克公园相关的问题。基于公共数据，可能与实际情况不同。",
     "toolUsed": "使用的数据工具",
-    "thinking": "正在准备回答…"
+    "thinking": "正在准备回答…",
+    "locBtn": "用我的位置查找",
+    "locOn": "正在使用我的位置 — 关闭",
+    "locAsking": "正在获取位置…",
+    "locDenied": "无法使用位置(被拒绝或不支持)。将以演出场馆为基准回答。",
+    "locNote": "位置只用于本次对话中的提问，不会保存。",
+    "myShowCtx": "以已保存的演出「{title}」为基准回答",
+    "stepFreeCtx": "无台阶路线",
+    "next": "接着问",
+    "actions": "快捷操作",
+    "actMap": "在地图上查看: {name}",
+    "actStepFree": "无台阶路线: {name}",
+    "actCall": "拨打 {name}"
   },
   "exit": {
     "routeMap": "车站到场馆地图",

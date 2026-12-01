@@ -178,7 +178,19 @@
     "rateLimited": "Too many requests. Please try again shortly.",
     "disclaimer": "Answers Olympic Park questions only. Based on public data; may differ from reality.",
     "toolUsed": "Data tools used",
-    "thinking": "Preparing an answer…"
+    "thinking": "Preparing an answer…",
+    "locBtn": "Use my location",
+    "locOn": "Using my location — turn off",
+    "locAsking": "Getting location…",
+    "locDenied": "Location is not available (denied or unsupported). Answers use your show's venue instead.",
+    "locNote": "Your location is used only for questions in this chat and is not stored.",
+    "myShowCtx": "Answers use your saved show '{title}'",
+    "stepFreeCtx": "Step-free routes",
+    "next": "Ask next",
+    "actions": "Quick actions",
+    "actMap": "View on map: {name}",
+    "actStepFree": "Step-free route: {name}",
+    "actCall": "Call {name}"
   },
   "exit": {
     "routeMap": "Station to venue map",
