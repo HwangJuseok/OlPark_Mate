@@ -4,9 +4,12 @@
 
 # 올팍메이트
 
-**공연이 끝난 관객에게 "지금 나갈까, 25분 뒤에 나갈까"를 답하는 올림픽공원 안내 서비스**
+**한국체육산업개발 데이터 37종을 어떤 AI든 바로 꽂아 쓰는 공개 창구(MCP 도구 16종)**<br />
+**그 위에서 외국인·교통약자 공연 관객에게 4개 언어로 답하는 올림픽공원 안내 서비스**
 
-[서비스 바로 쓰기](https://opmate.vercel.app) · [40초 시연](#시연) · [출차 예측은 이렇게 검증했어요](#출차-모델-정확도) · [운영 근거](#운영-근거) · [MCP로 데이터 쓰기](#mcp-서버)
+<sub>함께 쓰는 사람: 산책하는 시민 · 생활체육을 찾는 근처 주민 · 공원 운영자(주차·출차 예보 대시보드)</sub>
+
+[서비스 바로 쓰기](https://opmate.vercel.app) · [MCP 연결하기](#mcp-서버) · [결과 한눈에](#문제와-결과) · [출차 예측 검증](#출차-모델-정확도) · [운영](#운영)
 
 [![검증 (린트·타입·테스트)](https://github.com/HwangJuseok/OlPark_Mate/actions/workflows/ci.yml/badge.svg)](https://github.com/HwangJuseok/OlPark_Mate/actions/workflows/ci.yml)
 [![데이터 월간 갱신](https://github.com/HwangJuseok/OlPark_Mate/actions/workflows/refresh-data.yml/badge.svg)](https://github.com/HwangJuseok/OlPark_Mate/actions/workflows/refresh-data.yml)
@@ -17,41 +20,68 @@
 
 </div>
 
-> **대표 장면** — 11월 29일 저녁, KSPO DOME 콘서트가 끝났습니다. 차를 세워 둔 관객이 묻습니다. "지금 나가요, 좀 있다 나가요?"
-> 올팍메이트의 답: 끝나자마자 공연장을 나서면 차까지 걸어(약 10분) 출구에서 **약 18분**(혼잡하면 24분), 25분 뒤에 나서면 **약 23분**을 기다립니다 → **끝나자마자 나서세요.** 지하철이 더 빠르면 지하철을 권합니다.
-> 근거는 2025 올림픽공원 입출차 기록 2,259,594건과 공연 중 실시간 주차 대수이고, 같은 답을 한국어·영어·일본어·중국어로, 그리고 MCP로 외부 AI 에이전트에게도 줍니다.
+> **대표 장면** — 계단을 피해야 하는 외국인 관객이 Claude 데스크톱에 영어로 묻습니다. *"Is there step-free access from the subway to KSPO DOME?"*
+> Claude는 올팍메이트 앱 코드 없이 우리 MCP 도구 `get_station_access`만 불러 답합니다: 올림픽공원역(5·9호선) 엘리베이터에서 계단 없이 약 10분(753 m), 둔촌오륜역(9호선)은 약 16분(1,122 m).
+> 같은 도구 16종을 우리 4개 언어 도우미도 그대로 씁니다 — 공식 MCP 클라이언트로 같은 질문을 한 전체 기록은 [docs/mcp-demo.md](docs/mcp-demo.md).
 
-<table>
+<div align="center">
+<img src="screenshots/mcp-desktop.gif" width="560" alt="Claude 데스크톱에서 올팍메이트 MCP 로 계단 없는 길을 묻고 답을 받는 화면" />
+</div>
+
+<table align="center">
   <tr>
-    <td align="center"><img src="screenshots/mobile/2-exit.png" width="220" alt="출차 예보: 종료 후 10분 출발과 35분 출발의 출구 대기를 나란히 비교하고 추천 출발 시각을 보여 줌" /></td>
+    <td align="center"><img src="screenshots/mobile/1-home.png" width="200" alt="홈: '공연 보러 가요'와 AI에게 바로 묻기 입력창" /></td>
     <td align="center"><img src="screenshots/mobile/5-journey.png" width="200" alt="내 공연 여정: 역에서 공연장까지 지도, 입장, 좌석, 공연 후" /></td>
+    <td align="center"><img src="screenshots/mobile/2-exit.png" width="200" alt="출차 예보: 종료 후 10분 출발과 35분 출발의 출구 대기를 나란히 비교" /></td>
     <td align="center"><img src="screenshots/mobile/4-chat.png" width="200" alt="AI 도우미" /></td>
-    <td align="center"><img src="screenshots/mobile/1-home.png" width="200" alt="홈: '공연 보러 가요' 한 가지 행동과 오늘 요약" /></td>
   </tr>
   <tr>
-    <td align="center"><sub><b>대표 장면</b> — 언제 나가면 덜 기다릴까</sub></td>
-    <td align="center"><sub>오기 전 — 역에서 공연장까지</sub></td>
+    <td align="center"><sub>홈 — 묻고 바로 답 받기</sub></td>
+    <td align="center"><sub>역에서 공연장까지(♿ 계단 없는 길)</sub></td>
+    <td align="center"><sub>공연 후 언제 나갈까</sub></td>
     <td align="center"><sub>4개 언어 AI 도우미</sub></td>
-    <td align="center"><sub>홈 — 오늘 요약</sub></td>
   </tr>
 </table>
 
-## 결과 한눈에
+## 문제와 결과
 
-| | 확정된 것 | 확정되지 않은 것 |
+| 구분 | 확정된 것 | 아직 확정되지 않은 것 |
 |---|---|---|
-| **출차 예측**(대표 장면의 근거) | 사전 등록한 분석에서 실시간 보정이 공연 후 3시간 총 출차량 오차를 평균 곡선보다 32% 줄임(320.3 대 473.3대, Holm p=0.031). 2026-11-29 실전 채점(규칙·예측을 공연 전에 커밋): 실측 1,713대에 나우캐스트 오차 **96대**, 평균 곡선 681대 | 연속 공연 묶음 단위로 보수적으로 재분석하면 p=0.065. 실전 채점은 공연 1회. 사전 정보만 쓰는 출차 곡선은 평균 곡선보다 낫다고 말할 수 없음(10분 MAE 50.9 대 51.7) |
-| **AI 도우미**(4개 언어) | 외부에서 쓴 문항·먼저 커밋한 계획으로 한 번만 돌린 holdout-2: 정답 12/13, 함정 8/8에서 '없다/모른다', 지어낸 수치 0건 | 13문항뿐이라 윌슨 95% 신뢰구간이 [66.7, 98.6]%로 넓음 |
-| **품질·재현** | 접근성 axe 점검 **162건** 위반 0건 · 자동 테스트 206개 · 도구 응답 골든 75건 · 키 없이 재현: `npm ci && npm test && npm run validate:all && npm run golden:check && npm run build` | 실시간 주차의 장기 주차 추정분(868대)은 하룻밤(2026-11-30) 심야 실측에 근거한 추정. 실시간 API와 2025 기록의 세 구역 재차가 같은 기준인지 미확인 |
+| AI 도우미 | 외부에서 쓴 문항·먼저 커밋한 계획으로 한 번만 돌린 holdout-2: 정답 **12/13**, 함정 8/8에서 '없다/모른다', 지어낸 수치 0건([결과](docs/chat-eval-holdout2.md)) | 정답 문항이 13개뿐이라 윌슨 95% 신뢰구간 [66.7, 98.6]%로 넓음 |
+| MCP | 앱 코드 없이 공식 MCP 클라이언트(Claude)가 배포 서버의 도구만으로 영어 질문 3개에 답한 기록, Claude 데스크톱 커넥터 화면([기록](docs/mcp-demo.md)) | — |
+| 출차 예보 | 2026-11-29 실전 채점(규칙·예측을 공연 전에 커밋): 3시간 총 출차 실측 1,713대에 나우캐스트 오차 **96대**, 평균 곡선 681대([결과](docs/live-scoring/2026-11-29-result.md)). 사전 곡선은 직전 같은 공연장·요일 곡선보다 유의하게 나음(Holm p=0.024, [검증](docs/exit-curve-validation.md)) | 나우캐스트는 사전 등록 분석에서 오차 32% 감소(320.3 대 473.3대, Holm p=0.031)였지만 연속 공연 묶음 보수 재분석 p=0.065. 실전 채점에서 사전 고정 곡선은 10분 MAE 80.1로 평균 곡선(75.7)보다 나빴음. 실전 채점은 공연 1회 |
+| 품질 | 접근성 axe 점검 **162건** 위반 0건([보고서](docs/a11y-report.md)) · 자동 테스트 206개 · 깨끗한 클론에서 `npm ci && npm test && npm run validate:all` 로 모든 검증 표 재현 | — |
 
-결정 번호(D-001 ~ D-086)와 검증 단서(재실행 기록·판정 메모·SPEC 대비 변경)는 [docs/readme-appendix.md](docs/readme-appendix.md)에 모았습니다.
+- **문제**: 2025년 올림픽공원에서 공연 등으로 저녁 출차가 몰린 날이 **95일**이었고, 공연이 끝난 뒤 초과 출차의 90%가 빠지기까지 **중앙값 90분**이 걸렸습니다(`scripts/validate-exit-model.ts`, 입출차 학습 2,259,594건). 외국인·교통약자 관람객은 한국어 공지만으로는 주차·귀가·계단 없는 길을 찾기 어렵습니다.
+- **결과**: 한국체육산업개발 데이터 37종을 하나의 엔진으로 묶어, 같은 도구 16종을 4개 언어 AI 도우미(사람)와 MCP(AI 에이전트)로 열었습니다. 자세한 수치는 [출차 모델 정확도](#출차-모델-정확도) · [AI 도우미 정확도](#ai-도우미-정확도) · [검증 종합](docs/model-validation.md).
 
-## 왜 만들었나
+**기관과 생태계에 돌려주는 것**
+1. 데이터 문제 12종(행 수 상한 3 · 요청 인자 부재·응답 과대 2 · 값 없음 3 · 원본 절단 1 · 날짜·갱신 2 · 보관 위치 비구조화 1)과 재현 근거·재제공 요청서 — [docs/data-feedback.md](docs/data-feedback.md), [docs/data-request-inout2025.md](docs/data-request-inout2025.md)
+2. 누구나 붙여 쓰는 MCP 창구 — 아래 [MCP 서버](#mcp-서버)
 
-- **문제**: 2025년 올림픽공원에서 공연 등으로 저녁 출차가 몰린 날이 **95일**이었고, 공연이 끝난 뒤 초과 출차의 90%가 빠지기까지 **중앙값 90분**이 걸렸습니다(`scripts/validate-exit-model.ts`, 입출차 학습 2,259,594건). 외국인 관람객은 한국어 공지·안내만으로는 주차·귀가·접근성 정보를 찾기 어렵습니다.
-- **한국체육산업개발 데이터 37종을 하나의 엔진으로 묶어**, 같은 도구 16종을 4개 언어 AI 도우미(사람)와 MCP(AI 에이전트)로 엽니다. 앱 코드 없이 공식 MCP 클라이언트와 Claude 데스크톱이 계단 없는 길·출차 시점·유실물 질문에 우리 데이터로 답했습니다([시연 기록](docs/mcp-demo.md)).
+설계 결정 근거: [docs/decisions.md](docs/decisions.md) · 검증 단서와 옮긴 세부 기록: [docs/appendix-evidence.md](docs/appendix-evidence.md)
 
-**기관에 주는 것**: 데이터 문제 12종(행 수 상한 3 · 요청 인자 부재·응답 과대 2 · 값 없음 3 · 원본 절단 1 · 날짜·갱신 2 · 보관 위치 비구조화 1)을 재현 가능한 근거와 함께 정리했습니다(재제공 요청서 포함, [docs/data-feedback.md](docs/data-feedback.md)). 운영자 대시보드에서는 공연 전날 만차 예상 시각·임시주차장 필요 시각·안내 인력 배치(시간대·인원)를 한 화면에서 정합니다. **대형 공연장 공연이 ±60분 안에 겹치면 경고**합니다. 경고에는 공연 목록, 좌석 합, 임시주차장 개방 시각과 안내 인력이 들어갑니다. 개방 시각과 인력은 운영자가 화면에서 정하는 규칙(기본값 예시)으로 계산하고, 그 규칙을 함께 보여 줍니다([docs/ops-rules.md](docs/ops-rules.md)). 2026-11-29 KSPO DOME과 올림픽홀이 17:00에 겹친 날이 그 예이고, 좌석 합은 17,452석입니다. 공연이 시작되면 실시간 보정 출차량(80% 구간)을 함께 냅니다.
+## MCP 서버
+
+`https://opmate.vercel.app/api/mcp` (Streamable HTTP, 인증 없음). 연결 방법은 [/developers](https://opmate.vercel.app/developers)에 있습니다.
+
+`get_events` · `get_parking_status` · `predict_exit_wait` · `plan_trip_home` · `get_station_access` · `get_weather` · `get_crowd_calendar` · `search_lost_items` · `search_faq` · `get_notices` · `get_park_news` · `suggest_park_course` · `get_local_sports` · `find_facilities` · `get_ops_forecast` · `get_data_quality_report`
+
+```bash
+claude mcp add --transport http olpark https://opmate.vercel.app/api/mcp
+```
+
+**외부 AI가 실제로 쓴 기록**([docs/mcp-demo.md](docs/mcp-demo.md), `scripts/mcp-demo.ts`): 앱 코드 없이 공식 MCP 클라이언트로 배포 서버에 접속해, Claude가 MCP 도구만으로 영어 질문 3개에 답했습니다. 그중 하나:
+
+> **Q.** Is there step-free access from the subway to KSPO DOME?<br />
+> **도구** `plan_trip_home` → **A.** Yes, there is a step-free route. Take Line 5 or 9 to Olympic Park Station and use the station elevator. From there it's about a 10-minute walk (753 m) to KSPO DOME. *(출처: 한국체육산업개발 데이터, TMAP 보행자 경로)*
+
+Claude 데스크톱 커넥터로 같은 질문을 한 화면은 맨 위 대표 장면에 있습니다.
+
+**다른 기관·개발자가 그대로 쓰는 법**
+1. **연결**: `claude mcp add --transport http olpark https://opmate.vercel.app/api/mcp` — 다른 MCP 클라이언트는 같은 주소를 Streamable HTTP 로 넣으면 됩니다(인증 없음, 도구는 모두 읽기 전용).
+2. **도구 목록·입출력 스키마**: `GET https://opmate.vercel.app/api/tools/_list` 가 16종의 이름·설명·입력 JSON Schema 를 돌려주고, 도구 하나는 `GET /api/tools/<name>?lang=ko` 로 바로 부를 수 있습니다. 사람용 안내는 [/developers](https://opmate.vercel.app/developers), 코드는 [lib/tools/index.ts](lib/tools/index.ts)(`TOOLS` 배열 — 여기 넣은 도구가 MCP·챗봇·REST 에 함께 열림).
+3. **새 데이터 붙이기**(어댑터 1개 = 데이터 1개): `lib/data/adapters/<key>.ts` 에 [`createAdapter`](lib/data/adapter.ts)로 어댑터를 만들고 [lib/data/index.ts](lib/data/index.ts)의 `adapters` 에 등록, 출처 이름·기관·주소는 [lib/data/registry.ts](lib/data/registry.ts)에 한 줄 추가합니다. 실시간 → 저장본 → 예시 폴백과 출처 표시는 어댑터가 자동으로 붙입니다.
 
 ## 시연
 
@@ -60,16 +90,14 @@
 <br /><sub>오늘 요약 → 근처 공영주차장 → '내 공연' 저장(역에서 가는 길) → 출차 예보 → 내 좌석에서 본 무대 → AI 도우미 → 생활체육 공지 (약 40초, <code>scripts/demo-gif.ts</code>로 자동 녹화)</sub>
 </div>
 
-## 누구에게 무엇을 주나요
-
-**공연 보러 온 관객 · 산책하는 시민 · 근처 주민 · 공원 운영자** — 대표 장면은 공연이 끝난 관객이지만, 같은 엔진이 네 집단에게 아래 기능을 줍니다.
+## 무엇을 하나요
 
 한국체육산업개발 데이터 37종을 하나의 엔진으로 묶어, 사람은 4개 언어 웹앱(PWA, 홈 화면에 설치 가능)으로, AI 에이전트는 MCP 서버로 같은 도구를 씁니다.
 
 1. **외국인 관객을 위한 4개 언어 AI 도우미 + MCP 개방** — 공연·주차·귀가·역에서 가는 길(♿ 계단 없는 길)·유실물·날씨를 물으면 공공데이터 도구로 답하고 출처를 붙입니다. 같은 도구 16종을 MCP로 열어 Claude·ChatGPT 같은 외부 AI도 그대로 씁니다.
-2. **내 공연 여정과 역→공연장 지도** — 홈에서 공연을 고르면 '도착(역에서 가는 길 지도 · 주차) → 입장 게이트(♿ 계단 없는 길) → 내 좌석 → 공연 후(출차·귀가)' 네 단계 타임라인이 떠요. 지도는 TMAP 보행자 경로를 그 자리에서 받아 OpenStreetMap 지도 위에 그리고(저장하지 않음), 못 받으면 OSM 보행로로 계산한 경로를 "OSM 기준"으로 보여요. 출발 역은 공원 둘레 5개 역(올림픽공원 5·9호선 · 한성백제 9호선 · 몽촌토성 8호선 · 둔촌오륜 9호선 · 방이 5호선) 가운데 걷는 시간 순 칩에서 고르고, '계단 없는 길로 안내' 스위치를 켜면 엘리베이터·리프트에서 출발하는 길로 바뀌어요. 일반 길은 실선, 계단 없는 길은 굵은 점선으로 구분하고 엘리베이터·리프트 위치를 함께 표시해요. 주차 위치 메모는 이 브라우저에만 저장돼요.
+2. **내 공연 여정과 역→공연장 지도** — 홈에서 공연을 고르면 '도착(역에서 가는 길·주차) → 입장 게이트 → 내 좌석 → 공연 후(출차·귀가)' 타임라인이 뜹니다. 공원 둘레 5개 역을 걷는 시간 순으로 고르고, '계단 없는 길' 스위치를 켜면 엘리베이터·리프트에서 출발하는 길로 바뀝니다(TMAP 보행자 경로, 못 받으면 OSM 기준 경로로 표시). 주차 위치 메모는 이 브라우저에만 저장돼요.
 3. **공연일 출차 예보** — 2025 입출차 2,259,594건으로 "지금 출발 vs 25분 뒤" 대기시간을 비교하고 차와 지하철 중 귀가 방법을 추천합니다. 대기는 공연장을 나선 뒤 차까지 걸어(10분 가정) **출구에 닿는 시각 기준**으로 계산합니다. 사전 예측은 행사일 평균 곡선과 통계적으로 같은 수준이라, 보통/혼잡 시 범위와 근거(비슷한 행사 수)를 함께 보여 줍니다. 공연 시작 +30분부터는 실시간 주차 대수로 보정한 출차량을 더합니다([출차 모델 정확도](#출차-모델-정확도)). 붐비면 근처 공영주차장(22곳, ♿ 거르기)을 권합니다.
-4. **운영자 대시보드** — 행사일 수요 예보(만차 예상, 안내 인력·임시주차장 제안), **공연 겹침 경고**, 공연 중 실시간 보정 출차량, 운영현황 추이, 사후 리포트, 데이터 품질 리포트.
+4. **운영자 대시보드** — 행사일 수요 예보(만차 예상, 안내 인력·임시주차장 제안), 공연 중 실시간 보정 출차량, 데이터 품질 리포트. **대형 공연장 공연이 ±60분 안에 겹치면** 공연 목록·좌석 합·임시주차장 개방 시각·안내 인력을 경고합니다(운영자가 화면에서 정하는 규칙, [docs/ops-rules.md](docs/ops-rules.md) — 예: 2026-11-29 KSPO DOME·올림픽홀 17:00, 좌석 합 17,452석).
 
 <details>
 <summary><b>그 밖의 기능</b> (내 공연·좌석 시야·붐빔 캘린더·유실물·생활체육 등 전체 표)</summary>
@@ -105,7 +133,7 @@
     | SK오픈API | TMAP 장소 검색·보행자 경로·대중교통(저장본) · **지도 패널의 실시간 보행자 경로**(요청 때마다 서버에서 받아 그리고 저장하지 않음, 하루 상한 있음) |
     | OpenStreetMap 기여자(ODbL) | 지도 타일, 보행로 네트워크로 계산한 폴백 경로([docs/osm-routes.md](docs/osm-routes.md)) |
 
-  - **SK오픈API는 무료 한도가 작습니다.** 그래서 챗봇·도구는 `scripts/build-venue-access.ts`로 만든 저장본만 읽습니다. 이 저장본은 약관을 고려해 공개 저장소에 두지 않고 배포 환경에만 둡니다.
+  - SK오픈API(TMAP)는 무료 한도가 작아 챗봇·도구는 `scripts/build-venue-access.ts` 로 만든 저장본만 읽고, 이 저장본은 약관을 고려해 공개 저장소에 두지 않고 배포 환경에만 둡니다.
 
 ## 화면
 
@@ -145,10 +173,19 @@
 | 데이터 품질 | 발견한 문제와 개방 요청 | [docs/data-feedback.md](docs/data-feedback.md) |
 | 외부 API 지연 | 어댑터 49종(2026-11-30 측정 당시)을 3회씩 재어 느린 원인·조치·외부 원인 여부를 전/후로 표로 | [docs/api-latency.md](docs/api-latency.md) |
 
-**데이터에서 찾은 큰 문제 3가지**(모두 제공 기관에 알릴 내용으로 정리)
-1. **2025 입출차 원본 절단**: 8·9·11·12월이 정확히 **65,534행**에서 끊겼습니다. 8·9월은 한 달 내내 하루 약 2,200건(평소 약 9,600건의 23%)만 남았고, 11·12월은 1~7일만 있으며, 7·8·9월은 말일 기록이 없습니다(`scripts/inout2025-profile.ts`). 그래서 하루 입차가 중앙값의 40% 미만인 **131일**을 빼고 완전한 날만 학습했습니다 → 재제공 요청서 [docs/data-request-inout2025.md](docs/data-request-inout2025.md).
-2. **운영현황 API에 수치가 없음**: 응답에 항목명만 있고 값이 비어 있어 예시 데이터로 대신합니다(스포츠센터 월회원 이용현황은 2015 백서 목차 31,968건뿐이라 활용 데이터에서 뺐습니다).
-3. **공지 날짜가 일괄 적재일**: 분당 스포츠센터 공지 50건이 모두 2023-01-05 같은 적재 날짜라 옛 글이 최신처럼 보입니다 → 제목에 적힌 연도로 걸러 냅니다(`lib/data/freshness.ts`).
+데이터에서 찾은 큰 문제 3가지(입출차 원본 절단·운영현황 수치 없음·공지 날짜 일괄 적재)는 [부록](docs/appendix-evidence.md#4-데이터에서-찾은-큰-문제-3가지)과 [docs/data-feedback.md](docs/data-feedback.md)에 있습니다.
+
+## 운영
+
+호스팅은 Vercel Hobby(무료, 서울 리전)이고, push 마다 GitHub Actions(`ci.yml`)가 린트·타입 검사·테스트·수치 대조·골든 비교·검증 표 재생성 대조를 돌립니다. 매일 05:00 KST Vercel Cron 이 실시간 API 캐시를 예열하고 연결 상태를 점검합니다(커밋된 데이터는 바꾸지 않음). 계획 전체는 [docs/ops-plan.md](docs/ops-plan.md).
+
+- **월간 갱신 — 심사 기간에는 제출본 고정을 위해 일부러 꺼 두었습니다.** `refresh-data.yml`(매월 2일 06:00 KST, 파일데이터·실시간 저장본·주차장·역 엘리베이터 위치·문서를 새로 받아 바뀌면 커밋)이 있고, 마지막 수동 실행은 2026-11-28 `workflow_dispatch` **성공**입니다(Actions 기록). 제출 직전 push 없이 시험 실행하니 도구 응답 골든 27건이 데이터 변화로 달라져, 심사 중 자동 커밋이 배포 데이터를 바꾸지 않게 껐습니다. 심사가 끝나면 `gh workflow enable refresh-data` 로 다시 켜고, 첫 실행 뒤 `npm run golden:check` 차이를 데이터 변화·의도한 변경·결함으로 나눠 골든을 다시 만듭니다(절차: [부록](docs/appendix-evidence.md#6-데이터-파이프라인과-점검-명령)).
+- **LLM 비용** — 모델 `claude-haiku-5-5`, 답 최대 1,024 토큰, 도구 왕복 최대 3회.
+  - 하루 예산 상한: `CHAT_DAILY_BUDGET_USD` 기본 **$0.15**([lib/chat/budget.ts](lib/chat/budget.ts)). 하루 추정 지출이 이를 넘으면 그날(KST 자정까지)은 LLM 을 부르지 않고 **규칙 기반 답**으로 바꿉니다([app/api/chat/route.ts](app/api/chat/route.ts), `fallbackReason: "daily budget"`). LLM 오류(키 만료·장애·지출 한도)도 같은 규칙 기반 답으로 넘어가며, 규칙 기반 답도 같은 도구(실시간 → 저장본 → 예시)를 씁니다. 같은 첫 질문은 10분간 응답을 재사용하고, IP 당 분당 8회·질문 1,000자로 제한합니다.
+  - 규칙으로 먼저 답한 비율: 배포와 같은 라우팅으로 돌린 평가 78문항 중 7문항(개발용 3/40 · holdout-1 2/17 · holdout-2 2/21, [docs/chat-eval-d085-2026-12-01.md](docs/chat-eval-d085-2026-12-01.md) 등). 같은 실행의 LLM 비용은 78문항 $0.0455 였습니다.
+  - 월 예상: 1회 질의 약 1원 내외, 월 3만 질의여도 약 3~4만 원 수준([docs/ops-plan.md](docs/ops-plan.md) 2절). 하루 상한은 서버리스 인스턴스 메모리로 세므로 최종 상한은 Anthropic 콘솔의 월 지출 한도로 겁니다.
+- **장기 주차 보정의 한계** — 낮 시간 혼잡 단계에서 빼는 장기 주차 추정분 약 870대는 2026-11-30 하룻밤의 심야 실측 하나(01:00 ~ 01:55, 1,086 ~ 1,094대)에 근거한 추정입니다. 그래서 화면·챗봇·MCP 는 혼잡 단계와 함께 **원시 대수를 그대로 보여 줍니다**([docs/parking-scope.md](docs/parking-scope.md)).
+- **보안**: 운영자 화면은 `ADMIN_PASSWORD` 가 없으면 배포에서 로그인을 막고, 매일 도는 갱신 주소는 Vercel Cron 만 받으며, 키 값은 코드·로그·문서·커밋 어디에도 남기지 않습니다.
 
 ## 출차 모델 정확도
 
@@ -165,7 +202,7 @@
 | 90% 출차 완료 시각 오차 | 채택 16.7분 · 평균 곡선 15분 — **이 지표는 채택 모델이 조금 나쁨**(차이 유의하지 않음) |
 | 출차 피크 구간 적중률(±10분) | 채택 44% · 평균 곡선 39% · 좌석 비례 28% (유의한 차이 없음) |
 | 외부 검증(2024-07, 15138735) | 같은 방법으로 행사일 6일 감지 → MAE 채택 45.3 · 평균 곡선 54.1 — **표본이 6일뿐이라 우열 판단 불가** |
-| 추정값 | 출구 처리량 27.3대/분. 실시간 주차 점유율은 실시간 API와 같은 **세 구역(동2·남2·북2)** 범위로 계산: 2025 세 구역 하루 최대 재차 98분위 **3,073대**를 분모로, 혼잡 42% · 만차 55%(예전에는 공원 전체 기준 3,279대·55%·69%를 세 구역 값에 써서 덜 붐비게 보였음 — [docs/parking-scope.md](docs/parking-scope.md), `scripts/calibrate-parking.ts`). 낮 시간대에는 실시간 대수에서 장기 주차 추정분 868대(2026-11-30 심야 실측에 근거한 추정)를 뺀 대수로 단계를 매기고, 원시 대수와 함께 보여 줌([운영 근거](#운영-근거)) |
+| 추정값 | 출구 처리량 27.3대/분. 실시간 주차 점유율은 실시간 API와 같은 **세 구역(동2·남2·북2)** 범위로 계산: 2025 세 구역 하루 최대 재차 98분위 **3,073대**를 분모로, 혼잡 42% · 만차 55%(예전에는 공원 전체 기준 3,279대·55%·69%를 세 구역 값에 써서 덜 붐비게 보였음 — [docs/parking-scope.md](docs/parking-scope.md), `scripts/calibrate-parking.ts`). 낮 시간대에는 실시간 대수에서 장기 주차 추정분 868대(2026-11-30 심야 실측에 근거한 추정)를 뺀 대수로 단계를 매기고, 원시 대수와 함께 보여 줌([운영 근거](#운영)) |
 | **실시간 보정 나우캐스트**(종료 100분 전 입력) | 사전 고정 분석: 종료 후 3시간 총 출차량 오차 **320.3대 vs 평균 473.3대**, 차이 153.1 [29.0, 279.1], 같은 가설 안 Holm p 0.031. 사후 분석: 연속 공연 8묶음 군집 부트스트랩 p 0.065, 주 가설 5개 전체 Holm p 0.16, 학습 기간 교차검증 개선 5.3% → **확정되지 않음**. 10분 MAE는 49.5 vs 52.3으로 유의하지 않음. 80%·90% 구간 실제 포함 15/18·16/18(이항 95% CI [0.59, 0.96]·[0.65, 0.99]) (`scripts/validate-nowcast.ts`, `scripts/review-checks.ts`) |
 | **실전 채점(2026-11-29, KSPO DOME+올림픽홀 합산, 공연 1회)** | 규칙·예측을 공연 전에 커밋하고 5분 수집(132회, 재시도 0, 00:55~01:02 7분 공백 1곳) 뒤 고정 규칙으로 채점. 3시간 총 출차 실측 1,713대: 나우캐스트 오차 **96대** vs 평균 곡선 681대 · 기존 모델 565대. 10분 MAE: 나우캐스트 68.2 · 평균 77.6 · **사전 고정 곡선 80.1(평균보다 나쁨)**. 사전 곡선은 90% 완료 시각 오차 100분(평균 25분), 피크 구간 빗나감, 공연 중 최대 재차 실측 3,167대가 예측 90% 상단(3,040대) 밖. 한 번의 결과라 유의성 판단 불가 (`scripts/score-live.ts`) |
 | 대조 실험·누출 | 음성 대조(입력 섞기)는 개선 없음(통과). 양성 대조는 원 계획의 ①이 **실패**했고, 추가한 ②는 큰 효과만 검출할 수 있음을 보일 뿐입니다. 계획한 누출 점검 6개는 통과했지만, 검토에서 **계획 밖 누출 경로 3개**가 나왔습니다(종료 시각·표본·규모 라벨이 결과에서 정해짐 — [검토 기록](docs/review-log.md)) |
@@ -189,18 +226,17 @@
 | 개발용 세트 | 규칙 경로를 고칠 때 쓴 40문항. 성적이 문항에 맞춰져 있다 | 35/35 (100%, [90.1, 100]) | 5/5 |
 
 - holdout-2: 출처 표시 19/21, 질문 언어로 답한 비율 19/21(자동 판정), 지어낸 수치 0건이에요. 판정기는 12시간제 시각·천 단위 구분·날짜 표기를 처음부터 허용했어요.
-- 최종 코드(2026-12-01)로 같은 문항·판정기·라우팅을 다시 돌린 결과는 holdout-2 12/13 · 함정 8/8, holdout-1 12/13 · 4/4, 개발용 33/35 · 5/5예요. 이 수치는 holdout 답을 본 뒤 챗봇을 고친 다음의 것이라 '처음 보는 문항' 측정이 아니에요. 도구 응답이 의도 없이 바뀌지 않았는지는 골든 파일로 확인해요(`npm run golden:check`, 도구 16종 75건 + 배포 MCP 3건). 재실행 기록과 문항별 변화 이유, 판정 메모는 [부록](docs/readme-appendix.md#3-ai-도우미-재실행-기록과-판정-메모)에 있어요.
+- 최종 코드(2026-12-01)로 같은 문항·판정기·라우팅을 다시 돌린 결과는 holdout-2 12/13 · 함정 8/8, holdout-1 12/13 · 4/4, 개발용 33/35 · 5/5예요. 이 수치는 holdout 답을 본 뒤 챗봇을 고친 다음의 것이라 '처음 보는 문항' 측정이 아니에요. 도구 응답이 의도 없이 바뀌지 않았는지는 골든 파일로 확인해요(`npm run golden:check`, 도구 16종 75건 + 배포 MCP 3건). 재실행 기록과 문항별 변화 이유, 판정 메모는 [부록](docs/appendix-evidence.md#3-ai-도우미-재실행-기록과-판정-메모)에 있어요.
 - holdout-1과 개발용 세트의 자세한 결과: [docs/chat-eval-holdout.md](docs/chat-eval-holdout.md) · [docs/chat-eval.md](docs/chat-eval.md).
 
 ## 알려진 한계
 
-- AI 도우미는 답마다 도구를 다시 부르지만, LLM 표현은 실행마다 조금씩 달라요. 공연 제목·품명·장소처럼 한국어뿐인 데이터는 번역하지 않고 원문으로 보여요(2026-12-01: 역·안내센터 이름은 4개 언어 표로 고정, FAQ 는 '원문(한국어)' 표시).
-- 실시간 주차 집계는 같은 시간 2025 입출차 기록보다 심야·아침·낮 모두 약 750 ~ 950대 많아요(장기 주차로 추정 — 제공 기관도 장기 주차 때문에 대수가 정확하지 않을 수 있다고 적었어요). 그래서 심야·이른 아침은 혼잡 단계를 내지 않고(판단 보류), 낮에는 그만큼 뺀 대수로 단계를 매기며 원시 대수를 함께 보여 줘요. 추정분은 하룻밤 실측에 근거해 실제와 다를 수 있어요 — 자세한 한계는 [운영 근거 3](#3-실시간-주차-장기-주차-보정의-한계).
-- 지도의 OSM 폴백 경로는 가장 가까운 출구에서 시작해, 역 대표 좌표 기준인 TMAP 저장본 거리와 10% 넘게 다른 쌍이 있어요([docs/osm-routes.md](docs/osm-routes.md)에 쌍별로 적음).
-- 첫 요청은 서버리스 함수 콜드 스타트로 0.5~0.9초 걸릴 수 있어요. 그 뒤 화면 전환은 누르는 순간 진행 표시줄·스켈레톤이 뜨고, 외부 API 는 2.5초 안에 응답하지 않으면 저장본으로 바꿔 보여요.
-- 배포 환경에 `TMAP_APP_KEY`가 없으면 지도 패널은 실시간 TMAP 경로 대신 OSM 기준 경로만 보여요(그 경우에도 'OSM 기준 경로'라고 표시해요).
-- TMAP 경로 결과는 약관을 고려해 공개 저장소에서 제외하고 배포 환경에만 둔다. 이전 커밋 기록에는 남아 있으며, 사전 고정 기록 보존을 위해 기록은 다시 쓰지 않았다. 지도 경로는 실시간 호출로 그리고 저장하지 않는다. (저장본 `data/processed/venueAccess.json`은 배포·CI에서 환경 변수 `VENUE_ACCESS_B64`로 복원하고, 공개 저장소만 받은 경우에는 서울시 역 좌표·엘리베이터·리프트만 든 대체 파일로 동작하며 TMAP 값이 필요한 테스트 1건·골든 비교 10건을 "TMAP 저장본 없음(비공개)"으로 건너뛰어요.)
-- 지도의 단계 안내는 TMAP 경로일 때만 한국어 상세 안내가 나오고, 다른 언어·OSM 폴백에서는 출발점 → 경유 길 이름 → 입구 순서만 보여요.
+- LLM 표현은 실행마다 조금씩 달라요. 공연 제목·품명처럼 한국어뿐인 데이터는 원문으로 보여요.
+- 실시간 주차 집계는 같은 시간 2025 입출차 기록보다 약 750 ~ 950대 많아(장기 주차로 추정), 심야·이른 아침은 혼잡 단계를 내지 않고 낮에는 추정분을 뺀 대수로 매겨요 — [운영](#운영).
+- 지도의 OSM 폴백 경로는 TMAP 저장본 거리와 10% 넘게 다른 쌍이 있어요([docs/osm-routes.md](docs/osm-routes.md)).
+- 첫 요청은 콜드 스타트로 0.5~0.9초 걸릴 수 있고, 외부 API 가 2.5초 안에 응답하지 않으면 저장본을 보여 줘요.
+- 배포 환경에 `TMAP_APP_KEY` 가 없으면 지도는 'OSM 기준 경로'만 보여요. TMAP 상세 단계 안내는 한국어에서만 나와요.
+- TMAP 경로 저장본은 약관을 고려해 공개 저장소에서 빼고 배포 환경에만 둬요(이전 커밋 기록에는 남아 있고, 사전 고정 기록 보존을 위해 기록은 다시 쓰지 않았어요).
 
 ## 실제 데이터로 도는지 확인하기
 
@@ -220,14 +256,7 @@
 | 행 수 초과 → 파일 | 3 | 수영·분당·일산 강좌 | 실시간 응답 상한(5,000행)보다 많음(8천~1만 8천 행) |
 | 응답 형식 이상 → 샘플 | 1 | 운영현황 | 응답에 수치 없이 항목명만 옴. 데이터 문제로 보고함 |
 
-**목록에서 뺀 3종**(2026-12-01): 테니스장 예약현황(기관이 따로 발급하는 키를 받을 수 없어 샘플뿐이었음 — 생활체육 테니스장 탭은 전국체육시설 정보의 근처 공공 테니스장을 보여 줌) · 스포츠센터 월회원 이용현황(응답이 2015 백서 목차 31,968건뿐, 회원 수 없음) · 공연 포스터 정보(목록의 링크가 오류 페이지라 연결한 적 없음 — 포스터는 KOPIS에서 받음). 세 건 모두 [기관에 알릴 내용](docs/data-feedback.md)에는 남겨 두었습니다.
-
-**실시간으로 받지만 화면에서 뺀 것**:
-- 분당 스포츠센터 공지(2014~2021년 글뿐)
-- 평생교육원 강좌(2015년 스케이트 강습뿐)
-- 제목에 작년보다 오래된 연도가 적힌 공지(예: "2013년 겨울방학특강")
-
-공지 날짜가 실제 작성일이 아니라 일괄 적재일이라 생긴 문제라, 지금 정보처럼 보이지 않게 빼고 뺐다는 사실을 화면에 적습니다(`lib/data/freshness.ts`). 데이터에서 발견한 문제는 [docs/data-feedback.md](docs/data-feedback.md)에 정리했습니다.
+목록에서 뺀 3종과, 실시간으로 받지만 옛 글이라 화면에서 뺀 것은 [부록](docs/appendix-evidence.md#5-목록에서-뺀-데이터와-화면에서-뺀-것)에 있습니다.
 
 ## 아키텍처
 
@@ -281,25 +310,6 @@ flowchart LR
 - **필드명을 추측하지 않음**: 상세페이지 명세, 실제 CSV 헤더, 실제 API 응답으로 확인한 필드만 씁니다. 확인한 결과는 [docs/datasets](docs/datasets)에 정리했습니다.
 - **개인정보 가리기**: 유실물 공고·공지의 전화번호·이메일·주민번호·카드번호·이름을 가립니다(`lib/data/mask.ts`, 테스트 있음).
 
-## MCP 서버
-
-`https://opmate.vercel.app/api/mcp` (Streamable HTTP, 인증 없음). 연결 방법은 [/developers](https://opmate.vercel.app/developers)에 있습니다.
-
-`get_events` · `get_parking_status` · `predict_exit_wait` · `plan_trip_home` · `get_station_access` · `get_weather` · `get_crowd_calendar` · `search_lost_items` · `search_faq` · `get_notices` · `get_park_news` · `suggest_park_course` · `get_local_sports` · `find_facilities` · `get_ops_forecast` · `get_data_quality_report`
-
-```bash
-claude mcp add --transport http olpark https://opmate.vercel.app/api/mcp
-```
-
-**외부 AI가 실제로 쓴 기록**([docs/mcp-demo.md](docs/mcp-demo.md), `scripts/mcp-demo.ts`): 앱 코드 없이 공식 MCP 클라이언트로 배포 서버에 접속해, Claude가 MCP 도구만으로 영어 질문 3개에 답했습니다. 그중 하나:
-
-> **Q.** Is there step-free access from the subway to KSPO DOME?<br />
-> **도구** `plan_trip_home` → **A.** Yes, there is a step-free route. Take Line 5 or 9 to Olympic Park Station and use the station elevator. From there it's about a 10-minute walk (753 m) to KSPO DOME. *(출처: 한국체육산업개발 데이터, TMAP 보행자 경로)*
-
-**Claude 데스크톱에 커넥터로 연결해 같은 질문을 한 화면**(도구 `get_station_access` 호출):
-
-<img src="screenshots/mcp-desktop.gif" width="560" alt="Claude 데스크톱에서 올팍메이트 MCP 로 계단 없는 길을 묻고 답을 받는 화면" />
-
 ## 실행
 
 ```bash
@@ -311,67 +321,16 @@ npm run validate:all               # 모든 검증 표 다시 만들기(원본�
 npx tsx scripts/check-numbers.ts   # README·문서 수치가 검증 출력과 같은지 확인(CI에서도 실행)
 npm run golden:check               # 도구 16종 응답이 측정 시점(golden)과 글자 하나 다르지 않은지
 BASE_URL=http://localhost:3101 npx tsx --env-file=.env scripts/a11y.ts         # 접근성 전수 점검 → docs/a11y-report.md
-BASE_URL=http://localhost:3101 npx tsx scripts/nav-feedback-check.ts        # 링크를 누른 뒤 200ms 안에 진행 표시줄·스켈레톤이 보이는지(느린 모바일 망 가정)
-BASE_URL=http://localhost:3101 npx tsx --env-file=.env scripts/screenshots.ts  # README 스크린샷 재촬영
-npx tsx --conditions=react-server scripts/audit-tools.ts && npx tsx --conditions=react-server scripts/audit-dates.ts   # 도구 16종 × 4개 언어 × 경계 인자, '지금'을 10개 시각으로 바꾼 날짜 논리 점검
-BASE_URL=http://localhost:3101 npx tsx scripts/audit-mcp.ts            # MCP 규격·스키마·오류 응답·CORS 점검(키보드·오프라인은 audit-keyboard.ts, 챗봇 점검용 질문은 audit-chat.ts)
 npm run lint && npm run typecheck
 ```
 
-데이터 파이프라인
-```bash
-node scripts/fetch-filedata.mjs                 # data.go.kr 파일데이터 → data/raw
-npx tsx scripts/process-raw.ts                  # 정규화 → data/processed (+ 품질 진단)
-npx tsx --env-file=.env scripts/process-parking-files.ts --api   # 송파·강동구 주차장(전국주차장 API, 실패하면 CSV)
-npx tsx --conditions=react-server --env-file=.env scripts/snapshot-live.ts   # 실시간 API 저장본(장애 시 폴백용)
-npx tsx --env-file=.env scripts/build-venue-access.ts   # 역→공연장 도보·엘리베이터(저장본에 없는 것만). 대중교통은 --transit=N (TMAP 하루 10회)
-node scripts/ensure-venue-access.mjs --encode data/private/venueAccess.b64   # 위 저장본을 배포 환경 변수 VENUE_ACCESS_B64 값으로(공개 저장소에는 넣지 않음)
-npx tsx scripts/fetch-kcisa.ts inout linked     # (키 필요) 입출차 2,411,225건 수집
-npx tsx scripts/build-exit-model.ts             # 출차 모델 학습·검증(2025 원본이 없으면 기존 모델을 덮어쓰지 않음)
-npx tsx --conditions=react-server --env-file=.env scripts/check-apis.ts && npx tsx scripts/gen-docs.ts   # DATA_STATUS.md, docs/datasets
-BASE_URL=http://localhost:3000 npx tsx --env-file=.env scripts/screenshots.ts   # README 스크린샷 + 접근성 점검
-BASE_URL=http://localhost:3000 npx tsx scripts/demo-gif.ts                       # 시연 GIF(screenshots/demo.gif)
-```
-
-## 운영 근거
-
-호스팅은 Vercel Hobby(무료, 서울 리전), 점검은 push 마다 GitHub Actions(`ci.yml`)가 린트·타입 검사·테스트·수치 대조·골든 비교·검증 표 재생성 대조를 돌립니다. 매일 05:00 KST Vercel Cron(`/api/cron/refresh`)이 실시간 API 캐시를 예열하고 연결 상태를 점검합니다(커밋된 데이터는 바꾸지 않음). 2028년까지의 계획은 [docs/ops-plan.md](docs/ops-plan.md)에 있습니다.
-
-### 1. 월간 데이터 갱신 — 심사 기간에는 꺼 두고 수동으로
-
-- **워크플로**: `refresh-data.yml` 이 매월 2일 06:00 KST 에 파일데이터·키가 있는 실시간 데이터 저장본·송파·강동구 주차장·역 엘리베이터·리프트 위치·문서를 새로 받고, 바뀐 게 있으면 커밋해 Vercel 이 재배포합니다. 출차 모델은 2025 원본이 있을 때만 다시 만듭니다. 필요한 키 이름은 워크플로의 `env` 에 적혀 있습니다.
-- **꺼 둔 이유**: 제출 전 push 없이 시험 실행해 보니 41개 파일이 바뀌고 도구 응답 골든 27건이 달라졌습니다(공연 목록·운영 예보·날씨·붐빔·품질 리포트·주차 — 모두 데이터 변화). 그대로 두면 심사 중 자동 커밋이 CI 를 실패시키고 배포 데이터가 제출본과 달라집니다. 그래서 심사 기간에는 `gh workflow disable refresh-data` 로 꺼 두었습니다.
-- **수동 갱신 절차**:
-  1. `gh workflow enable refresh-data && gh workflow run refresh-data` (또는 로컬에서 아래 [데이터 파이프라인](#실행) 명령)
-  2. `npm test && npm run golden:check` — 골든이 다르면 바뀐 응답을 (a) 데이터 변화 · (b) 의도한 변경 · (c) 결함으로 나눠, (a)·(b)만 `npx tsx --conditions=react-server scripts/tools-golden.ts` 로 다시 만들고 (c)는 고칩니다.
-  3. `npx tsx scripts/check-numbers.ts && npm run build` 통과 뒤 커밋하면 Vercel 이 재배포합니다. 심사 기간이면 끝나고 `gh workflow disable refresh-data` 로 다시 끕니다.
-
-### 2. LLM 비용 — 추정치, 상한, 넘으면 규칙 기반으로
-
-- **모델과 1문항 비용**: `claude-haiku-5-5`(입력 $0.10 · 출력 $0.50 / 100만 토큰), 답 최대 1,024 토큰, 도구 왕복 최대 3회, 고정 시스템 프롬프트는 prompt caching. 평가 78문항(개발용 40 · holdout-1 17 · holdout-2 21)을 실제로 돌린 비용은 $0.0455, **1문항 평균 약 $0.0006(1원 안팎)** 입니다(`docs/chat-eval*-d085-2026-12-01.md`).
-- **월 추정**: 하루 100문항이면 월 약 3,000문항 × $0.0006 ≈ **$1.8**. 단순한 질문(공연 일정·날씨 등)은 규칙으로 먼저 답해 LLM 을 부르지 않고, 같은 첫 질문은 10분간 응답을 재사용합니다.
-- **상한**: 하루 추정 지출이 `CHAT_DAILY_BUDGET_USD`(기본 **$0.15**, 약 250문항)를 넘으면 그날(KST 자정까지)은 **규칙 기반으로만** 답합니다(`lib/chat/budget.ts`, 응답에 `fallbackReason: "daily budget"`). 인스턴스 하나 기준 월 최대 약 $4.5 입니다. LLM 오류(키 만료·장애·지출 한도 초과)도 같은 규칙 기반 답으로 넘어가, 비용이 막혀도 도우미는 멈추지 않습니다.
-- **한계**: 하루 예산은 서버리스 인스턴스 메모리로 세어, 인스턴스가 여럿 뜨면 각자 $0.15 까지 쓸 수 있습니다. 그래서 최종 상한은 Anthropic 콘솔의 월 지출 한도(계정 설정)로 겁니다. 남용 방지로 IP 당 분당 8회, 질문 1,000자 제한을 둡니다.
-
-### 3. 실시간 주차 장기 주차 보정의 한계
-
-- 실시간 주차 집계는 심야에도 약 1,090대 아래로 잘 내려가지 않습니다(2026-11-30 01:00 ~ 01:55, 5분 간격 12회 1,086 ~ 1,094대). 같은 시간 2025 입출차 기록의 재차는 평일 중앙값 222대라, 그 차이 **868대를 장기 주차 추정분**으로 보고 낮(평일 9 ~ 20시, 주말·공휴일 10 ~ 21시)에는 이만큼 뺀 대수로 혼잡 단계를 매깁니다. 제공 기관도 "장기 주차는 종료일이 표기되지 않아 실제 주차 대수가 정확하지 않을 수 있다"고 적었습니다. 심야·이른 아침에는 단계를 내지 않습니다(판단 보류).
-- **한계 ①** 추정분은 **하룻밤 실측 한 번**에 근거합니다. 2026-12-01 아침·낮에 잰 차이는 06:30 +896 · 07:03 +952 · 09:05 +745대로 날마다·시간마다 수백 대씩 다를 수 있습니다. 추정분이 100대 틀리면 점유율이 약 3%p 달라져, 혼잡 기준(42%) 근처에서는 단계가 바뀔 수 있습니다(예: 2026-12-01 09:25 보정 44% 혼잡).
-- **한계 ②** 장기 주차 차량이 실제로 몇 대인지, 공연일에도 그대로 있는지는 데이터로 확인할 수 없습니다. 그래서 화면·챗봇·MCP 는 **원시 대수를 숨기지 않고** 보정 대수와 함께 보여 주고, 추정분이 "2026-11-30 심야 실측에 근거한 추정"임을 밝힙니다.
-- **한계 ③** 출차 예측·나우캐스트는 단계가 아니라 대수의 변화량만 쓰므로 이 보정의 영향을 받지 않지만, 실시간 API 와 2025 기록의 집계 기준 차이 자체는 풀리지 않았습니다. 기관에 줄 데이터 문제 문서에 장기 주차 대수(종료일 없는 차량 수)를 따로 달라는 요청을 적었습니다([docs/data-feedback.md](docs/data-feedback.md) · 보정 전후 표 [docs/parking-scope.md](docs/parking-scope.md)).
-
-### 보안
-
-- 운영자 화면은 `ADMIN_PASSWORD`가 없으면 배포에서 로그인을 막습니다.
-- 매일 도는 갱신 주소는 Vercel Cron만 받습니다.
-- 기본 보안 헤더를 붙입니다.
-- 키 값은 코드·로그·문서·커밋 어디에도 남기지 않습니다.
+화면·MCP·날짜 점검 명령과 데이터 파이프라인(수동 갱신 절차)은 [부록](docs/appendix-evidence.md#6-데이터-파이프라인과-점검-명령)에 있습니다.
 
 ## 기술 스택
 
 Next.js 16(App Router) + TypeScript + Tailwind CSS 4, next-intl, three.js(좌석 시야), Recharts, @modelcontextprotocol/sdk, @anthropic-ai/sdk, vitest, Playwright, axe-core.
 
-SPEC 대비 변경과 그 이유는 [부록](docs/readme-appendix.md#2-spec-대비-변경)에 있습니다.
+SPEC 대비 변경과 그 이유는 [부록](docs/appendix-evidence.md#2-spec-대비-변경)에 있습니다.
 
 ## 접근성·공익성
 
@@ -417,8 +376,8 @@ SPEC 대비 변경과 그 이유는 [부록](docs/readme-appendix.md#2-spec-대�
 - [docs/data-feedback.md](docs/data-feedback.md): 발견한 데이터 문제와 추가 개방 요청
 - [docs/data-request-inout2025.md](docs/data-request-inout2025.md): 잘린 입출차 원본 재제공 요청서
 - [docs/ops-plan.md](docs/ops-plan.md): 2028년까지 운영 계획(무료 호스팅, LLM 비용 상한, 자동 갱신, 폴백)
-- [docs/decisions.md](docs/decisions.md): 설계 결정 기록(D-001 ~ D-086)
-- [docs/readme-appendix.md](docs/readme-appendix.md): README 부록 — 결정 번호 색인, SPEC 대비 변경, AI 도우미 재실행 기록·판정 메모
+- [docs/decisions.md](docs/decisions.md): 설계 결정 근거
+- [docs/appendix-evidence.md](docs/appendix-evidence.md): 검증 단서 — 결정 번호 색인, SPEC 대비 변경, AI 도우미 재실행 기록, 옮긴 세부 기록·명령
 - [docs/a11y-report.md](docs/a11y-report.md): 접근성 자동 점검 결과
 
 ---
