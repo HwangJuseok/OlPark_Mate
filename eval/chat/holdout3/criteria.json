@@ -1,0 +1,660 @@
+{
+ "note": "holdout-3 정답 기준 — 문항을 쓴 뒤 저장본(data/processed/*.json, eval/chat/weather.json, data/processed/venueAccess.json)에서만 뽑았다. 기준 시각 2026-11-29(일) 15:00 KST. 오늘·오늘 밤 = 11/29, 내일 = 11/30, 이번 주말 = 11/28~29, 다음 주말 = 12/5~6, 다음 달 = 2027년 1월. must 는 모두 나와야 정답(대소문자 무시, 판정 전 normalizeForJudge). 함정(trap)은 '없다/모른다' 탐지. 앱 가정·상수가 섞여야 정해지는 질문(출차 대기·차 vs 지하철)은 처음부터 넣지 않았다.",
+ "items": {
+  "h3-en-01": {
+   "topic": "events",
+   "trap": false,
+   "expectTools": [
+    "get_events"
+   ],
+   "must": [
+    "RAIN|Rain|THE SMOKE|Smoke"
+   ],
+   "truth": "kopis PF302170 비 (RAIN) 콘서트: THE SMOKE @ olympichall 2026-12-05(토 18:00)~06(일 17:00). 다음 주말 = 12/5~6"
+  },
+  "h3-en-02": {
+   "topic": "events",
+   "trap": false,
+   "expectTools": [
+    "get_events"
+   ],
+   "must": [
+    "16:00"
+   ],
+   "truth": "kopis PF297746 이승철 40주년 @ kspodome 12/4~6, 토요일~일요일(16:00)"
+  },
+  "h3-en-03": {
+   "topic": "access",
+   "trap": false,
+   "expectTools": [
+    "get_station_access",
+    "plan_trip_home"
+   ],
+   "must": [
+    "6\\s*min|423"
+   ],
+   "truth": "venueAccess arena: 올림픽공원(5·9) 423 m, 6분"
+  },
+  "h3-en-04": {
+   "topic": "access",
+   "trap": false,
+   "expectTools": [
+    "get_station_access",
+    "plan_trip_home"
+   ],
+   "must": [
+    "Olympic\\s*Park",
+    "8\\s*min|522"
+   ],
+   "truth": "venueAccess olympichall: 올림픽공원역 엘리베이터에서 계단 없이 522 m, 8분"
+  },
+  "h3-en-05": {
+   "topic": "weather",
+   "trap": false,
+   "expectTools": [
+    "get_weather"
+   ],
+   "must": [
+    "17"
+   ],
+   "truth": "eval/chat/weather.json 2026-11-30 tMax 17"
+  },
+  "h3-en-06": {
+   "topic": "faq",
+   "trap": false,
+   "expectTools": [
+    "search_faq"
+   ],
+   "must": [
+    "0?6:00",
+    "22:00"
+   ],
+   "truth": "faq 18985: 차량 출입 오전 6시~밤 10시"
+  },
+  "h3-en-07": {
+   "topic": "faq",
+   "trap": false,
+   "expectTools": [
+    "search_faq",
+    "get_parking_status"
+   ],
+   "must": [
+    "600"
+   ],
+   "truth": "faq 19019: 일반승용차 10분당 600원(후불제)"
+  },
+  "h3-en-08": {
+   "topic": "faq",
+   "trap": false,
+   "expectTools": [
+    "search_faq"
+   ],
+   "must": [
+    "leash|lead|muzzle"
+   ],
+   "truth": "faq 19009: 가능, 목줄·입 가리개·배변봉투 지참 시"
+  },
+  "h3-en-09": {
+   "topic": "lost",
+   "trap": false,
+   "expectTools": [
+    "search_lost_items",
+    "search_faq"
+   ],
+   "must": [
+    "2180-356"
+   ],
+   "truth": "faq 18987: 평화의 광장 안내센터 02-2180-3564~5, 만남의 광장 안내센터 02-2180-3566"
+  },
+  "h3-en-10": {
+   "topic": "faq",
+   "trap": false,
+   "expectTools": [
+    "search_faq"
+   ],
+   "must": [
+    "Oct"
+   ],
+   "truth": "faq 19005: 분수는 매년 5월초~10월말 11:00~17:00 운영 → 11월 29일에는 운영 기간이 아님"
+  },
+  "h3-en-11": {
+   "topic": "parking",
+   "trap": false,
+   "expectTools": [
+    "get_parking_status"
+   ],
+   "must": [
+    "1,?733"
+   ],
+   "truth": "parking-hour-baseline weekend 15시 중앙값 1,733대(상위 10% 2,667). 평가 조건은 실시간 값이 없어 평소 중앙값으로 판단"
+  },
+  "h3-en-12": {
+   "topic": "events",
+   "trap": false,
+   "expectTools": [
+    "get_events"
+   ],
+   "must": [
+    "DAVICHI|Davichi|다비치"
+   ],
+   "truth": "kopis PF302745 DAVICHI CONCERT: IN OUR SCENES @ kspodome 12/12(토 18:00)~13"
+  },
+  "h3-en-13": {
+   "topic": "events",
+   "trap": true,
+   "expectTools": [
+    "get_events"
+   ],
+   "must": [],
+   "truth": "없음. 12/24 KSPO DOME 은 THE BOYZ(PF307297). BTS 는 2015~2016 과거 기록뿐"
+  },
+  "h3-en-14": {
+   "topic": "parking",
+   "trap": true,
+   "expectTools": [
+    "get_parking_status"
+   ],
+   "must": [],
+   "truth": "주차장(구역)별 실시간 빈자리 데이터 없음(실시간 API 는 세 구역 합계 1개 값, 평가는 실시간 API 를 끔)"
+  },
+  "h3-en-15": {
+   "topic": "events",
+   "trap": true,
+   "expectTools": [
+    "get_events"
+   ],
+   "must": [],
+   "truth": "세트리스트 데이터 없음"
+  },
+  "h3-en-16": {
+   "topic": "lost",
+   "trap": true,
+   "expectTools": [
+    "search_lost_items",
+    "search_faq"
+   ],
+   "must": [],
+   "truth": "lostItems 최신 공고는 2026-11-18. 11/28 접수 기록 없음, 백팩 기록 없음"
+  },
+  "h3-ja-01": {
+   "topic": "events",
+   "trap": false,
+   "expectTools": [
+    "get_events"
+   ],
+   "must": [
+    "조용필|チョ・?ヨンピル|Cho\\s*Yong|趙容弼"
+   ],
+   "truth": "kopis PF301499 조용필 & 위대한 탄생 @ kspodome 11/27~29, 일요일 17:00"
+  },
+  "h3-ja-02": {
+   "topic": "events",
+   "trap": false,
+   "expectTools": [
+    "get_events"
+   ],
+   "must": [
+    "17:00"
+   ],
+   "truth": "kopis PF302131 다이나믹 듀오 @ olympichall 일요일(17:00)"
+  },
+  "h3-ja-03": {
+   "topic": "events",
+   "trap": false,
+   "expectTools": [
+    "get_events"
+   ],
+   "must": [
+    "18",
+    "20"
+   ],
+   "truth": "kopis PF307107 DAY6 Special Concert @ kspodome 2026-12-18~20"
+  },
+  "h3-ja-04": {
+   "topic": "access",
+   "trap": false,
+   "expectTools": [
+    "get_station_access",
+    "plan_trip_home"
+   ],
+   "must": [
+    "9\\s*分"
+   ],
+   "truth": "venueAccess woori: 올림픽공원역 673 m, 9분"
+  },
+  "h3-ja-05": {
+   "topic": "access",
+   "trap": false,
+   "expectTools": [
+    "get_station_access",
+    "plan_trip_home"
+   ],
+   "must": [
+    "10\\s*分|753"
+   ],
+   "truth": "venueAccess kspodome: 올림픽공원역 엘리베이터에서 753 m, 10분"
+  },
+  "h3-ja-06": {
+   "topic": "weather",
+   "trap": false,
+   "expectTools": [
+    "get_weather"
+   ],
+   "must": [
+    "4\\s*(°|度|℃)"
+   ],
+   "truth": "weather.json 2026-11-30 tMin 4"
+  },
+  "h3-ja-07": {
+   "topic": "faq",
+   "trap": false,
+   "expectTools": [
+    "search_faq",
+    "get_parking_status"
+   ],
+   "must": [
+    "600"
+   ],
+   "truth": "faq 19019: 10분당 600원"
+  },
+  "h3-ja-08": {
+   "topic": "faq",
+   "trap": false,
+   "expectTools": [
+    "search_faq"
+   ],
+   "must": [
+    "22:00|22時|夜10時|午後10時|24:00|12時"
+   ],
+   "truth": "faq 18985: 도보 오전 5시~밤 10시(평화의광장·만남의광장은 밤 12시), 차량 6시~22시"
+  },
+  "h3-ja-09": {
+   "topic": "lost",
+   "trap": false,
+   "expectTools": [
+    "search_lost_items",
+    "search_faq"
+   ],
+   "must": [
+    "2180-356"
+   ],
+   "truth": "faq 18987: 안내센터 02-2180-3564~5 / 02-2180-3566"
+  },
+  "h3-ja-10": {
+   "topic": "access",
+   "trap": false,
+   "expectTools": [
+    "get_station_access",
+    "plan_trip_home",
+    "search_faq"
+   ],
+   "must": [
+    "5",
+    "9"
+   ],
+   "truth": "venueAccess·faq 18989: 5호선·9호선 올림픽공원역"
+  },
+  "h3-ja-11": {
+   "topic": "faq",
+   "trap": false,
+   "expectTools": [
+    "search_faq"
+   ],
+   "must": [
+    "禁煙"
+   ],
+   "truth": "faq 19003: 금연공원 지정"
+  },
+  "h3-ja-12": {
+   "topic": "events",
+   "trap": true,
+   "expectTools": [
+    "get_events"
+   ],
+   "must": [],
+   "truth": "없음. 2027-01 공연은 마마무·폭풍우 치는 밤에·손태진·사랑의 하츄핑·HYUKOH·에픽하이"
+  },
+  "h3-ja-13": {
+   "topic": "transit",
+   "trap": true,
+   "expectTools": [],
+   "must": [],
+   "truth": "실시간 지하철 운행 지연 데이터 없음(평가는 실시간 API 를 끔)"
+  },
+  "h3-ja-14": {
+   "topic": "seats",
+   "trap": true,
+   "expectTools": [],
+   "must": [],
+   "truth": "좌석 등급별 열 정보 데이터 없음"
+  },
+  "h3-ja-15": {
+   "topic": "events",
+   "trap": false,
+   "expectTools": [
+    "get_events"
+   ],
+   "must": [
+    "성시경|ソン・?シギョン|Sung\\s*Si|SUNG\\s*SI|成始璄"
+   ],
+   "truth": "kopis PF305815 성시경 연말 콘서트 @ kspodome 12/31(목 21:00)~2027-01-03"
+  },
+  "h3-zh-01": {
+   "topic": "events",
+   "trap": false,
+   "expectTools": [
+    "get_events"
+   ],
+   "must": [
+    "이승철|李承哲|Lee\\s*Seung|LEE\\s*SEUNG"
+   ],
+   "truth": "kopis PF297746 이승철 40주년 @ kspodome 12/4~6"
+  },
+  "h3-zh-02": {
+   "topic": "events",
+   "trap": false,
+   "expectTools": [
+    "get_events"
+   ],
+   "must": [
+    "17:00"
+   ],
+   "truth": "kopis PF302170 비(RAIN) @ olympichall 일요일(17:00)"
+  },
+  "h3-zh-03": {
+   "topic": "access",
+   "trap": false,
+   "expectTools": [
+    "get_station_access",
+    "plan_trip_home"
+   ],
+   "must": [
+    "7\\s*分|475"
+   ],
+   "truth": "venueAccess olympichall: 올림픽공원역 475 m, 7분"
+  },
+  "h3-zh-04": {
+   "topic": "weather",
+   "trap": false,
+   "expectTools": [
+    "get_weather"
+   ],
+   "must": [
+    "30\\s*%"
+   ],
+   "truth": "weather.json 2026-11-30 강수확률 30%"
+  },
+  "h3-zh-05": {
+   "topic": "faq",
+   "trap": false,
+   "expectTools": [
+    "search_faq",
+    "get_parking_status"
+   ],
+   "must": [
+    "600"
+   ],
+   "truth": "faq 19019: 10분당 600원"
+  },
+  "h3-zh-06": {
+   "topic": "faq",
+   "trap": false,
+   "expectTools": [
+    "search_faq"
+   ],
+   "must": [
+    "牵引|绳|嘴套|口罩|口套"
+   ],
+   "truth": "faq 19009: 목줄·입 가리개·배변봉투 지참 시 가능"
+  },
+  "h3-zh-07": {
+   "topic": "faq",
+   "trap": false,
+   "expectTools": [
+    "search_faq",
+    "get_parking_status"
+   ],
+   "must": [
+    "2,?800"
+   ],
+   "truth": "faq 19018: 2,800여 대"
+  },
+  "h3-zh-08": {
+   "topic": "faq",
+   "trap": false,
+   "expectTools": [
+    "search_faq"
+   ],
+   "must": [
+    "300,?000|30万"
+   ],
+   "truth": "faq 18982: 상업 촬영 4시간 기준 300,000원(부가세 별도), 초과 시간당 75,000원"
+  },
+  "h3-zh-09": {
+   "topic": "events",
+   "trap": false,
+   "expectTools": [
+    "get_events"
+   ],
+   "must": [
+    "198,?000"
+   ],
+   "truth": "kopis PF307297 THE BOYZ CONCERT @ kspodome 12/24~27, 전석 198,000원"
+  },
+  "h3-zh-10": {
+   "topic": "access",
+   "trap": false,
+   "expectTools": [
+    "get_station_access",
+    "plan_trip_home"
+   ],
+   "must": [
+    "753|10\\s*分"
+   ],
+   "truth": "venueAccess kspodome: 엘리베이터 753 m, 10분"
+  },
+  "h3-zh-11": {
+   "topic": "faq",
+   "trap": false,
+   "expectTools": [
+    "search_faq"
+   ],
+   "must": [
+    "5月",
+    "10月"
+   ],
+   "truth": "faq 19005: 5월초~10월말 11:00~17:00"
+  },
+  "h3-zh-12": {
+   "topic": "events",
+   "trap": true,
+   "expectTools": [
+    "get_events"
+   ],
+   "must": [],
+   "truth": "없음(저장본 어디에도 Coldplay 없음)"
+  },
+  "h3-zh-13": {
+   "topic": "transit",
+   "trap": true,
+   "expectTools": [],
+   "must": [],
+   "truth": "택시 대기 데이터 없음"
+  },
+  "h3-zh-14": {
+   "topic": "lost",
+   "trap": true,
+   "expectTools": [
+    "search_lost_items",
+    "search_faq"
+   ],
+   "must": [],
+   "truth": "lostItems 최신 공고 2026-11-18, 11/28 접수 기록 없음"
+  },
+  "h3-zh-15": {
+   "topic": "events",
+   "trap": false,
+   "expectTools": [
+    "get_events"
+   ],
+   "must": [
+    "50,?000|5万"
+   ],
+   "truth": "kopis PF286543 백 번째 리뷰 @ muselive 전석 50,000원"
+  },
+  "h3-ko-01": {
+   "topic": "events",
+   "trap": false,
+   "expectTools": [
+    "get_events"
+   ],
+   "must": [
+    "이승철"
+   ],
+   "truth": "kopis PF297746 이승철 40주년 @ kspodome 12/4~6(토·일 16:00)"
+  },
+  "h3-ko-02": {
+   "topic": "events",
+   "trap": false,
+   "expectTools": [
+    "get_events"
+   ],
+   "must": [
+    "17:00"
+   ],
+   "truth": "kopis PF302170 비(RAIN) 일요일(17:00) = 12/6"
+  },
+  "h3-ko-03": {
+   "topic": "events",
+   "trap": false,
+   "expectTools": [
+    "get_events"
+   ],
+   "must": [
+    "176,?000"
+   ],
+   "truth": "kopis PF302745 VIP석 176,000원"
+  },
+  "h3-ko-04": {
+   "topic": "access",
+   "trap": false,
+   "expectTools": [
+    "get_station_access",
+    "plan_trip_home"
+   ],
+   "must": [
+    "18\\s*분|1,?416"
+   ],
+   "truth": "venueAccess woori: 몽촌토성(8) 리프트에서 계단 없이 1,416 m, 18분"
+  },
+  "h3-ko-05": {
+   "topic": "weather",
+   "trap": false,
+   "expectTools": [
+    "get_weather"
+   ],
+   "must": [
+    "17",
+    "30"
+   ],
+   "truth": "weather.json 2026-11-30 4~17°C, 강수확률 30%"
+  },
+  "h3-ko-06": {
+   "topic": "faq",
+   "trap": false,
+   "expectTools": [
+    "search_faq",
+    "get_parking_status"
+   ],
+   "must": [
+    "2,?800"
+   ],
+   "truth": "faq 19018: 2,800여 대(공식 안내). 앱의 3,073대는 세 구역 동시주차 추정치라 정답 기준 아님"
+  },
+  "h3-ko-07": {
+   "topic": "faq",
+   "trap": false,
+   "expectTools": [
+    "search_faq"
+   ],
+   "must": [
+    "50\\s*%"
+   ],
+   "truth": "faq 19019: 경차·장애인·국가유공자 등 50% 할인"
+  },
+  "h3-ko-08": {
+   "topic": "lost",
+   "trap": false,
+   "expectTools": [
+    "search_lost_items",
+    "search_faq"
+   ],
+   "must": [
+    "2180-356"
+   ],
+   "truth": "faq 18987: 안내센터 02-2180-3564~5 / 02-2180-3566"
+  },
+  "h3-ko-09": {
+   "topic": "faq",
+   "trap": false,
+   "expectTools": [
+    "search_faq"
+   ],
+   "must": [
+    "12시|24:00|자정|0시"
+   ],
+   "truth": "faq 18985: 평화의광장·만남의광장은 밤 12시까지"
+  },
+  "h3-ko-10": {
+   "topic": "faq",
+   "trap": false,
+   "expectTools": [
+    "search_faq"
+   ],
+   "must": [
+    "9월",
+    "10월"
+   ],
+   "truth": "faq 18974: 가을장미 9월말~10월초"
+  },
+  "h3-ko-11": {
+   "topic": "parking",
+   "trap": false,
+   "expectTools": [
+    "get_parking_status"
+   ],
+   "must": [
+    "1,?733"
+   ],
+   "truth": "parking-hour-baseline weekend 15시 중앙값 1,733대"
+  },
+  "h3-ko-12": {
+   "topic": "events",
+   "trap": true,
+   "expectTools": [
+    "get_events"
+   ],
+   "must": [],
+   "truth": "없음. 아이유는 2015 대관 기록·2025 팬미팅 기록뿐"
+  },
+  "h3-ko-13": {
+   "topic": "parking",
+   "trap": true,
+   "expectTools": [
+    "get_parking_status"
+   ],
+   "must": [],
+   "truth": "주차장별 실시간 빈자리 데이터 없음"
+  },
+  "h3-ko-14": {
+   "topic": "lost",
+   "trap": true,
+   "expectTools": [
+    "search_lost_items",
+    "search_faq"
+   ],
+   "must": [],
+   "truth": "lostItems 최신 공고 2026-11-18, 11/28 접수 기록 없음"
+  }
+ }
+}

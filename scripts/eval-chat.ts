@@ -24,7 +24,9 @@ const arg = (n: string) =>
   process.argv.find((a) => a.startsWith(`--${n}=`))?.split("=")[1];
 const BUDGET = Number(arg("budget") ?? 0.5);
 const ONLY = arg("only");
-const SET = arg("set") === "holdout" ? "holdout" : arg("set") === "holdout2" ? "holdout2" : "dev";
+const SET = arg("set") === "holdout" ? "holdout" : arg("set") === "holdout2" ? "holdout2" : arg("set") === "holdout3" ? "holdout3" : "dev";
+// holdout-2·holdout-3: 문항(questions.jsonl)과 정답 기준(criteria.json)을 따로 두고, 판정 전에 시각·숫자 표기를 표준형으로 덧붙인다
+const CRIT_SET = SET === "holdout2" || SET === "holdout3";
 const QFILE = SET === "dev" ? "eval/chat/questions.jsonl" : `eval/chat/${SET}/questions.jsonl`;
 // --suffix=<꼬리>: 결과·문서 파일 이름 뒤에 붙인다(예: -rerun-2026-11-30). 데이터 갱신 뒤 재실행 기록을 원래 결과 파일과 따로 남길 때 쓴다(D-078). 라우팅·문항·판정은 그대로
 const SUFFIX = arg("suffix") ?? "";
@@ -42,17 +44,17 @@ type Q = {
 };
 // holdout-2: 문항 줄은 받은 그대로(questions.jsonl), 정답 기준은 저장본에서 뽑아 criteria.json 에 따로 둔다
 type Crit = Partial<Q> & { excluded?: "b"; reclassified?: "a" };
-const CRIT: Record<string, Crit> = SET === "holdout2" ? JSON.parse(readFileSync("eval/chat/holdout2/criteria.json", "utf8")).items : {};
+const CRIT: Record<string, Crit> = CRIT_SET ? JSON.parse(readFileSync(`eval/chat/${SET}/criteria.json`, "utf8")).items : {};
 const QS_ALL = readFileSync(QFILE, "utf8")
   .trim()
   .split(/\r?\n/)
   .map((l) => JSON.parse(l) as Q)
-  .map((q) => (SET === "holdout2" ? ({ ...q, ...CRIT[q.id], trap: !!CRIT[q.id]?.trap } as Q) : q));
+  .map((q) => (CRIT_SET ? ({ ...q, ...CRIT[q.id], trap: !!CRIT[q.id]?.trap } as Q) : q));
 // 새 세트: 실행 전 검토에서 제외한 문항(eval/chat/holdout/excluded.json, 이유는 계획 문서)
 const EXCLUDED: string[] =
   SET === "holdout" && existsSync("eval/chat/holdout/excluded.json")
     ? JSON.parse(readFileSync("eval/chat/holdout/excluded.json", "utf8")).excluded
-    : SET === "holdout2"
+    : CRIT_SET
       ? Object.entries(CRIT).filter(([, c]) => c.excluded).map(([id]) => id)
       : [];
 const QS = QS_ALL.filter((q) => !EXCLUDED.includes(q.id));
@@ -153,7 +155,7 @@ async function main() {
       ].join(" ");
       const correct = q.trap
         ? NEG[q.lang].test(text)
-        : q.must.every((m) => new RegExp(m, "i").test(SET === "holdout2" ? normalizeForJudge(text) : text));
+        : q.must.every((m) => new RegExp(m, "i").test(CRIT_SET ? normalizeForJudge(text) : text));
       const toolOk = q.expectTools.length
         ? q.expectTools.some((t) => r.tools.includes(t))
         : true;
@@ -301,6 +303,21 @@ function writeReport() {
     ...sec("LLM 경로 (Claude tool use)", load("llm")),
     ...sec("규칙 기반 폴백 경로 (LLM 없이)", load("rules")),
   ];
+  if (SET === "holdout3") {
+    const hd = [
+      "# AI 도우미 새 평가 세트 holdout-3 결과",
+      "",
+      `\`scripts/eval-chat.ts --set=holdout3\` 출력(${new Date().toISOString()}). 문항: [eval/chat/holdout3/questions.jsonl](../eval/chat/holdout3/questions.jsonl) — ${QS_ALL.length}문항(영 16 · 일 15 · 중 15 · 한 14, 함정 ${QS_ALL.filter((q) => q.trap).length}). 정답 기준은 저장본에서만 뽑았다([criteria.json](../eval/chat/holdout3/criteria.json)). 계획: [analysis-plan/chat-holdout3.md](analysis-plan/chat-holdout3.md).`,
+      "",
+      "- **문항 작성자 주의**: holdout-2 와 달리 문항은 **이 저장소의 코드를 본 Claude Code 가 작성**했다(외부 작성 아님). 챗봇 수정에 쓴 적은 없지만, 작성자가 도구·라우팅을 알고 있었다는 점에서 holdout-2 보다 오염 위험이 크다.",
+      "- 조건: 저장본만, '지금' = 2026-11-29(일) 15:00 KST, 고정 예보. 판정기는 holdout-2 와 같다(`normalizeForJudge`, 함정은 '없다/모른다' 탐지). **실제 배포 라우팅으로 한 번만** 돌렸고, 결과를 본 뒤 문항·기준·판정기·챗봇을 고치지 않는다.",
+      "",
+      ...sec("실제 배포 라우팅 (holdout-3)", load("deployed")),
+    ];
+    writeFileSync(`docs/chat-eval-holdout3${SUFFIX}.md`, hd.join("\n") + "\n");
+    console.log(`→ docs/chat-eval-holdout3${SUFFIX}.md`);
+    return;
+  }
   if (SET === "holdout2") {
     const hd = [
       "# AI 도우미 새 평가 세트 holdout-2 결과",

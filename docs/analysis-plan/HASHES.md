@@ -13,3 +13,4 @@
 | chat-holdout.md | `9e79ecad52595716e2d7cf5c0dfe328520369d9275251f098dbf9850ffd9ce9d` | 2026-11-29 KST, 실행 전 |
 | chat-holdout.md (실행 전 문항 검토 덧붙임) | `00b3f2c6f1243170cc063e5d7853939efa12a5d6fc37770d8f6b9c71561b6ec8` | 2026-11-29 KST, 실행 전 |
 | chat-holdout2.md | `e94024f68bc59bee9de3a149148e762b60faa423740c6f6ca62ee67f37a0f916` | 2026-11-29 KST, 실행 전 |
+| chat-holdout3.md | `e3d6ad9c9e0af7aca6d4e99e56967aff94dcb2dae4d5c3d3122549e72880f4cb` | 2026-12-01 KST, 실행 전 |
