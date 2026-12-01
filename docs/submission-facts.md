@@ -10,7 +10,7 @@
 |---|---|
 | 배포 | https://opmate.vercel.app (Vercel, 서울 리전) |
 | 저장소 | https://github.com/HwangJuseok/OlPark_Mate (공개, 코드 MIT — `LICENSE`) |
-| 동결 태그 | `contest-final-2026`(주석 태그 — 가리키는 커밋은 `docs/decisions.md` 의 마지막 동결 기록 D-084) |
+| 동결 태그 | `contest-final-2026`(주석 태그 — 가리키는 커밋은 `docs/decisions.md` 의 마지막 동결 기록 D-085) |
 | MCP 엔드포인트 | https://opmate.vercel.app/api/mcp (Streamable HTTP, 인증 없음, 읽기 전용 도구 16종) |
 | 개발자 안내·데이터 상태 | https://opmate.vercel.app/developers |
 | 운영자 대시보드(데모) | https://opmate.vercel.app/admin — 데모 비밀번호는 **제출 기획서에 별도 기재**(이 문서·저장소에는 적지 않는다). 10분 안에 5번 틀리면 10분 잠금. — `app/admin/page.tsx`, `lib/auth/loginLimit.ts` |
@@ -90,7 +90,7 @@
 2026-12-01 마무리(D-083)에서 **예전 G-05(공연정보 통합 '기관 필터 인자 없음')를 뺐다** — 틀린 기록이었다(`keyword` 인자가 있음). 13 → 12종, 뒤 번호를 하나씩 당겼다. 그 API 에서 실제로 확인된 관찰(`keyword` 를 줘도 totalCount 가 전체 건수, 기간·정렬 인자 없음, 공연이 아닌 '주간행사 계획' 글 108건)은 운영 기관(한국문화정보원) 확인 요청으로 따로 적었다(건수에 넣지 않음) — `docs/data-feedback.md` 1-2절. 같은 날 **확인 요청 1건을 더 따로 적었다**(건수에는 넣지 않음): 실시간 주차 집계가 심야에도 약 1,090대에서 내려가지 않는데(2026-11-30 01시대 12회 실측 1,086 ~ 1,094대) 입출차 기록으로 센 같은 시간 재차는 중앙값 약 220대다 — `docs/data-feedback.md` "실시간 주차현황". 공공데이터포털 상세 설명에는 "장기 주차인경우에는 종료일이 표기가 되어 있지 않아 실제 주차대수정보가 정확하지 않을수 있습니다"라는 제공 기관 안내가 있다(2026-12-01 확인, D-084). 월회원(G-07)은 활용 데이터에서는 뺐지만 기관에 알릴 문제로는 남겼다.
 
 ## 9. 품질·재현성
-- 테스트 206개, 도구 응답 골든 75건 + 배포 MCP 골든 3건(출처 줄의 [live]/[file] 표시는 정규화해 비교, 2026-12-01 D-083 뒤 3/3 일치), README 수치 대조 49개, 접근성 axe 162건 위반 0. — `tests/`, `eval/golden/`, `scripts/check-numbers.ts`, `scripts/mcp-golden.ts`, `docs/a11y-report.md`
+- 테스트 206개, 도구 응답 골든 75건 + 배포 MCP 골든 3건(출처 줄의 [live]/[file] 표시는 정규화해 비교, 2026-12-01 D-085 뒤 3/3 일치), README 수치 대조 49개, 접근성 axe 162건 위반 0. — `tests/`, `eval/golden/`, `scripts/check-numbers.ts`, `scripts/mcp-golden.ts`, `docs/a11y-report.md`
 - 깨끗한 clone 에서 `npm ci && npm test && npm run validate:all && npm run golden:check && npm run build`. TMAP 저장본이 비공개라 `postinstall` 이 공개 대체 파일을 복사하고, TMAP 값이 들어간 테스트·골든 비교(get_station_access·plan_trip_home)는 건너뛴다고 출력한다. Vercel 빌드만 `VENUE_ACCESS_B64` 가 없으면 멈춘다. — `README.md` 실행 절, D-072
 - 점검 기록: `docs/final-audit-2026-11-30.md`(전수 점검), `docs/final-fix-2026-12-01.md`(최종 수정 라운드 F-01 ~ F-24), 사용자 직접 확인 목록 `docs/manual-checklist.md`
 
