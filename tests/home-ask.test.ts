@@ -25,30 +25,44 @@ describe("질문 → AI 도우미 주소", () => {
   });
 });
 
-describe("홈 초록 영역", () => {
-  it("두 주 행동 버튼 아래 줄에 입력창을 두고, 오늘 요약의 'AI 도우미에게 질문하기' 링크는 뺐다", () => {
-    const hero = readFileSync("components/home/GoToShow.tsx", "utf8");
-    expect(hero.indexOf("<AskAi />")).toBeGreaterThan(hero.indexOf("<Switch "));
+describe("홈 초록 영역(2026-12-01 정돈)", () => {
+  const hero = readFileSync("components/home/GoToShow.tsx", "utf8");
+  const card = readFileSync("components/myshow/MyShowCard.tsx", "utf8");
+
+  it("제목 · 설명 한 줄 · 입력창 · 텍스트 링크 하나: 예시 칩·계단 없는 길 스위치는 홈에서 뺐고, 오늘 요약의 'AI 도우미에게 질문하기' 링크도 없다", () => {
+    expect(hero).toMatch(/<AskAi \/>/);
+    expect(hero).not.toMatch(/<Switch /);
+    expect(readFileSync("components/home/AskAi.tsx", "utf8")).not.toMatch(/ex1|examples/);
+    // 입력창 다음에 링크(보러 갈 공연 고르기 / 여정 보기)
+    expect(hero.indexOf('t("pick")', hero.indexOf("<AskAi />"))).toBeGreaterThan(hero.indexOf("<AskAi />"));
+    expect(hero.indexOf('t("journey")')).toBeGreaterThan(hero.indexOf("<AskAi />"));
     expect(readFileSync("app/page.tsx", "utf8")).not.toMatch(/home\.askAi/);
   });
 
-  it("'내 공연' 저장 상태: 초록 영역이 여정 카드로 바뀌어도 그 아래 초록 면에 같은 입력창·칩을 그린다", () => {
-    const card = readFileSync("components/myshow/MyShowCard.tsx", "utf8");
-    expect(card).toMatch(/<AskAi standalone \/>/);
-    // 여정 카드 섹션 뒤(같은 반환 안)에 있다
-    expect(card.indexOf("<AskAi standalone />")).toBeGreaterThan(card.indexOf('aria-labelledby="myshow-title"'));
-    // 저장한 공연이 없을 때만 보이는 GoToShow 와 저장했을 때만 보이는 MyShowCard 가 둘 다 입력창을 갖는다 → 어느 상태든 홈에 입력창이 하나 있다
-    expect(readFileSync("components/home/GoToShow.tsx", "utf8")).toMatch(/if \(parseMyShow\(raw\)\) return null;/);
-    expect(card).toMatch(/if \(!s\) return null;/);
+  it("보내기 버튼은 입력창 안의 아이콘 버튼이고 이름(aria-label)이 '보내기'다", () => {
+    const ask = readFileSync("components/home/AskAi.tsx", "utf8");
+    expect(ask).toMatch(/type="submit"\s+aria-label=\{t\("send"\)\}/);
+    expect(msgs.ko.journey.ask.send).toBe("보내기");
   });
 
-  it("4개 언어 문구: 라벨·자리표시·보내기·예시 칩 3개가 모두 있고, ko·en 자리표시는 정한 문구다", () => {
+  it("'내 공연' 저장 상태: 초록 영역이 숨지 않고 제목 = 공연 이름, 링크 = '여정 보기'(#myshow)로 바뀌며 입력창은 계속 하나만 있다", () => {
+    expect(hero).not.toMatch(/if \(parseMyShow\(raw\)\) return null;/);
+    expect(hero).toMatch(/\{mine \? mine\.title : t\("title"\)\}/);
+    expect(hero).toMatch(/href="#myshow"/);
+    expect(card).toMatch(/id="myshow"/);
+    // 여정 카드에는 입력창을 따로 두지 않는다(홈 입력창은 초록 영역 하나)
+    expect(card).not.toMatch(/<AskAi/);
+  });
+
+  it("4개 언어 문구: 입력창 라벨·자리표시·보내기와 초록 영역 설명(긴·짧은)·링크 두 개가 모두 있고, ko·en 자리표시는 정한 문구다", () => {
     for (const l of LANGS) {
       const a = msgs[l].journey.ask;
-      for (const k of ["label", "placeholder", "send", "examples", "ex1", "ex2", "ex3"]) expect(a[k]?.length, `${l}.${k}`).toBeGreaterThan(1);
-      if (l !== "ko") expect(Object.values(a).join(" ")).not.toMatch(/[가-힣]/);
+      const c = (msgs[l].journey as unknown as { cta: Record<string, string> }).cta;
+      for (const k of ["label", "placeholder", "send"]) expect(a[k]?.length, `${l}.ask.${k}`).toBeGreaterThan(1);
+      for (const k of ["title", "sub", "subShort", "pick", "journey"]) expect(c[k]?.length, `${l}.cta.${k}`).toBeGreaterThan(1);
+      if (l !== "ko") expect(Object.values(a).join(" ") + Object.values(c).join(" ")).not.toMatch(/[가-힣]/);
     }
-    expect(msgs.ko.journey.ask.placeholder).toBe("무엇이든 물어보세요 — 주차, 계단 없는 길, 출차 시간…");
-    expect(msgs.en.journey.ask.placeholder).toBe("Ask anything — parking, step-free route, when to leave…");
+    expect(msgs.ko.journey.ask.placeholder).toBe("무엇이든 물어보세요");
+    expect(msgs.en.journey.ask.placeholder).toBe("Ask anything");
   });
 });

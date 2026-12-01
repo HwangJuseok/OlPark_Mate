@@ -18,7 +18,7 @@ export function BottomTabs() {
       className="fixed inset-x-0 bottom-0 z-30 px-3 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] lg:hidden"
     >
       {/* 플로팅 탭바: 화면 하단에 떠 있는 둥근 막대 (탭 5개) */}
-      <ul className="mx-auto grid max-w-md grid-cols-5 rounded-2xl border border-[var(--line)] bg-[var(--card)] px-1 shadow-[0_8px_24px_rgb(0_0_0/0.12)]">
+      <ul className="mx-auto grid max-w-md grid-cols-5 rounded-2xl border border-[var(--line)] bg-[var(--card)] px-1">
         {BOTTOM_TABS.map((tab) => {
           const active =
             tab.href === "/"

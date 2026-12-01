@@ -1,5 +1,6 @@
 "use client";
 
+import { Icon } from "@/components/ui/Icon";
 import { Thumb } from "@/components/ui/Thumb";
 
 import { useTranslations } from "next-intl";
@@ -21,7 +22,7 @@ export function CourseView({ data }: { data: CourseData }) {
             <span className="absolute -left-[7px] mt-1 h-3 w-3 rounded-full bg-brand-500" aria-hidden />
             <p className="text-sm font-semibold">
               {s.name}
-              {s.walkToNext > 0 && <span className="muted ml-1 text-xs font-normal">→ 🚶{tc("minutes", { n: s.walkToNext })}</span>}
+              {s.walkToNext > 0 && <span className="muted ml-1 text-xs font-normal">→ <Icon name="walk" className="inline h-3.5 w-3.5 align-[-2px]" />{tc("minutes", { n: s.walkToNext })}</span>}
             </p>
             {(s.highlights.length > 0 || s.lawn) && <p className="muted text-xs">{[...s.highlights, s.lawn].filter(Boolean).join(" · ")}</p>}
             {s.photos && s.photos.length > 0 && (

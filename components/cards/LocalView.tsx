@@ -26,7 +26,7 @@ export function LocalView({
         <p className="flex flex-wrap items-center gap-2 text-xs">
           {data.winter && (
             <span className="rounded-full bg-brand-100 px-3 py-1 font-semibold text-brand-700">
-              ❄ {t("winter")}
+              {t("winter")}
             </span>
           )}
           <span className="muted">{t("winterNote")}</span>

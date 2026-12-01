@@ -31,10 +31,12 @@ describe("내 공연 여정·주차 위치 저장(D-2~D-4)", () => {
     expect(map).toContain("OSM 기준 경로");
     expect(map).toContain("OSM-based route");
   });
-  it("여정 타임라인은 순서 목록(ol)로 마크업하고 단계마다 주 행동이 하나다", () => {
+  it("여정 타임라인은 순서 목록(ol)로 마크업하고 주 행동(꽉 찬 초록)은 하나다", () => {
     const src = readFileSync("components/myshow/MyShowCard.tsx", "utf8");
     expect(src).toMatch(/<ol[^>]*aria-label=\{j\("timeline"\)\}/);
-    // 주 행동(btn-primary)은 좌석·공연 후 단계에 하나씩, 도착 단계의 지도 패널은 자체 전환 버튼만
-    expect((src.match(/className=\{primary\}/g) ?? []).length).toBe(2);
+    // 주 행동(꽉 찬 초록 btn-primary)은 카드 전체에 하나 — 공연 후 단계의 출차 예보. 좌석 시야는 회색 면 버튼(2026-12-01 정돈)
+    expect((src.match(/className=\{primary\}/g) ?? []).length).toBe(1);
+    expect(src).toMatch(/<Link href=\{exitHref\} className=\{primary\}>/);
+    expect(src).toMatch(/<Link href=\{`\/seats\?venue=\$\{seat\}`\} className=\{grey\}>/);
   });
 });

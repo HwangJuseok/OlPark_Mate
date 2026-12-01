@@ -56,8 +56,7 @@ export default async function LocalPage({
             className={`chip shrink-0 px-3 py-1.5 text-sm ${k === tab ? "chip-on" : ""}`}
           >
             <Icon name={ICON[k]} className="h-4 w-4" /> {t(k)}
-            {k === "skating" && winter ? " ❄" : ""}
-          </Link>
+                      </Link>
         ))}
       </nav>
       {(tab === "pool" || tab === "center" || tab === "library") && (
@@ -71,7 +70,9 @@ export default async function LocalPage({
             }
             className="min-w-0 flex-1 rounded-lg border border-[var(--line)] bg-[var(--card)] px-3 py-2 text-sm"
           />
-          <button className="btn-primary rounded-lg px-4 text-sm">🔍</button>
+          <button className="btn-primary grid min-h-11 min-w-11 place-items-center rounded-lg px-3" aria-label={tab === "library" ? t("searchBooks") : t("searchCourses")}>
+            <Icon name="search" className="h-5 w-5" />
+          </button>
         </form>
       )}
       <Card title={t(tab)} icon={ICON[tab]}>

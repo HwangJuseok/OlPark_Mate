@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import { Icon } from "@/components/ui/Icon";
 import { Card } from "@/components/ui/Card";
 import { FixtureNotice, SourceBadge } from "@/components/ui/SourceBadge";
 import type { SourceMeta } from "@/lib/data/types";
@@ -136,11 +137,25 @@ export function ExitClient({
     "w-full rounded-lg border border-[var(--line)] bg-[var(--card)] px-2 py-2 text-sm";
   // 넓은 화면(F-15): 왼쪽 [조건·비교·그래프·산책 코스], 오른쪽 [차 vs 지하철·지도·예측 방법] — 두 열의 높이가 비슷해지게 나눴다
   // (전에는 예측 방법 카드가 왼쪽 열 끝에서 남는 높이를 채워 카드 안에 큰 빈 공간이 생겼다).
-  // 좁은 화면: 두 묶음을 풀어(contents) 한 줄로 세우고 order 로 전과 같은 순서를 유지한다 — 조건 → 비교 → 그래프 → 예측 방법 → 차 vs 지하철 → 지도 → 산책 코스
+  // 좁은 화면: 두 묶음을 풀어(contents) 한 줄로 세우고 order 로 순서를 정한다 — 비교(결과) → 조건 → 그래프 → 예측 방법 → 차 vs 지하철 → 지도 → 산책 코스
   return (
-    <div className="flex flex-col gap-3 lg:grid lg:grid-cols-[3fr_2fr] lg:items-start lg:gap-4">
-      <div className="contents min-w-0 lg:flex lg:flex-col lg:gap-4">
-        <Card className="max-lg:order-1">
+    <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[3fr_2fr] lg:items-start lg:gap-6">
+      <div className="contents min-w-0 lg:flex lg:flex-col lg:gap-6">
+        {/* 결과를 맨 위에(2026-12-01 정돈): "지금 vs 25분 뒤"를 가장 크게, 입력 조건은 그 아래 */}
+        {res && (
+        <Card title={t("compare", { n: 25 })} icon="car" className="max-lg:order-1">
+          <CompareView pred={res.pred} />
+          <p className="muted mt-2 text-2xs">
+            {t(`scaleLabel.${res.pred.scale}`)} ·{" "}
+            {res.pred.dayType === "weekend" ? t("weekend") : t("weekday")} ·{" "}
+            {t(res.pred.weather)}
+            {res.pred.weatherFrom === "forecast"
+              ? ` ${t("byForecast")}`
+              : ""}
+          </p>
+        </Card>
+        )}
+        <Card className="max-lg:order-2">
           <label className="mb-1 block text-xs font-semibold" htmlFor="ev">
             {t("selectEvent")}
           </label>
@@ -262,22 +277,11 @@ export function ExitClient({
             role="alert"
             className="rounded-lg bg-[var(--bad-bg)] px-3 py-2 text-sm text-bad max-lg:order-2"
           >
-            ⚠ {t("error")}
+            <Icon name="alert" className="inline h-4 w-4 align-[-3px]" /> {t("error")}
           </p>
         )}
         {res && (
           <>
-            <Card title={t("compare", { n: 25 })} icon="car" className="max-lg:order-3">
-              <CompareView pred={res.pred} />
-              <p className="muted mt-2 text-2xs">
-                {t(`scaleLabel.${res.pred.scale}`)} ·{" "}
-                {res.pred.dayType === "weekend" ? t("weekend") : t("weekday")} ·{" "}
-                {t(res.pred.weather)}
-                {res.pred.weatherFrom === "forecast"
-                  ? ` ${t("byForecast")}`
-                  : ""}
-              </p>
-            </Card>
             <Card title={t("chartTitle")} className="max-lg:order-4">
               <WaitChart
                 minutes={res.pred.minutes}
@@ -314,7 +318,7 @@ export function ExitClient({
           </Card>
         )}
       </div>
-      <div className="contents min-w-0 lg:flex lg:flex-col lg:gap-4">
+      <div className="contents min-w-0 lg:flex lg:flex-col lg:gap-6">
         {res && (
           <>
             <Card id="transit" title={`${t("car")} vs ${t("subway")}`} icon="train" className="max-lg:order-6">

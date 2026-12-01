@@ -1,3 +1,4 @@
+import { Icon } from "@/components/ui/Icon";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
@@ -6,9 +7,7 @@ export default async function NotFound() {
   const t = await getTranslations("common.notFound");
   return (
     <section className="card mx-auto mt-8 max-w-lg p-6 text-center">
-      <p className="text-4xl" aria-hidden="true">
-        🌳
-      </p>
+      <Icon name="tree" className="mx-auto h-10 w-10 text-brand-600" />
       <h1 className="mt-2 text-xl font-bold text-ink-900">{t("title")}</h1>
       <p className="muted mt-1 text-sm">{t("body")}</p>
       <div className="mt-4 flex justify-center gap-2">

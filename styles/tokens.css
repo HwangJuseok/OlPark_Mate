@@ -1,6 +1,7 @@
 /*
  * 올팍메이트 디자인 토큰 (D-1) — 색·글자·모서리·그림자·동작을 이 파일 한 곳에 둔다.
  *  - 방향: 한 화면에 한 가지 일, 큰 제목 한 줄과 넓은 여백, 회색 배경 위 흰 카드, 큼직한 둥근 모서리, 큰 숫자·작은 회색 설명.
+ *  - 2026-12-01 정돈: 장식 그림자 없음, 글자 네 단계, 글자색 두 단계, 강조는 브랜드 초록 하나(경고·위험 색은 실제 상태에만).
  *  - 접근성 규칙은 KRDS(krds.go.kr, 공공누리 1유형 — 출처 표기)를 따른다: 본문 17px 기준 글자 체계, 대비 WCAG AA 이상, 포커스 표시.
  *  - 색 값은 모두 올팍메이트가 정한 값이다(다른 서비스의 디자인 시스템 토큰 값을 쓰지 않는다). 브랜드는 올림픽공원 잔디·숲의 초록.
  *  - 대비(계산값, docs/design-tokens.md): 라이트 보조 글자 n-600 #5a6572 는 배경 #f4f6f8 위 5.5:1 · 카드 위 5.9:1,
@@ -32,31 +33,32 @@
   /* 서체: Pretendard(SIL OFL 1.1, 셀프 호스팅·동적 서브셋) */
   --font-sans: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
 
-  /* 글자 체계 — 루트 17px 기준(KRDS 표준형). rem 으로 적어 '글자 크게' 설정과 같이 커진다 */
-  --text-2xs: 0.7059rem; /* 12px — 범례·각주 */
-  --text-2xs--line-height: 1rem;
-  --text-xs: 0.7647rem; /* 13px — 보조 설명 */
-  --text-xs--line-height: 1.1rem;
-  --text-sm: 0.8824rem; /* 15px — 작은 본문·버튼 */
-  --text-sm--line-height: 1.35rem;
-  --text-base: 1rem; /* 17px — 본문 */
+  /* 글자 체계(2026-12-01 정돈) — 루트 16px 기준 네 단계: 화면 제목(모바일 24 / PC 30, 굵게) · 섹션 제목(18~20, 굵게) · 본문(15~16) · 보조(13~14, 회색).
+     예전 이름(2xs~4xl)은 그대로 두고 값만 네 단계에 모았다. rem 이라 '글자 크게'(125%)와 같이 커진다 */
+  --text-2xs: 0.8125rem; /* 13px — 보조(범례·각주도 13 아래로 내리지 않음) */
+  --text-2xs--line-height: 1.15rem;
+  --text-xs: 0.8125rem; /* 13px — 보조 설명 */
+  --text-xs--line-height: 1.15rem;
+  --text-sm: 0.9375rem; /* 15px — 작은 본문·버튼 */
+  --text-sm--line-height: 1.4rem;
+  --text-base: 1rem; /* 16px — 본문 */
   --text-base--line-height: 1.6rem;
-  --text-lg: 1.1176rem; /* 19px */
-  --text-lg--line-height: 1.65rem;
-  --text-xl: 1.2941rem; /* 22px — 카드 제목 */
+  --text-lg: 1.125rem; /* 18px — 섹션 제목 */
+  --text-lg--line-height: 1.6rem;
+  --text-xl: 1.25rem; /* 20px — 섹션 제목(큰) */
   --text-xl--line-height: 1.75rem;
-  --text-2xl: 1.5294rem; /* 26px — 화면 제목 */
+  --text-2xl: 1.5rem; /* 24px — 화면 제목(모바일) */
   --text-2xl--line-height: 2rem;
-  --text-3xl: 1.8824rem; /* 32px — 큰 숫자 */
+  --text-3xl: 1.875rem; /* 30px — 화면 제목(PC)·큰 숫자 */
   --text-3xl--line-height: 2.35rem;
-  --text-4xl: 2.3529rem; /* 40px — 가장 큰 숫자 */
-  --text-4xl--line-height: 2.75rem;
+  --text-4xl: 1.875rem; /* 30px — 큰 숫자(3xl 과 같은 단계로 모음) */
+  --text-4xl--line-height: 2.35rem;
 
   /* 모서리·그림자 */
-  --radius-card: 1.25rem;
+  --radius-card: 1rem; /* 16px */
   --radius-sheet: 1.5rem;
-  --radius-control: 0.75rem;
-  --shadow-card: 0 1px 2px rgba(21, 27, 34, 0.05), 0 8px 24px rgba(21, 27, 34, 0.05);
+  --radius-control: 0.875rem; /* 14px */
+  --shadow-card: none; /* 장식 그림자 없음(2026-12-01) */
   --shadow-sheet: 0 -8px 32px rgba(21, 27, 34, 0.18);
 }
 
@@ -82,8 +84,8 @@
   --ink-100: var(--n-100);
   --ink-200: var(--n-200);
   --ink-600: var(--n-600);
-  --ink-700: var(--n-700);
-  --ink-800: var(--n-800);
+  --ink-700: var(--n-600); /* 글자색은 두 단계(진한 n-900 · 중간 n-600)로 모음 */
+  --ink-800: var(--n-900);
   --ink-900: var(--n-900);
   --ink-950: var(--n-900);
 

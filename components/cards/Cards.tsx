@@ -264,7 +264,7 @@ function PublicLots({
         onClick={(e) => {
           if (e.target === dlg.current) dlg.current?.close(); // 바깥(배경)을 누르면 닫기
         }}
-        className="m-auto max-h-[85dvh] w-[min(100%-1.5rem,34rem)] overflow-hidden rounded-2xl bg-[var(--card)] p-0 text-ink-900 shadow-xl backdrop:bg-black/45"
+        className="m-auto max-h-[85dvh] w-[min(100%-1.5rem,34rem)] overflow-hidden rounded-2xl bg-[var(--card)] p-0 text-ink-900 backdrop:bg-black/45"
       >
         <div className="flex max-h-[85dvh] flex-col">
           <div className="border-b border-[var(--line)] p-4 pb-3">
@@ -277,7 +277,7 @@ function PublicLots({
                 onClick={() => dlg.current?.close()}
                 className="chip px-3 py-1.5 text-sm"
               >
-                ✕ {tc("close")}
+                <Icon name="close" className="inline h-4 w-4 align-[-3px]" /> {tc("close")}
               </button>
             </div>
             <div
@@ -552,7 +552,7 @@ export function WeatherView({
           </p>
           {day && (
             <p className="muted text-xs">
-              {Math.round(day.tMin ?? 0)}° / {Math.round(day.tMax ?? 0)}° · ☂{" "}
+              {Math.round(day.tMin ?? 0)}° / {Math.round(day.tMax ?? 0)}° · <Icon name="umbrella" className="inline h-3.5 w-3.5 align-[-2px]" />{" "}
               {day.rainProb ?? "-"}%
             </p>
           )}
@@ -579,7 +579,7 @@ export function WeatherView({
                   {h.temp !== undefined ? Math.round(h.temp) : "-"}°
                 </div>
                 <div className="text-2xs text-ink-700">
-                  ☂{h.rainProb ?? 0}%
+                  <Icon name="umbrella" className="inline h-3.5 w-3.5 align-[-2px]" />{h.rainProb ?? 0}%
                 </div>
               </div>
             ))}
@@ -606,7 +606,7 @@ export function WeatherView({
                   {d.tMax !== undefined ? Math.round(d.tMax) : "-"}°
                 </span>
                 <span className="ml-auto text-ink-700">
-                  ☂ {d.rainProb ?? "-"}%
+                  <Icon name="umbrella" className="inline h-3.5 w-3.5 align-[-2px]" /> {d.rainProb ?? "-"}%
                 </span>
               </li>
             ))}

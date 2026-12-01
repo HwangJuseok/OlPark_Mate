@@ -81,13 +81,13 @@ export default async function Home() {
         shows={[...ev.events, ...nextUp.events].map((e) => ({ id: e.id, title: e.title, venue: e.venue, venueName: e.venueName, startDate: e.startDate, endDate: e.endDate, schedule: e.schedule, runtimeMin: e.runtimeMin }))}
       />
       <MyShowCard today={today} />
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:items-start lg:gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:items-start lg:gap-6">
         {/* 넓은 화면: 왼쪽(2칸)과 오른쪽 열이 따로 쌓인다 — 주차 카드가 길어져도 왼쪽 카드에 빈칸이 생기지 않게.
             좁은 화면: 두 묶음이 contents 로 풀려 order 순서(요약→공연→주차→날씨→붐빔→바로가기→공지)로 한 줄씩 */}
-        <div className="contents lg:col-span-2 lg:flex lg:flex-col lg:gap-4">
+        <div className="contents lg:col-span-2 lg:flex lg:flex-col lg:gap-6">
           <Suspense
             fallback={
-              <section className="card order-1 bg-brand-50 p-5 sm:col-span-2 lg:order-none lg:p-6" aria-hidden>
+              <section className="card order-1 p-5 sm:col-span-2 lg:order-none lg:p-6" aria-hidden>
                 <Sk className="h-3 w-36" />
                 <Sk className="mt-2 h-7 w-[88%]" />
                 <SkLines n={2} className="mt-3" />
@@ -117,7 +117,7 @@ export default async function Home() {
             </div>
           </Card>
         </div>
-        <div className="contents lg:flex lg:flex-col lg:gap-4">
+        <div className="contents lg:flex lg:flex-col lg:gap-6">
           <Suspense fallback={<SkCard className="order-4 lg:order-none" lines={3} />}>
             <WeatherCard today={today} weatherP={weatherP} />
           </Suspense>
@@ -151,7 +151,7 @@ async function Briefing({ lang, today, ev, weatherP, crowdP, parkingP }: { lang:
     parking: parking.data as ParkingData,
   });
   return (
-    <section className="card order-1 flex flex-col justify-between bg-brand-50 p-5 sm:col-span-2 lg:order-none lg:p-6">
+    <section className="card order-1 flex flex-col justify-between p-5 sm:col-span-2 lg:order-none lg:p-6">
       <div>
         <p className="text-xs font-semibold text-brand-700">
           {t("home.briefing")} · {today}

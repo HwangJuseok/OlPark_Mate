@@ -1,5 +1,6 @@
 "use client";
 
+import { Icon } from "@/components/ui/Icon";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
@@ -148,7 +149,7 @@ export function SeatExplorer({
               type="button"
               aria-selected={id === venueId}
               onClick={() => switchVenue(id)}
-              className={`flex-1 rounded-lg px-1.5 py-2 text-sm leading-tight font-semibold break-keep transition-colors sm:px-3 ${id === venueId ? "bg-[var(--card)] text-ink-900 shadow-sm" : "text-ink-600 hover:text-ink-900"}`}
+              className={`flex-1 rounded-lg px-1.5 py-2 text-sm leading-tight font-semibold break-keep transition-colors sm:px-3 ${id === venueId ? "bg-[var(--card)] text-ink-900" : "text-ink-600 hover:text-ink-900"}`}
             >
               {t(`venue.${id}`)}
             </button>
@@ -190,9 +191,6 @@ export function SeatExplorer({
               onClick={() => setLoad(true)}
               className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-white"
             >
-              <span className="text-4xl" aria-hidden>
-                🏟️
-              </span>
               <span className="text-base font-bold">
                 {t("load", { venue: t(`venue.${venueId}`) })}
               </span>
@@ -223,7 +221,7 @@ export function SeatExplorer({
                   <p className="mt-0.5 text-white/90">
                     {t("toCenter", { m: res.distance })}
                   </p>
-                  <p className="mt-0.5 text-white/80">✋ {t("dragToLook")}</p>
+                  <p className="mt-0.5 text-white/80">{t("dragToLook")}</p>
                 </div>
                 <button
                   type="button"
@@ -232,7 +230,7 @@ export function SeatExplorer({
                   title={t("cardClose")}
                   className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/15 text-base font-bold hover:bg-white/30"
                 >
-                  ✕
+                  <Icon name="close" className="h-4 w-4" />
                 </button>
               </div>
             )}
@@ -248,11 +246,11 @@ export function SeatExplorer({
                 <span>
                   <span className="block font-bold">{t("overviewHint")}</span>
                   <span className="mt-0.5 block text-white/80">
-                    ✋ {t("overviewDrag")}
+                    {t("overviewDrag")}
                   </span>
                 </span>
                 <span aria-hidden className="text-white/70">
-                  ✕
+                  <Icon name="close" className="h-4 w-4" />
                 </span>
               </span>
             </button>
@@ -381,7 +379,7 @@ function Segmented<T extends string>({
           role="radio"
           aria-checked={o.v === value}
           onClick={() => onChange(o.v)}
-          className={`flex-1 rounded-lg px-2 py-1.5 text-sm font-semibold transition-colors ${o.v === value ? "bg-[var(--card)] text-ink-900 shadow-sm" : "text-ink-600 hover:text-ink-900"}`}
+          className={`flex-1 rounded-lg px-2 py-1.5 text-sm font-semibold transition-colors ${o.v === value ? "bg-[var(--card)] text-ink-900" : "text-ink-600 hover:text-ink-900"}`}
         >
           {o.label}
         </button>
@@ -449,7 +447,7 @@ function LayoutCheck({
                   type="button"
                   aria-pressed={on}
                   onClick={() => setLayout(l)}
-                  className={`w-full rounded-xl px-3 py-2 text-left transition-colors ${on ? "bg-[var(--card)] shadow-sm ring-2 ring-brand-500" : "hover:bg-[var(--card)]"}`}
+                  className={`w-full rounded-xl px-3 py-2 text-left transition-colors ${on ? "bg-[var(--card)] ring-2 ring-brand-500" : "hover:bg-[var(--card)]"}`}
                 >
                   <span className="flex items-baseline justify-between gap-2 text-sm">
                     <span className="font-semibold text-ink-900">
@@ -725,17 +723,17 @@ function Report({
           type="button"
           onClick={speak}
           aria-pressed={speaking}
-          className="rounded-lg bg-[var(--card)] px-3 py-2 text-xs font-semibold text-ink-900 shadow-sm hover:bg-ink-100"
+          className="rounded-lg bg-[var(--card)] px-3 py-2 text-xs font-semibold text-ink-900 hover:bg-ink-100"
         >
-          🔊 {speaking ? t("stopListen") : t("listen")}
+          <Icon name="sound" className="inline h-4 w-4 align-[-3px]" /> {speaking ? t("stopListen") : t("listen")}
         </button>
         <a
           href={`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(photoQuery)}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-lg bg-[var(--card)] px-3 py-2 text-xs font-semibold text-ink-900 shadow-sm hover:bg-ink-100"
+          className="rounded-lg bg-[var(--card)] px-3 py-2 text-xs font-semibold text-ink-900 hover:bg-ink-100"
         >
-          📷 {t("photos")} ↗
+          <Icon name="camera" className="inline h-4 w-4 align-[-3px]" /> {t("photos")} ↗
         </a>
       </div>
     </section>

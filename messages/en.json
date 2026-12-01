@@ -67,7 +67,7 @@
     "weekend": "weekend",
     "observedAt": "as of {time}",
     "aboutMinutes": "about {n} min",
-    "walkApprox": "🚶 Walking times are approximate",
+    "walkApprox": "Walking times are approximate",
     "pub": {
       "title": "{n} public lots nearby",
       "show": "Show",
@@ -603,8 +603,8 @@
   "myshow": {
     "routeTitle": "From the station (map)",
     "title": "My show",
-    "save": "★ Save as my show",
-    "saved": "★ My show (saved · tap again to remove)",
+    "save": "Save as my show",
+    "saved": "Saved as my show · tap again to remove",
     "pickDate": "Date I'm going",
     "calendar": "Add to calendar",
     "today": "Today",
@@ -637,8 +637,10 @@
     "estimateNote": "Times are estimates from the KOPIS start time and running time",
     "cta": {
       "title": "Going to a show?",
-      "sub": "Pick a show and we prepare the way from the station, the gate, your seat and the exit in one place",
-      "pick": "Which show?",
+      "sub": "Ask anything and get an answer from public data",
+      "subShort": "Ask anything, get an answer",
+      "pick": "Choose your show",
+      "journey": "View your journey",
       "today": "Today",
       "upcoming": "Upcoming",
       "chooseDate": "{title} — pick your day",
@@ -648,12 +650,8 @@
     },
     "ask": {
       "label": "Ask the AI assistant",
-      "placeholder": "Ask anything — parking, step-free route, when to leave…",
-      "send": "Send",
-      "examples": "Example questions",
-      "ex1": "Is there step-free access from the subway to KSPO DOME?",
-      "ex2": "When should I leave after a KSPO DOME show to wait less?",
-      "ex3": "I lost my wallet in the park. Where can I check?"
+      "placeholder": "Ask anything",
+      "send": "Send"
     },
     "stepFree": {
       "label": "Step-free directions",
@@ -691,7 +689,7 @@
       "zone": "Parking zone",
       "memo": "Note (e.g. near pillar B2)",
       "saveBtn": "Save",
-      "cancel": "Cancel",
+      "cancel": "Close",
       "remove": "Remove",
       "zones": {
         "east2": "East Gate 2 side",

@@ -13,7 +13,7 @@ export function CompareView({ pred }: { pred: ExitPrediction }) {
   const totalLater = pred.later.minute + pred.later.p50;
   const laterWins = totalLater < totalAt;
   const tile = (on: boolean) => `relative rounded-xl p-3 ${on ? "bg-brand-50" : "bg-ink-50"}`;
-  const num = (on: boolean) => `text-2xl font-bold ${on ? "text-brand-600" : "text-ink-900"}`;
+  const num = (on: boolean) => `text-3xl font-bold ${on ? "text-brand-600" : "text-ink-900"}`;
   const chip = <span className="chip absolute -top-2 right-2 !py-0 !text-2xs border-brand-500 text-brand-600">{t("recommendedChip")}</span>;
   return (
     <div>
@@ -139,7 +139,7 @@ export function TripView({ plan }: { plan: TripPlan }) {
           )}
           {plan.subway.congestion && (
             <p>
-              🚇{" "}
+              <Icon name="train" className="inline h-4 w-4 align-[-3px]" />{" "}
               {t("trainCrowd", {
                 list: plan.subway.congestion
                   .map((c) => `${t("lineName", { line: c.line })} ${c.pct}%`)
@@ -152,8 +152,8 @@ export function TripView({ plan }: { plan: TripPlan }) {
       {/* 계산 방법 한 줄 설명 (가정값 포함) */}
       <div className="space-y-1 rounded-xl bg-ink-50 px-3 py-2.5 text-xs leading-relaxed text-ink-700">
         <p className="font-semibold text-ink-800">{t("tripHowIntro")}</p>
-        <p>🚗 {t("tripHowCar")}</p>
-        <p>🚇 {t("tripHowSubway")}</p>
+        <p><Icon name="car" className="inline h-4 w-4 align-[-3px]" /> {t("tripHowCar")}</p>
+        <p><Icon name="train" className="inline h-4 w-4 align-[-3px]" /> {t("tripHowSubway")}</p>
         <p className="muted">{t("tripHowNote")}</p>
       </div>
       <TransitHomeList />
@@ -198,7 +198,7 @@ function TransitHomeList() {
   const dests = Object.entries(TRANSIT_HOME);
   if (!dests.length) return null;
   const mode = (m: string) =>
-    m === "SUBWAY" ? "🚇" : m === "BUS" ? "🚌" : m === "WALK" ? "🚶" : "•";
+    m === "SUBWAY" ? <Icon name="train" className="inline h-4 w-4 align-[-3px]" /> : m === "BUS" ? <Icon name="bus" className="inline h-4 w-4 align-[-3px]" /> : m === "WALK" ? <Icon name="walk" className="inline h-4 w-4 align-[-3px]" /> : "•";
   const key = (r: (typeof dests)[number][1]) =>
     sort === "time"
       ? r.minutes
@@ -238,7 +238,7 @@ function TransitHomeList() {
         onClick={(e) => {
           if (e.target === dlg.current) dlg.current?.close(); // 바깥(배경)을 누르면 닫기
         }}
-        className="m-auto max-h-[85dvh] w-[min(100%-1.5rem,34rem)] overflow-hidden rounded-2xl bg-[var(--card)] p-0 text-ink-900 shadow-xl backdrop:bg-black/45"
+        className="m-auto max-h-[85dvh] w-[min(100%-1.5rem,34rem)] overflow-hidden rounded-2xl bg-[var(--card)] p-0 text-ink-900 backdrop:bg-black/45"
       >
         <div className="flex max-h-[85dvh] flex-col">
           <div className="border-b border-[var(--line)] p-4 pb-3">
@@ -251,7 +251,7 @@ function TransitHomeList() {
                 onClick={() => dlg.current?.close()}
                 className="chip shrink-0 px-3 py-1.5 text-sm"
               >
-                ✕ {t("transitClose")}
+                <Icon name="close" className="inline h-4 w-4 align-[-3px]" /> {t("transitClose")}
               </button>
             </div>
             <div
@@ -291,11 +291,12 @@ function TransitHomeList() {
                 <p className="muted text-xs leading-relaxed">
                   {r.legs
                     .filter((l) => l.mode !== "WALK")
-                    .map(
-                      (l) =>
-                        `${mode(l.mode)} ${l.route ?? ""} ${l.from ?? ""}→${l.to ?? ""} ${l.minutes}′`,
-                    )
-                    .join("  ·  ")}
+                    .map((l, k) => (
+                      <span key={k}>
+                        {k > 0 && "  ·  "}
+                        {mode(l.mode)} {`${l.route ?? ""} ${l.from ?? ""}→${l.to ?? ""} ${l.minutes}′`}
+                      </span>
+                    ))}
                 </p>
               </li>
             ))}

@@ -1,5 +1,6 @@
 "use client";
 
+import { Icon } from "@/components/ui/Icon";
 import { useLocale, useTranslations } from "next-intl";
 import { useState, useSyncExternalStore } from "react";
 import {
@@ -94,7 +95,7 @@ export function MyShowActions({
           }
           className="chip px-4 py-2.5 text-sm"
         >
-          📅 {t("calendar")}
+          <Icon name="calendar" className="inline h-4 w-4 align-[-3px]" /> {t("calendar")}
         </button>
       </div>
       <p className="muted text-2xs">{t("savedNote")}</p>

@@ -160,19 +160,19 @@ export function ChatClient({
             </p>
           </div>
         ) : (
-          <ol className="space-y-3" aria-live="polite" aria-busy={busy}>
+          <ol className="space-y-4" aria-live="polite" aria-busy={busy}>
             {msgs.map((m, i) =>
               m.role === "user" ? (
                 <li
                   key={i}
-                  className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-brand-solid px-3.5 py-2 text-sm text-white"
+                  className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-brand-solid px-4 py-2.5 text-base text-white"
                 >
                   {m.content}
                 </li>
               ) : (
                 <li key={i} className="max-w-[95%]">
                   <div
-                    className={`rounded-2xl rounded-bl-md bg-ink-50 px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-line ${m.error ? "text-bad" : "text-ink-900"}`}
+                    className={`rounded-2xl rounded-bl-md bg-ink-50 px-4 py-3 text-base leading-relaxed whitespace-pre-line ${m.error ? "text-bad" : "text-ink-900"}`}
                   >
                     {m.reply && (
                       <span
@@ -193,13 +193,13 @@ export function ChatClient({
                     )}
                     {/* 행동 버튼: 도구 결과의 실제 좌표·번호로만(lib/chat/actions.ts) */}
                     {m.reply?.actions && m.reply.actions.length > 0 && (
-                      <ul className="mt-2 flex flex-wrap gap-1.5" aria-label={t("actions")}>
+                      <ul className="mt-3 flex flex-wrap gap-2" aria-label={t("actions")}>
                         {m.reply.actions.map((a) => (
                           <li key={a.href}>
                             <a
                               href={a.href}
                               {...(a.kind === "call" ? {} : { target: "_blank", rel: "noopener noreferrer" })}
-                              className="inline-flex min-h-9 items-center gap-1 rounded-full border border-brand-600 bg-[var(--card)] px-3 py-1.5 text-xs font-semibold text-brand-700 hover:bg-brand-50"
+                              className="tap inline-flex min-h-11 items-center gap-1 rounded-full bg-[var(--card)] px-4 text-sm font-semibold text-brand-700 hover:bg-ink-100"
                             >
                               {t(a.kind === "map" ? "actMap" : a.kind === "stepFree" ? "actStepFree" : "actCall", { name: a.name })}
                             </a>
@@ -209,10 +209,10 @@ export function ChatClient({
                     )}
                     {/* 다음 질문 칩: 부른 도구별로 미리 정한 질문 2개(lib/chat/followups.ts) — LLM 이 지어내지 않는다 */}
                     {m.reply && !m.error && i === msgs.length - 1 && !busy && (
-                      <ul className="mt-2 flex flex-wrap gap-1.5" aria-label={t("next")}>
+                      <ul className="mt-3 flex flex-wrap gap-2" aria-label={t("next")}>
                         {followUps(m.reply.tools, (["ko", "en", "ja", "zh"].includes(locale) ? locale : "ko") as "ko" | "en" | "ja" | "zh", msgs[i - 1]?.content).map((fq) => (
                           <li key={fq}>
-                            <button type="button" onClick={() => send(fq)} className="chip border-ink-100 bg-[var(--card)] px-3 py-1.5 text-xs text-ink-800 hover:bg-ink-100">
+                            <button type="button" onClick={() => send(fq)} className="tap inline-flex min-h-11 items-center rounded-full bg-[var(--card)] px-4 text-sm text-ink-900 hover:bg-ink-100">
                               {fq}
                             </button>
                           </li>
@@ -237,13 +237,13 @@ export function ChatClient({
 
       <div className="border-t border-[var(--line)] px-4 py-3 lg:px-6">
         {msgs.length === 0 && (
-          <div className="mb-2.5 flex flex-wrap gap-2">
+          <div className="mb-3 flex flex-wrap gap-2">
             {suggestions.map((s) => (
               <button
                 key={s}
                 type="button"
                 onClick={() => send(s)}
-                className="chip border-ink-100 bg-ink-50 px-3 py-1.5 text-sm text-ink-800 hover:bg-ink-100"
+                className="tap inline-flex min-h-11 items-center rounded-full bg-ink-50 px-4 text-sm text-ink-900 hover:bg-ink-100"
               >
                 {s}
               </button>
@@ -251,12 +251,12 @@ export function ChatClient({
           </div>
         )}
         {/* 맥락: 위치는 버튼을 눌렀을 때만 묻는다. 내 공연·계단 없는 길 설정이 있으면 무엇을 기준으로 답하는지 보여 준다 */}
-        <div className="mb-2 flex flex-wrap items-center gap-2 text-xs">
+        <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
           <button
             type="button"
             onClick={askLocation}
             aria-pressed={locState === "on"}
-            className={`chip px-3 py-1.5 ${locState === "on" ? "chip-on border-brand-600 text-brand-700" : "border-ink-100 bg-ink-50 text-ink-800 hover:bg-ink-100"}`}
+            className={`chip min-h-11 px-4 text-sm ${locState === "on" ? "chip-on border-brand-600 text-brand-700" : "border-transparent bg-ink-50 text-ink-900 hover:bg-ink-100"}`}
           >
             <Icon name="search" className="h-4 w-4" /> {locState === "on" ? t("locOn") : locState === "asking" ? t("locAsking") : t("locBtn")}
           </button>
@@ -265,8 +265,9 @@ export function ChatClient({
           {locState === "denied" && <span className="muted" role="status">{t("locDenied")}</span>}
           {locState === "on" && <span className="muted">{t("locNote")}</span>}
         </div>
+        {/* 입력창: 홈과 같은 모양(높이 약 56px · 모서리 14px · 보내기는 안쪽 오른쪽 초록 정사각에 위 화살표) */}
         <form
-          className="flex gap-2 rounded-2xl border border-[var(--line)] bg-ink-50 p-1.5"
+          className="relative"
           onSubmit={(e) => {
             e.preventDefault();
             void send(input);
@@ -281,15 +282,15 @@ export function ChatClient({
             onChange={(e) => setInput(e.target.value)}
             placeholder={t("placeholder")}
             maxLength={500}
-            className="min-w-0 flex-1 bg-transparent px-2 text-sm text-ink-900 outline-none"
+            className="h-14 w-full rounded-[14px] bg-ink-50 pr-16 pl-4 text-base text-ink-900"
           />
           <button
             type="submit"
             disabled={busy || !input.trim()}
-            className="btn-primary grid h-10 w-10 place-items-center rounded-xl disabled:opacity-40"
+            className="btn-primary absolute top-1/2 right-1.5 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-[10px] disabled:opacity-40"
             aria-label={t("send")}
           >
-            <Icon name="send" />
+            <Icon name="arrowUp" className="h-6 w-6" />
           </button>
         </form>
       </div>

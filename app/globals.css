@@ -5,8 +5,8 @@
 /* dark: 변형은 시스템 설정이 아니라 html.dark(달 버튼)를 따른다 */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* 본문 17px 기준(KRDS 표준형). '글자 크게'는 20px */
-html { font-size: 106.25%; }
+/* 본문 16px 기준(2026-12-01 정돈). '글자 크게'는 20px */
+html { font-size: 100%; }
 html.lg { font-size: 125%; }
 
 body {

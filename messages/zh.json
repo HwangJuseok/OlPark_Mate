@@ -67,7 +67,7 @@
     "weekend": "周末",
     "observedAt": "{time} 时点",
     "aboutMinutes": "约{n}分钟",
-    "walkApprox": "🚶 步行时间为大致估算",
+    "walkApprox": "步行时间为大致估算",
     "pub": {
       "title": "附近公营停车场 {n}处",
       "show": "查看",
@@ -603,8 +603,8 @@
   "myshow": {
     "routeTitle": "从车站步行(地图)",
     "title": "我的演出",
-    "save": "★ 保存为我的演出",
-    "saved": "★ 我的演出(已保存·再点一次取消)",
+    "save": "保存为我的演出",
+    "saved": "已保存为我的演出·再点一次取消",
     "pickDate": "观看日期",
     "calendar": "添加到日历",
     "today": "今天",
@@ -637,8 +637,10 @@
     "estimateNote": "时间为根据KOPIS开演时间和时长计算的预估",
     "cta": {
       "title": "要去看演出吗？",
-      "sub": "选好演出后，从车站步行、入场、座位到散场出车一次准备好",
-      "pick": "看哪场演出？",
+      "sub": "有问题直接问，用公共数据马上回答",
+      "subShort": "有问题直接问，马上回答",
+      "pick": "选择要看的演出",
+      "journey": "查看行程",
       "today": "今天",
       "upcoming": "即将到来",
       "chooseDate": "{title} — 选择观演日期",
@@ -648,12 +650,8 @@
     },
     "ask": {
       "label": "直接问AI助手",
-      "placeholder": "随便问 — 停车、无障碍路线、什么时候离场…",
-      "send": "发送",
-      "examples": "示例问题",
-      "ex1": "从地铁站到KSPO DOME有无障碍路线吗？",
-      "ex2": "KSPO DOME演出结束后什么时候出发等得少？",
-      "ex3": "我在公园丢了钱包，去哪里查？"
+      "placeholder": "想问什么都可以",
+      "send": "发送"
     },
     "stepFree": {
       "label": "按无台阶路线引导",
@@ -691,7 +689,7 @@
       "zone": "停车区域",
       "memo": "备注(例: P2 B排柱子旁)",
       "saveBtn": "保存",
-      "cancel": "取消",
+      "cancel": "关闭",
       "remove": "删除",
       "zones": {
         "east2": "东2门一侧",

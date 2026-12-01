@@ -12,7 +12,6 @@ import { mw, stationName } from "@/lib/map/stationNames";
 import { useStepFree } from "@/lib/map/useStepFree";
 import { downloadIcs, MY_SHOW_KEY, parseMyShow, SEATVIEW_OF, showTimes, writeMyShow } from "@/lib/myshow";
 import type { Lang } from "@/lib/tools/types";
-import { AskAi } from "@/components/home/AskAi";
 
 const subscribe = (cb: () => void) => {
   window.addEventListener("storage", cb);
@@ -41,7 +40,6 @@ const ZONE_GATE = new Set(["east2", "south2", "north2"]);
 export function MyShowCard({ today }: { today: string }) {
   const t = useTranslations("myshow");
   const j = useTranslations("journey");
-  const a = useTranslations("journey.ask");
   const locale = useLocale();
   const lang = locale as Lang;
   const raw = useSyncExternalStore(subscribe, snapshot, () => null);
@@ -57,7 +55,9 @@ export function MyShowCard({ today }: { today: string }) {
   const sfRoute = acc?.routes.find((r) => r.stepFree);
   const dateText = new Intl.DateTimeFormat(locale, { month: "long", day: "numeric", weekday: "short", timeZone: "UTC" }).format(new Date(`${s.date}T00:00:00Z`));
   const exitHref = `/exit?event=${encodeURIComponent(s.id)}&date=${s.date}`;
-  const primary = "btn-primary inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-sm";
+  const primary = "btn-primary inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl px-4 text-sm";
+  // 주된 행동(출차 예보)만 꽉 찬 초록, 나머지는 회색 면 버튼(2026-12-01 정돈)
+  const grey = "tap inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-ink-50 px-4 text-sm font-semibold text-ink-900 hover:bg-ink-100";
   const secondary = "inline-flex items-center gap-1 text-sm font-semibold text-brand-700 underline-offset-2 hover:underline";
 
   const steps: { icon: IconName; title: string; when?: string; body: React.ReactNode }[] = [
@@ -102,7 +102,7 @@ export function MyShowCard({ today }: { today: string }) {
       body: seat ? (
         <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
           <span>{j("steps.seatDesc")}</span>
-          <Link href={`/seats?venue=${seat}`} className={primary}>
+          <Link href={`/seats?venue=${seat}`} className={grey}>
             <Icon name="seat" className="h-4 w-4" /> {j("steps.seatBtn")}
           </Link>
         </div>
@@ -138,12 +138,11 @@ export function MyShowCard({ today }: { today: string }) {
   ];
 
   return (
-    <>
-    <section className="card mb-3 p-5 shadow-card lg:mb-4 lg:p-6" aria-labelledby="myshow-title">
+    <section id="myshow" className="card mb-6 scroll-mt-20 p-5 lg:mb-8 lg:p-6" aria-labelledby="myshow-title">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="flex items-center gap-2 text-xs font-semibold text-brand-700">
-            ★ {t("title")}
+            {t("title")}
             <span className={`rounded-full px-2 py-0.5 ${past ? "bg-ink-100 text-ink-700" : "bg-brand-solid text-white"}`}>{past ? t("past") : days === 0 ? t("today") : t("dday", { n: days })}</span>
           </p>
           <h2 id="myshow-title" className="mt-1 text-xl font-bold leading-snug text-ink-900 lg:text-2xl">
@@ -154,8 +153,8 @@ export function MyShowCard({ today }: { today: string }) {
             {s.venueName ? ` · ${s.venueName}` : ""}
           </p>
         </div>
-        <button type="button" onClick={() => writeMyShow(null)} className="chip shrink-0 text-xs" aria-label={t("remove")}>
-          ✕ <span className="hidden sm:inline">{t("remove")}</span>
+        <button type="button" onClick={() => writeMyShow(null)} className="tap inline-flex min-h-11 shrink-0 items-center gap-1 rounded-xl bg-ink-50 px-3 text-sm font-semibold text-ink-800 hover:bg-ink-100" aria-label={t("remove")}>
+          <Icon name="close" className="h-5 w-5" /> <span className="hidden sm:inline">{t("remove")}</span>
         </button>
       </div>
 
@@ -193,10 +192,5 @@ export function MyShowCard({ today }: { today: string }) {
         <span className="muted ml-auto">{j("estimateNote")}</span>
       </div>
     </section>
-    {/* '내 공연'을 저장하면 홈의 초록 영역(GoToShow)이 이 여정 카드로 바뀐다 — AI에게 바로 묻기는 그 아래 같은 초록 면에 그대로 둔다 */}
-    <section className="card mb-3 bg-brand-solid p-5 text-white lg:mb-4 lg:p-6" aria-label={a("label")}>
-      <AskAi standalone />
-    </section>
-    </>
   );
 }

@@ -1,3 +1,4 @@
+import { Icon } from "@/components/ui/Icon";
 import { isRealDate } from "@/lib/tools/args";
 import { getLocale, getTranslations } from "next-intl/server";
 import { LostEntries } from "@/components/cards/Cards";
@@ -83,10 +84,10 @@ export default async function LostPage({
             title={t("from")}
           />
           <button
-            className="btn-primary rounded-lg px-4"
+            className="btn-primary grid min-h-11 min-w-11 place-items-center rounded-lg px-3"
             aria-label={t("placeholder")}
           >
-            🔍
+            <Icon name="search" className="h-5 w-5" />
           </button>
         </form>
         {q && d.keywords.length > 0 && (
