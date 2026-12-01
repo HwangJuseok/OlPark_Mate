@@ -86,7 +86,7 @@ const EXACT = /정확히|딱 몇|exact(ly)?|precise|正確|ぴったり|准确|�
  * 주차 요금·할인·수용 대수 질문(2026-12-01, holdout-3 에서 찾은 결함 — 전에는 '주차' 낱말만 보고 실시간 현황을 답했다).
  * 현황 도구(get_parking_status)가 아니라 공식 FAQ(요금·할인 19019, 주차시설 19018)로 답한다. FAQ 원천은 한국어뿐이라 표준 한국어 검색어로 찾는다.
  */
-const PARK_FEE = /요금|주차비|가격|얼마|비용|할인|\bfee|cost|price|charge|how much|discount|料金|いくら|割引|費用|收费|费用|多少钱|价格|折扣|优惠/i;
+const PARK_FEE = /요금|주차비|가격|얼마|비용|할인|\bfee|cost|price|charge|how much|discount|料金|いくら|割引|費用|收费|费用|停车费|多少钱|价格|折扣|打折|优惠/i;
 const PARK_CAP = /몇\s*대\s*까지|몇\s*대(를)?\s*(댈|세울|주차할|수용)|수용|주차면|capacity|how many (cars|vehicles)( can| does| fit)|hold how many|何台(まで|停め|駐車でき|収容)|収容|能停多少|停多少|容纳|容量/i;
 export function parkingInfoQuery(q: string): string | null {
   if (!/주차|parking|car park|park my car|駐車|停车/i.test(q)) return null;

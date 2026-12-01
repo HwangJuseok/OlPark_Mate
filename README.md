@@ -182,7 +182,8 @@ Claude 데스크톱 커넥터로 같은 질문을 한 화면은 맨 위 대표 �
 - **LLM 비용** — 모델 `claude-haiku-5-5`, 답 최대 1,024 토큰, 도구 왕복 최대 3회.
   - 하루 예산 상한: `CHAT_DAILY_BUDGET_USD` 기본 **$0.15**([lib/chat/budget.ts](lib/chat/budget.ts)). 하루 추정 지출이 이를 넘으면 그날(KST 자정까지)은 LLM 을 부르지 않고 **규칙 기반 답**으로 바꿉니다([app/api/chat/route.ts](app/api/chat/route.ts), `fallbackReason: "daily budget"`). LLM 오류(키 만료·장애·지출 한도)도 같은 규칙 기반 답으로 넘어가며, 규칙 기반 답도 같은 도구(실시간 → 저장본 → 예시)를 씁니다. 같은 첫 질문은 10분간 응답을 재사용하고, IP 당 분당 8회·질문 1,000자로 제한합니다.
   - 규칙으로 먼저 답한 비율: 배포와 같은 라우팅으로 돌린 평가 78문항 중 7문항(개발용 3/40 · holdout-1 2/17 · holdout-2 2/21, [docs/chat-eval-d085-2026-12-01.md](docs/chat-eval-d085-2026-12-01.md) 등). 같은 실행의 LLM 비용은 78문항 $0.0455 였습니다.
-  - 월 예상: 1회 질의 약 1원 내외, 월 3만 질의여도 약 3~4만 원 수준([docs/ops-plan.md](docs/ops-plan.md) 2절). 하루 상한은 서버리스 인스턴스 메모리로 세므로 최종 상한은 Anthropic 콘솔의 월 지출 한도로 겁니다.
+  - 월 예상: 1회 질의 약 1원 내외, 월 3만 질의여도 약 3~4만 원 수준([docs/ops-plan.md](docs/ops-plan.md) 2절 추정).
+  - **하드 상한**: Anthropic Console 에서 이 앱의 API 키가 속한 조직에 **월 지출 한도 $100** 을 걸었습니다(조직 단위, 2026-12-01). 위 하루 예산은 서버리스 인스턴스마다 따로 세는 보조 장치입니다. 한도에 닿거나 크레딧 소진·인증 오류·과부하로 API 가 실패하면 /api/chat 은 오류 대신 규칙 기반 답(같은 도구·저장본)으로 안내합니다([tests/llm-error-fallback.test.ts](tests/llm-error-fallback.test.ts) — 400·429·401·529 흉내).
 - **장기 주차 보정의 한계** — 낮 시간 혼잡 단계에서 빼는 장기 주차 추정분 약 870대는 2026-11-30 하룻밤의 심야 실측 하나(01:00 ~ 01:55, 1,086 ~ 1,094대)에 근거한 추정입니다. 그래서 화면·챗봇·MCP 는 혼잡 단계와 함께 **원시 대수를 그대로 보여 줍니다**([docs/parking-scope.md](docs/parking-scope.md)).
 - **호스팅·점검**: Vercel Hobby(무료, 서울 리전). push 마다 GitHub Actions(`ci.yml`)가 린트·타입 검사·테스트·수치 대조·골든 비교·검증 표 재생성 대조를 돌리고, 매일 05:00 KST Vercel Cron 이 실시간 API 캐시를 예열하고 연결 상태를 점검합니다(커밋된 데이터는 바꾸지 않음). 계획 전체는 [docs/ops-plan.md](docs/ops-plan.md).
 - **보안**: 운영자 화면은 `ADMIN_PASSWORD` 가 없으면 배포에서 로그인을 막고, 매일 도는 갱신 주소는 Vercel Cron 만 받으며, 키 값은 코드·로그·문서·커밋 어디에도 남기지 않습니다.
