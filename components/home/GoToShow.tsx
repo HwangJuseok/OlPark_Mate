@@ -123,7 +123,7 @@ export function GoToShow({ shows, today, next }: { shows: PickableShow[]; today:
               )}
             </div>
           )}
-          <button type="button" onClick={() => dlg.current?.showModal()} aria-haspopup="dialog" className={link}>
+          <button type="button" onClick={() => dlg.current?.showModal()} aria-haspopup="dialog" data-pick className={link}>
             {feat ? (
               <>
                 <span className="lg:hidden">{t("other")}</span>

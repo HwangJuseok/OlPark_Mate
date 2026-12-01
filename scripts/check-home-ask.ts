@@ -84,7 +84,7 @@ async function main() {
         return b.left >= i.left && b.right <= i.right + 0.5 && b.top >= i.top && b.bottom <= i.bottom + 0.5 && Math.round(i.height);
       });
       if (!inside) fail("보내기 버튼이 입력창 안에 있지 않음");
-      await page.locator("section[aria-labelledby=goto-title] button[aria-haspopup=dialog]").click();
+      await page.locator("section[aria-labelledby=goto-title] button[data-pick]").click();
       const opened = await page.locator("dialog[open]").count();
       if (!opened) fail("'보러 갈 공연 고르기'가 선택 창을 열지 않음");
       console.log(`  ✓ 칩 0개 · 보내기 버튼 입력창 안(높이 ${inside}px) · 링크 → 공연 선택 창 ${opened ? "열림" : "안 열림"}`);

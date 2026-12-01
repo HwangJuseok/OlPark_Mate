@@ -81,7 +81,7 @@ async function run() {
         await axe(page, lang, mode, pg.name);
         // 열린 상태들
         if (pg.name === "홈(행동 문구)") {
-          const btn = page.locator("section[aria-labelledby=goto-title] button[aria-haspopup=dialog]");
+          const btn = page.locator("section[aria-labelledby=goto-title] button[data-pick]");
           if (await btn.isVisible().catch(() => false)) {
             await btn.click();
             await settle(page, 600);
@@ -146,7 +146,7 @@ async function keyboard(browser: Awaited<ReturnType<typeof chromium.launch>>) {
   let page = await ctx.newPage();
   await goto(page, "/");
   await settle(page);
-  const cta = page.locator("section[aria-labelledby=goto-title] button[aria-haspopup=dialog]");
+  const cta = page.locator("section[aria-labelledby=goto-title] button[data-pick]");
   await cta.focus();
   await page.keyboard.press("Enter");
   await settle(page, 500);
