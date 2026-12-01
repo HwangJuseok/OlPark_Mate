@@ -20,28 +20,18 @@
 
 </div>
 
+<div align="center">
+<img src="screenshots/ko/01-home-top.png" width="760" alt="PC 홈: '공연 보러 가요' 제목, 공연 고르기 버튼, 계단 없는 길 스위치, AI에게 바로 묻기 입력창과 예시 질문 칩" />
+<br /><sub>PC 홈 — 공연 고르기·계단 없는 길·AI에게 바로 묻기</sub>
+</div>
+
 > **대표 장면** — 계단을 피해야 하는 외국인 관객이 Claude 데스크톱에 영어로 묻습니다. *"Is there step-free access from the subway to KSPO DOME?"*
 > Claude는 올팍메이트 앱 코드 없이 우리 MCP 도구 `get_station_access`만 불러 답합니다: 올림픽공원역(5·9호선) 엘리베이터에서 계단 없이 약 10분(753 m), 둔촌오륜역(9호선)은 약 16분(1,122 m).
 > 같은 도구 16종을 우리 4개 언어 도우미도 그대로 씁니다 — 공식 MCP 클라이언트로 같은 질문을 한 전체 기록은 [docs/mcp-demo.md](docs/mcp-demo.md).
 
 <div align="center">
-<img src="screenshots/mcp-desktop.gif" width="560" alt="Claude 데스크톱에서 올팍메이트 MCP 로 계단 없는 길을 묻고 답을 받는 화면" />
+<img src="screenshots/mcp-desktop-short.gif" width="480" alt="Claude 데스크톱에 영어로 계단 없는 길을 묻자 올팍메이트 MCP 도구(역에서 공연장까지 계단 없는 길)를 불러 올림픽공원역 엘리베이터에서 약 10분이라고 답하는 화면" />
 </div>
-
-<table align="center">
-  <tr>
-    <td align="center"><img src="screenshots/mobile/1-home.png" width="200" alt="홈: '공연 보러 가요'와 AI에게 바로 묻기 입력창" /></td>
-    <td align="center"><img src="screenshots/mobile/5-journey.png" width="200" alt="내 공연 여정: 역에서 공연장까지 지도, 입장, 좌석, 공연 후" /></td>
-    <td align="center"><img src="screenshots/mobile/2-exit.png" width="200" alt="출차 예보: 종료 후 10분 출발과 35분 출발의 출구 대기를 나란히 비교" /></td>
-    <td align="center"><img src="screenshots/mobile/4-chat.png" width="200" alt="AI 도우미" /></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>홈 — 묻고 바로 답 받기</sub></td>
-    <td align="center"><sub>역에서 공연장까지(♿ 계단 없는 길)</sub></td>
-    <td align="center"><sub>공연 후 언제 나갈까</sub></td>
-    <td align="center"><sub>4개 언어 AI 도우미</sub></td>
-  </tr>
-</table>
 
 ## 문제와 결과
 
@@ -50,7 +40,7 @@
 | AI 도우미 | 먼저 커밋한 계획으로 한 번만 돌린 holdout-3(60문항): 함정 제외 정답 41/47(87%), 함정 13/13에서 '없다/모른다'([결과](docs/chat-eval-holdout3.md)). 외부에서 쓴 문항으로 돌린 이전 holdout-2: 정답 **12/13**, 함정 8/8에서 '없다/모른다', 지어낸 수치 0건([결과](docs/chat-eval-holdout2.md)) | holdout-3 은 표본을 늘렸지만 윌슨 95% 신뢰구간이 [74.8, 94.0]%이고, 문항을 이 저장소 코드를 본 Claude Code 가 써서(외부 작성 아님) 오염 위험이 더 큼. 틀린 6문항 중 4문항은 주차 요금·수용 대수 질문을 규칙 경로가 주차 현황으로 답한 결함(평가 후 결함 수정, 재평가 안 함). holdout-2 는 정답 문항 13개로 신뢰구간 [66.7, 98.6]% |
 | MCP | 앱 코드 없이 공식 MCP 클라이언트(Claude)가 배포 서버의 도구만으로 영어 질문 3개에 답한 기록, Claude 데스크톱 커넥터 화면([기록](docs/mcp-demo.md)) | — |
 | 출차 예보 | 11/29 실전 1회(KSPO DOME+올림픽홀, 규칙·예측을 공연 전에 커밋): 3시간 총 출차 실측 1,713대에 나우캐스트 오차 **96대**(평균 곡선 681대)([결과](docs/live-scoring/2026-11-29-result.md)). 사전 곡선은 직전 같은 공연장·요일 곡선보다 유의하게 나음(Holm p=0.024, [검증](docs/exit-curve-validation.md)) | 나우캐스트는 사전 등록 분석에서 오차 32% 감소(320.3 대 473.3대, Holm p=0.031)였지만 연속 공연 묶음 보수 재분석 p=0.065. 실전 채점에서 사전 고정 곡선은 10분 MAE 80.1로 평균 곡선(75.7)보다 나빴음. 실전 채점은 공연 1회 |
-| 품질 | 접근성 axe 점검 **162건** 위반 0건([보고서](docs/a11y-report.md)) · 자동 테스트 234개 · 깨끗한 클론에서 `npm ci && npm test && npm run validate:all` 로 모든 검증 표 재현 | — |
+| 품질 | 접근성 axe 점검 **162건** 위반 0건([보고서](docs/a11y-report.md)) · 자동 테스트 237개 · 깨끗한 클론에서 `npm ci && npm test && npm run validate:all` 로 모든 검증 표 재현 | — |
 
 - **문제**: 2025년 올림픽공원에서 공연 등으로 저녁 출차가 몰린 날이 **95일**이었고, 공연이 끝난 뒤 초과 출차의 90%가 빠지기까지 **중앙값 90분**이 걸렸습니다(`scripts/validate-exit-model.ts`, 입출차 학습 2,259,594건). 외국인·교통약자 관람객은 한국어 공지만으로는 주차·귀가·계단 없는 길을 찾기 어렵습니다.
 - **결과**: 한국체육산업개발 데이터 37종을 하나의 엔진으로 묶어, 같은 도구 16종을 4개 언어 AI 도우미(사람)와 MCP(AI 에이전트)로 열었습니다. 자세한 수치는 [출차 모델 정확도](#출차-모델-정확도) · [AI 도우미 정확도](#ai-도우미-정확도) · [검증 종합](docs/model-validation.md).
@@ -141,11 +131,11 @@ Claude 데스크톱 커넥터로 같은 질문을 한 화면은 맨 위 대표 �
 
 ## 화면
 
-웹사이트 폭(1280px) 기준입니다. 넓은 화면은 위쪽 메뉴, 좁은 화면(휴대폰)은 아래 탭으로 바뀝니다.
+넓은 화면(1280px)은 위쪽 메뉴, 좁은 화면(휴대폰)은 아래 탭으로 바뀝니다. PC 화면을 먼저, 휴대폰 화면을 그 아래에 둡니다.
 
 | 홈 | AI 도우미 | 출차 예보 |
 |---|---|---|
-| ![홈](screenshots/ko/01-home.png) | ![AI 도우미](screenshots/ko/02-chat.png) | ![출차 예보](screenshots/ko/03-exit.png) |
+| ![홈](screenshots/ko/01-home.png) | ![AI 도우미 — 현재 위치 기준 가까운 화장실 3곳과 지도 버튼·다음 질문 칩](screenshots/ko/02-chat.png) | ![출차 예보](screenshots/ko/03-exit.png) |
 
 | 붐빔 캘린더 | 좌석 시야 | 유실물 찾기 |
 |---|---|---|
@@ -160,6 +150,23 @@ Claude 데스크톱 커넥터로 같은 질문을 한 화면은 맨 위 대표 �
 | ![내 공연 여정과 지도](screenshots/ko/10-journey.png) | ![계단 없는 길, OSM 기준 경로](screenshots/ko/11-journey-osm.png) |
 
 유실물·운영자·개발자·여정 화면은 위쪽만 담았습니다. 영문 화면은 [screenshots/en](screenshots/en)에 있습니다. 지도 경로는 배포에서 TMAP 실시간 경로를 먼저 그리고 못 받으면 OSM 기준 경로를 그립니다 — 이 캡처(2026-12-01 다시 찍음)는 TMAP 을 부르지 않고 찍어 두 장 모두 OSM 기준 경로입니다.
+
+### 휴대폰(좁은 화면, 390px)
+
+<table>
+  <tr>
+    <td align="center"><img src="screenshots/mobile/1-home.png" width="200" alt="휴대폰 홈: 공연 고르기 버튼, 계단 없는 길 스위치, AI에게 바로 묻기 입력창과 예시 질문 칩 3개" /></td>
+    <td align="center"><img src="screenshots/mobile/5-journey.png" width="200" alt="내 공연 여정: 역에서 공연장까지 지도, 입장, 좌석, 공연 후" /></td>
+    <td align="center"><img src="screenshots/mobile/2-exit.png" width="200" alt="출차 예보: 종료 후 10분 출발과 35분 출발의 출구 대기를 나란히 비교" /></td>
+    <td align="center"><img src="screenshots/mobile/4-chat.png" width="200" alt="휴대폰 AI 도우미: 현재 위치 기준 가까운 화장실 3곳의 거리·도보 시간, 지도에서 보기 버튼, 다음 질문 칩" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>홈 — 묻고 바로 답 받기</sub></td>
+    <td align="center"><sub>역에서 공연장까지(♿ 계단 없는 길)</sub></td>
+    <td align="center"><sub>공연 후 언제 나갈까</sub></td>
+    <td align="center"><sub>AI 도우미 — 현재 위치 기준 가까운 화장실</sub></td>
+  </tr>
+</table>
 
 ## 검증
 
@@ -322,7 +329,7 @@ flowchart LR
 npm install
 cp .env.example .env.local        # 키는 없어도 됩니다(저장본·샘플로 동작)
 npm run dev                        # http://localhost:3000
-npm test                           # 단위 테스트(vitest, 2026-12-01 기준 234개)
+npm test                           # 단위 테스트(vitest, 2026-12-01 기준 237개)
 npm run validate:all               # 모든 검증 표 다시 만들기(원본이 없으면 data/validation 집계본 사용)
 npx tsx scripts/check-numbers.ts   # README·문서 수치가 검증 출력과 같은지 확인(CI에서도 실행)
 npm run golden:check               # 도구 16종 응답이 측정 시점(golden)과 글자 하나 다르지 않은지
