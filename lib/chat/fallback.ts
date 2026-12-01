@@ -82,6 +82,19 @@ export function namedEntities(q: string) {
   return [...q.matchAll(/\b[A-Z][A-Za-z0-9&]+\b/g)].map((m) => m[0]).filter((w) => !COMMON_NAMES.test(w) && !EN_MONTH.includes(w.slice(0, 3).toLowerCase()));
 }
 const EXACT = /정확히|딱 몇|exact(ly)?|precise|正確|ぴったり|准确|确切/i;
+/**
+ * 주차 요금·할인·수용 대수 질문(2026-12-01, holdout-3 에서 찾은 결함 — 전에는 '주차' 낱말만 보고 실시간 현황을 답했다).
+ * 현황 도구(get_parking_status)가 아니라 공식 FAQ(요금·할인 19019, 주차시설 19018)로 답한다. FAQ 원천은 한국어뿐이라 표준 한국어 검색어로 찾는다.
+ */
+const PARK_FEE = /요금|주차비|가격|얼마|비용|할인|\bfee|cost|price|charge|how much|discount|料金|いくら|割引|費用|收费|费用|多少钱|价格|折扣|优惠/i;
+const PARK_CAP = /몇\s*대\s*까지|몇\s*대(를)?\s*(댈|세울|주차할|수용)|수용|주차면|capacity|how many (cars|vehicles)( can| does| fit)|hold how many|何台(まで|停め|駐車でき|収容)|収容|能停多少|停多少|容纳|容量/i;
+export function parkingInfoQuery(q: string): string | null {
+  if (!/주차|parking|car park|park my car|駐車|停车/i.test(q)) return null;
+  if (PARK_CAP.test(q)) return "올림픽공원 내 주차시설 몇 대 주차";
+  if (PARK_FEE.test(q)) return "주차장 이용 및 요금 할인";
+  return null;
+}
+
 const PER_LOT = /\d\s*문|[동서남북]\s*\d|\bP\d|gate|빈\s*자리|free (spaces|spots)|空き|空位|车位/i;
 const WHEN_WORDS: [RegExp, number][] = [[/어제|yesterday|昨日|昨天/i, 1], [/오늘|today|今日|今天/i, 0]];
 
@@ -97,6 +110,8 @@ export function isSimpleQuestion(q: string) {
   const s = q.trim();
   const hit = INTENTS.filter((i) => i.words.test(s) && TOOL_MAP[i.tool]);
   if (hit.length !== 1 || !RULES_FIRST_TOOLS.has(hit[0].tool)) return false;
+  // 주차 요금·수용 대수는 FAQ(한국어 원문)로 답해야 해서, 질문 언어로 옮겨 말하는 LLM 경로로 보낸다(규칙 경로도 FAQ 로 답함 — ruleBasedReply)
+  if (parkingInfoQuery(s)) return false;
   if (s.length > 40 || COMPLEX.test(s)) return false;
   // 날짜·고유명사·'정확히'·주차장별 빈자리·특정 시점의 유실물처럼 데이터 확인이 필요한 질문은 규칙으로 먼저 답하지 않는다
   if (explicitDate(s) || namedEntities(s).length || EXACT.test(s) || PER_LOT.test(s)) return false;
@@ -110,6 +125,13 @@ export async function ruleBasedReply(q: string, lang: Lang): Promise<ChatReply> 
 
   const noData = (tools: string[] = [], sources: ChatReply["sources"] = []): ChatReply => ({ ...base, text: T.noData[lang], tools, sources, uncertain: true });
   let matched = INTENTS.filter((i) => i.words.test(q) && TOOL_MAP[i.tool]);
+  // 주차 요금·할인·수용 대수: 실시간 현황이 아니라 공식 FAQ 로. FAQ 에 없으면 지어내지 않고 '데이터에 없음 + 공식 안내'
+  const parkInfo = matched.some((m) => m.tool === "get_parking_status") ? parkingInfoQuery(q) : null;
+  if (parkInfo) {
+    const faq = await callTool("search_faq", { query: parkInfo, lang });
+    if (!(faq.data as { results: unknown[] }).results.length) return noData(["search_faq"], faq.sources);
+    return { ...base, text: faq.summary, tools: ["search_faq"], cards: faq.card ? [{ tool: "search_faq", card: faq.card, data: faq.data }] : [], sources: faq.sources, toolSummaries: [faq.summary] };
+  }
   // 주차장별 빈자리·정확한 수치는 데이터에 없다(세 구역 합계만) — 합계를 그 답처럼 내놓지 않는다
   if (matched.some((m) => m.tool === "get_parking_status") && (PER_LOT.test(q) || EXACT.test(q))) return noData();
   // "주차 혼잡"처럼 주차 질문이면 붐빔 캘린더는 제외, 출차 질문이면 주차 현황 제외
