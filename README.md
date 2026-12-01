@@ -57,7 +57,8 @@
 
 **기관과 생태계에 돌려주는 것**
 1. 데이터 문제 12종(행 수 상한 3 · 요청 인자 부재·응답 과대 2 · 값 없음 3 · 원본 절단 1 · 날짜·갱신 2 · 보관 위치 비구조화 1)과 재현 근거·재제공 요청서 — [docs/data-feedback.md](docs/data-feedback.md), [docs/data-request-inout2025.md](docs/data-request-inout2025.md)
-2. 누구나 붙여 쓰는 MCP 창구 — 아래 [MCP 서버](#mcp-서버)
+2. 정제 데이터 CSV 4종(시간대별 주차 기준선 2025 · 주차장 혼잡도 기록 · 월별 주차 대수 · 편의시설 좌표) — 원본 이용허락이 '제한 없음'인 것만, 원본 이름·출처 표기·가공 내용과 함께 [data/open](data/open/README.md)
+3. 누구나 붙여 쓰는 MCP 창구 — 아래 [MCP 서버](#mcp-서버)
 
 설계 결정 근거: [docs/decisions.md](docs/decisions.md) · 검증 단서와 옮긴 세부 기록: [docs/appendix-evidence.md](docs/appendix-evidence.md)
 
