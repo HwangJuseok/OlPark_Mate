@@ -31,7 +31,7 @@ const snapshot = () => {
  *  - 왼쪽(좁은 화면은 위): 제목 "공연 보러 가요" · 설명 한 줄 · AI에게 묻는 입력창 · "보러 갈 공연 고르기 ›"(공연 선택 시트)
  *  - 오른쪽(넓은 화면, 약 60:40): '다가오는 공연' 카드 하나 — 홈이 이미 받은 공연 목록에서 고른 한 건(lib/home/upcoming.ts).
  *    "이 공연 준비하기 ›"는 공연 선택 시트와 같은 흐름(choose)을 그 공연으로 연다: 공연일이 하나면 바로 '내 공연'에 저장, 여럿이면 날짜 고르기.
- *  - 좁은 화면: 입력창 아래 한 줄짜리 행(행 전체가 같은 동작) + "다른 공연 고르기 ›".
+ *  - 좁은 화면: 입력창 아래 한 줄짜리 행(행 전체가 같은 동작) + "다른 공연 고르기 ›". 저장한 공연 행은 작은 글자 줄 앞에 '내 공연 · '를 붙여 다가오는 공연과 구분한다.
  *  - '내 공연'을 저장했으면 같은 자리에 저장한 공연(라벨 '내 공연')과 "여정 보기 ›"(아래 여정 카드 #myshow). 왼쪽 제목·설명은 기본 문구.
  *  - 보여 줄 공연이 없으면 카드를 숨기고 입력창 최대 폭을 약 760px로 넓힌다.
  * 카드 배경: 흰 글자 대비 4.5:1 을 지키려고 초록 위에 어두운 반투명(검정 14%)을 쓴다 — 흰색 14%는 대비가 약 3.8:1 로 떨어진다.
@@ -114,7 +114,7 @@ export function GoToShow({ shows, today, next }: { shows: PickableShow[]; today:
             <div className="mt-3 lg:hidden" data-feature="row">
               {feat.saved ? (
                 <a href="#myshow" aria-label={aria} className={`tap flex min-h-14 items-center gap-3 px-3 py-2 ${panel} focus-visible:outline-white`}>
-                  <FeatRow badge={badge} title={feat.title} when={when} pill={pill} />
+                  <FeatRow badge={badge} title={feat.title} when={`${label} · ${when}`} pill={pill} />
                 </a>
               ) : (
                 <button type="button" onClick={act} aria-label={aria} aria-haspopup="dialog" className={`tap flex min-h-14 w-full items-center gap-3 px-3 py-2 text-left ${panel} focus-visible:outline-white`}>

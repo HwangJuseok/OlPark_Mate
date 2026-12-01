@@ -73,6 +73,12 @@ describe("홈 초록 영역 카드·행(GoToShow)", () => {
     expect(hero).toMatch(/feat\.saved \? tm\("title"\) : t\("next"\)/);
     expect(hero).toMatch(/feat\.saved \? t\("journey"\) : t\("prepare"\)/);
     expect((hero.match(/href="#myshow"/g) ?? []).length).toBe(2); // 넓은 화면 카드 · 좁은 화면 행
+    // 좁은 화면 저장 상태 행: 작은 글자 줄 앞에 '내 공연 · '(넓은 화면 카드는 라벨 줄이 따로 있어 그대로)
+    const savedRow = hero.slice(hero.indexOf('<a href="#myshow" aria-label={aria} className={`tap flex min-h-14'));
+    expect(savedRow.slice(0, 400)).toMatch(/when=\{`\$\{label\} · \$\{when\}`\}/);
+    const upcomingRow = hero.slice(hero.indexOf("<button type=\"button\" onClick={act} aria-label={aria} aria-haspopup=\"dialog\" className={`tap flex min-h-14"));
+    expect(upcomingRow.slice(0, 400)).toMatch(/when=\{when\}/);
+    for (const l of LANGS) expect((msgs[l].myshow as Record<string, string>).title.length).toBeGreaterThan(1);
   });
 
   it("링크 동작: '이 공연 준비하기'(카드 링크·행 전체)는 공연 선택 시트와 같은 흐름(choose)을 그 공연으로 연다", () => {
