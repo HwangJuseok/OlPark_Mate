@@ -78,7 +78,7 @@ Claude 데스크톱 커넥터로 같은 질문을 한 화면은 맨 위 대표 �
 
 <div align="center">
 <img src="screenshots/demo.gif" width="300" alt="시연: 홈 → 공연 고르기 → 내 공연 여정 → 계단 없는 길 지도 → 내 좌석 시야 → 주차 위치 저장 → 출차 예보 → AI 도우미" />
-<br /><sub>홈(AI에게 바로 묻기) → 공연 고르기 → 내 공연 여정 → 계단 없는 길 지도 → 내 좌석에서 본 무대 → 주차 위치 저장 → 출차 예보 → AI 도우미 (약 40초, <code>scripts/demo-gif.ts</code>로 자동 녹화)</sub>
+<br /><sub>홈(AI에게 바로 묻기·다가오는 공연) → 공연 고르기 → 내 공연 여정 → 계단 없는 길 지도 → 내 좌석에서 본 무대 → 주차 위치 저장 → 출차 예보 → AI 도우미 (약 40초, <code>scripts/demo-gif.ts</code>로 자동 녹화)</sub>
 </div>
 
 ## 무엇을 하나요

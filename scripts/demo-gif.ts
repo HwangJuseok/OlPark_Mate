@@ -1,6 +1,6 @@
 /**
  * README용 시연 GIF(약 60초 분량, 휴대폰 화면) — 화면을 0.5초마다 찍어 이어 붙인다(GitHub README 에서 바로 재생되는 형식).
- * 흐름: 홈(행동 문구·AI에게 바로 묻기) → 공연 선택(바텀시트) → 내 공연 여정 → 계단 없는 길 지도 → 좌석 시야 → 주차 위치 저장 → 출차 예보 → AI 도우미
+ * 흐름: 홈(AI에게 바로 묻기·다가오는 공연 — 2026-12-01 디자인 정돈 뒤) → 공연 선택(바텀시트) → 내 공연 여정 → 계단 없는 길 지도 → 좌석 시야 → 주차 위치 저장 → 출차 예보 → AI 도우미
  * 선행: 앱 실행(npm run build && node node_modules/next/dist/bin/next start -p 3000)
  * 사용: BASE_URL=http://localhost:3000 npx tsx scripts/demo-gif.ts   → screenshots/demo.gif (python + Pillow 로 합침)
  */
@@ -94,14 +94,14 @@ async function main() {
     evs.find((e) => e.schedule) ??
     evs[0];
 
-  // 1. 홈 — 첫 화면의 행동 문구
+  // 1. 홈 — 초록 영역(입력창 · 다가오는 공연 · 공연 고르기)
   await page.goto(BASE + "/", { waitUntil: "load" });
   await page.waitForTimeout(1200);
-  await caption(page, "① 홈 — '공연 보러 가요' 한 가지 행동으로 시작");
+  await caption(page, "① 홈 — 바로 묻거나, 보러 갈 공연을 고르기");
   await hold(page, 3000);
 
   // 2. 오늘·다가오는 공연 고르기(바텀시트)
-  await page.getByRole("button", { name: /어떤 공연이에요/ }).click();
+  await page.locator("section[aria-labelledby=goto-title] button[data-pick]").click();
   await page.waitForTimeout(600);
   await caption(page, "② 오늘·다가오는 공연 중에서 고르기(바텀시트)");
   await hold(page, 2500);
@@ -116,6 +116,9 @@ async function main() {
   // 3. 내 공연 여정 타임라인
   await page.waitForFunction(() => /© TMAP|OSM/.test(document.body.innerText), null, { timeout: 60000 }).catch(() => {});
   await page.waitForTimeout(2500);
+  // 저장하면 초록 영역에 '내 공연' 행이 생기고 여정 카드(#myshow)는 그 아래 — 여정 카드로 내려간다
+  await page.evaluate(() => document.getElementById("myshow")?.scrollIntoView({ block: "start" }));
+  await page.waitForTimeout(400);
   await caption(page, "③ 내 공연 여정 — 도착 → 입장 → 좌석 → 공연 후");
   await hold(page, 3000);
 
