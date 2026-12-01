@@ -384,7 +384,9 @@
     "openOriginal": "查看原文",
     "noBody": "公开数据中没有此公告的正文。",
     "openImage": "查看大图",
-    "openHome": "在韩国体育产业开发官网查看"
+    "openHome": "在韩国体育产业开发官网查看",
+    "nearestWalk": "{m} 米 · 步行{min}分钟(OSM步行道)",
+    "showAll": "查看全部({n}处)"
   },
   "admin": {
     "title": "运营者看板",

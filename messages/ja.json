@@ -384,7 +384,9 @@
     "openOriginal": "原文を見る",
     "noBody": "公開データにはこのお知らせの本文がありません。",
     "openImage": "画像を大きく見る",
-    "openHome": "韓国体育産業開発のサイトで探す"
+    "openHome": "韓国体育産業開発のサイトで探す",
+    "nearestWalk": "{m} m · 徒歩{min}分(OSM歩行路)",
+    "showAll": "すべて表示({n}か所)"
   },
   "admin": {
     "title": "運営者ダッシュボード",

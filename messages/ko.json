@@ -384,7 +384,9 @@
     "openOriginal": "원문 보기",
     "noBody": "공개 데이터에는 이 공지의 본문이 없어요.",
     "openImage": "이미지 크게 보기",
-    "openHome": "한국체육산업개발 누리집에서 찾아보기"
+    "openHome": "한국체육산업개발 누리집에서 찾아보기",
+    "nearestWalk": "{m} m · 도보 {min}분(OSM 보행로)",
+    "showAll": "전체 보기({n}곳)"
   },
   "admin": {
     "title": "운영자 대시보드",

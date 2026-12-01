@@ -384,7 +384,9 @@
     "openOriginal": "Open original",
     "noBody": "The open data has no body text for this post.",
     "openImage": "View image",
-    "openHome": "Find it on the KSPO&CO website"
+    "openHome": "Find it on the KSPO&CO website",
+    "nearestWalk": "{m} m · {min} min walk (OSM footpaths)",
+    "showAll": "Show all ({n})"
   },
   "admin": {
     "title": "Operator Dashboard",
