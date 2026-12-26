@@ -1,5 +1,7 @@
-import { isRealDate, isRealMonth } from "@/lib/tools/args";
+import { isRealDate } from "@/lib/tools/args";
+import { resolveCalendar } from "@/lib/calendarRange";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { EventSummaryList } from "@/components/events/EventSummaryList";
 import { Card } from "@/components/ui/Card";
@@ -20,31 +22,25 @@ const RAMP = [0, 1, 2, 3, 4].map((i) => `var(--heat-${i})`); // 라이트·다�
 const step = (s: number) =>
   s < 30 ? 0 : s < 45 ? 1 : s < 60 ? 2 : s < 75 ? 3 : 4;
 
-const shift = (month: string, n: number) => {
-  const [y, m] = month.split("-").map(Number);
-  const d = new Date(Date.UTC(y, m - 1 + n, 1));
-  return d.toISOString().slice(0, 7);
-};
-
 export default async function CalendarPage({
   searchParams,
 }: {
   searchParams: Promise<{ month?: string; day?: string }>;
 }) {
-  const t = await getTranslations();
-  const sp = await searchParams;
   const today = todayKST();
-  const month = isRealMonth(sp.month ?? "") // 2026-13 같은 없는 달은 이번 달로(전에는 오류 화면, 최종 점검 2-2)
-    ? sp.month!
-    : today.slice(0, 7);
+  // 2026-13 같은 없는 달은 이번 달로(최종 점검 2-2), 앞뒤 12개월 밖은 데이터를 읽기 전에 없는 페이지로 끝낸다(봇이 끝없이 넘기지 못하게)
+  const view = resolveCalendar(await searchParams, today);
+  if (!view) notFound();
+  const { month, day, prev, next } = view;
+  const t = await getTranslations();
   const days = monthDays(month);
   const lang = (await getLocale()) as Lang;
   // 날짜가 주소에 있으면 그날 공연 상세를 붐빔 계산과 동시에 시작한다(없으면 가장 붐비는 날을 알아야 하므로 뒤에)
-  const pickedP = isRealDate(sp.day ?? "") ? listEvents(sp.day!, sp.day!, lang) : null; // 없는 날짜(2099-12-40)는 조회하지 않는다
+  const pickedP = day && isRealDate(day) ? listEvents(day, day, lang) : null; // 없는 날짜(2099-12-40)는 조회하지 않는다
   const { days: crowd, sources } = await crowdForDates(days);
   const lead = weekday(days[0]);
   const sel =
-    crowd.find((c) => c.date === sp.day) ??
+    crowd.find((c) => c.date === day) ??
     [...crowd].sort((a, b) => b.score - a.score)[0];
   // 요일 머리글: 언어에 맞게(2023-01-01 = 일요일부터)
   const wdFmt = new Intl.DateTimeFormat(lang, {
@@ -56,7 +52,7 @@ export default async function CalendarPage({
   );
   // 고른 날의 공연 상세(포스터·시각·가격·예매처) — 누르면 요약 창. 상세가 없는 항목(제목만)은 그대로 보여 준다
   const dayEvents = sel
-    ? (await (pickedP && sel.date === sp.day ? pickedP : listEvents(sel.date, sel.date, lang))).data.events
+    ? (await (pickedP && sel.date === day ? pickedP : listEvents(sel.date, sel.date, lang))).data.events
     : [];
   const norm = (x: string) => x.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
   const titlesOnly = (sel?.events ?? [])
@@ -76,26 +72,38 @@ export default async function CalendarPage({
       <Card>
         {/* 월 이동: 토스식 둥근 버튼 + 큰 월 제목 */}
         <div className="mb-4 flex items-center justify-between">
-          <Link
-            href={`/calendar?month=${shift(month, -1)}`}
-            className="grid h-10 w-10 place-items-center rounded-full bg-ink-50 text-xl text-ink-800 hover:bg-ink-100"
-            aria-label="prev"
-          >
-            ‹
-          </Link>
+          {prev ? (
+            <Link
+              href={`/calendar?month=${prev}`}
+              prefetch={false}
+              rel="nofollow"
+              className="grid h-10 w-10 place-items-center rounded-full bg-ink-50 text-xl text-ink-800 hover:bg-ink-100"
+              aria-label="prev"
+            >
+              ‹
+            </Link>
+          ) : (
+            <span className="h-10 w-10" aria-hidden />
+          )}
           <h2 className="text-xl font-bold tracking-tight text-ink-900">
             {t("calendar.monthTitle", {
               y: Number(month.slice(0, 4)),
               m: Number(month.slice(5, 7)),
             })}
           </h2>
-          <Link
-            href={`/calendar?month=${shift(month, 1)}`}
-            className="grid h-10 w-10 place-items-center rounded-full bg-ink-50 text-xl text-ink-800 hover:bg-ink-100"
-            aria-label="next"
-          >
-            ›
-          </Link>
+          {next ? (
+            <Link
+              href={`/calendar?month=${next}`}
+              prefetch={false}
+              rel="nofollow"
+              className="grid h-10 w-10 place-items-center rounded-full bg-ink-50 text-xl text-ink-800 hover:bg-ink-100"
+              aria-label="next"
+            >
+              ›
+            </Link>
+          ) : (
+            <span className="h-10 w-10" aria-hidden />
+          )}
         </div>
         <div className="grid grid-cols-7 gap-1.5 text-center sm:gap-2">
           {wd.map((w, i) => (
@@ -117,6 +125,7 @@ export default async function CalendarPage({
               <Link
                 key={c.date}
                 prefetch={false}
+                rel="nofollow"
                 href={`/calendar?month=${month}&day=${c.date}`}
                 title={`${c.date} · ${c.score} · ${c.events.length}`}
                 aria-label={`${c.date} ${t(`home.crowdLevel.${c.level}`)} ${c.score}${isToday ? ` · ${t("calendar.today")}` : ""}`}
